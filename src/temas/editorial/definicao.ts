@@ -1,0 +1,30 @@
+import type { TemaDef } from "../tipos.ts";
+const titulo = { nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Manchete do slide." } as const;
+export const editorial: TemaDef = {
+  id: "editorial", nome: "Editorial", proporcao: "16:9", largura: 1920, altura: 1080,
+  descricao: "Tema de revista, com manchetes enormes, fios e colunas de texto.",
+  aparencia: "Papel claro, fio petróleo no alto com a etiqueta e o número da página, manchetes em Manrope de até 170 px e texto em duas colunas. Aberturas em petróleo com um numeral gigante.",
+  quandoUsar: ["Palestra de conceito e apresentação de ideias.", "Relatório e retrospectiva com números.", "Conteúdo com texto corrido que precisa de leitura confortável."],
+  cuidados: ["A manchete carrega o slide: escreva uma afirmação curta.", "Use o layout texto com parcimônia, porque coluna longa é para ler, não para projetar.", "No layout dados, mostre só números que o material traz."],
+  roteiro: ["Abra com capa e marque cada bloco com abertura e o campo geral parte.", "Alterne manchete, destaque e dados para dar ritmo de revista.", "Feche com encerramento."],
+  layouts: [
+    { nome: "capa", descricao: "Manchete gigante sobre papel claro, com a edição no fio do alto.", quandoUsar: "Primeiro slide.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Linha fina abaixo da manchete." }, { nome: "edicao", tipo: "texto", descricao: "Data, número ou nome da edição." }],
+      exemplo: { titulo: "O código ficou barato", apoio: "O que muda para o profissional que monta sistemas.", edicao: "Dezembro de 2026" } },
+    { nome: "abertura", descricao: "Fundo petróleo com o numeral da parte em tamanho gigante.", quandoUsar: "Começo de cada parte.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Frase que apresenta a parte." }],
+      exemplo: { parte: "O problema", titulo: "O problema", apoio: "Por que tanto sistema pronto continua sem cliente." } },
+    { nome: "manchete", descricao: "Uma manchete de largura inteira e uma linha fina.", quandoUsar: "Afirmação principal de um trecho.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Linha fina." }],
+      exemplo: { titulo: "Escolher o que construir virou o trabalho", apoio: "Com o agente escrevendo o código, sobra a parte que ninguém faz por você." } },
+    { nome: "texto", descricao: "Título à esquerda e texto em Markdown em duas colunas.", quandoUsar: "Explicação que precisa de parágrafos.", corpo: true, campos: [titulo],
+      exemplo: { titulo: "Como ler este material" }, exemploDeCorpo: "Cada parte abre com uma pergunta do público.\n\nA resposta vem em **uma manchete**, um número ou uma frase em destaque.\n\n- Leia a manchete\n- Olhe o número\n- Guarde a frase" },
+    { nome: "destaque", descricao: "Frase grande com barra turquesa e autoria.", quandoUsar: "Citação ou frase para guardar.", campos: [{ nome: "frase", tipo: "texto", obrigatorio: true, descricao: "A frase em destaque." }, { nome: "autor", tipo: "texto", descricao: "Autor ou fonte da frase." }],
+      exemplo: { frase: "Fazer menos não autoriza fazer mal feito.", autor: "Luiz Eduardo, na aula 1" } },
+    { nome: "dados", descricao: "Título e uma fileira de números com legenda, separados por fios.", quandoUsar: "Dois a quatro números lado a lado.", campos: [titulo, { nome: "dados", tipo: "objetos", obrigatorio: true, chaves: ["valor", "legenda"], descricao: "Cada item traz valor e legenda." }],
+      exemplo: { titulo: "O plano em números", dados: [{ valor: "12", legenda: "meses de acompanhamento" }, { valor: "16", legenda: "aulas no percurso" }, { valor: "90", legenda: "dias para a primeira versão" }] } },
+    { nome: "lista", descricao: "Título à esquerda e itens numerados com fios à direita.", quandoUsar: "Passos ou tópicos.", campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "Itens da lista. Entram um por vez." }],
+      exemplo: { titulo: "Três tarefas para a semana", itens: ["Escreva o problema", "Reserve duas horas por dia", "Mostre a ideia a dois clientes"] } },
+    { nome: "imagem", descricao: "Imagem sangrada à direita e título com legenda à esquerda.", quandoUsar: "Foto, captura ou diagrama.", campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Arquivo na pasta da apresentação." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
+      exemplo: { titulo: "A primeira tela", imagem: "exemplo.svg", legenda: "A versão mostrada ao primeiro cliente." } },
+    { nome: "encerramento", descricao: "Fundo petróleo, manchete final e endereço.", quandoUsar: "Último slide.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Frase final." }, { nome: "link", tipo: "texto", descricao: "Endereço." }],
+      exemplo: { titulo: "Comece nesta semana", apoio: "As três tarefas cabem em sete dias.", link: "promovaweb.com" } },
+  ],
+};

@@ -1,0 +1,30 @@
+import type { TemaDef } from "../tipos.ts";
+const titulo = { nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Título do slide." } as const;
+export const tecnico: TemaDef = {
+  id: "tecnico", nome: "Técnico", proporcao: "16:9", largura: 1920, altura: 1080,
+  descricao: "Tema escuro para aula técnica, com blocos de código e de terminal.",
+  aparencia: "Fundo profundo com grade de pontos, títulos em Manrope, etiquetas e código em fonte monoespaçada e destaques em turquesa. Blocos de código largos, com a linguagem no canto.",
+  quandoUsar: ["Aula de programação, DevOps e infraestrutura.", "Demonstração de comandos e de configuração.", "Revisão de código com antes e depois."],
+  cuidados: ["Mostre só o trecho de código que a explicação usa.", "Em terminal, comece cada comando com o cifrão seguido de espaço.", "Use bloco literal do YAML, com a barra vertical, para preservar as quebras de linha do código."],
+  roteiro: ["Abra com capa e apresente cada assunto com topico.", "Alterne codigo ou terminal com passos, para a turma executar.", "Feche o assunto com resumo e a apresentação com fim."],
+  layouts: [
+    { nome: "capa", descricao: "Título grande com o módulo em fonte monoespaçada.", quandoUsar: "Primeiro slide.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Frase de apoio." }, { nome: "modulo", tipo: "texto", descricao: "Nome do módulo ou da trilha." }],
+      exemplo: { titulo: "Deploy com Docker Swarm", apoio: "Do compose ao serviço no ar.", modulo: "devops / aula 04" } },
+    { nome: "topico", descricao: "Abertura de assunto, com marcador de comentário.", quandoUsar: "Começo de cada assunto.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "O que o assunto cobre." }],
+      exemplo: { parte: "Stack", titulo: "O arquivo da stack", apoio: "Serviços, redes e volumes em um arquivo só." } },
+    { nome: "codigo", descricao: "Bloco de código à esquerda e notas à direita.", quandoUsar: "Explicar um trecho de código.", campos: [titulo, { nome: "linguagem", tipo: "texto", descricao: "Nome da linguagem, mostrado no canto do bloco." }, { nome: "codigo", tipo: "codigo", obrigatorio: true, descricao: "O trecho, em bloco literal do YAML." }, { nome: "notas", tipo: "lista", passos: true, descricao: "Observações sobre o trecho. Entram uma por vez." }],
+      exemplo: { titulo: "Um serviço com réplicas", linguagem: "yaml", codigo: "services:\n  web:\n    image: nginx:1.27\n    deploy:\n      replicas: 3", notas: ["image fixa a versão", "replicas define as cópias"] } },
+    { nome: "terminal", descricao: "Sessão de terminal em largura inteira.", quandoUsar: "Mostrar comandos e a saída deles.", campos: [titulo, { nome: "linhas", tipo: "lista", obrigatorio: true, passos: true, descricao: "Linhas da sessão. Comandos começam com cifrão e espaço." }],
+      exemplo: { titulo: "Subindo a stack", linhas: ["$ docker stack deploy -c stack.yaml app", "Creating service app_web", "$ docker service ls"] } },
+    { nome: "passos", descricao: "Passos numerados em fonte monoespaçada.", quandoUsar: "Roteiro para a turma executar.", campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "Os passos, em ordem." }],
+      exemplo: { titulo: "Faça agora", itens: ["Crie o arquivo stack.yaml", "Rode o deploy", "Confira os serviços"] } },
+    { nome: "antes-depois", descricao: "Dois blocos de código lado a lado.", quandoUsar: "Comparar uma versão com a outra.", campos: [titulo, { nome: "antes", tipo: "codigo", obrigatorio: true, descricao: "Código antes da mudança." }, { nome: "depois", tipo: "codigo", obrigatorio: true, descricao: "Código depois da mudança." }],
+      exemplo: { titulo: "Fixe a versão da imagem", antes: "image: nginx:latest", depois: "image: nginx:1.27" } },
+    { nome: "diagrama", descricao: "Imagem em área ampla, com legenda.", quandoUsar: "Arquitetura, fluxo ou captura de tela.", campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Arquivo na pasta da apresentação." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
+      exemplo: { titulo: "A rede do cluster", imagem: "exemplo.svg", legenda: "Três nós gerentes e dois de trabalho." } },
+    { nome: "resumo", descricao: "Lista de conferência com marcas turquesa.", quandoUsar: "Fechar um assunto.", campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "O que a turma leva." }],
+      exemplo: { titulo: "O que fica desta aula", itens: ["Versão fixa na imagem", "Réplicas no deploy", "Stack em um arquivo"] } },
+    { nome: "fim", descricao: "Encerramento com endereço em fonte monoespaçada.", quandoUsar: "Último slide.", campos: [titulo, { nome: "apoio", tipo: "texto", descricao: "Próximo passo." }, { nome: "link", tipo: "texto", descricao: "Endereço." }],
+      exemplo: { titulo: "Na próxima aula, o Traefik", apoio: "Traga a stack de hoje rodando.", link: "promovaweb.com/docs" } },
+  ],
+};

@@ -1,0 +1,72 @@
+/** Tipos compartilhados entre o servidor e a interface do Slidesfy. */
+
+/** Um slide lido do Markdown e já resolvido pelo servidor. */
+export interface Slide {
+  /** Tema do slide: o do frontmatter, o da apresentação ou o da coleção. */
+  tema: string;
+  /** Layout do tema que desenha o slide. */
+  layout: string;
+  /** Campos do frontmatter, como vieram do arquivo. */
+  campos: Record<string, unknown>;
+  /** Texto em Markdown escrito abaixo do frontmatter do slide. */
+  corpo: string;
+  /** Nota do apresentador. */
+  fala: string;
+  /** Índice da parte a que o slide pertence, ou -1. */
+  parte: number;
+  /** Etiqueta resolvida: a do slide, a da coleção ou a do layout. */
+  rotulo: string;
+  /** Quantidade de itens que entram um por vez a cada avanço. */
+  passos: number;
+  /** Problemas encontrados ao conferir o slide com a estrutura do tema. */
+  avisos: string[];
+}
+
+/** Uma apresentação inteira, lida dos arquivos Markdown de uma pasta. */
+export interface Apresentacao {
+  id: string;
+  /** Canto da área reservada para a câmera: `direita`, `esquerda` ou vazio, sem reserva. */
+  camera: "direita" | "esquerda" | "";
+  etiqueta: string;
+  titulo: string;
+  partes: string[];
+  slides: Slide[];
+}
+
+/** Resumo de uma apresentação para a biblioteca. */
+export interface ResumoDaApresentacao {
+  id: string;
+  etiqueta: string;
+  titulo: string;
+  slides: number;
+  partes: number;
+  temas: string[];
+  avisos: number;
+}
+
+/** A coleção descrita pelo `slidesfy.toml` da pasta em que o comando rodou. */
+export interface Colecao {
+  titulo: string;
+  descricao: string;
+  acento: string;
+  tema: string;
+  duracaoMinutos: number;
+  apresentacoes: ResumoDaApresentacao[];
+}
+
+/** Posição da apresentação: slide atual e quantos itens dele já apareceram. */
+export interface Estado {
+  i: number;
+  p: number;
+}
+
+/** Um traço feito com o mouse sobre um slide, em coordenadas do próprio slide (1920 × 1080 no 16:9). */
+export interface Traco {
+  /** Identificador do traço, para a janela que desenha atualizá-lo enquanto o mouse se move. */
+  id: string;
+  /** Pontos do traço em sequência: x0, y0, x1, y1… */
+  pontos: number[];
+}
+
+/** Desenhos de uma apresentação, por índice do slide. */
+export type Desenhos = Record<number, Traco[]>;

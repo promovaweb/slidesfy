@@ -1,0 +1,112 @@
+/** Busca de dados e sincronia entre janelas pelo WebSocket do servidor. */
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Apresentacao, Colecao, Desenhos, Estado, Traco } from "../tipos.ts";
+import { limitar } from "./navegacao.ts";
+
+/** Carrega a coleção e aplica a cor de destaque dela ao tema. */
+export function useColecao(): Colecao | null {
+  const [colecao, setColecao] = useState<Colecao | null>(null);
+  useEffect(() => {
+    fetch("/api/colecao")
+      .then((r) => r.json())
+      .then((c: Colecao) => {
+        document.documentElement.style.setProperty("--ac", c.acento);
+        setColecao(c);
+      });
+  }, []);
+  return colecao;
+}
+
+/**
+ * Carrega uma apresentação e mantém a posição dela igual em todas as janelas.
+ * `ir` muda a posição aqui e avisa as outras janelas. Quando o `conteudo.md` muda no disco,
+ * o servidor avisa e a apresentação é lida de novo. Os desenhos feitos com o mouse ficam
+ * guardados por slide e chegam a todas as janelas: `riscar` envia um traço, `limpar` apaga
+ * o desenho de um slide.
+ */
+export function useApresentacao(id: string) {
+  const [apresentacao, setApresentacao] = useState<Apresentacao | null>(null);
+  const [erro, setErro] = useState("");
+  const [estado, setEstado] = useState<Estado>({ i: 0, p: 0 });
+  const [conectado, setConectado] = useState(false);
+  const [desenhos, setDesenhos] = useState<Desenhos>({});
+  const soquete = useRef<WebSocket | null>(null);
+
+  const carregar = useCallback(() => {
+    fetch(`/api/apresentacoes/${encodeURIComponent(id)}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Apresentação não encontrada"))))
+      .then(setApresentacao)
+      .catch((e: Error) => setErro(e.message));
+  }, [id]);
+
+  useEffect(carregar, [carregar]);
+
+  useEffect(() => {
+    let encerrado = false;
+    let espera: ReturnType<typeof setTimeout>;
+    const conectar = () => {
+      const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?a=${encodeURIComponent(id)}`);
+      soquete.current = ws;
+      ws.onopen = () => setConectado(true);
+      ws.onmessage = (evento) => {
+        const dados = JSON.parse(evento.data);
+        if (dados.tipo === "vai") setEstado({ i: dados.i, p: dados.p });
+        else if (dados.tipo === "conteudo") carregar();
+        else if (dados.tipo === "desenhos") setDesenhos(dados.desenhos ?? {});
+        else if (dados.tipo === "traco") setDesenhos((d) => comTraco(d, dados.s, dados.traco));
+        else if (dados.tipo === "limpa") setDesenhos((d) => semSlide(d, dados.s));
+      };
+      ws.onclose = () => {
+        setConectado(false);
+        if (!encerrado) espera = setTimeout(conectar, 1000);
+      };
+    };
+    conectar();
+    return () => {
+      encerrado = true;
+      clearTimeout(espera);
+      soquete.current?.close();
+    };
+  }, [id, carregar]);
+
+  const ir = useCallback(
+    (novo: Estado) => {
+      setEstado(novo);
+      const ws = soquete.current;
+      if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: "vai", ...novo }));
+    },
+    [],
+  );
+
+  /** Envia uma mensagem ao servidor quando a conexão está aberta. */
+  const enviar = useCallback((mensagem: object) => {
+    const ws = soquete.current;
+    if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(mensagem));
+  }, []);
+
+  const riscar = useCallback((s: number, traco: Traco) => {
+    setDesenhos((d) => comTraco(d, s, traco));
+    enviar({ tipo: "traco", s, traco });
+  }, [enviar]);
+
+  const limpar = useCallback((s: number) => {
+    setDesenhos((d) => semSlide(d, s));
+    enviar({ tipo: "limpa", s });
+  }, [enviar]);
+
+  const posicao = apresentacao ? limitar(apresentacao, estado) : estado;
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, limpar };
+}
+
+/** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */
+function comTraco(desenhos: Desenhos, s: number, traco: Traco): Desenhos {
+  const tracos = desenhos[s] ?? [];
+  const k = tracos.findIndex((t) => t.id === traco.id);
+  return { ...desenhos, [s]: k >= 0 ? tracos.map((t, j) => (j === k ? traco : t)) : [...tracos, traco] };
+}
+
+/** Devolve os desenhos sem o desenho do slide `s`. */
+function semSlide(desenhos: Desenhos, s: number): Desenhos {
+  const { [s]: _apagado, ...resto } = desenhos;
+  return resto;
+}

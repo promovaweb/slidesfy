@@ -1,0 +1,22 @@
+{
+  "name": "@promovaweb/slidesfy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework de slides da Promovaweb em React, servido pelo Bun.",
+  "type": "module",
+  "bin": { "slidesfy": "./bin/slidesfy" },
+  "scripts": {
+    "start": "bun bin/slidesfy",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.4.5"
+  }
+}
