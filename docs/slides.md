@@ -99,6 +99,18 @@ Cada cor de `[marca.cores]` tem um papel. O tema troca os próprios tons pelos d
 
 Os temas `dark` e `chalkboard` mantêm os próprios fundos e textos, para continuar legíveis. Deles, só a cor `destaque` muda. O doctor confere se os logos existem e se cada cor está em hexadecimal.
 
+## Lousa
+
+O layout `lousa` vale em todos os temas. É um quadro em branco para desenhar durante a aula com a paleta do painel. O painel insere a lousa entre os slides e grava o desenho no arquivo do campo `lousa`, um SVG na pasta `lousas/` da apresentação.
+
+| Campo | Obrigatório | Função |
+| --- | --- | --- |
+| `lousa` | sim | Arquivo SVG do desenho, a partir da pasta da apresentação. |
+| `fundo` | não | `branco` (padrão), `quadro` ou `escuro`. |
+| `titulo` | não | Título no alto da lousa. |
+
+O SVG traz o fundo, cada marca como forma vetorial e os traços em JSON no elemento `<metadata id="slidesfy-lousa">`, que o Slidesfy lê para recarregar o desenho. O doctor avisa quando o arquivo ainda não existe; ele é criado no primeiro traço.
+
 ## Imagens e vídeos
 
 Todo campo de imagem aceita também um vídeo. Os arquivos `.mp4`, `.webm`, `.mov`, `.m4v` e `.ogv` entram como vídeo; os demais, como imagem.

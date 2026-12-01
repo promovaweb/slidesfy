@@ -133,11 +133,15 @@ O Slidesfy serve um projeto por vez, no endereço `http://localhost:4321/`. A op
 
 O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma aula ficam no mesmo slide. Ao salvar um Markdown, as janelas abertas mostram a mudança.
 
-No painel, as setas avançam e voltam. As setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
+No painel, as setas avançam e voltam, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
 
 ### Anotar durante a aula
 
 Abaixo do slide no ar fica a paleta de anotação: caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As teclas de 1 a 9 escolhem a ferramenta. `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. A turma vê cada marca na hora, na janela do público.
+
+### Lousa entre os slides
+
+Na linha do tempo do painel, o botão **+** entre duas miniaturas insere uma lousa em branco naquele ponto. O botão **Nova lousa** e a tecla `L` inserem depois do slide atual. A lousa entra no Markdown como `layout: lousa`, em qualquer tema. O desenho fica salvo em `lousas/lousa-01.svg`, na pasta da aula: um SVG que abre em qualquer editor vetorial e que o Slidesfy carrega de volta para você continuar desenhando.
 
 ### Marca, imagens e vídeos
 

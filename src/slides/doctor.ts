@@ -10,6 +10,7 @@ import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "./content.ts";
 import { legacyThemeIds, temas } from "./themes/definicoes.ts";
+import { LAYOUT_LOUSA } from "./lousa.ts";
 import { BRAND_COLOR_ROLES, isRemote, projectFile, resolveMedia } from "./media.ts";
 import { camposGerais } from "./themes/tipos.ts";
 
@@ -117,6 +118,11 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
           if (value !== undefined && !Array.isArray(value)) issues.push({ level: "warn", ...at, message: `Field ${field.nome} should be a list.` });
         }
         if (layout.corpo && !slide.corpo) issues.push({ level: "warn", ...at, message: "Layout reads the Markdown text below the frontmatter, but the slide has none." });
+      }
+      if (slide.layout === LAYOUT_LOUSA) {
+        const file = String(slide.campos["lousa"] ?? "");
+        if (file && !existsSync(resolve(folder, file))) issues.push({ level: "warn", ...at, message: `Whiteboard file not found: ${file}. It is created on the first stroke.` });
+        if (file && !file.toLowerCase().endsWith(".svg")) issues.push({ level: "warn", ...at, message: "The whiteboard file should be an .svg." });
       }
       if (!slide.fala) issues.push({ level: "warn", ...at, message: "No speaker note (fala)." });
     });

@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Apresentacao, Colecao } from "../../slides/types.ts";
 import { useApresentacao } from "./dados.ts";
-import { avancar, parteAnterior, proximaParte, voltar } from "./navegacao.ts";
+import { avancar, voltar } from "./navegacao.ts";
 import { COR_PADRAO, Desenho, Lupa, type Ferramenta } from "./Desenho.tsx";
 import { ferramentaDaTecla, Paleta } from "./Paleta.tsx";
 import { Palco } from "./Palco.tsx";
@@ -68,7 +68,13 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa } = useApresentacao(id);
+  const [criandoLousa, setCriandoLousa] = useState(false);
+  const novaLousa = (depois: number) => {
+    if (criandoLousa) return;
+    setCriandoLousa(true);
+    inserirLousa(depois).catch((e: Error) => alert(e.message)).finally(() => setCriandoLousa(false));
+  };
   const [ferramenta, setFerramenta] = useState<Ferramenta>("caneta");
   const [cor, setCor] = useState(COR_PADRAO);
   const [espessura, setEspessura] = useState(8);
@@ -83,12 +89,11 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
-      else if (e.key === "ArrowDown") { e.preventDefault(); ir(proximaParte(apresentacao, estado)); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); ir(parteAnterior(apresentacao, estado)); }
       else if (e.key === "Home") ir({ i: 0, p: 0 });
       else if (e.key === "End") ir({ i: apresentacao.slides.length - 1, p: 0 });
       else if (e.key === "t" || e.key === "T") cronometro.alternar();
       else if (e.key === "Delete" || e.key === "Backspace") limpar(estado.i);
+      else if (e.key === "l" || e.key === "L") novaLousa(estado.i);
       else if (ferramentaDaTecla(e.key)) {
         const nova = ferramentaDaTecla(e.key)!;
         setFerramenta(nova);
@@ -203,10 +208,6 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
           </p>
           {slide.avisos.length > 0 && <ul className="avisos">{slide.avisos.map((aviso, k) => <li key={k}><Icone nome="aviso" tamanho={16} />{aviso}</li>)}</ul>}
           <div className="transporte" role="group" aria-label="Controles da apresentação">
-            <button type="button" className="tecla lateral-esq" onClick={() => ir(parteAnterior(apresentacao, estado))} disabled={estado.i === 0}>
-              <Icone nome="parte-anterior" tamanho={22} />
-              <span className="tecla-texto"><span>Parte<br />anterior</span><kbd>↑</kbd></span>
-            </button>
             <button type="button" className="tecla" onClick={() => ir(voltar(apresentacao, estado))} disabled={estado.i === 0 && estado.p === 0}>
               <Icone nome="voltar" tamanho={22} />
               <span className="tecla-texto"><span>Voltar</span><kbd>←</kbd></span>
@@ -218,9 +219,9 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
               </span>
               <Icone nome="avancar" tamanho={28} />
             </button>
-            <button type="button" className="tecla lateral-dir" onClick={() => ir(proximaParte(apresentacao, estado))} disabled={grupoAtual >= grupos.length - 1}>
-              <span className="tecla-texto"><span>Próxima<br />parte</span><kbd>↓</kbd></span>
-              <Icone nome="proxima-parte" tamanho={22} />
+            <button type="button" className="tecla nova-lousa-tecla" onClick={() => novaLousa(estado.i)} disabled={criandoLousa} title="Insere uma lousa em branco depois deste slide, salva em lousas/ como SVG">
+              <Icone nome="caneta" tamanho={22} />
+              <span className="tecla-texto"><span>Nova<br />lousa</span><kbd>L</kbd></span>
             </button>
           </div>
         </section>
@@ -314,6 +315,16 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
                           <Quadro apresentacao={apresentacao} slide={apresentacao.slides[i]!} posicao={i + 1} />
                         </Palco>
                         <span className="num">{i + 1}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="nova-lousa"
+                        onClick={() => novaLousa(i)}
+                        disabled={criandoLousa}
+                        title={`Inserir uma lousa depois do slide ${i + 1}`}
+                        aria-label={`Inserir uma lousa depois do slide ${i + 1}`}
+                      >
+                        <Icone nome="mais" tamanho={14} />
                       </button>
                     </li>
                   ))}

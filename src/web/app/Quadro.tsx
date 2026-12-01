@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef } from "react";
 import type { Apresentacao, Slide } from "../../slides/types.ts";
 import type { Ctx } from "./pecas.tsx";
 import { registro } from "./temas.ts";
+import { Lousa } from "./Lousa.tsx";
 
 interface Propriedades {
   apresentacao: Apresentacao;
@@ -96,7 +97,9 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   return (
     <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${apresentacao.camera ? `com-camera camera-${apresentacao.camera}` : ""} ${apresentacao.camera && marcarCamera ? "marca-camera" : ""} ${marca ? "com-marca" : ""}`} style={{ width: largura, height: altura }}>
       {marca && <style>{marca}</style>}
-      {layout ? (
+      {slide.layout === "lousa" ? (
+        <Lousa c={slide.campos} ctx={ctx} />
+      ) : layout ? (
         layout({ c: slide.campos, ctx })
       ) : (
         <section className="slide slide-erro">

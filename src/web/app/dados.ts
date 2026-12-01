@@ -33,14 +33,13 @@ export function useApresentacao(id: string) {
   const [ponteiro, setPonteiro] = useState<Ponteiro | null>(null);
   const soquete = useRef<WebSocket | null>(null);
 
-  const carregar = useCallback(() => {
+  const carregar = useCallback(() =>
     fetch(`/api/apresentacoes/${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Apresentação não encontrada"))))
       .then(setApresentacao)
-      .catch((e: Error) => setErro(e.message));
-  }, [id]);
+      .catch((e: Error) => setErro(e.message)), [id]);
 
-  useEffect(carregar, [carregar]);
+  useEffect(() => { carregar(); }, [carregar]);
 
   useEffect(() => {
     let encerrado = false;
@@ -108,7 +107,20 @@ export function useApresentacao(id: string) {
     enviar({ tipo: "ponteiro", ponteiro: novo });
   }, [enviar]);
 
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar };
+  /** Inserts a whiteboard after slide `depois`, reloads the presentation and goes to the new slide. */
+  const inserirLousa = useCallback(async (depois: number) => {
+    const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/lousas`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ depois }),
+    });
+    if (!resposta.ok) throw new Error((await resposta.json().catch(() => ({}))).erro ?? "Não foi possível criar a lousa");
+    const { indice } = (await resposta.json()) as { indice: number };
+    await carregar();
+    ir({ i: indice, p: 0 });
+  }, [id, carregar, ir]);
+
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa };
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */

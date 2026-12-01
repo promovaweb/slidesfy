@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import { legacyThemeIds, temas } from "./themes/definicoes.ts";
+import { LAYOUT_LOUSA } from "./lousa.ts";
 
 /** Resolves a theme id, translating the ids of version 0.1.0. */
 export const resolveThemeId = (id: string) => legacyThemeIds[id] ?? id;
@@ -51,7 +52,7 @@ export function lerConfiguracao(pasta: string): Configuracao {
 }
 
 /** Arquivos Markdown de slides de uma pasta, em ordem alfabética. Ignora README e arquivos iniciados por ponto. */
-function arquivosDeSlides(pasta: string): string[] {
+export function arquivosDeSlides(pasta: string): string[] {
   return readdirSync(pasta)
     .filter((nome) => nome.endsWith(".md") && !nome.startsWith(".") && !/^readme\.md$/i.test(nome))
     .sort()
@@ -106,7 +107,10 @@ export function montarApresentacao(id: string, conteudo: string, config: Configu
     const definicao = temas[tema];
     const layoutDef = definicao?.layouts.find((l) => l.nome === layout);
     const avisos: string[] = [];
-    if (!definicao) avisos.push(`Tema desconhecido: ${tema}`);
+    // The whiteboard layout belongs to no theme: it works in all of them.
+    if (layout === LAYOUT_LOUSA) {
+      if (!campos["lousa"]) avisos.push("Falta o campo lousa");
+    } else if (!definicao) avisos.push(`Tema desconhecido: ${tema}`);
     else if (!layoutDef) avisos.push(`O tema ${tema} não tem o layout ${layout || "(vazio)"}`);
     for (const campo of layoutDef?.campos ?? []) {
       if (campo.obrigatorio && (campos[campo.nome] === undefined || campos[campo.nome] === "")) avisos.push(`Falta o campo ${campo.nome}`);
@@ -147,7 +151,15 @@ const lerPasta = (caminho: string) => arquivosDeSlides(caminho).map((arquivo) =>
 /** Carrega uma apresentação da pasta pelo identificador. Devolve `null` quando ela não existe. */
 export function carregarApresentacao(pasta: string, id: string): Apresentacao | null {
   const achada = listarPastas(pasta).find((p) => p.id === id);
-  return achada ? montarApresentacao(id, lerPasta(achada.caminho), lerConfiguracao(pasta)) : null;
+  if (!achada) return null;
+  const apresentacao = montarApresentacao(id, lerPasta(achada.caminho), lerConfiguracao(pasta));
+  // Whiteboards carry the file version, so thumbnails and print reload the image after each save.
+  for (const slide of apresentacao.slides) {
+    if (slide.layout !== LAYOUT_LOUSA) continue;
+    const arquivo = join(achada.caminho, String(slide.campos["lousa"] ?? ""));
+    slide.campos["versao"] = existsSync(arquivo) ? Math.round(statSync(arquivo).mtimeMs) : 0;
+  }
+  return apresentacao;
 }
 
 /** Devolve o caminho da pasta de uma apresentação, para servir os arquivos de mídia dela. */

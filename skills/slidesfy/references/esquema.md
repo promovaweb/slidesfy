@@ -80,6 +80,8 @@ fala: "Peça uma resposta por tarefa."
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
 | `som` | não | Com `true`, o vídeo do slide toca com som. |
 
+O layout `lousa` vale em qualquer tema: `layout: lousa`, `lousa: "lousas/lousa-01.svg"`, `fundo` (`branco`, `quadro` ou `escuro`) e `titulo` opcional. Use quando a pessoa pedir um quadro em branco para desenhar na aula. O painel cria a lousa sozinho; o agente só escreve o bloco quando a lousa precisa entrar no roteiro.
+
 ## Cuidados com o YAML
 
 - Use aspas em textos com dois-pontos, aspas, `#` ou que comecem por número.

@@ -1,0 +1,13 @@
+/* Whiteboard slide: a plain board in white, chalkboard green or dark, with the slide number in the corner opposite the camera. */
+.slide-lousa { position: absolute; inset: 0; background: #fff; }
+.slide-lousa.lousa-quadro { background: #22342d; }
+.slide-lousa.lousa-escuro { background: #00161e; }
+.slide-lousa .lousa-desenho { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide-lousa .lousa-titulo { position: absolute; left: 120px; top: 70px; margin: 0; font: 800 56px/1.1 var(--f-titulo, Manrope, sans-serif); color: #003e51; }
+.slide-lousa.lousa-quadro .lousa-titulo, .slide-lousa.lousa-escuro .lousa-titulo { color: #f2f8f9; }
+.slide-lousa .lousa-rodape .contador { font: 700 22px/1 var(--f-texto, Inter, sans-serif); color: #5a7783; }
+.slide-lousa.lousa-quadro .lousa-rodape .contador, .slide-lousa.lousa-escuro .lousa-rodape .contador { color: #8fb0bc; }
+.slide-lousa .logo { height: 34px; width: auto; }
+.slide-lousa .logo.p-escuro { display: none; }
+.slide-lousa.lousa-quadro .logo.p-claro, .slide-lousa.lousa-escuro .logo.p-claro { display: none; }
+.slide-lousa.lousa-quadro .logo.p-escuro, .slide-lousa.lousa-escuro .logo.p-escuro { display: block; }

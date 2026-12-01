@@ -40,6 +40,8 @@ Todo command aceita `--json`.
 | `rotulo` | Troca a etiqueta do layout. |
 | `som` | Com `true`, o vídeo sai com som. |
 
+O layout `lousa` vale em todos os temas, com os campos `lousa` (arquivo SVG), `fundo` (`branco`, `quadro` ou `escuro`) e `titulo`.
+
 ## Telas do servidor
 
 | Tela | Endereço |

@@ -8,7 +8,9 @@ import { resolve } from "node:path";
 import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
-import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import { arquivosDeSlides, carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import { gravarLousa, inserirLousa, LAYOUT_LOUSA, lerLousa } from "../slides/lousa.ts";
+import { temas } from "../slides/themes/definicoes.ts";
 import type { Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
 
 /** Tools accepted in a stroke message. */
@@ -67,6 +69,42 @@ export function startServer(options: ServerOptions): RunningServer {
   const desenhos = new Map<string, Desenhos>();
   type Conexao = ServerWebSocket<{ id: string }>;
 
+  /** Whiteboard slides of a presentation: slide index to file, board size and background. */
+  function lousasDe(id: string) {
+    const lousas = new Map<number, { arquivo: string; largura: number; altura: number; fundo: string }>();
+    const apresentacao = carregarApresentacao(pasta, id);
+    const base = pastaDaApresentacao(pasta, id);
+    if (!apresentacao || !base) return lousas;
+    apresentacao.slides.forEach((slide, i) => {
+      const nome = String(slide.campos["lousa"] ?? "");
+      if (slide.layout !== LAYOUT_LOUSA || !nome) return;
+      const arquivo = resolve(base, nome);
+      if (!arquivo.startsWith(resolve(base) + "/")) return;
+      const def = temas[slide.tema];
+      lousas.set(i, { arquivo, largura: def?.largura ?? 1920, altura: def?.altura ?? 1080, fundo: String(slide.campos["fundo"] ?? "branco") });
+    });
+    return lousas;
+  }
+
+  /** Loads the saved strokes of each whiteboard that has no drawing in memory yet. */
+  function carregarLousas(id: string) {
+    const daApresentacao = desenhos.get(id) ?? {};
+    for (const [i, lousa] of lousasDe(id)) if (daApresentacao[i] === undefined) daApresentacao[i] = lerLousa(lousa.arquivo);
+    desenhos.set(id, daApresentacao);
+  }
+
+  /** Saves a whiteboard to disk a moment after the last stroke, so a moving pen writes the file once. */
+  const gravacoes = new Map<string, ReturnType<typeof setTimeout>>();
+  function salvarLousa(id: string, s: number) {
+    const chave = `${id}:${s}`;
+    clearTimeout(gravacoes.get(chave));
+    gravacoes.set(chave, setTimeout(() => {
+      gravacoes.delete(chave);
+      const lousa = lousasDe(id).get(s);
+      if (lousa) gravarLousa(lousa.arquivo, desenhos.get(id)?.[s] ?? [], lousa.largura, lousa.altura, lousa.fundo);
+    }, 300));
+  }
+
   /** Confere se a mensagem traz um traço válido: identificador curto e pontos numéricos em pares. */
   function tracoValido(traco: unknown): traco is Traco {
     const t = traco as Traco;
@@ -92,6 +130,30 @@ export function startServer(options: ServerOptions): RunningServer {
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
         const apresentacao = carregarApresentacao(pasta, pedido.params.id);
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+      },
+      "/api/apresentacoes/:id/lousas": {
+        // Inserts a whiteboard after the slide `depois` and moves the drawings of the next slides one place ahead.
+        POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/lousas">) => {
+          const id = pedido.params.id;
+          const base = pastaDaApresentacao(pasta, id);
+          const apresentacao = carregarApresentacao(pasta, id);
+          if (!base || !apresentacao) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+          const corpo = (await pedido.json().catch(() => ({}))) as { depois?: unknown };
+          const depois = Number.isInteger(corpo.depois) ? Math.max(-1, Math.min(Number(corpo.depois), apresentacao.slides.length - 1)) : apresentacao.slides.length - 1;
+          const def = temas[apresentacao.slides[Math.max(0, depois)]?.tema ?? ""];
+          try {
+            const { indice, lousa } = inserirLousa(arquivosDeSlides(base), base, depois, def?.largura ?? 1920, def?.altura ?? 1080);
+            const antigos = desenhos.get(id) ?? {};
+            const novos: Desenhos = {};
+            for (const [k, tracos] of Object.entries(antigos)) novos[Number(k) >= indice ? Number(k) + 1 : Number(k)] = tracos;
+            novos[indice] = [];
+            desenhos.set(id, novos);
+            servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: novos }));
+            return Response.json({ indice, lousa });
+          } catch (erro) {
+            return Response.json({ erro: (erro as Error).message }, { status: 500 });
+          }
+        },
       },
       "/arquivos/:id/*": (pedido: Bun.BunRequest<"/arquivos/:id/*">) => {
         // Media named by a slide: presentation folder, project root, assets/images, assets/videos.
@@ -124,6 +186,7 @@ export function startServer(options: ServerOptions): RunningServer {
       open(ws: Conexao) {
         ws.subscribe(ws.data.id);
         ws.send(JSON.stringify({ tipo: "vai", ...(estados.get(ws.data.id) ?? { i: 0, p: 0 }) }));
+        carregarLousas(ws.data.id);
         ws.send(JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(ws.data.id) ?? {} }));
       },
       message(ws: Conexao, mensagem) {
@@ -153,13 +216,16 @@ export function startServer(options: ServerOptions): RunningServer {
             if (k >= 0) tracos[k] = traco;
             else tracos.push(traco);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));
+            salvarLousa(ws.data.id, dados.s);
           } else if (dados.tipo === "apaga" && typeof dados.id === "string") {
             // Eraser: removes one stroke of the slide.
             daApresentacao[dados.s] = (daApresentacao[dados.s] ?? []).filter((t) => t.id !== dados.id);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "apaga", s: dados.s, id: dados.id }));
+            salvarLousa(ws.data.id, dados.s);
           } else if (dados.tipo === "limpa") {
             delete daApresentacao[dados.s];
             ws.publish(ws.data.id, JSON.stringify({ tipo: "limpa", s: dados.s }));
+            salvarLousa(ws.data.id, dados.s);
           }
         } catch {
           // Mensagem fora do formato é ignorada.
@@ -171,7 +237,8 @@ export function startServer(options: ServerOptions): RunningServer {
   /** Avisa as janelas abertas quando um conteudo.md ou o slidesfy.toml muda, para lerem o conteúdo de novo. */
   let aviso: ReturnType<typeof setTimeout> | undefined;
   const observador = watch(pasta, { recursive: true }, (_evento, arquivo) => {
-    if (!arquivo || !/\.(md|toml)$/.test(String(arquivo))) return;
+    // Markdown, settings and whiteboard files: a saved whiteboard refreshes thumbnails and print.
+    if (!arquivo || !/\.(md|toml|svg)$/.test(String(arquivo))) return;
     clearTimeout(aviso);
     aviso = setTimeout(() => {
       for (const { id } of listarPastas(pasta)) servidor.publish(id, JSON.stringify({ tipo: "conteudo" }));

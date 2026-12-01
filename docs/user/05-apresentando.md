@@ -19,7 +19,7 @@ O painel mostra o slide no ar à esquerda, com os controles logo abaixo. À dire
 | --- | --- |
 | Avançar um item ou um slide | seta para a direita ou espaço |
 | Voltar | seta para a esquerda |
-| Parte seguinte e parte anterior | setas para baixo e para cima |
+| Inserir uma lousa depois do slide atual | L |
 | Primeiro e último slide | Home e End |
 | Ligar e pausar o cronômetro | T |
 | Tela cheia | F, ou dois cliques no slide |
@@ -47,6 +47,30 @@ Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age so
 | Borracha | E | Apaga a marca sob o mouse. |
 
 A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam guardadas por slide enquanto o servidor roda: ao voltar a um slide, elas continuam lá.
+
+## Lousa entre os slides
+
+Na linha do tempo, passe o mouse entre duas miniaturas: aparece um botão **+**, que insere uma lousa em branco ali. O botão **Nova lousa**, ao lado de Avançar, insere a lousa depois do slide atual. A tecla L faz o mesmo. O painel vai direto para a lousa nova.
+
+A lousa é um slide como os outros, com o layout `lousa`, válido em todos os temas. O Slidesfy acrescenta o bloco no Markdown da aula e cria o arquivo em `lousas/lousa-01.svg`, na pasta da apresentação. Tudo o que você desenha com a paleta fica salvo nesse arquivo, a cada traço:
+
+```markdown
+---
+layout: lousa
+lousa: "lousas/lousa-01.svg"
+fundo: "branco"
+titulo: "Esboço da arquitetura"
+fala: "Desenhe o fluxo com a turma."
+---
+```
+
+| Campo | Função |
+| --- | --- |
+| `lousa` | Arquivo SVG do desenho, a partir da pasta da apresentação. Obrigatório. |
+| `fundo` | `branco` (padrão), `quadro`, em verde de giz, ou `escuro`. |
+| `titulo` | Título opcional no alto da lousa. |
+
+O SVG guarda cada marca como forma vetorial, então abre em qualquer editor de imagem vetorial e no navegador. Os traços também ficam em JSON dentro do próprio arquivo. O Slidesfy os carrega de volta para você continuar desenhando na aula seguinte. Mudanças feitas em outro editor aparecem nas miniaturas e na impressão, mas o próximo traço feito no Slidesfy grava o arquivo de novo a partir dos traços dele.
 
 ## A janela do público
 
