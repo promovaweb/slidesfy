@@ -19,7 +19,7 @@ Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `sr
 | Proporção | 4:3, desenhado em 1440 × 1080 |
 | Layouts | 7, mais os universais `lousa`, `video`, `tweet` e `audio` |
 
-Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo e o número do slide.
+Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo do projeto.
 
 ## Quando usar
 

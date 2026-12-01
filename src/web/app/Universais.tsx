@@ -6,11 +6,9 @@
 import { useEffect, useRef, useState } from "react";
 import { campoDeMidia } from "../../slides/midia.ts";
 import { idDoTweet, idDoYoutube } from "../../slides/universais.ts";
-import { dd, enderecoDaMidia, t, type Ctx } from "./pecas.tsx";
+import { enderecoDaMidia, t, type Ctx } from "./pecas.tsx";
 import "./universais.css";
 
-/** Slide number in the corner opposite the camera, the same on every universal layout. */
-const Numero = ({ ctx }: { ctx: Ctx }) => <span className="universal-numero">{dd(ctx.posicao)} / {ctx.total}</span>;
 
 /** Full screen video: a project file, a video URL or a YouTube link. */
 export function Video({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
@@ -82,7 +80,6 @@ export function Tweet({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
         </div>
       )}
       {t(c.legenda) && <p className="universal-legenda">{t(c.legenda)}</p>}
-      <Numero ctx={ctx} />
     </section>
   );
 }
@@ -101,7 +98,6 @@ export function Audio({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
         {t(c.apoio) && <p>{t(c.apoio)}</p>}
         {midia?.credito && <small>{midia.credito}</small>}
       </div>
-      <Numero ctx={ctx} />
     </section>
   );
 }

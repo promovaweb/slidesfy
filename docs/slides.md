@@ -101,7 +101,7 @@ O que o apresentador desenha com a paleta do painel fica salvo no próprio slide
 
 ## Marca do projeto
 
-O `{{bin}}` não traz logo de nenhuma empresa. Cada projeto declara a própria marca, com os arquivos em `assets/brand/`. Sem `marca`, os slides mostram só o número do slide no canto do rodapé.
+O `{{bin}}` não traz logo de nenhuma empresa. Cada projeto declara a própria marca, com os arquivos em `assets/brand/`. Sem `marca`, o rodapé dos slides fica vazio. O número do slide aparece só no painel do apresentador.
 
 | Chave | Função |
 | --- | --- |

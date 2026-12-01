@@ -4,7 +4,7 @@ Tema claro em 4:3, no formato tradicional de título e conteúdo. Proporção 4:
 
 ![Capa do tema Classic](preview/01-capa.png)
 
-Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo e o número do slide.
+Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo do projeto.
 
 ## Quando usar
 

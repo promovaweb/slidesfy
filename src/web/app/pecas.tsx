@@ -140,11 +140,10 @@ export function Logo({ ctx }: { ctx: Ctx }) {
   );
 }
 
-/** Rodapé comum, no canto inferior direito: posição do slide e logo. O canto esquerdo fica livre para a câmera. */
+/** Rodapé comum, no canto oposto ao da câmera: o logo do projeto, quando há. O número do slide fica só no painel. */
 export function Rodape({ ctx }: { ctx: Ctx }) {
   return (
     <footer className="rodape">
-      <span className="contador">{dd(ctx.posicao)} / {ctx.total}</span>
       <Logo ctx={ctx} />
     </footer>
   );

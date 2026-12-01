@@ -2,6 +2,17 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.5.1] - 2026-12-01
+
+### Alterado
+
+- O número do slide sai da tela do público, em todos os temas e nos layouts universais. Ele continua no painel do apresentador.
+- A descrição do pacote fala do projeto em JSON.
+
+### Adicionado
+
+- `CLISPEC.md` com a visão do binário e as specs 0001 a 0006 em `specs/`, das entregas 0.1.0 a 0.5.0.
+
 ## [0.5.0] - 2026-12-01
 
 O projeto inteiro passa a ser um arquivo JSON, escrito por agentes.

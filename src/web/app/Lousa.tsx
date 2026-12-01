@@ -4,7 +4,7 @@
  * there is no live layer (thumbnails, print, magnifier), the Quadro draws the saved strokes.
  */
 import type { Ctx } from "./pecas.tsx";
-import { dd, Logo, t } from "./pecas.tsx";
+import { Logo, t } from "./pecas.tsx";
 import "./lousa.css";
 
 export function Lousa({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
@@ -14,7 +14,6 @@ export function Lousa({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
       <div className="lousa-brilho" aria-hidden="true" />
       {t(c.titulo) && <h2 className="lousa-titulo">{t(c.titulo)}</h2>}
       <footer className="rodape lousa-rodape">
-        <span className="contador">{dd(ctx.posicao)} / {ctx.total}</span>
         <Logo ctx={ctx} />
       </footer>
     </section>

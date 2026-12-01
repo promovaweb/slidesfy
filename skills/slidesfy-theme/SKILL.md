@@ -19,7 +19,7 @@ Um tema do Slidesfy é um pacote: proporção, layouts com os campos, componente
 
 1. **Design system da Promovaweb.** Manrope e Inter, cores da marca, logo da Promovaweb. Um tema fora da marca precisa de pedido explícito e diz isso na `aparencia`.
 2. **Área da câmera livre.** O conteúdo de texto fica dentro de `.corpo`, que já termina acima da área reservada. Nenhum texto fora de `.corpo` pode cair no canto da câmera. Formas e fundos podem.
-3. **Rodapé em todo slide.** Toda seção leva `<Rodape ctx={ctx} />`, com o logo e o número do slide no canto oposto ao da câmera.
+3. **Rodapé em todo slide.** Toda seção leva `<Rodape ctx={ctx} />`, com o logo do projeto no canto oposto ao da câmera. O número do slide não aparece na tela: ele fica no painel.
 4. **Estilos sob a classe do tema.** Todo seletor de `tema.css` começa pela classe do tema (`.sf-xx`). Cores e fontes vêm das variáveis de `base.css`.
 5. **Movimento com versão parada.** Entrada com `transform` e `opacity`, e nada se move com `prefers-reduced-motion`.
 6. **Campos com nomes simples.** Minúsculas, sem acento, iguais entre layouts quando significam a mesma coisa (`titulo`, `apoio`, `itens`).

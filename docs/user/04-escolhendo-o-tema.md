@@ -45,12 +45,12 @@ A saída lista cada layout com o uso e os campos, com um asterisco nos obrigató
 
 ## Misturar temas
 
-Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha de partes, o número do slide e a área da câmera continuam em todos os slides.
+Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha de partes e a área da câmera continuam em todos os slides.
 
 ## O que todos os temas têm em comum
 
 - As fontes Manrope e Inter e a paleta padrão, que o `[marca]` do projeto troca pelas cores dele. O chalkboard é a exceção, com letras de giz.
 - A área sem texto no canto da câmera.
-- O número do slide no canto oposto ao da câmera, ao lado do logo do projeto quando ele existe.
+- O logo do projeto, quando ele existe, no canto oposto ao da câmera. O número do slide fica só no painel.
 - O ajuste automático do texto.
 - A animação de entrada na janela do público. Ela fica desligada quando o sistema pede menos movimento.
