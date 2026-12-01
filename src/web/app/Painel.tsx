@@ -6,7 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Apresentacao, Colecao } from "../../slides/types.ts";
 import { useApresentacao } from "./dados.ts";
 import { avancar, parteAnterior, proximaParte, voltar } from "./navegacao.ts";
-import { Desenho } from "./Desenho.tsx";
+import { COR_PADRAO, Desenho, Lupa, type Ferramenta } from "./Desenho.tsx";
+import { ferramentaDaTecla, Paleta } from "./Paleta.tsx";
 import { Palco } from "./Palco.tsx";
 import { Icone } from "./Icone.tsx";
 import { Marcadores } from "./Marcadores.tsx";
@@ -67,7 +68,10 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, limpar } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar } = useApresentacao(id);
+  const [ferramenta, setFerramenta] = useState<Ferramenta>("caneta");
+  const [cor, setCor] = useState(COR_PADRAO);
+  const [espessura, setEspessura] = useState(8);
   const cronometro = useCronometro(id);
   const linha = useRef<HTMLElement>(null);
   const grupos = useMemo(() => (apresentacao ? agrupar(apresentacao) : []), [apresentacao]);
@@ -84,6 +88,12 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
       else if (e.key === "Home") ir({ i: 0, p: 0 });
       else if (e.key === "End") ir({ i: apresentacao.slides.length - 1, p: 0 });
       else if (e.key === "t" || e.key === "T") cronometro.alternar();
+      else if (e.key === "Delete" || e.key === "Backspace") limpar(estado.i);
+      else if (ferramentaDaTecla(e.key)) {
+        const nova = ferramentaDaTecla(e.key)!;
+        setFerramenta(nova);
+        if (nova !== "laser" && nova !== "lupa") apontar(null);
+      }
       else if (e.key === "f" || e.key === "F") {
         if (document.fullscreenElement) document.exitFullscreen();
         else document.documentElement.requestFullscreen?.();
@@ -91,7 +101,7 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
     };
     addEventListener("keydown", tecla);
     return () => removeEventListener("keydown", tecla);
-  }, [apresentacao, estado, ir, cronometro]);
+  }, [apresentacao, estado, ir, cronometro, limpar, apontar]);
 
   // Mantém o slide atual à vista na linha do tempo.
   useEffect(() => {
@@ -150,12 +160,36 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
             <h2><Icone nome="no-ar" tamanho={16} />No ar</h2>
             <p className="num">Slide {estado.i + 1} de {total}</p>
           </div>
-          <div className="quadro" onDoubleClick={telaCheia} title="Arrastar desenha no slide, também na janela do público. O botão direito apaga o desenho. Dois cliques alternam a tela cheia.">
+          <div className="quadro" onDoubleClick={telaCheia} title="Anote com as ferramentas da paleta: as marcas aparecem também na janela do público. O botão direito apaga as anotações do slide. Dois cliques alternam a tela cheia.">
             <Palco {...dimensoes(slide)}>
               <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera ativo />
-              <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
+              <Lupa ponteiro={ponteiro}>
+                <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} />
+              </Lupa>
+              <Desenho
+                {...dimensoes(slide)}
+                tracos={desenhos[estado.i]}
+                ferramenta={ferramenta}
+                cor={cor}
+                espessura={espessura}
+                ponteiro={ponteiro}
+                aoRiscar={(t) => riscar(estado.i, t)}
+                aoApagar={(idDoTraco) => apagar(estado.i, idDoTraco)}
+                aoLimpar={() => limpar(estado.i)}
+                aoApontar={apontar}
+              />
             </Palco>
           </div>
+          <Paleta
+            ferramenta={ferramenta}
+            cor={cor}
+            espessura={espessura}
+            aoEscolher={(f) => { setFerramenta(f); if (f !== "laser" && f !== "lupa") apontar(null); }}
+            aoEscolherCor={(c) => { setCor(c); if (ferramenta === "mao" || ferramenta === "borracha" || ferramenta === "laser" || ferramenta === "lupa") setFerramenta("caneta"); }}
+            aoEscolherEspessura={setEspessura}
+            aoLimpar={() => limpar(estado.i)}
+            temDesenho={(desenhos[estado.i]?.length ?? 0) > 0}
+          />
           <p className="origem-do-slide">
             <Icone nome="slides" tamanho={14} />
             Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {temaDoSlide?.proporcao ?? "16:9"}

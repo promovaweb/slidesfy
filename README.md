@@ -139,7 +139,9 @@ slidesfy serve caminho/do/curso --port 5000
 
 O servidor aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, e todas as janelas ficam sincronizadas. Ao salvar um Markdown, as janelas abertas atualizam o slide.
 
-No painel, as setas avançam e voltam, as setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia. Arrastar o mouse desenha sobre o slide, nas duas janelas.
+No painel, as setas avançam e voltam, as setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
+
+Abaixo do slide no ar, a paleta de anotação traz caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As teclas de 1 a 9 escolhem a ferramenta, `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. Tudo aparece na hora na janela do público.
 
 ### Temas
 

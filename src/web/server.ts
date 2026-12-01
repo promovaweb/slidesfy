@@ -9,7 +9,10 @@ import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
 import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
-import type { Desenhos, Estado, Traco } from "../slides/types.ts";
+import type { Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
+
+/** Tools accepted in a stroke message. */
+const ferramentas = new Set<FerramentaDeTraco>(["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis"]);
 
 /** Fonts embedded in the binary. Logos and colors come from the project, in slidesfy.toml. */
 import manropeFont from "../../brand/fonts/manrope-latin.woff2" with { type: "file" };
@@ -68,7 +71,10 @@ export function startServer(options: ServerOptions): RunningServer {
   function tracoValido(traco: unknown): traco is Traco {
     const t = traco as Traco;
     return !!t && typeof t.id === "string" && t.id.length <= 64 && Array.isArray(t.pontos) && t.pontos.length % 2 === 0
-      && t.pontos.length <= 20_000 && t.pontos.every((n) => typeof n === "number" && Number.isFinite(n));
+      && t.pontos.length <= 20_000 && t.pontos.every((n) => typeof n === "number" && Number.isFinite(n))
+      && (t.ferramenta === undefined || ferramentas.has(t.ferramenta))
+      && (t.cor === undefined || (typeof t.cor === "string" && /^#[0-9a-f]{3,8}$/i.test(t.cor)))
+      && (t.espessura === undefined || (typeof t.espessura === "number" && t.espessura > 0 && t.espessura <= 80));
   }
 
   const servidor = Bun.serve<{ id: string }, never>({
@@ -123,6 +129,13 @@ export function startServer(options: ServerOptions): RunningServer {
       message(ws: Conexao, mensagem) {
         try {
           const dados = JSON.parse(String(mensagem));
+          // Laser and magnifier pass through without being stored: they live while the mouse is pressed.
+          if (dados.tipo === "ponteiro") {
+            const p = dados.ponteiro;
+            const valido = p === null || (p && (p.modo === "laser" || p.modo === "lupa") && Number.isFinite(p.x) && Number.isFinite(p.y));
+            if (valido) ws.publish(ws.data.id, JSON.stringify({ tipo: "ponteiro", ponteiro: p ? { modo: p.modo, x: p.x, y: p.y } : null }));
+            return;
+          }
           if (dados.tipo === "vai" && Number.isInteger(dados.i) && Number.isInteger(dados.p)) {
             estados.set(ws.data.id, { i: dados.i, p: dados.p });
             ws.publish(ws.data.id, JSON.stringify({ tipo: "vai", i: dados.i, p: dados.p }));
@@ -135,10 +148,15 @@ export function startServer(options: ServerOptions): RunningServer {
             // Atualiza o traço que já existe (o mouse ainda está se movendo) ou acrescenta um novo.
             const tracos = (daApresentacao[dados.s] ??= []);
             const k = tracos.findIndex((t) => t.id === dados.traco.id);
-            const traco = { id: dados.traco.id, pontos: dados.traco.pontos };
+            const { id, pontos, ferramenta, cor, espessura } = dados.traco as Traco;
+            const traco: Traco = { id, pontos, ferramenta, cor, espessura };
             if (k >= 0) tracos[k] = traco;
             else tracos.push(traco);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));
+          } else if (dados.tipo === "apaga" && typeof dados.id === "string") {
+            // Eraser: removes one stroke of the slide.
+            daApresentacao[dados.s] = (daApresentacao[dados.s] ?? []).filter((t) => t.id !== dados.id);
+            ws.publish(ws.data.id, JSON.stringify({ tipo: "apaga", s: dados.s, id: dados.id }));
           } else if (dados.tipo === "limpa") {
             delete daApresentacao[dados.s];
             ws.publish(ws.data.id, JSON.stringify({ tipo: "limpa", s: dados.s }));

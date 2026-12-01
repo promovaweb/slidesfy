@@ -28,9 +28,29 @@ O cronômetro guarda o tempo mesmo se a página recarregar. Com `duracao_minutos
 
 Um clique numa miniatura leva a turma direto para aquele slide.
 
+## Anotar no slide
+
+Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age sobre o slide do painel, e cada marca aparece na mesma hora na janela do público.
+
+| Ferramenta | Tecla | O que faz |
+| --- | --- | --- |
+| Mouse livre | Esc | Solta o mouse, sem anotar. |
+| Caneta | 1 | Traço livre. |
+| Marca-texto | 2 | Faixa larga e transparente sobre o texto. |
+| Seta | 3 | Arraste do começo à ponta da seta. |
+| Círculo | 4 | Arraste para desenhar a elipse em volta de um ponto. |
+| Retângulo | 5 | Arraste de um canto ao outro. |
+| Check | 6 | Um clique deixa um ✓. |
+| Xis | 7 | Um clique deixa um ✗. |
+| Laser | 8 | Um ponto vermelho segue o mouse na janela do público e some quando o mouse sai do slide. |
+| Lupa | 9 | Aumenta a região em volta do mouse, nas duas janelas. |
+| Borracha | E | Apaga a marca que o mouse tocar. |
+
+A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam guardadas por slide enquanto o servidor roda: ao voltar a um slide, elas continuam lá.
+
 ## A janela do público
 
-A janela do público mostra um slide por vez, com a transição na direção do avanço. Um clique avança, dois cliques alternam a tela cheia e a tecla P abre o painel. Arrastar o mouse desenha sobre o slide, nas duas janelas; o botão direito apaga o desenho daquele slide.
+A janela do público mostra um slide por vez, com a transição na direção do avanço. Um clique avança, dois cliques alternam a tela cheia e a tecla P abre o painel. Arrastar o mouse desenha com a caneta sobre o slide; o botão direito apaga as anotações daquele slide.
 
 ## A câmera
 

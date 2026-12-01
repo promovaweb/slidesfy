@@ -7,11 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { useApresentacao } from "./dados.ts";
 import { avancar, voltar } from "./navegacao.ts";
 import { Palco } from "./Palco.tsx";
-import { Desenho } from "./Desenho.tsx";
+import { Desenho, Lupa } from "./Desenho.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 
 export function Publico({ id }: { id: string }) {
-  const { apresentacao, erro, estado, ir, desenhos, riscar, limpar } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, desenhos, riscar, limpar, ponteiro } = useApresentacao(id);
   const anterior = useRef(estado.i);
   const [saida, setSaida] = useState<{ i: number; sentido: "frente" | "tras" } | null>(null);
   const [sentido, setSentido] = useState<"inicio" | "frente" | "tras">("inicio");
@@ -81,7 +81,10 @@ export function Publico({ id }: { id: string }) {
       <div key={`entra-${estado.i}`} className={`camada entra-${sentido}`}>
         <Palco {...dimensoes(slide)}>
           <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} animado />
-          <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
+          <Lupa ponteiro={ponteiro}>
+            <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} />
+          </Lupa>
+          <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} ponteiro={ponteiro} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
         </Palco>
       </div>
     </main>

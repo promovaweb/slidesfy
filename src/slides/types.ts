@@ -73,12 +73,28 @@ export interface Estado {
   p: number;
 }
 
+/** Annotation tools that leave a mark on the slide. */
+export type FerramentaDeTraco = "caneta" | "marcador" | "seta" | "circulo" | "retangulo" | "check" | "xis";
+
 /** Um traço feito com o mouse sobre um slide, em coordenadas do próprio slide (1920 × 1080 no 16:9). */
 export interface Traco {
   /** Identificador do traço, para a janela que desenha atualizá-lo enquanto o mouse se move. */
   id: string;
-  /** Pontos do traço em sequência: x0, y0, x1, y1… */
+  /** Pontos do traço em sequência: x0, y0, x1, y1… Formas guardam o ponto inicial e o final. */
   pontos: number[];
+  /** Tool that drew it. Missing means pen, as in the drawings of version 0.1.0. */
+  ferramenta?: FerramentaDeTraco;
+  /** Stroke color in hexadecimal. */
+  cor?: string;
+  /** Stroke width in slide pixels. */
+  espessura?: number;
+}
+
+/** Pointer shown to everyone while the presenter holds the mouse: laser dot or magnifier. */
+export interface Ponteiro {
+  modo: "laser" | "lupa";
+  x: number;
+  y: number;
 }
 
 /** Desenhos de uma apresentação, por índice do slide. */

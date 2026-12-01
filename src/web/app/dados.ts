@@ -1,6 +1,6 @@
 /** Busca de dados e sincronia entre janelas pelo WebSocket do servidor. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Apresentacao, Colecao, Desenhos, Estado, Traco } from "../../slides/types.ts";
+import type { Apresentacao, Colecao, Desenhos, Estado, Ponteiro, Traco } from "../../slides/types.ts";
 import { limitar } from "./navegacao.ts";
 
 /** Carrega a coleção e aplica a cor de destaque dela ao tema. */
@@ -21,8 +21,8 @@ export function useColecao(): Colecao | null {
  * Carrega uma apresentação e mantém a posição dela igual em todas as janelas.
  * `ir` muda a posição aqui e avisa as outras janelas. Quando o `conteudo.md` muda no disco,
  * o servidor avisa e a apresentação é lida de novo. Os desenhos feitos com o mouse ficam
- * guardados por slide e chegam a todas as janelas: `riscar` envia um traço, `limpar` apaga
- * o desenho de um slide.
+ * guardados por slide e chegam a todas as janelas: `riscar` envia um traço, `apagar` tira um
+ * traço, `limpar` apaga o desenho de um slide. `apontar` mostra o laser ou a lupa nas outras janelas.
  */
 export function useApresentacao(id: string) {
   const [apresentacao, setApresentacao] = useState<Apresentacao | null>(null);
@@ -30,6 +30,7 @@ export function useApresentacao(id: string) {
   const [estado, setEstado] = useState<Estado>({ i: 0, p: 0 });
   const [conectado, setConectado] = useState(false);
   const [desenhos, setDesenhos] = useState<Desenhos>({});
+  const [ponteiro, setPonteiro] = useState<Ponteiro | null>(null);
   const soquete = useRef<WebSocket | null>(null);
 
   const carregar = useCallback(() => {
@@ -55,6 +56,8 @@ export function useApresentacao(id: string) {
         else if (dados.tipo === "desenhos") setDesenhos(dados.desenhos ?? {});
         else if (dados.tipo === "traco") setDesenhos((d) => comTraco(d, dados.s, dados.traco));
         else if (dados.tipo === "limpa") setDesenhos((d) => semSlide(d, dados.s));
+        else if (dados.tipo === "apaga") setDesenhos((d) => semTraco(d, dados.s, dados.id));
+        else if (dados.tipo === "ponteiro") setPonteiro(dados.ponteiro ?? null);
       };
       ws.onclose = () => {
         setConectado(false);
@@ -95,7 +98,17 @@ export function useApresentacao(id: string) {
   }, [enviar]);
 
   const posicao = apresentacao ? limitar(apresentacao, estado) : estado;
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, limpar };
+  const apagar = useCallback((s: number, idDoTraco: string) => {
+    setDesenhos((d) => semTraco(d, s, idDoTraco));
+    enviar({ tipo: "apaga", s, id: idDoTraco });
+  }, [enviar]);
+
+  const apontar = useCallback((novo: Ponteiro | null) => {
+    setPonteiro(novo);
+    enviar({ tipo: "ponteiro", ponteiro: novo });
+  }, [enviar]);
+
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar };
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */
@@ -103,6 +116,11 @@ function comTraco(desenhos: Desenhos, s: number, traco: Traco): Desenhos {
   const tracos = desenhos[s] ?? [];
   const k = tracos.findIndex((t) => t.id === traco.id);
   return { ...desenhos, [s]: k >= 0 ? tracos.map((t, j) => (j === k ? traco : t)) : [...tracos, traco] };
+}
+
+/** Devolve os desenhos sem um traço do slide `s`. */
+function semTraco(desenhos: Desenhos, s: number, id: string): Desenhos {
+  return { ...desenhos, [s]: (desenhos[s] ?? []).filter((t) => t.id !== id) };
 }
 
 /** Devolve os desenhos sem o desenho do slide `s`. */
