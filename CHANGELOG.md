@@ -2,6 +2,13 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.2.2] - 2026-12-01
+
+### Corrigido
+
+- No celular, cada toque em Avançar no painel descia a página até a linha do tempo. Agora só a faixa da linha do tempo rola.
+- O logo em `brand/logo/` mostrava o nome do Termfy Starter Kit. O script `bun run brand:logo` gera o logo do Slidesfy para fundo claro e escuro.
+
 ## [0.2.1] - 2026-12-01
 
 Primeira versão no npm, como `@promovaweb/slidesfy`. Traz tudo da 0.2.0, que ficou sem binários.
