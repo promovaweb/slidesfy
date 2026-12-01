@@ -1,6 +1,0 @@
-# Coleção de exemplo: uma apresentação por tema, com um slide de cada layout.
-titulo = "Temas do Slidesfy"
-descricao = "Um slide de cada layout, em cada tema."
-acento = "#FF4A1C"
-duracao_minutos = 20
-camera = "direita"        # canto reservado para a câmera: direita, esquerda ou false
