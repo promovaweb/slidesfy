@@ -1,6 +1,6 @@
 {
   "name": "@promovaweb/slidesfy",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
   "license": "AGPL-3.0-only",
   "author": "Promovaweb",

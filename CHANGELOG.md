@@ -2,6 +2,17 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.5.3] - 2026-12-01
+
+### Alterado
+
+- O bloco de Tempo do painel ganha três leituras lado a lado, cada uma com o rótulo em cima: decorrido, previsto ou restante, e hora local. O estado do ritmo vai para a linha do título, com um ponto colorido.
+
+### Corrigido
+
+- A linha do tempo do painel volta a rolar junto com o slide atual. O botão de inserir lousa, que passa da borda da miniatura, confundia a rolagem.
+- No celular, o painel ficava mais largo que a tela por causa do título longo.
+
 ## [0.5.2] - 2026-12-01
 
 ### Alterado

@@ -113,10 +113,10 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
   // Mantém o slide atual à vista na linha do tempo. Rola só a faixa da linha do tempo:
   // o scrollIntoView também rolava a página, e no celular cada avanço descia a tela até a linha.
   useEffect(() => {
-    const mini = linha.current?.querySelector<HTMLElement>(".mini.atual");
-    let faixa = mini?.parentElement ?? null;
-    while (faixa && faixa.scrollWidth <= faixa.clientWidth && faixa !== linha.current) faixa = faixa.parentElement;
-    if (!mini || !faixa || faixa.scrollWidth <= faixa.clientWidth) return;
+    // The timeline itself is the strip that scrolls; the current thumbnail is centered in it.
+    const faixa = linha.current;
+    const mini = faixa?.querySelector<HTMLElement>(".mini.atual");
+    if (!faixa || !mini || faixa.scrollWidth <= faixa.clientWidth) return;
     const caixa = faixa.getBoundingClientRect();
     const alvo = mini.getBoundingClientRect();
     faixa.scrollTo({ left: faixa.scrollLeft + alvo.left - caixa.left - (caixa.width - alvo.width) / 2, behavior: "smooth" });
@@ -232,15 +232,25 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           <section className={`tempo ritmo-${estadoDoRitmo}`} aria-label="Tempo">
             <div className="titulo-do-bloco">
               <h2><Icone nome="relogio" tamanho={16} />Tempo</h2>
-              <p className="num">Agora são {hora(cronometro.agora)}</p>
+              <p className="estado-do-ritmo" role="status"><span aria-hidden="true" />{duracao > 0 || !cronometro.iniciado ? fraseDoRitmo : "Cronômetro ligado"}</p>
             </div>
-            <div className="leitura">
-              <p className="cronometro num" aria-label={`Tempo decorrido: ${relogio(cronometro.decorrido)}`}>{relogio(cronometro.decorrido)}</p>
-              <div className="veredito">
-                {duracao > 0 && <p className="ritmo" role="status">{fraseDoRitmo}</p>}
-                {duracao > 0 && <p className="meta num">{cronometro.iniciado ? (restante >= 0 ? `Restam ${emMinutos(restante)} de ${colecao.duracaoMinutos}` : `${emMinutos(restante)} além dos ${colecao.duracaoMinutos}`) : `Previsto: ${colecao.duracaoMinutos} min`}</p>}
+            {/* Três leituras lado a lado, cada uma com o rótulo em cima: o que passou, o que falta e a hora do relógio. */}
+            <dl className={`leituras ${duracao > 0 ? "com-meta" : ""}`}>
+              <div className="leitura principal">
+                <dt>Decorrido</dt>
+                <dd className="num" aria-label={`Tempo decorrido: ${relogio(cronometro.decorrido)}`}>{relogio(cronometro.decorrido)}</dd>
               </div>
-            </div>
+              {duracao > 0 && (
+                <div className="leitura">
+                  <dt>{!cronometro.iniciado ? "Previsto" : restante >= 0 ? "Restam" : "Passou"}</dt>
+                  <dd className="num">{!cronometro.iniciado ? `${colecao.duracaoMinutos} min` : emMinutos(restante)}</dd>
+                </div>
+              )}
+              <div className="leitura">
+                <dt>Hora local</dt>
+                <dd className="num">{hora(cronometro.agora)}</dd>
+              </div>
+            </dl>
             {duracao > 0 && (
               <div className="regua" aria-hidden="true">
                 <div className="regua-trilho">
