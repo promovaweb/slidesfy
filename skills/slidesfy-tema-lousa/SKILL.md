@@ -474,4 +474,4 @@ fala: "O que o apresentador faz neste slide."
 1. Suba o Slidesfy na pasta de slides e abra a biblioteca. Ela mostra o número de avisos de estrutura de cada apresentação.
 2. Abra o painel da apresentação. Um slide com campo obrigatório ausente ou layout desconhecido aparece marcado, com o aviso escrito.
 3. Abra `/a/<pasta>/imprimir` e passe por todos os slides.
-4. A apresentação de exemplo deste tema fica em `slidesfy/exemplos/lousa/`, com um slide de cada layout.
+4. A apresentação de exemplo deste tema fica em `themes/lousa/`, com um slide de cada layout.

@@ -1,0 +1,150 @@
+#!/usr/bin/env bun
+/**
+ * Gera, a partir das definições de tema, a skill de cada tema em `skills/slidesfy-tema-<id>/`
+ * e a apresentação de exemplo de cada tema em `exemplos/<id>/`.
+ * Uso: `bun scripts/gerar.ts`, na pasta do Slidesfy.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { temas } from "../src/slides/themes/definicoes.ts";
+import { camposGerais, type CampoDef, type TemaDef } from "../src/slides/themes/tipos.ts";
+import { bloco } from "./yaml.ts";
+
+const raiz = resolve(import.meta.dir, "..");
+const formas: Record<string, string> = {
+  texto: "texto de uma linha",
+  numero: "número",
+  lista: "lista de textos",
+  objetos: "lista de objetos",
+  markdown: "Markdown",
+  codigo: "texto em bloco literal, com a barra vertical",
+  imagem: "nome de arquivo da pasta da apresentação",
+};
+const linhaDeCampo = (c: CampoDef) => `| \`${c.nome}\` | ${formas[c.tipo]}${c.chaves ? ` com as chaves ${c.chaves.map((k) => `\`${k}\``).join(" e ")}` : ""} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${c.passos ? " Os itens entram um por vez a cada avanço." : ""} |`;
+
+function skill(tema: TemaDef): string {
+  const nomes = tema.layouts.map((l) => l.nome).join(", ");
+  const layouts = tema.layouts
+    .map((l) => {
+      const exemplo = bloco({ layout: l.nome, ...l.exemplo, fala: "O que o apresentador faz neste slide." }, l.exemploDeCorpo);
+      return `### \`${l.nome}\`
+
+${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}${l.rotulo ? ` Etiqueta padrão: ${l.rotulo}.` : ""}${l.corpo ? " O texto em Markdown abaixo do frontmatter vira o conteúdo do slide." : ""}
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+${l.campos.map(linhaDeCampo).join("\n")}
+
+\`\`\`markdown
+${exemplo.trim()}
+\`\`\``;
+    })
+    .join("\n\n");
+
+  return `---
+name: slidesfy-tema-${tema.id}
+description: Escreve e converte slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb. ${tema.descricao} Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção ${tema.proporcao}. Layouts ${nomes}.
+---
+
+# Slidesfy: tema ${tema.nome}
+
+Esta skill traz a estrutura de Markdown do tema \`${tema.id}\`. Cada tema do Slidesfy tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
+
+Este arquivo é gerado por \`slidesfy/scripts/gerar.ts\` a partir de \`slidesfy/src/temas/\`. Para mudar a estrutura, altere a definição do tema e gere de novo.
+
+## O tema
+
+| Item | Valor |
+| --- | --- |
+| Identificador | \`${tema.id}\` |
+| Proporção | ${tema.proporcao}, desenhado em ${tema.largura} × ${tema.altura} |
+| Layouts | ${tema.layouts.length} |
+
+${tema.aparencia}
+
+## Quando usar
+
+${tema.quandoUsar.map((q) => `- ${q}`).join("\n")}
+
+## Estrutura do arquivo
+
+Cada apresentação é uma pasta com um ou mais arquivos Markdown, lidos em ordem alfabética. O arquivo é uma sequência de blocos de frontmatter YAML entre linhas \`---\`. O primeiro bloco é o cabeçalho da apresentação. Cada bloco seguinte é um slide.
+
+\`\`\`markdown
+---
+apresentacao: "Título da apresentação"
+etiqueta: "Aula 01"
+tema: "${tema.id}"
+---
+
+${bloco({ layout: tema.layouts[0]!.nome, ...tema.layouts[0]!.exemplo, fala: "O que o apresentador faz neste slide." }).trim()}
+\`\`\`
+
+O tema de um slide vem do campo \`tema\` do próprio slide. Sem ele, vale o \`tema\` do cabeçalho da apresentação e, por último, o \`tema\` do \`slidesfy.toml\` da pasta. Uma apresentação pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema.
+
+Dentro do texto de um slide, não use uma linha só com \`---\`, porque ela abre outro bloco.
+
+## Campos gerais
+
+Valem em todo slide, de qualquer tema.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+${camposGerais.map(linhaDeCampo).join("\n")}
+
+## Layouts
+
+| Layout | Use para |
+| --- | --- |
+${tema.layouts.map((l) => `| \`${l.nome}\` | ${l.quandoUsar} |`).join("\n")}
+
+${layouts}
+
+## Roteiro neste tema
+
+${tema.roteiro.map((r) => `- ${r}`).join("\n")}
+
+## Converter um Markdown para este tema
+
+1. Leia o arquivo de origem inteiro e separe as ideias, uma por slide.
+2. Para cada ideia, escolha o layout pela tabela "Layouts". Quando a ideia não couber em um layout, divida em dois slides.
+3. Escreva o bloco do slide com \`layout\` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
+4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
+5. Escreva o campo \`fala\` de cada slide com o que o apresentador conta além da tela.
+6. Marque o começo de cada parte com o campo geral \`parte\`.
+7. Slide vindo de outro tema: troque o \`layout\` pelo equivalente daqui e renomeie os campos. Campo sem equivalente vai para a \`fala\`.
+
+## Cuidados
+
+${tema.cuidados.map((c) => `- ${c}`).join("\n")}
+- Texto longo é reduzido automaticamente para caber no slide. Prefira dividir o slide a depender da redução.
+
+## Conferência
+
+1. Suba o Slidesfy na pasta de slides e abra a biblioteca. Ela mostra o número de avisos de estrutura de cada apresentação.
+2. Abra o painel da apresentação. Um slide com campo obrigatório ausente ou layout desconhecido aparece marcado, com o aviso escrito.
+3. Abra \`/a/<pasta>/imprimir\` e passe por todos os slides.
+4. A apresentação de exemplo deste tema fica em \`themes/${tema.id}/\`, com um slide de cada layout.
+`;
+}
+
+function exemplo(tema: TemaDef): string {
+  const cabecalho = bloco({ apresentacao: `Tema ${tema.nome}`, etiqueta: "Exemplo", tema: tema.id });
+  const slides = tema.layouts.map((l, i) => bloco({ layout: l.nome, ...(i === 1 && !("parte" in l.exemplo) ? { parte: "Layouts" } : {}), ...l.exemplo, fala: `Layout ${l.nome}. ${l.quandoUsar}` }, l.exemploDeCorpo));
+  return [cabecalho, ...slides].join("\n");
+}
+
+/** Imagem usada nos layouts de imagem das apresentações de exemplo. */
+const imagemDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#003E51"/><circle cx="1280" cy="180" r="420" fill="#01E3C4"/><circle cx="380" cy="900" r="300" fill="none" stroke="#01E3C4" stroke-width="6"/><rect x="160" y="300" width="760" height="400" rx="32" fill="#F2F8F9"/><rect x="220" y="370" width="420" height="36" rx="18" fill="#003E51"/><rect x="220" y="450" width="620" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="500" width="540" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="590" width="220" height="56" rx="28" fill="#01E3C4"/></svg>`;
+
+for (const tema of Object.values(temas)) {
+  const pastaDaSkill = join(raiz, "skills", `slidesfy-tema-${tema.id}`);
+  mkdirSync(pastaDaSkill, { recursive: true });
+  writeFileSync(join(pastaDaSkill, "SKILL.md"), skill(tema));
+  const pastaDoExemplo = join(raiz, "themes", tema.id);
+  mkdirSync(pastaDoExemplo, { recursive: true });
+  writeFileSync(join(pastaDoExemplo, "slides.md"), exemplo(tema));
+  writeFileSync(join(pastaDoExemplo, "exemplo.svg"), imagemDeExemplo);
+}
+writeFileSync(join(raiz, "themes", "slidesfy.toml"), `# Coleção de exemplo: uma apresentação por tema, com um slide de cada layout.\ntitulo = "Temas do Slidesfy"\ndescricao = "Um slide de cada layout, em cada tema."\nacento = "#FF4A1C"\nduracao_minutos = 20\ncamera = "direita"        # canto reservado para a câmera: direita, esquerda ou false\n`);
+console.log(`${Object.keys(temas).length} temas: skills e exemplos gerados.`);

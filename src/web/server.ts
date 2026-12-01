@@ -1,0 +1,165 @@
+/**
+ * Presentation server of Slidesfy: serves the React app (library, audience window,
+ * presenter panel and print view), the presentation API, brand files, media from the
+ * presentation folders and the WebSocket channel that keeps every window in sync.
+ */
+import { existsSync, watch } from "node:fs";
+import { resolve } from "node:path";
+import type { ServerWebSocket } from "bun";
+import pagina from "./app/index.html";
+import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import type { Desenhos, Estado, Traco } from "../slides/types.ts";
+
+/** Brand files embedded in the binary: fonts and the Promovaweb logos for light and dark backgrounds. */
+import manropeFont from "../../brand/fonts/manrope-latin.woff2" with { type: "file" };
+import interFont from "../../brand/fonts/inter-latin.woff2" with { type: "file" };
+import lightLogo from "../../brand/logo/promovaweb-logo-light.png" with { type: "file" };
+import darkLogo from "../../brand/logo/promovaweb-logo-dark.png" with { type: "file" };
+
+const marca: Record<string, string> = {
+  "manrope.woff2": manropeFont,
+  "inter.woff2": interFont,
+  "logo-claro.png": lightLogo,
+  "logo-escuro.png": darkLogo,
+};
+
+/** Options for {@link startServer}. */
+export interface ServerOptions {
+  /** Slides directory: holds `slidesfy.toml` and the Markdown presentations. */
+  dir: string;
+  /** TCP port. Falls back to `porta` in `slidesfy.toml`, then 4321. */
+  port?: number;
+  /** Enables Bun hot reload. Only accepts the `localhost` host name. */
+  dev?: boolean;
+}
+
+/** A running presentation server. */
+export interface RunningServer {
+  dir: string;
+  port: number;
+  /** Local URL of the library page. */
+  url: string;
+  title: string;
+  presentations: number;
+  /** Stops the HTTP server and the file watcher. */
+  stop: () => void;
+}
+
+/** Thrown when the directory has no presentation to serve. */
+export class NoPresentationsError extends Error {}
+
+/**
+ * Starts the presentation server for a slides directory: library, audience window,
+ * presenter panel, print view, WebSocket sync and live reload when Markdown changes.
+ * Accepts any host name, so the panel opens by IP, machine name or Tailscale.
+ */
+export function startServer(options: ServerOptions): RunningServer {
+  const pasta = resolve(options.dir);
+  if (!existsSync(pasta) || listarPastas(pasta).length === 0) {
+    throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for Markdown files with frontmatter in the directory and its subdirectories.`);
+  }
+  /** Posição de cada apresentação, guardada para a janela que abre depois já entrar no slide certo. */
+  const estados = new Map<string, Estado>();
+  /** Desenhos de cada apresentação, por slide, guardados enquanto o servidor roda. */
+  const desenhos = new Map<string, Desenhos>();
+  type Conexao = ServerWebSocket<{ id: string }>;
+
+  /** Confere se a mensagem traz um traço válido: identificador curto e pontos numéricos em pares. */
+  function tracoValido(traco: unknown): traco is Traco {
+    const t = traco as Traco;
+    return !!t && typeof t.id === "string" && t.id.length <= 64 && Array.isArray(t.pontos) && t.pontos.length % 2 === 0
+      && t.pontos.length <= 20_000 && t.pontos.every((n) => typeof n === "number" && Number.isFinite(n));
+  }
+
+  const servidor = Bun.serve<{ id: string }, never>({
+    port: options.port ?? lerConfiguracao(pasta).porta ?? 4321,
+    hostname: "0.0.0.0",
+    development: options.dev ?? false,
+    routes: {
+      "/": pagina,
+      "/a/*": pagina,
+      "/api/colecao": () => Response.json(carregarColecao(pasta)),
+      "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
+        const apresentacao = carregarApresentacao(pasta, pedido.params.id);
+        return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+      },
+      "/arquivos/:id/*": (pedido: Bun.BunRequest<"/arquivos/:id/*">) => {
+        const base = pastaDaApresentacao(pasta, pedido.params.id);
+        const relativo = decodeURIComponent(new URL(pedido.url).pathname.split("/").slice(3).join("/"));
+        const arquivo = base ? resolve(base, relativo) : "";
+        if (!base || !arquivo.startsWith(base + "/") || !existsSync(arquivo)) return new Response("Não encontrado", { status: 404 });
+        return new Response(Bun.file(arquivo));
+      },
+      "/marca/:arquivo": (pedido: Bun.BunRequest<"/marca/:arquivo">) => {
+        const caminho = marca[pedido.params.arquivo];
+        return caminho ? new Response(Bun.file(caminho)) : new Response("Não encontrado", { status: 404 });
+      },
+    },
+    fetch(pedido, srv) {
+      const url = new URL(pedido.url);
+      if (url.pathname === "/ws") {
+        const id = url.searchParams.get("a") ?? "";
+        if (srv.upgrade(pedido, { data: { id } })) return undefined;
+        return new Response("Conexão recusada", { status: 400 });
+      }
+      return new Response("Não encontrado", { status: 404 });
+    },
+    websocket: {
+      open(ws: Conexao) {
+        ws.subscribe(ws.data.id);
+        ws.send(JSON.stringify({ tipo: "vai", ...(estados.get(ws.data.id) ?? { i: 0, p: 0 }) }));
+        ws.send(JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(ws.data.id) ?? {} }));
+      },
+      message(ws: Conexao, mensagem) {
+        try {
+          const dados = JSON.parse(String(mensagem));
+          if (dados.tipo === "vai" && Number.isInteger(dados.i) && Number.isInteger(dados.p)) {
+            estados.set(ws.data.id, { i: dados.i, p: dados.p });
+            ws.publish(ws.data.id, JSON.stringify({ tipo: "vai", i: dados.i, p: dados.p }));
+            return;
+          }
+          if (!Number.isInteger(dados.s) || dados.s < 0) return;
+          const daApresentacao = desenhos.get(ws.data.id) ?? {};
+          desenhos.set(ws.data.id, daApresentacao);
+          if (dados.tipo === "traco" && tracoValido(dados.traco)) {
+            // Atualiza o traço que já existe (o mouse ainda está se movendo) ou acrescenta um novo.
+            const tracos = (daApresentacao[dados.s] ??= []);
+            const k = tracos.findIndex((t) => t.id === dados.traco.id);
+            const traco = { id: dados.traco.id, pontos: dados.traco.pontos };
+            if (k >= 0) tracos[k] = traco;
+            else tracos.push(traco);
+            ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));
+          } else if (dados.tipo === "limpa") {
+            delete daApresentacao[dados.s];
+            ws.publish(ws.data.id, JSON.stringify({ tipo: "limpa", s: dados.s }));
+          }
+        } catch {
+          // Mensagem fora do formato é ignorada.
+        }
+      },
+    },
+  });
+
+  /** Avisa as janelas abertas quando um conteudo.md ou o slidesfy.toml muda, para lerem o conteúdo de novo. */
+  let aviso: ReturnType<typeof setTimeout> | undefined;
+  const observador = watch(pasta, { recursive: true }, (_evento, arquivo) => {
+    if (!arquivo || !/\.(md|toml)$/.test(String(arquivo))) return;
+    clearTimeout(aviso);
+    aviso = setTimeout(() => {
+      for (const { id } of listarPastas(pasta)) servidor.publish(id, JSON.stringify({ tipo: "conteudo" }));
+    }, 120);
+  });
+
+  const colecao = carregarColecao(pasta);
+  return {
+    dir: pasta,
+    port: servidor.port ?? 0,
+    url: `http://localhost:${servidor.port}/`,
+    title: colecao.titulo,
+    presentations: colecao.apresentacoes.length,
+    stop: () => {
+      observador.close();
+      servidor.stop(true);
+    },
+  };
+}

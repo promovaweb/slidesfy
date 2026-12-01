@@ -1,0 +1,45 @@
+/** Lists the themes, or shows one theme with its layouts and the fields of each layout. */
+import { ExitCode } from "../../app/exit-codes.ts";
+import { AppError } from "../../app/errors.ts";
+import { temas } from "../../slides/themes/definicoes.ts";
+import type { Command } from "../registry.ts";
+
+/** Summary of every theme, used by the CLI, the MCP tool and the TUI. */
+export function listThemes() {
+  return Object.values(temas).map((t) => ({ id: t.id, name: t.nome, ratio: t.proporcao, width: t.largura, height: t.altura, description: t.descricao, layouts: t.layouts.map((l) => l.nome) }));
+}
+
+/** Full definition of one theme, or `undefined` when the id is unknown. */
+export function describeTheme(id: string) {
+  const t = temas[id];
+  if (!t) return undefined;
+  return {
+    id: t.id, name: t.nome, ratio: t.proporcao, width: t.largura, height: t.altura, description: t.descricao, appearance: t.aparencia,
+    whenToUse: t.quandoUsar, cautions: t.cuidados, outline: t.roteiro,
+    layouts: t.layouts.map((l) => ({ name: l.nome, description: l.descricao, whenToUse: l.quandoUsar, label: l.rotulo ?? null, body: Boolean(l.corpo), fields: l.campos.map((c) => ({ name: c.nome, type: c.tipo, required: Boolean(c.obrigatorio), steps: Boolean(c.passos), keys: c.chaves ?? null, description: c.descricao })) })),
+  };
+}
+
+export const themesCommand: Command = {
+  name: "themes",
+  description: "List the slide themes, or show the layouts and fields of one theme.",
+  arguments: [{ name: "theme", description: "Theme id. Without it, lists every theme.", values: Object.keys(temas) }],
+  examples: ["slidesfy themes", "slidesfy themes tecnico", "slidesfy themes --json"],
+  exitCodes: [ExitCode.NOT_FOUND],
+  run: (ctx) => {
+    const id = ctx.args[0];
+    if (!id) {
+      const data = listThemes();
+      return { data, text: data.map((t) => `${t.id.padEnd(10)} ${t.ratio.padEnd(5)} ${String(t.layouts.length).padStart(2)} layouts  ${t.description}`).join("\n") };
+    }
+    const data = describeTheme(id);
+    if (!data) throw new AppError(ExitCode.NOT_FOUND, `Unknown theme: ${id}`);
+    const text = [
+      `${data.name} (${data.id}), ${data.ratio}, ${data.width} x ${data.height}`,
+      data.description,
+      "",
+      ...data.layouts.map((l) => `${l.name}\n  ${l.whenToUse}\n${l.fields.map((f) => `  - ${f.name}${f.required ? " *" : ""} (${f.type}): ${f.description}`).join("\n")}`),
+    ].join("\n");
+    return { data, text };
+  },
+};
