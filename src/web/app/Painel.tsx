@@ -194,6 +194,10 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
               />
             </Palco>
           </div>
+          <p className="origem-do-slide">
+            <Icone nome="slides" tamanho={14} />
+            Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {temaDoSlide?.proporcao ?? "16:9"}
+          </p>
           <Paleta
             ferramenta={ferramenta}
             cor={cor}
@@ -204,15 +208,12 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
             aoLimpar={() => limpar(estado.i)}
             temDesenho={(desenhos[estado.i]?.length ?? 0) > 0}
           />
-          <p className="origem-do-slide">
-            <Icone nome="slides" tamanho={14} />
-            Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {temaDoSlide?.proporcao ?? "16:9"}
-          </p>
           {slide.avisos.length > 0 && <ul className="avisos">{slide.avisos.map((aviso, k) => <li key={k}><Icone nome="aviso" tamanho={16} />{aviso}</li>)}</ul>}
           <div className="transporte" role="group" aria-label="Controles da apresentação">
-            <button type="button" className="tecla" onClick={() => ir(voltar(apresentacao, estado))} disabled={estado.i === 0 && estado.p === 0}>
-              <Icone nome="voltar" tamanho={22} />
-              <span className="tecla-texto"><span>Voltar</span><kbd>←</kbd></span>
+            <button type="button" className="tecla" onClick={() => ir(voltar(apresentacao, estado))} disabled={estado.i === 0 && estado.p === 0} title="Voltar (seta para a esquerda)">
+              <Icone nome="voltar" tamanho={20} />
+              <span className="tecla-rotulo">Voltar</span>
+              <kbd>←</kbd>
             </button>
             <button type="button" className="tecla primaria" onClick={() => ir(avancar(apresentacao, estado))} disabled={estado.i === total - 1 && estado.p >= slide.passos}>
               <span className="tecla-texto">
@@ -221,9 +222,10 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
               </span>
               <Icone nome="avancar" tamanho={28} />
             </button>
-            <button type="button" className="tecla nova-lousa-tecla" onClick={() => novaLousa(estado.i)} disabled={criandoLousa} title="Insere uma lousa depois deste slide. O desenho fica salvo no slidesfy.json">
-              <Icone nome="caneta" tamanho={22} />
-              <span className="tecla-texto"><span>Nova<br />lousa</span><kbd>L</kbd></span>
+            <button type="button" className="tecla nova-lousa-tecla" onClick={() => novaLousa(estado.i)} disabled={criandoLousa} title="Insere uma lousa depois deste slide (L). O desenho fica salvo no slidesfy.json">
+              <Icone nome="mais" tamanho={20} />
+              <span className="tecla-rotulo">Nova lousa</span>
+              <kbd>L</kbd>
             </button>
           </div>
         </section>

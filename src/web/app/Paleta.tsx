@@ -114,9 +114,12 @@ export function Paleta({
           </button>
         ))}
       </div>
-      <button type="button" className="botao paleta-limpar" onClick={aoLimpar} disabled={!temDesenho} title="Apaga as anotações deste slide (Delete)">
-        <Icone nome="limpar" tamanho={18} />Limpar
-      </button>
+      <div className="paleta-grupo">
+        <button type="button" className="paleta-ferramenta paleta-limpar" onClick={aoLimpar} disabled={!temDesenho} title="Apaga as anotações deste slide (Delete)" aria-label="Limpar as anotações do slide">
+          <Icone nome="limpar" tamanho={20} />
+          <kbd>Del</kbd>
+        </button>
+      </div>
     </div>
   );
 }

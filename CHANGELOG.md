@@ -2,6 +2,14 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.5.4] - 2026-12-01
+
+### Alterado
+
+- Botões de navegação do painel rediagramados: Voltar, Avançar e Nova lousa na mesma altura, com rótulo em uma linha e a tecla de atalho à direita.
+- O Limpar da paleta vira um botão de ícone no fim da paleta, que cabe na mesma linha das ferramentas.
+- A legenda do tema e do layout fica logo abaixo do slide, antes da paleta.
+
 ## [0.5.3] - 2026-12-01
 
 ### Alterado
