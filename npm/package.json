@@ -1,0 +1,45 @@
+{
+  "name": "@promovaweb/slidesfy",
+  "version": "0.2.0",
+  "description": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server.",
+  "license": "AGPL-3.0-only",
+  "author": "Promovaweb",
+  "homepage": "https://github.com/promovaweb/slidesfy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promovaweb/slidesfy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/promovaweb/slidesfy/issues"
+  },
+  "keywords": [
+    "slides",
+    "presentation",
+    "markdown",
+    "frontmatter",
+    "themes",
+    "teaching",
+    "cli",
+    "mcp",
+    "tui",
+    "ai-agents"
+  ],
+  "bin": {
+    "slidesfy": "bin/slidesfy.cjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node lib/binary.cjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
