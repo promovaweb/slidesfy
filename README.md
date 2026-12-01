@@ -174,7 +174,7 @@ O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, fro
 
 ## Uso com agentes
 
-As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, e cada tema tem a sua `slidesfy-theme-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
+As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, a `slidesfy-apply-theme` transforma um texto colado em slides no tema do projeto, e cada tema tem a sua `slidesfy-theme-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add promovaweb/slidesfy

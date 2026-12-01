@@ -13,6 +13,7 @@ npx skills add promovaweb/slidesfy
 | Skill | O que ensina |
 | --- | --- |
 | `slidesfy` | O trabalho inteiro: escolher o tema, montar o roteiro em partes, escrever os slides com a fala, rodar o doctor e conferir na tela. |
+| `slidesfy-apply-theme` | Aplicar o tema a um texto enviado: o texto vira slides no tema do projeto, sem mexer no resto. |
 | `slidesfy-theme-<tema>` | A estrutura de um tema: cada layout, os campos, um exemplo pronto e como converter um Markdown para o tema. Há uma por tema. |
 | `slidesfy-theme` | Como criar ou alterar um tema. |
 | `slidesfy-layout` | Como criar um layout novo em um tema. |
@@ -25,6 +26,15 @@ capítulo 2. A aula tem 50 minutos e termina com três tarefas para a semana.
 ```
 
 O agente carrega a skill `slidesfy`, depois a `slidesfy-theme-default`, escreve o Markdown e roda o doctor antes de entregar.
+
+Para um trecho pronto, basta colar o texto e pedir para aplicar o tema:
+
+```text
+Aplique o tema do projeto a este texto e acrescente os slides na aula 3:
+<texto>
+```
+
+A skill `slidesfy-apply-theme` lê o tema no `slidesfy.toml`, corta o texto em uma ideia por slide, escolhe o layout de cada trecho e põe na `fala` o que não cabe na tela. Só o arquivo da aula muda.
 
 ## O servidor MCP
 

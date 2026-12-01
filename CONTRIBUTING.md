@@ -64,7 +64,7 @@ bun run themes:previews     # prints reais em themes/<tema>/preview/
 bun run dev -- doctor themes
 ```
 
-O passo a passo de um tema novo está em `docs/themes.md` e nas skills `slidesfy-theme` e `slidesfy-layout`. Não edite à mão os arquivos gerados.
+O passo a passo de um tema novo está em `docs/themes.md` e nas skills `slidesfy-theme` e `slidesfy-layout`. A skill `slidesfy-apply-theme` cita os ids dos temas e os nomes das pastas de `assets/`: revise-a quando eles mudarem. Não edite à mão os arquivos gerados.
 
 ## Testes e validação
 

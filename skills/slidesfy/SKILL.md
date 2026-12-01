@@ -9,6 +9,8 @@ Esta skill transforma um material (capítulo, roteiro, transcrição, pauta, Mar
 
 Cada tema tem estrutura própria: layouts e campos diferentes. Por isso, depois de escolher o tema, carregue a skill `slidesfy-theme-<tema>` e escreva os slides com os layouts e campos dela.
 
+Quando a pessoa só entrega um trecho de texto e pede para aplicar o tema, use a skill `slidesfy-apply-theme`, que converte aquele texto sem planejar a aula inteira.
+
 ## Leitura prévia
 
 | Tarefa | Onde ler |
