@@ -23,3 +23,6 @@ tmp/
 
 # Estado local do Hallmark
 .hallmark/
+
+# Ebook build intermediates
+.ebook/build/

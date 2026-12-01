@@ -4,8 +4,12 @@ Este repositório é o binário `slidesfy`, criado com o starter kit do
 Termfy: um binário em Bun com três modos
 no mesmo executável. Sem argumentos abre a TUI; com argumentos roda como CLI
 com saída em texto ou `--json`; `<bin> mcp` vira servidor Model Context
-Protocol via stdio. Ele é um template do GitHub; projetos derivados herdam
-esta estrutura.
+Protocol via stdio. O command `serve` sobe o servidor de apresentação
+em React, e o `doctor` diagnostica os slides de uma pasta. A interface do
+navegador fica em `src/web/`, a leitura dos slides e os temas em
+`src/slides/`. Depois de mudar um tema, rode `bun run themes:generate` e
+`bun run themes:previews`; os arquivos gerados em `skills/slidesfy-tema-*`
+e `themes/` não se editam à mão.
 
 As skills que ensinam a evoluir este projeto vêm do framework
 [`promovaweb/termfy`](https://github.com/promovaweb/termfy) e estão

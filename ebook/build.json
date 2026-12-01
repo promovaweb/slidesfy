@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "edition": "v0.1.0",
+  "generated_at": "2026-12-01T20:29:25Z",
+  "source_sha256": "f67c50088a88ddf7904f0f3756266914e29985715984cdaaf4d8d8b9f734a968",
+  "sources": [
+    ".ebook/build-ebook.mjs",
+    ".ebook/epub.css",
+    ".ebook/extract-document-metadata.mjs",
+    ".ebook/metadata.yaml",
+    ".ebook/pdf.css",
+    ".ebook/prune-editions.mjs",
+    ".ebook/template.html",
+    "brand/fonts/fonts.css",
+    "brand/fonts/inter-latin.woff2",
+    "brand/fonts/manrope-latin.woff2",
+    "brand/logo/icon.png",
+    "brand/logo/icon.svg",
+    "docs/user/01-introducao-e-instalacao.md",
+    "docs/user/02-primeira-apresentacao.md",
+    "docs/user/03-escrevendo-os-slides.md",
+    "docs/user/04-escolhendo-o-tema.md",
+    "docs/user/05-apresentando.md",
+    "docs/user/06-diagnostico.md",
+    "docs/user/07-slides-com-agentes.md",
+    "docs/user/08-referencia.md",
+    "docs/user/README.md",
+    "docs/user/imagens/cartaz-03-numero.png",
+    "docs/user/imagens/classico-04-duas-colunas.png",
+    "docs/user/imagens/editorial-06-dados.png",
+    "docs/user/imagens/escuro-07-comparacao.png",
+    "docs/user/imagens/lousa-08-pratica.png",
+    "docs/user/imagens/minimo-03-palavra.png",
+    "docs/user/imagens/padrao-01-capa.png",
+    "docs/user/imagens/padrao-06-historia.png",
+    "docs/user/imagens/pitch-04-beneficios.png",
+    "docs/user/imagens/tecnico-03-codigo.png",
+    "docs/user/reading-order.txt",
+    "ebook/VERSION"
+  ],
+  "document_metadata": {},
+  "artifacts": {
+    "pdf": {
+      "file": "Slidesfy-Guia-do-Usuario-v0.1.0.pdf",
+      "sha256": "af687dfc5a7ebf4e537b6f81be759f22f90cebdad45dd94723865932217ddf4b"
+    },
+    "epub": {
+      "file": "Slidesfy-Guia-do-Usuario-v0.1.0.epub",
+      "sha256": "4661082604e1edd96f9e8dfac4f6d47737fa2ec2af786ced51372f6e9addd95d"
+    }
+  }
+}

@@ -1,155 +1,255 @@
-# Slidesfy
+<p align="center">
+  <a href="https://promovaweb.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://promovaweb.com/promovaweb-logo-dark-586.png">
+      <img alt="Promovaweb" src="https://promovaweb.com/promovaweb-logo-light-586.png" width="240">
+    </picture>
+  </a>
+</p>
 
-O Slidesfy é o framework de slides da [Promovaweb](https://promovaweb.com). Você escreve cada aula em Markdown, roda um comando dentro da pasta e apresenta pelo navegador, com a marca aplicada e um painel do apresentador.
+<h1 align="center">Slidesfy</h1>
 
-O layout mora no Slidesfy. A pasta de slides guarda só o texto das aulas e um arquivo de metadados. Uma mudança de layout no framework vale para todas as aulas e todos os cursos.
+<p align="center">
+  Slides de aula em Markdown, com temas prontos, painel do apresentador e área livre para a câmera da gravação.
+</p>
 
-## Requisitos
+<p align="center">
+  <a href="https://github.com/promovaweb/slidesfy/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/promovaweb/slidesfy"></a>
+  <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/github/license/promovaweb/slidesfy"></a>
+</p>
 
-- [Bun](https://bun.sh) 1.2.3 ou mais novo.
-- A pasta `brand/` do Hub, de onde saem as fontes e os logos.
+<p align="center">
+  <a href="https://promovaweb.com/discord"><img alt="Discord: obter ajuda e conversar com a Comunidade" src="https://img.shields.io/badge/Discord-Obter%20ajuda%20e%20conversar%20com%20a%20Comunidade-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+</p>
 
-## Como apresentar
+<p align="center">
+  <a href="https://promovaweb.com/ferramentas/">Ferramentas</a> ·
+  <a href="https://promovaweb.com/docs/">Documentação</a> ·
+  <a href="https://promovaweb.com/harness/">Harness</a> ·
+  <a href="https://promovaweb.com/discord">Discord</a> ·
+  <a href="https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=slidesfy">Planos da Promovaweb</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-Entre na pasta que guarda os slides e rode o comando:
+<p align="center">
+  <img alt="Capa do tema Padrão" src="themes/padrao/preview/01-capa.png" width="49%">
+  <img alt="Slide de código do tema Técnico" src="themes/tecnico/preview/03-codigo.png" width="49%">
+</p>
 
-```bash
-cd formacoes/founders/slides
-bun /home/luizeof/hub/slidesfy/bin/slidesfy
-```
+## O que é
 
-O terminal mostra o endereço, por padrão `http://localhost:4321/`. Pela raiz do Hub, o mesmo comando sai assim:
+O Slidesfy é o jeito da Promovaweb de montar aulas e apresentações. Você escreve cada slide como um bloco de frontmatter em um arquivo Markdown, escolhe um tema e roda `slidesfy serve` na pasta. O navegador mostra a apresentação com a marca aplicada, e um painel do apresentador mostra a fala, o tempo e os próximos slides. Cada tema reserva um canto da tela sem texto para a câmera, então o slide já sai pronto para a edição da aula gravada.
 
-```bash
-npm run slidesfy -- formacoes/founders/slides
-```
-
-| Opção | Efeito |
-| --- | --- |
-| `slidesfy [pasta]` | Usa a pasta informada. Sem ela, usa a pasta atual. |
-| `--porta 5000` | Troca a porta. Também pode vir do `slidesfy.toml`. |
-| `--dev` | Liga a recarga de código do Bun, para alterar o framework. Nesse modo o servidor só aceita `localhost`. |
-
-O servidor escuta em todas as interfaces da máquina e aceita qualquer nome de host. Um aparelho na mesma rede ou no mesmo Tailscale abre o painel pelo IP ou pelo nome da máquina e controla a apresentação.
-
-## Telas
-
-| Tela | Endereço | Para que serve |
+| Modo | Como entrar | Para quê |
 | --- | --- | --- |
-| Biblioteca | `/` | Lista as apresentações da pasta. |
-| Painel do apresentador | `/a/<pasta>/painel` | Slide atual, próximo slide, fala, cronômetro, controles e todos os slides agrupados por parte. |
-| Janela do público | `/a/<pasta>` | Um slide por vez, com transição entre slides e entrada em sequência dos elementos. |
-| Impressão | `/a/<pasta>/imprimir` | Todos os slides, um por página, para salvar em PDF. Com `?notas`, cada página traz a fala. |
+| Servidor | `slidesfy serve [pasta]` | Apresentar no navegador: biblioteca, janela do público, painel e impressão. |
+| CLI | `slidesfy doctor`, `slidesfy themes` | Diagnosticar os slides e consultar os temas, em texto ou `--json`. |
+| TUI | `slidesfy`, sem argumentos | Ver no terminal o diagnóstico de cada slide da pasta e o catálogo de temas. |
+| MCP | `slidesfy mcp` | Dar a um agente o catálogo de temas e o diagnóstico dos slides. |
+| Skills | `skills/` | Ensinar um agente a escrever e converter slides em cada tema. |
 
-No painel, o botão **Abrir janela do público** abre a apresentação em outra janela, para o projetor ou para compartilhar na chamada. As duas janelas ficam na mesma posição. O conteúdo é lido do disco a cada pedido: ao salvar um `conteudo.md`, as janelas abertas atualizam o slide.
+## Instalação
 
-| Tecla | Ação |
-| --- | --- |
-| seta para a direita, espaço | Avança um item ou um slide |
-| seta para a esquerda | Volta |
-| seta para baixo e seta para cima | Vai à parte seguinte ou à anterior, no painel |
-| Home e End | Primeiro e último slide |
-| T | Liga e pausa o cronômetro, no painel |
-| F | Tela cheia, na janela do público |
-| P | Abre o painel, na janela do público |
+Baixe o binário da sua plataforma na [última release](https://github.com/promovaweb/slidesfy/releases/latest), dê permissão de execução e coloque-o no `PATH`:
 
-### Desenhar sobre o slide
+```bash
+chmod +x slidesfy-linux-x64
+sudo mv slidesfy-linux-x64 /usr/local/bin/slidesfy
+slidesfy --version
+```
 
-Na janela do público e no slide **No ar** do painel, arrastar o mouse com o botão esquerdo
-desenha sobre o slide. O traço aparece nas duas janelas enquanto você desenha.
+Há binários para Linux (x64 e arm64), macOS (Intel e Apple Silicon) e Windows. Para rodar a partir do código, com o [Bun](https://bun.sh) 1.4.4 ou mais novo:
 
-| Mouse | Ação |
-| --- | --- |
-| arrastar com o botão esquerdo | Desenha sobre o slide |
-| clique simples, sem arrastar | Avança, na janela do público |
-| botão direito | Apaga o desenho do slide atual |
-| dois cliques | Tela cheia |
+```bash
+git clone https://github.com/promovaweb/slidesfy.git
+cd slidesfy && bun install
+bun run src/main.ts --help
+```
 
-Cada slide guarda o próprio desenho. Ao trocar de slide, o desenho dele sai e entra o do
-slide novo; ao voltar, o desenho anterior reaparece. Os desenhos ficam na memória do
-servidor e somem quando o comando `slidesfy` é encerrado.
+Para atualizar, baixe o binário da release nova no lugar do antigo.
 
-## Temas
+## Primeiros passos
 
-| Tema | Aparência |
-| --- | --- |
-| `padrao` | Slides claros da marca, com capa e fechamento em petróleo. |
-| `escuro` | Todos os slides em fundo escuro, com cartões em petróleo e destaques em turquesa. |
-| `lousa` | Quadro verde com moldura de madeira, texto de giz em letra manuscrita e traços coloridos. |
-
-A chave `tema` do `slidesfy.toml` define o tema da coleção. No painel, o seletor **Tema** troca o tema da apresentação aberta. A janela do público acompanha. Na impressão, `?tema=lousa` no endereço escolhe o tema do PDF.
-
-## Como montar uma pasta de slides
+Crie uma pasta para o curso, um `slidesfy.toml` e uma pasta por aula:
 
 ```text
 meu-curso/
-├── slidesfy.toml       metadados da coleção
-├── aula-01/
-│   └── conteudo.md     texto e falas da aula
-└── aula-02/
-    └── conteudo.md
+├── slidesfy.toml
+└── aula-01/
+    └── slides.md
 ```
-
-Cada subpasta com um `conteudo.md` vira uma apresentação, em ordem alfabética. Uma pasta com um `conteudo.md` solto também funciona, como apresentação única.
-
-### O arquivo `slidesfy.toml`
-
-Todas as chaves são opcionais.
 
 ```toml
-titulo = "Promovaweb Founders"
-descricao = "Um encontro para cada capítulo do guia."
-acento = "#FF4A1C"           # cor de destaque da coleção
-tema = "padrao"              # padrao, escuro ou lousa
-duracao_minutos = 50         # liga o aviso de adiantado ou atrasado no painel
-porta = 4321
-rotulo_do_fechamento = "Fechamento"
-
-[rotulos]                    # etiqueta de cada tipo, acima do título
-pratica = "Prática do Founders"
-
-[partes_por_tipo]            # trilha das aulas sem slides do tipo "parte"
-citacao = "O livro"
-historia = "O comentário"
+# meu-curso/slidesfy.toml
+titulo = "Meu curso"
+tema = "padrao"
+duracao_minutos = 40
+camera = "direita"
 ```
-
-### O arquivo `conteudo.md`
 
 ```markdown
-# Aula 01 · Título da aula
+---
+apresentacao: "Comece com o que você tem"
+etiqueta: "Aula 01"
+---
 
-## Slide 01.01 · capa
+---
+layout: capa
+titulo: "Comece com o que você tem"
+apoio: "Aula 1 do curso."
+fala: "Receba a turma e diga o objetivo da aula."
+---
 
-- **Título:** Título da aula
-- **Apoio:** Uma frase de apoio.
-- **Fala:** A nota que só o apresentador vê.
-
-## Slide 01.02 · pratica
-
-- **Título:** Três tarefas para a semana
-- **Itens:**
-  - Primeira tarefa
-  - Segunda tarefa
+---
+layout: pratica
+parte: "O primeiro passo"
+titulo: "Três tarefas para a semana"
+itens:
+  - "Escreva o problema"
+  - "Reserve duas horas por dia"
+  - "Mostre a ideia a dois clientes"
+fala: "Peça que cada um escreva o dia da primeira tarefa."
+---
 ```
 
-O [esquema do conteúdo](ESQUEMA.md) traz o formato completo dos dois arquivos, com os campos de cada tipo de slide e os limites de texto. O [guia de slides](GUIA.md) descreve as regras visuais de cada tipo. Os slides do [Promovaweb Founders](../formacoes/founders/slides/) servem de exemplo completo.
-
-## Skills para agentes
-
-A pasta `skills/` traz três skills para um agente trabalhar com o Slidesfy:
-
-| Skill | Uso |
-| --- | --- |
-| `slidesfy` | Cria e revisa apresentações: roteiro em partes, escolha do tipo de cada slide, escrita, nota de fala, escolha do tema e conferência. Traz uma referência para cada tema. |
-| `slidesfy-tema` | Cria ou altera um tema visual. |
-| `slidesfy-tipo` | Cria ou altera um tipo de slide, para o conteúdo que os tipos atuais não cobrem. |
-
-No Hub, as três estão ligadas em `.codex/skills/`. Para pedir uma apresentação, descreva o material e o objetivo ao agente e cite o Slidesfy.
-
-## Testes
+Confira e apresente:
 
 ```bash
-npm run slidesfy:test
+cd meu-curso
+slidesfy doctor        # confere cada slide contra o tema
+slidesfy serve         # abre em http://localhost:4321/
 ```
 
-O comando roda os testes do leitor de conteúdo e da navegação com `bun test` e confere os tipos com o TypeScript.
+Na biblioteca, **Apresentar** abre o painel. O botão **Abrir janela do público** abre a apresentação em outra janela, para o projetor ou para a chamada.
+
+## Uso
+
+### Apresentar
+
+```bash
+slidesfy serve caminho/do/curso --port 5000
+```
+
+| Tela | Endereço |
+| --- | --- |
+| Biblioteca | `/` |
+| Painel do apresentador | `/a/<aula>/painel` |
+| Janela do público | `/a/<aula>` |
+| Impressão em PDF | `/a/<aula>/imprimir`, com `?notas` para incluir a fala |
+
+O servidor aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, e todas as janelas ficam sincronizadas. Ao salvar um Markdown, as janelas abertas atualizam o slide.
+
+No painel, as setas avançam e voltam, as setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia. Arrastar o mouse desenha sobre o slide, nas duas janelas.
+
+### Temas
+
+```bash
+slidesfy themes             # lista os temas
+slidesfy themes tecnico     # layouts e campos de um tema
+```
+
+| Tema | Proporção | Para que serve |
+| --- | --- | --- |
+| [`padrao`](themes/padrao/) | 16:9 | Aula clara da Promovaweb. |
+| [`escuro`](themes/escuro/) | 16:9 | Palco, sala escura e vídeo. |
+| [`lousa`](themes/lousa/) | 16:9 | Quadro de giz, para oficinas. |
+| [`editorial`](themes/editorial/) | 16:9 | Revista, com manchetes e números. |
+| [`tecnico`](themes/tecnico/) | 16:9 | Código e terminal. |
+| [`pitch`](themes/pitch/) | 16:9 | Apresentação comercial. |
+| [`minimo`](themes/minimo/) | 16:9 | Uma ideia por slide. |
+| [`classico`](themes/classico/) | 4:3 | Título e conteúdo, para projetor 4:3. |
+| [`cartaz`](themes/cartaz/) | 4:3 | Uma frase por slide, em blocos de cor. |
+
+A pasta [`themes/`](themes/) é a vitrine: cada tema tem uma apresentação de exemplo e os prints reais de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
+
+### Diagnóstico
+
+```bash
+slidesfy doctor caminho/do/curso
+```
+
+O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, frontmatter válido e imagens presentes. Também avisa de campos ignorados, slides sem fala e apresentações sem partes. Abrir o `slidesfy` sem argumentos na pasta mostra o mesmo diagnóstico na TUI, que atualiza ao salvar um arquivo.
+
+## Uso com agentes
+
+As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, e cada tema tem a sua `slidesfy-tema-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add promovaweb/slidesfy
+```
+
+Para o agente consultar os temas e diagnosticar os slides, configure o servidor MCP no cliente:
+
+```json
+{ "command": "slidesfy", "args": ["mcp"] }
+```
+
+| Tool | Função |
+| --- | --- |
+| `themes_list` | Temas com proporção e layouts. |
+| `theme_show` | Layouts e campos de um tema. |
+| `slides_doctor` | Diagnóstico de uma pasta de slides. |
+
+Todas as tools só leem.
+
+## Saída para scripts
+
+Todo command aceita `--json`:
+
+```bash
+slidesfy doctor caminho/do/curso --json
+```
+
+```json
+{ "ok": false, "command": "slidesfy doctor", "data": { "slides": { "summary": { "presentations": 1, "slides": 12, "fail": 1, "warn": 2 } } } }
+```
+
+| Exit code | Significado |
+| --- | --- |
+| 0 | Sucesso. |
+| 2 | Argumento ou option inválido. |
+| 6 | Pasta sem apresentação ou tema desconhecido. |
+| 10 | Algum slide não pode ser desenhado. |
+
+A tabela completa está em `slidesfy --skill exit-codes`.
+
+## Arquivos
+
+O Slidesfy lê a pasta de slides e não grava nela. As preferências da TUI ficam em `~/.slidesfy/`. `slidesfy doctor --env` confere o ambiente.
+
+## Documentação
+
+- `slidesfy --skill`: a documentação completa, embutida no binário.
+- `slidesfy --skill slides`: o formato da pasta, do `slidesfy.toml` e do Markdown.
+- `slidesfy --skill themes`: os temas, a área da câmera e como criar um tema.
+- [Vitrine de temas](themes/).
+
+## Feito com
+
+| Projeto | Uso |
+| --- | --- |
+| [Bun](https://github.com/oven-sh/bun) | Runtime, servidor e compilação do binário. |
+| [React](https://github.com/facebook/react) | Interface do navegador e layouts dos temas. |
+| [OpenTUI](https://github.com/sst/opentui) | Interface do terminal. |
+| [Model Context Protocol SDK](https://github.com/modelcontextprotocol/typescript-sdk) | Servidor MCP. |
+| [Termfy Starter Kit](https://github.com/promovaweb/termfy-starter-kit) | Base do binário: CLI, TUI e MCP no mesmo executável. |
+| [Termfy](https://github.com/promovaweb/termfy) | Skills que guiam a evolução do binário. |
+| [Playwright](https://github.com/microsoft/playwright) | Prints da vitrine de temas. |
+
+## Comunidade e suporte
+
+- [Discord da Promovaweb](https://promovaweb.com/discord), para tirar dúvidas e conversar com a comunidade.
+- [Issues do GitHub](https://github.com/promovaweb/slidesfy/issues), para relatar problemas e pedir melhorias.
+- [Changelog](CHANGELOG.md), com o que mudou em cada versão.
+
+## Contribuir
+
+Desenvolvimento, testes, criação de temas e publicação estão no [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Promovaweb
+
+O Slidesfy é mantido pela [Promovaweb](https://promovaweb.com), que ensina automação, IA e desenvolvimento para quem constrói o próprio sistema. Conheça os [planos da Promovaweb](https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=slidesfy).
+
+## Licença
+
+Distribuído sob a [GNU Affero General Public License 3.0](LICENSE). A licença não cede o uso das marcas Promovaweb e Slidesfy.

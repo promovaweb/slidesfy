@@ -22,7 +22,6 @@ mesma configuração (`~/.{{bin}}/settings.json`), o mesmo cofre de credenciais
 - [configuration.md](configuration.md): settings.json, credentials.json, master key e variáveis de ambiente.
 - [exit-codes.md](exit-codes.md): tabela de exit codes e como tratá-los.
 - [architecture.md](architecture.md): pastas, camadas e fluxo de execução.
-- [customize-template.md](customize-template.md): usar este repositório como ponto de partida de um novo binário.
 - [release.md](release.md): versão, changelog, tag, GitHub Release e binários.
 - [opencli.json](opencli.json): descrição OpenCLI gerada por `bun run opencli`.
 

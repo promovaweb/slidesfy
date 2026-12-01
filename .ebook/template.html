@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+<style>
+$fontfaces$
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img class="cover-mark" src="brand/logo/icon.svg" alt="Logo do Slidesfy">
+  <div class="cover-title">
+    <div class="cover-kicker">Slidesfy</div>
+    <h1>Guia do<br>Usuário</h1>
+    <div class="cover-tagline">Slides de aula em Markdown, com temas prontos.</div>
+    <div class="cover-desc">Nove temas, painel do apresentador, área livre para a câmera e diagnóstico de cada slide, no navegador, no terminal e com agentes.</div>
+  </div>
+  <div class="cover-meta">
+    <div>Edição v$version$</div>
+    <div>Gerado em $date$</div>
+    <div>Fonte editorial: docs/user/</div>
+  </div>
+</div>
+
+$if(toc)$
+<nav id="TOC" role="doc-toc">
+$toc$
+</nav>
+$endif$
+
+<main>
+$body$
+</main>
+
+</body>
+</html>

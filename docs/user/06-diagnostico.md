@@ -1,0 +1,42 @@
+# Diagnóstico
+
+O `slidesfy doctor` lê cada apresentação da pasta e confere cada slide contra a estrutura do tema dele. Rode antes de apresentar e depois de cada mudança grande.
+
+```bash
+slidesfy doctor caminho/do/curso
+```
+
+```text
+Meu curso
+/home/voce/meu-curso
+2 presentations, 25 slides, 1 failures, 2 warnings
+
+✓ aula-01  Comece com o que você tem  (12 slides, 4 parts, theme padrao)
+✗ aula-02  O problema certo  (13 slides, 4 parts, theme padrao, tecnico)
+    ✗ slide 07 imagem: Image not found: tela.png
+    ! slide 09 ideia: No speaker note (fala).
+```
+
+## O que falha
+
+Uma falha impede o slide de ser desenhado direito:
+
+| Achado | O que fazer |
+| --- | --- |
+| Tema desconhecido | Use um tema de `slidesfy themes`. |
+| O tema não tem o layout | Use um layout do tema do slide. |
+| Falta um campo obrigatório | Preencha o campo. |
+| Imagem não encontrada | Coloque o arquivo na pasta da apresentação. |
+| Frontmatter inválido | Corrija o YAML do bloco. |
+
+## O que gera aviso
+
+Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um `slidesfy.toml` ausente também gera aviso.
+
+## Na TUI
+
+Abrir `slidesfy` sem argumentos dentro da pasta do curso mostra o mesmo diagnóstico na aba Slides: o resumo da coleção, a tabela das apresentações e os achados da apresentação selecionada, slide por slide. A aba atualiza sozinha quando você salva um arquivo. A tecla `r` diagnostica de novo e a tecla `s` sobe ou para o servidor de apresentação, com o endereço no resumo.
+
+## Em scripts
+
+Com `--json`, o doctor devolve o diagnóstico completo. Quando algum slide falha, o comando sai com o exit code 10, o que permite barrar uma publicação com slide quebrado.

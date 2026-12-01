@@ -1,0 +1,19 @@
+---
+title: "Slidesfy · Guia do Usuário"
+subtitle: "Slides de aula em Markdown, com temas prontos"
+author:
+  - "Slidesfy"
+publisher: "Promovaweb"
+lang: "pt-BR"
+rights: "Documentação oficial do projeto Slidesfy, GNU AGPL 3.0"
+description: "Edição portátil do guia do usuário do Slidesfy: slides em Markdown com um frontmatter por slide, nove temas, painel do apresentador, área da câmera, diagnóstico dos slides e uso com agentes."
+subject:
+  - "slides"
+  - "apresentações"
+  - "Markdown"
+  - "aulas"
+  - "agentes de IA"
+identifier: "https://github.com/promovaweb/slidesfy"
+tagline: "Slides de aula em Markdown, com temas prontos."
+# Identidade canônica: brand/logo/icon.svg
+---

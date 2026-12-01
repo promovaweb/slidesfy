@@ -1,0 +1,43 @@
+# Slides com agentes
+
+Um agente de código, como o Claude Code, o Codex ou o OpenCode, consegue escrever slides no Slidesfy a partir de um capítulo, um roteiro ou um Markdown solto. Ele precisa saber a estrutura do tema e conferir o resultado. As skills e o servidor MCP dão as duas coisas.
+
+## As skills
+
+Instale as skills do Slidesfy no agente:
+
+```bash
+npx skills add promovaweb/slidesfy
+```
+
+| Skill | O que ensina |
+| --- | --- |
+| `slidesfy` | O trabalho inteiro: escolher o tema, montar o roteiro em partes, escrever os slides com a fala, rodar o doctor e conferir na tela. |
+| `slidesfy-tema-<tema>` | A estrutura de um tema: cada layout, os campos, um exemplo pronto e como converter um Markdown para o tema. Há uma por tema. |
+| `slidesfy-tema` | Como criar ou alterar um tema. |
+| `slidesfy-layout` | Como criar um layout novo em um tema. |
+
+Para pedir slides, descreva o material e o objetivo e cite o tema:
+
+```text
+Monte os slides da aula 2 do curso no tema padrão do Slidesfy, a partir do
+capítulo 2. A aula tem 50 minutos e termina com três tarefas para a semana.
+```
+
+O agente carrega a skill `slidesfy`, depois a `slidesfy-tema-padrao`, escreve o Markdown e roda o doctor antes de entregar.
+
+## O servidor MCP
+
+Com o servidor MCP configurado, o agente consulta os temas e diagnostica os slides sem sair da conversa:
+
+```json
+{ "command": "slidesfy", "args": ["mcp"] }
+```
+
+| Tool | Função |
+| --- | --- |
+| `themes_list` | Os temas, com a proporção e os layouts. |
+| `theme_show` | Os layouts e os campos de um tema. |
+| `slides_doctor` | O diagnóstico de uma pasta de slides. |
+
+Nenhuma tool grava arquivos. A escrita dos slides continua com o agente, nos arquivos da pasta.

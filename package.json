@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Slides de aula em Markdown com temas da Promovaweb: servidor de apresentação, painel do apresentador, diagnóstico dos slides e servidor MCP.",
   "type": "module",
-  "private": true,
+  "private": false,
   "license": "AGPL-3.0-only",
   "bin": {
     "slidesfy": "src/main.ts"
@@ -36,7 +36,9 @@
     "docs:check": "bun run scripts/check-docs.ts",
     "serve": "bun run src/main.ts serve",
     "themes:generate": "bun run scripts/generate.ts",
-    "themes:previews": "bun run scripts/previews.ts"
+    "themes:previews": "bun run scripts/previews.ts",
+    "ebook": "bun .ebook/build-ebook.mjs",
+    "ebook:verify": "bun .ebook/build-ebook.mjs --check"
   },
   "engines": {
     "bun": ">=1.4.4"
@@ -58,5 +60,9 @@
     "@types/react-dom": "^19.2.0",
     "playwright": "1.63.0",
     "typescript": "^7.0.2"
+  },
+  "homepage": "https://github.com/promovaweb/slidesfy#readme",
+  "bugs": {
+    "url": "https://github.com/promovaweb/slidesfy/issues"
   }
 }
