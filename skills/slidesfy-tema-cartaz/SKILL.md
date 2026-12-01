@@ -211,7 +211,7 @@ fala: "O que o apresentador faz neste slide."
 
 ## Conferência
 
-1. Suba o Slidesfy na pasta de slides e abra a biblioteca. Ela mostra o número de avisos de estrutura de cada apresentação.
-2. Abra o painel da apresentação. Um slide com campo obrigatório ausente ou layout desconhecido aparece marcado, com o aviso escrito.
-3. Abra `/a/<pasta>/imprimir` e passe por todos os slides.
-4. A apresentação de exemplo deste tema fica em `themes/cartaz/`, com um slide de cada layout.
+1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
+2. Suba `slidesfy serve <pasta>` e abra `/a/<apresentacao>/imprimir` para ver todos os slides sem animação.
+3. Abra o painel da apresentação e passe pelos slides lendo a `fala`. O contorno tracejado mostra a área da câmera.
+4. A vitrine deste tema fica em `themes/cartaz/`, com a apresentação de exemplo e os prints reais de cada layout em `preview/`.

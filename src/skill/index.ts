@@ -13,12 +13,14 @@ import tuiDoc from "../../docs/tui.md" with { type: "text" };
 import mcpDoc from "../../docs/mcp.md" with { type: "text" };
 import configDoc from "../../docs/configuration.md" with { type: "text" };
 import exitCodesDoc from "../../docs/exit-codes.md" with { type: "text" };
+import slidesDoc from "../../docs/slides.md" with { type: "text" };
+import themesDoc from "../../docs/themes.md" with { type: "text" };
 import { manifest } from "../app/manifest.ts";
 import { exitCodeDescriptions } from "../app/exit-codes.ts";
 import { GLOBAL_OPTIONS, type Command, type OptionDefinition } from "../cli/registry.ts";
 
 /** Topics accepted by `--skill <topic>` and by the MCP tool/resource `skill`. */
-export const SKILL_TOPICS = ["cli", "tui", "mcp", "config", "exit-codes", "reference"] as const;
+export const SKILL_TOPICS = ["cli", "tui", "slides", "themes", "mcp", "config", "exit-codes", "reference"] as const;
 export type SkillTopic = (typeof SKILL_TOPICS)[number];
 
 function substitute(text: string): string {
@@ -81,6 +83,8 @@ export function commandReference(root: Command): string {
 export function skillText(root: Command, topic?: string): string {
   const sections: Record<SkillTopic, () => string> = {
     reference: () => commandReference(root),
+    slides: () => substitute(slidesDoc),
+    themes: () => substitute(themesDoc),
     cli: () => `${substitute(cliDoc)}\n\n${commandReference(root)}`,
     tui: () => substitute(tuiDoc),
     mcp: () => substitute(mcpDoc),

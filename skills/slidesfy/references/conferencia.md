@@ -1,50 +1,52 @@
-# Rodar, conferir e entregar
+# Diagnosticar, rodar e entregar
 
-## Subir o Slidesfy
+## Diagnóstico
 
-Pela raiz do Hub da Promovaweb:
-
-```bash
-npm run slidesfy -- caminho/da/pasta-de-slides
-```
-
-De dentro da pasta de slides, em qualquer máquina com o Bun e o Slidesfy:
+Rode o doctor na pasta de slides:
 
 ```bash
-bun /caminho/do/slidesfy/bin/slidesfy
+slidesfy doctor caminho/da/pasta
+slidesfy doctor caminho/da/pasta --json   # para ler por script
 ```
 
-O terminal mostra o endereço, por padrão `http://localhost:4321/`. Use `--porta` para trocar a porta. O servidor lê os arquivos a cada pedido: depois de salvar um `conteudo.md`, as janelas abertas atualizam.
+| Achado | Nível | Correção |
+| --- | --- | --- |
+| Tema desconhecido | falha | Use um id de `slidesfy themes`. |
+| O tema não tem o layout | falha | Use um layout da skill do tema do slide. |
+| Falta o campo | falha | Preencha o campo obrigatório do layout. |
+| Image not found | falha | Coloque o arquivo na pasta da apresentação ou corrija o nome. |
+| Frontmatter inválido | falha | Corrija o YAML do bloco: aspas, recuo, dois-pontos. |
+| Field is not part of layout | aviso | O campo é de outro layout ou tema. Renomeie ou leve o conteúdo para a `fala`. |
+| No speaker note | aviso | Escreva a `fala`. |
+| Layout reads the Markdown text | aviso | Escreva o corpo abaixo do bloco ou troque de layout. |
+| No parts | aviso | Marque o começo de cada bloco com `parte`. |
 
-## Telas
+O doctor sai com o exit code 10 quando algum slide falha. Sem `slidesfy` instalado, a tool MCP `slides_doctor` devolve o mesmo diagnóstico.
+
+## Subir o servidor
+
+```bash
+slidesfy serve caminho/da/pasta              # porta 4321 ou a do slidesfy.toml
+slidesfy serve caminho/da/pasta --port 5000
+```
+
+No Hub da Promovaweb, `npm run slidesfy -- serve caminho/da/pasta` faz o mesmo. O servidor aceita qualquer nome de host, então o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale.
 
 | Tela | Endereço |
 | --- | --- |
 | Biblioteca | `/` |
 | Painel do apresentador | `/a/<pasta>/painel` |
 | Janela do público | `/a/<pasta>` |
-| Impressão | `/a/<pasta>/imprimir`, com `?tema=` e `?notas` opcionais |
+| Impressão | `/a/<pasta>/imprimir`, com `?notas` opcional |
 
-## Conferência
+## Conferência na tela
 
-1. Abra a biblioteca e confirme o número de slides e de partes de cada apresentação.
-2. Abra a tela de impressão no tema da coleção. Ela mostra todos os slides em sequência.
-3. Em cada slide, confira: nenhum texto cortado nem encostado no rodapé, título em até três linhas, trilha de partes inteira no alto.
-4. Procure o aviso "Tipo de slide desconhecido", que indica erro de digitação no tipo.
-5. Compare o texto da tela com o `conteudo.md`. Um campo ausente na tela costuma ter o nome escrito sem acento ou sem maiúscula.
-6. Abra o painel e passe por todos os slides com a seta, lendo a fala de cada um.
-7. Em ambiente com navegador automatizado, meça por script se algum elemento do corpo do slide passa da área de 1920 × 1080 ou do topo do rodapé.
-
-## Correções comuns
-
-| Sintoma | Correção |
-| --- | --- |
-| Texto encosta no rodapé | Encurte o texto ou divida o slide. |
-| Título em quatro linhas ou mais | Reescreva com menos de 60 caracteres. |
-| Trilha sai da largura | Encurte os nomes das partes ou reduza para cinco. |
-| Itens não aparecem | Confira os dois espaços de recuo dos subitens. |
-| Slide sem etiqueta esperada | Defina **Rótulo** no slide ou a entrada em `[rotulos]`. |
+1. Abra a tela de impressão de cada apresentação alterada. Ela mostra todos os slides em sequência, sem animação.
+2. Procure texto muito reduzido: é sinal de slide cheio demais. Divida o slide.
+3. Confira que nenhum texto entra na área da câmera, que o painel mostra com um contorno tracejado.
+4. Abra o painel e passe pelos slides com a seta, lendo a `fala` de cada um.
+5. Em ambiente com navegador automatizado, capture a tela de impressão e confira os slides um a um.
 
 ## Entrega
 
-Informe a pasta, o número de slides, as partes, o tema e o endereço do painel. Liste o que ficou sem fonte no material. Não declare a apresentação pronta sem ter aberto a tela de impressão.
+Informe a pasta, o número de slides, as partes, o tema, o resultado do doctor e o endereço do painel. Liste o que ficou sem fonte no material. Não declare a apresentação pronta sem o doctor limpo e a tela de impressão conferida.

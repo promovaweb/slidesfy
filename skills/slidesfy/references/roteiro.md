@@ -38,10 +38,10 @@ Monte o roteiro assim antes de escrever:
 
 ## Ligação entre as partes
 
-- O slide do tipo `parte` traz no **Apoio** uma frase que diz o que vem nos slides seguintes.
-- A **Fala** do slide de abertura faz a ponte com a parte anterior.
+- O slide que abre a parte (campo `parte`, de preferência num layout de abertura do tema) traz uma frase de apoio que diz o que vem nos slides seguintes.
+- A `fala` do slide de abertura faz a ponte com a parte anterior.
 - O último slide de cada parte deixa uma pergunta ou uma afirmação que a parte seguinte retoma.
 
 ## Aulas de uma série
 
-Em um curso com várias apresentações, mantenha a mesma estrutura em todas. Quando as aulas seguem um formato fixo, deixe as partes por conta de `[partes_por_tipo]` e use slides do tipo `parte` só nas aulas especiais, como a primeira e a última.
+Em um curso com várias apresentações, mantenha a mesma estrutura em todas. Quando as aulas seguem um formato fixo, deixe as partes por conta de `[partes_por_layout]` no `slidesfy.toml` e use o campo `parte` só nas aulas especiais, como a primeira e a última.

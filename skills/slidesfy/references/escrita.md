@@ -11,16 +11,16 @@ O slide é lido de longe e em poucos segundos. O apresentador conta a história.
 
 ## Textos de apoio
 
-- **Apoio:** uma ou duas frases que completam o título, sem repeti-lo.
-- **Cena:** o que aconteceu, com lugar, objeto e ação concretos. Sem moral.
-- **Lição:** o que a cena mostra, em uma ou duas frases.
-- **Legenda:** o que o número mede e por que importa.
-- **Itens:** frases paralelas, todas começando pela mesma classe de palavra. Sem ponto final.
-- **Perguntas:** diretas e respondíveis com o material do próprio participante.
+- `apoio`: uma ou duas frases que completam o título, sem repeti-lo.
+- `cena`: o que aconteceu, com lugar, objeto e ação concretos. Sem moral.
+- `licao`: o que a cena mostra, em uma ou duas frases.
+- `legenda`: o que o número mede e por que importa.
+- `itens`: frases paralelas, todas começando pela mesma classe de palavra. Sem ponto final.
+- perguntas (layouts de perguntas): diretas e respondíveis com o material do próprio participante.
 
 ## Nota de fala
 
-A **Fala** fala com o apresentador, no imperativo: "Relate", "Pergunte", "Mostre". Ela diz:
+O campo `fala` fala com o apresentador, no imperativo: "Relate", "Pergunte", "Mostre". Ela diz:
 
 - o que contar além do que está na tela;
 - a pergunta a fazer para a turma;
