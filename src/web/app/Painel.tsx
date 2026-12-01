@@ -103,9 +103,16 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
     return () => removeEventListener("keydown", tecla);
   }, [apresentacao, estado, ir, cronometro, limpar, apontar]);
 
-  // Mantém o slide atual à vista na linha do tempo.
+  // Mantém o slide atual à vista na linha do tempo. Rola só a faixa da linha do tempo:
+  // o scrollIntoView também rolava a página, e no celular cada avanço descia a tela até a linha.
   useEffect(() => {
-    linha.current?.querySelector(".mini.atual")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const mini = linha.current?.querySelector<HTMLElement>(".mini.atual");
+    let faixa = mini?.parentElement ?? null;
+    while (faixa && faixa.scrollWidth <= faixa.clientWidth && faixa !== linha.current) faixa = faixa.parentElement;
+    if (!mini || !faixa || faixa.scrollWidth <= faixa.clientWidth) return;
+    const caixa = faixa.getBoundingClientRect();
+    const alvo = mini.getBoundingClientRect();
+    faixa.scrollTo({ left: faixa.scrollLeft + alvo.left - caixa.left - (caixa.width - alvo.width) / 2, behavior: "smooth" });
   }, [estado.i]);
 
   if (erro) return <p className="aviso">{erro}</p>;
