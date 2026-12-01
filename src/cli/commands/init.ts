@@ -47,14 +47,14 @@ export const initCommand: Command = {
   description: "Start a Slidesfy project: a slidesfy.toml and a first presentation in the chosen theme.",
   arguments: [{ name: "dir", description: "Project directory. Created when missing. Defaults to the current directory." }],
   options: [
-    { name: "--theme", aliases: ["-t"], description: "Theme of the project.", argument: { name: "theme", values: Object.keys(temas) }, default: "padrao" },
+    { name: "--theme", aliases: ["-t"], description: "Theme of the project.", argument: { name: "theme", values: Object.keys(temas) }, default: "default" },
     { name: "--title", description: "Title of the collection and of the first presentation. Defaults to the directory name.", argument: { name: "title" } },
   ],
   examples: ["slidesfy init meu-curso", "slidesfy init palestra --theme editorial --title \"O código ficou barato\""],
   exitCodes: [ExitCode.USAGE, ExitCode.PERMISSION],
   run: (ctx) => {
     const dir = resolve(ctx.args[0] ?? process.cwd());
-    const themeId = String(ctx.options.theme ?? "padrao");
+    const themeId = String(ctx.options.theme ?? "default");
     const theme = temas[themeId];
     if (!theme) throw new AppError(ExitCode.USAGE, `Unknown theme: ${themeId}. Run slidesfy themes to list them.`);
     const configPath = join(dir, "slidesfy.toml");

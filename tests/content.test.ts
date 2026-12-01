@@ -32,7 +32,7 @@ itens:
 ---
 
 ---
-tema: cartaz
+tema: poster
 layout: frase
 parte: Segunda parte
 frase: Uma frase
@@ -58,10 +58,10 @@ test("separa os blocos de frontmatter e o corpo de cada slide", () => {
 });
 
 test("resolve o tema de cada slide, as partes, os passos e os avisos", () => {
-  const a = montarApresentacao("aula-03", texto, { tema: "padrao" });
+  const a = montarApresentacao("aula-03", texto, { tema: "default" });
   expect(a.titulo).toBe("Título da aula");
   expect(a.etiqueta).toBe("Aula 03");
-  expect(a.slides.map((s) => s.tema)).toEqual(["editorial", "editorial", "editorial", "cartaz", "editorial", "editorial"]);
+  expect(a.slides.map((s) => s.tema)).toEqual(["editorial", "editorial", "editorial", "poster", "editorial", "editorial"]);
   expect(a.partes).toEqual(["Primeira parte", "Segunda parte"]);
   expect(a.slides.map((s) => s.parte)).toEqual([-1, 0, 0, 1, 1, 1]);
   expect(a.slides[0]!.fala).toBe("Receba a turma.");
@@ -71,8 +71,8 @@ test("resolve o tema de cada slide, as partes, os passos e os avisos", () => {
 });
 
 test("avisa quando falta um campo obrigatório e usa o tema da coleção sem outro tema", () => {
-  const a = montarApresentacao("x", "---\nlayout: historia\ntitulo: Só o título\n---\n", { tema: "escuro", rotulos: { historia: "Caso" } });
-  expect(a.slides[0]!.tema).toBe("escuro");
+  const a = montarApresentacao("x", "---\nlayout: historia\ntitulo: Só o título\n---\n", { tema: "dark", rotulos: { historia: "Caso" } });
+  expect(a.slides[0]!.tema).toBe("dark");
   expect(a.slides[0]!.rotulo).toBe("Caso");
   expect(a.slides[0]!.avisos).toEqual(["Falta o campo cena", "Falta o campo licao"]);
 });

@@ -1,6 +1,6 @@
 # Formato dos slides
 
-Este tópico descreve os arquivos que o `{{bin}}` lê: a pasta de slides, o `slidesfy.toml` e os arquivos Markdown de cada apresentação. Os campos de cada layout dependem do tema e estão no tópico [themes](themes.md), em `{{bin}} themes <tema>` e na skill `slidesfy-tema-<tema>`.
+Este tópico descreve os arquivos que o `{{bin}}` lê: a pasta de slides, o `slidesfy.toml` e os arquivos Markdown de cada apresentação. Os campos de cada layout dependem do tema e estão no tópico [themes](themes.md), em `{{bin}} themes <tema>` e na skill `slidesfy-theme-<tema>`.
 
 ## Pasta de slides
 
@@ -35,7 +35,7 @@ Fica na raiz da pasta de slides. Todas as keys são opcionais.
 | `titulo` | texto | nome da pasta | Nome da coleção na biblioteca. |
 | `descricao` | texto | vazio | Frase abaixo do título na biblioteca. |
 | `acento` | cor em hexadecimal | `#15626A` | Cor de destaque: etiqueta da apresentação, número do slide e detalhes dos temas que usam a cor. |
-| `tema` | id de tema | `padrao` | Tema dos slides que não informam outro. |
+| `tema` | id de tema | `default` | Tema dos slides que não informam outro. |
 | `duracao_minutos` | número | `0` | Duração prevista de cada apresentação. Liga a régua de ritmo e o marcador previsto do painel. |
 | `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo. Nenhum texto entra nele. |
 | `[rotulos]` | tabela de layout para texto | vazia | Etiqueta mostrada acima do título de cada layout. |
@@ -45,7 +45,7 @@ Fica na raiz da pasta de slides. Todas as keys são opcionais.
 titulo = "Promovaweb Founders"
 descricao = "Um encontro para cada capítulo do guia."
 acento = "#FF4A1C"
-tema = "padrao"
+tema = "default"
 duracao_minutos = 50
 camera = "direita"
 
@@ -65,7 +65,7 @@ O arquivo é uma sequência de blocos de frontmatter YAML entre linhas `---`. O 
 ---
 apresentacao: "Comece o seu sistema com o que você tem hoje"
 etiqueta: "Encontro 01"
-tema: "padrao"
+tema: default"
 ---
 
 ---
@@ -76,7 +76,7 @@ fala: "Receba a turma."
 ---
 
 ---
-tema: tecnico
+tema: technical
 layout: codigo
 parte: "Na prática"
 titulo: "Um serviço com réplicas"

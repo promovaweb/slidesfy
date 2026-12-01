@@ -153,22 +153,22 @@
                   "maximum": 1
                 },
                 "acceptedValues": [
-                  "padrao",
-                  "escuro",
-                  "lousa",
+                  "default",
+                  "dark",
+                  "chalkboard",
                   "editorial",
-                  "tecnico",
+                  "technical",
                   "pitch",
-                  "minimo",
-                  "classico",
-                  "cartaz"
+                  "minimal",
+                  "classic",
+                  "poster"
                 ]
               }
             ],
             "metadata": [
               {
                 "name": "x-default",
-                "value": "padrao"
+                "value": "default"
               }
             ]
           },
@@ -319,21 +319,21 @@
             "description": "Theme id. Without it, lists every theme.",
             "required": false,
             "acceptedValues": [
-              "padrao",
-              "escuro",
-              "lousa",
+              "default",
+              "dark",
+              "chalkboard",
               "editorial",
-              "tecnico",
+              "technical",
               "pitch",
-              "minimo",
-              "classico",
-              "cartaz"
+              "minimal",
+              "classic",
+              "poster"
             ]
           }
         ],
         "examples": [
           "slidesfy themes",
-          "slidesfy themes tecnico",
+          "slidesfy themes technical",
           "slidesfy themes --json"
         ],
         "exitCodes": [
@@ -1034,7 +1034,7 @@
       "slidesfy init meu-curso",
       "slidesfy serve meu-curso",
       "slidesfy doctor",
-      "slidesfy themes tecnico",
+      "slidesfy themes technical",
       "slidesfy about --json",
       "slidesfy config set output.format json",
       "slidesfy credentials set openai.api_key",

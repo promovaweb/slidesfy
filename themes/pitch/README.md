@@ -14,7 +14,7 @@ Painel petróleo à esquerda com o título e área clara à direita com o conte�
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "pitch"`. Em um slide, `tema: pitch` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-tema-pitch` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.toml` da pasta, `tema = "pitch"`. Em um slide, `tema: pitch` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-pitch` traz a estrutura completa para um agente escrever os slides.
 
 ## Layouts
 

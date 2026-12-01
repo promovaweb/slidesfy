@@ -13,7 +13,7 @@ import { ExitCode } from "../src/app/exit-codes.ts";
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "slides-"));
-  writeFileSync(join(dir, "slidesfy.toml"), 'titulo = "Curso"\ntema = "padrao"\n');
+  writeFileSync(join(dir, "slidesfy.toml"), 'titulo = "Curso"\ntema = "default"\n');
   mkdirSync(join(dir, "aula-01"));
   writeFileSync(join(dir, "aula-01", "slides.md"), [
     "---\napresentacao: Aula 1\netiqueta: Aula 01\n---",
@@ -74,9 +74,22 @@ test("MCP exposes slides_doctor, themes_list and theme_show", async () => {
     const doctor = await client.callTool({ name: "slides_doctor", arguments: { dir } });
     expect(doctor.isError).toBe(true);
     const list = await client.callTool({ name: "themes_list", arguments: {} });
-    expect((list.structuredContent as { themes: { id: string }[] }).themes.map((t) => t.id)).toContain("cartaz");
-    const show = await client.callTool({ name: "theme_show", arguments: { theme: "classico" } });
+    expect((list.structuredContent as { themes: { id: string }[] }).themes.map((t) => t.id)).toContain("poster");
+    const show = await client.callTool({ name: "theme_show", arguments: { theme: "classic" } });
     expect((show.structuredContent as { ratio: string }).ratio).toBe("4:3");
     expect((await client.callTool({ name: "theme_show", arguments: { theme: "nada" } })).isError).toBe(true);
   } finally { await client.close(); await server.close(); }
+});
+
+test("theme ids of 0.1.0 still work and the doctor asks to rename them", () => {
+  const old = mkdtempSync(join(tmpdir(), "slides-legacy-"));
+  try {
+    writeFileSync(join(old, "slidesfy.toml"), 'tema = "padrao"\n');
+    writeFileSync(join(old, "slides.md"), "---\ntema: tecnico\nlayout: capa\ntitulo: X\nfala: Y\n---\n");
+    const report = diagnoseSlides(old);
+    expect(report.theme).toBe("default");
+    expect(report.presentations[0]!.themes).toEqual(["technical"]);
+    expect(report.summary.fail).toBe(0);
+    expect(report.collectionIssues.map((i) => i.message).join("\n")).toContain("renamed to default");
+  } finally { rmSync(old, { recursive: true, force: true }); }
 });

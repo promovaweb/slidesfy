@@ -7,7 +7,10 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
-import { temas } from "./themes/definicoes.ts";
+import { legacyThemeIds, temas } from "./themes/definicoes.ts";
+
+/** Resolves a theme id, translating the ids of version 0.1.0. */
+export const resolveThemeId = (id: string) => legacyThemeIds[id] ?? id;
 import type { Apresentacao, Colecao, Slide } from "./types.ts";
 
 /** Opções aceitas no `slidesfy.toml`. Todas são opcionais. */
@@ -27,7 +30,7 @@ export interface Configuracao {
 }
 
 /** Tema usado quando nem o slide, nem a apresentação, nem a coleção informam um. */
-export const temaPadrao = "padrao";
+export const temaPadrao = "default";
 
 /** Lê o `slidesfy.toml` da pasta. Sem o arquivo, devolve uma configuração vazia. */
 export function lerConfiguracao(pasta: string): Configuracao {
@@ -80,14 +83,14 @@ const texto = (valor: unknown) => (valor === undefined || valor === null ? "" : 
 export function montarApresentacao(id: string, conteudo: string, config: Configuracao): Apresentacao {
   const blocos = separarBlocos(conteudo);
   const cabecalho = blocos.find((b) => "apresentacao" in b.campos)?.campos ?? {};
-  const temaDaApresentacao = texto(cabecalho["tema"]) || config.tema || temaPadrao;
+  const temaDaApresentacao = resolveThemeId(texto(cabecalho["tema"]) || config.tema || temaPadrao);
   const partes: string[] = [];
   let parteAtual = -1;
   const crus = blocos.filter((b) => !("apresentacao" in b.campos));
   const declaraPartes = crus.some((b) => b.campos["parte"]);
   const slides: Slide[] = crus.map((bloco) => {
     const { tema: temaDoSlide, layout: layoutDoSlide, fala, parte, rotulo, ...campos } = bloco.campos;
-    const tema = texto(temaDoSlide) || temaDaApresentacao;
+    const tema = resolveThemeId(texto(temaDoSlide)) || temaDaApresentacao;
     const layout = texto(layoutDoSlide);
     const definicao = temas[tema];
     const layoutDef = definicao?.layouts.find((l) => l.nome === layout);
@@ -148,7 +151,7 @@ export function carregarColecao(pasta: string): Colecao {
     titulo: config.titulo ?? basename(pasta),
     descricao: config.descricao ?? "",
     acento: config.acento ?? "#15626A",
-    tema: config.tema ?? temaPadrao,
+    tema: resolveThemeId(config.tema ?? temaPadrao),
     duracaoMinutos: config.duracao_minutos ?? 0,
     apresentacoes: listarPastas(pasta).map((p) => {
       const a = montarApresentacao(p.id, lerPasta(p.caminho), config);

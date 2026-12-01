@@ -6,21 +6,21 @@ Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de f
 
 | Tema | Proporção | Layouts | Para que serve |
 | --- | --- | --- | --- |
-| `padrao` | 16:9 | 18 | Aula da Promovaweb, clara, com capa e aberturas escuras. |
-| `escuro` | 16:9 | 18 | Os layouts do padrão com todos os slides em fundo escuro, para palco e vídeo. |
-| `lousa` | 16:9 | 18 | Os layouts do padrão desenhados como quadro de giz. |
+| `default` | 16:9 | 18 | Aula da Promovaweb, clara, com capa e aberturas escuras. |
+| `dark` | 16:9 | 18 | Os layouts do padrão com todos os slides em fundo escuro, para palco e vídeo. |
+| `chalkboard` | 16:9 | 18 | Os layouts do padrão desenhados como quadro de giz. |
 | `editorial` | 16:9 | 9 | Revista: manchetes enormes, fios, colunas e números. |
-| `tecnico` | 16:9 | 9 | Aula técnica escura, com blocos de código e de terminal. |
+| `technical` | 16:9 | 9 | Aula técnica escura, com blocos de código e de terminal. |
 | `pitch` | 16:9 | 7 | Apresentação comercial, do problema à chamada para ação. |
-| `minimo` | 16:9 | 6 | Uma ideia por slide, com muito espaço vazio. |
-| `classico` | 4:3 | 7 | Título e conteúdo no formato tradicional, para projetor 4:3. |
-| `cartaz` | 4:3 | 6 | Tipografia enorme e blocos de cor, uma frase por slide. |
+| `minimal` | 16:9 | 6 | Uma ideia por slide, com muito espaço vazio. |
+| `classic` | 4:3 | 7 | Título e conteúdo no formato tradicional, para projetor 4:3. |
+| `poster` | 4:3 | 6 | Tipografia enorme e blocos de cor, uma frase por slide. |
 
 `{{bin}} themes` lista os temas e `{{bin}} themes <tema>` mostra os layouts e campos de um deles. A tool MCP `theme_show` devolve a mesma definição a um agente. A pasta `themes/` do repositório é a vitrine: cada tema tem uma apresentação de exemplo, um slide por layout, e os prints reais em `themes/<tema>/preview/`.
 
 ## Skills por tema
 
-Cada tema tem uma skill `slidesfy-tema-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto, e o roteiro para converter um Markdown qualquer para a estrutura do tema. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
+Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto, e o roteiro para converter um Markdown qualquer para a estrutura do tema. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
 
 ## Elementos comuns
 

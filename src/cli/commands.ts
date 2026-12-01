@@ -28,7 +28,7 @@ export const root: Command = {
     `${manifest.bin} init meu-curso`,
     `${manifest.bin} serve meu-curso`,
     `${manifest.bin} doctor`,
-    `${manifest.bin} themes tecnico`,
+    `${manifest.bin} themes technical`,
     `${manifest.bin} about --json`,
     `${manifest.bin} config set output.format json`,
     `${manifest.bin} credentials set openai.api_key`,

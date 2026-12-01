@@ -13,18 +13,18 @@ npx skills add promovaweb/slidesfy
 | Skill | O que ensina |
 | --- | --- |
 | `slidesfy` | O trabalho inteiro: escolher o tema, montar o roteiro em partes, escrever os slides com a fala, rodar o doctor e conferir na tela. |
-| `slidesfy-tema-<tema>` | A estrutura de um tema: cada layout, os campos, um exemplo pronto e como converter um Markdown para o tema. Há uma por tema. |
-| `slidesfy-tema` | Como criar ou alterar um tema. |
+| `slidesfy-theme-<tema>` | A estrutura de um tema: cada layout, os campos, um exemplo pronto e como converter um Markdown para o tema. Há uma por tema. |
+| `slidesfy-theme` | Como criar ou alterar um tema. |
 | `slidesfy-layout` | Como criar um layout novo em um tema. |
 
 Para pedir slides, descreva o material e o objetivo e cite o tema:
 
 ```text
-Monte os slides da aula 2 do curso no tema padrão do Slidesfy, a partir do
+Monte os slides da aula 2 do curso no tema default do Slidesfy, a partir do
 capítulo 2. A aula tem 50 minutos e termina com três tarefas para a semana.
 ```
 
-O agente carrega a skill `slidesfy`, depois a `slidesfy-tema-padrao`, escreve o Markdown e roda o doctor antes de entregar.
+O agente carrega a skill `slidesfy`, depois a `slidesfy-theme-default`, escreve o Markdown e roda o doctor antes de entregar.
 
 ## O servidor MCP
 

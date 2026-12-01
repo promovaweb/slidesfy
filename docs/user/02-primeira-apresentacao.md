@@ -17,7 +17,7 @@ O `slidesfy.toml` diz o nome da coleção, o tema e a duração prevista de cada
 
 ```toml
 titulo = "Meu curso"
-tema = "padrao"
+tema = "default"
 duracao_minutos = 40
 camera = "direita"
 ```
@@ -60,9 +60,9 @@ fala: "Peça que cada um escreva o dia da primeira tarefa."
 ---
 ```
 
-Cada bloco tem um `layout`, os campos desse layout no tema padrão e a `fala`, que só você vê. O campo `parte` abre uma parte da aula; as partes aparecem no alto dos slides e na linha do tempo do painel.
+Cada bloco tem um `layout`, os campos desse layout no tema default e a `fala`, que só você vê. O campo `parte` abre uma parte da aula; as partes aparecem no alto dos slides e na linha do tempo do painel.
 
-![Layout história do tema Padrão](imagens/padrao-06-historia.png)
+![Layout história do tema Default](imagens/padrao-06-historia.png)
 
 ## Conferir e apresentar
 

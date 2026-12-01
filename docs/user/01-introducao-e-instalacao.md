@@ -2,7 +2,7 @@
 
 Uma aula costuma nascer como texto: um capítulo, um roteiro, a transcrição de um encontro. O Slidesfy deixa esse texto virar apresentação sem passar por um editor de slides. Cada slide é um bloco de frontmatter em um arquivo Markdown, com o layout e os campos do tema escolhido. O visual, as cores da marca e o movimento vêm do tema.
 
-![Capa do tema Padrão](imagens/padrao-01-capa.png)
+![Capa do tema Default](imagens/padrao-01-capa.png)
 
 ## O que o Slidesfy entrega
 

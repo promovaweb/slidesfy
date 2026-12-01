@@ -1,6 +1,6 @@
 ---
 name: slidesfy-layout
-description: Cria ou altera um layout de slide em um tema do Slidesfy, o framework de slides da Promovaweb. Use quando o conteúdo de uma apresentação não cabe nos layouts do tema escolhido e a pessoa pedir um layout novo (imagem, código, tabela, gráfico, vídeo, linha do tempo, citação com foto), ou quando pedir mudança na composição de um layout existente. Não use para escrever slides (skill slidesfy) nem para criar um tema inteiro (skill slidesfy-tema).
+description: Cria ou altera um layout de slide em um tema do Slidesfy, o framework de slides da Promovaweb. Use quando o conteúdo de uma apresentação não cabe nos layouts do tema escolhido e a pessoa pedir um layout novo (imagem, código, tabela, gráfico, vídeo, linha do tempo, citação com foto), ou quando pedir mudança na composição de um layout existente. Não use para escrever slides (skill slidesfy) nem para criar um tema inteiro (skill slidesfy-theme).
 ---
 
 # Slidesfy: criar ou alterar um layout

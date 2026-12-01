@@ -8,7 +8,7 @@ Protocol via stdio. O command `serve` sobe o servidor de apresentação
 em React, e o `doctor` diagnostica os slides de uma pasta. A interface do
 navegador fica em `src/web/`, a leitura dos slides e os temas em
 `src/slides/`. Depois de mudar um tema, rode `bun run themes:generate` e
-`bun run themes:previews`; os arquivos gerados em `skills/slidesfy-tema-*`
+`bun run themes:previews`; os arquivos gerados em `skills/slidesfy-theme-*`
 e `themes/` não se editam à mão.
 
 As skills que ensinam a evoluir este projeto vêm do framework

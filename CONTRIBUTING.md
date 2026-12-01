@@ -46,7 +46,7 @@ src/
     app/                  interface React: biblioteca, público, painel e impressão
 brand/                    fontes e logos da Promovaweb, embutidos no binário
 themes/                   vitrine: exemplo e prints de cada tema (gerados)
-skills/                   skills para agentes; slidesfy-tema-* são geradas
+skills/                   skills para agentes; slidesfy-theme-* são geradas
 docs/                     documentação embutida no binário
 scripts/                  build, geração de skills e exemplos, prints e conferências
 tests/                    testes do kit e do Slidesfy
@@ -56,7 +56,7 @@ O kit pede código em inglês. Os módulos que vieram do Slidesfy original (`src
 
 ## Temas
 
-Cada tema é um pacote em `src/slides/themes/<tema>/`. A definição em `definicao.ts` é a fonte da verdade: dela saem a skill `skills/slidesfy-tema-<tema>/SKILL.md`, a apresentação `themes/<tema>/slides.md`, o README da vitrine e a validação do doctor. Depois de criar ou alterar um tema ou um layout:
+Cada tema é um pacote em `src/slides/themes/<tema>/`. A definição em `definicao.ts` é a fonte da verdade: dela saem a skill `skills/slidesfy-theme-<tema>/SKILL.md`, a apresentação `themes/<tema>/slides.md`, o README da vitrine e a validação do doctor. Depois de criar ou alterar um tema ou um layout:
 
 ```bash
 bun run themes:generate     # skills, exemplos e READMEs da vitrine
@@ -64,7 +64,7 @@ bun run themes:previews     # prints reais em themes/<tema>/preview/
 bun run dev -- doctor themes
 ```
 
-O passo a passo de um tema novo está em `docs/themes.md` e nas skills `slidesfy-tema` e `slidesfy-layout`. Não edite à mão os arquivos gerados.
+O passo a passo de um tema novo está em `docs/themes.md` e nas skills `slidesfy-theme` e `slidesfy-layout`. Não edite à mão os arquivos gerados.
 
 ## Testes e validação
 

@@ -1,11 +1,16 @@
-/** Registro das definições de tema. O servidor, a interface e o gerador de skills leem daqui. */
-import { cartaz } from "./cartaz/definicao.ts";
-import { classico } from "./classico/definicao.ts";
+/** Registry of theme definitions. The server, the web app, the doctor and the skill generator read from here. */
+import { classic } from "./classic/definicao.ts";
+import { chalkboard, dark, defaultTheme } from "./default/definicao.ts";
 import { editorial } from "./editorial/definicao.ts";
-import { minimo } from "./minimo/definicao.ts";
-import { escuro, lousa, padrao } from "./padrao/definicao.ts";
+import { minimal } from "./minimal/definicao.ts";
 import { pitch } from "./pitch/definicao.ts";
-import { tecnico } from "./tecnico/definicao.ts";
+import { poster } from "./poster/definicao.ts";
+import { technical } from "./technical/definicao.ts";
 import type { TemaDef } from "./tipos.ts";
 
-export const temas: Record<string, TemaDef> = { padrao, escuro, lousa, editorial, tecnico, pitch, minimo, classico, cartaz };
+export const temas: Record<string, TemaDef> = { default: defaultTheme, dark, chalkboard, editorial, technical, pitch, minimal, classic, poster };
+
+/** Theme ids of version 0.1.0, still accepted in slidesfy.toml and in the frontmatter. The doctor warns about them. */
+export const legacyThemeIds: Record<string, string> = {
+  padrao: "default", escuro: "dark", lousa: "chalkboard", tecnico: "technical", minimo: "minimal", classico: "classic", cartaz: "poster",
+};

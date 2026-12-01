@@ -14,7 +14,7 @@ Papel claro, fio petróleo no alto com a etiqueta e o número da página, manche
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "editorial"`. Em um slide, `tema: editorial` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-tema-editorial` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.toml` da pasta, `tema = "editorial"`. Em um slide, `tema: editorial` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-editorial` traz a estrutura completa para um agente escrever os slides.
 
 ## Layouts
 

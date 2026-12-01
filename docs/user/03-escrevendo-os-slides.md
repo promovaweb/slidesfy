@@ -15,7 +15,7 @@ Todas as keys são opcionais:
 | Key | Função |
 | --- | --- |
 | `titulo` e `descricao` | Nome e frase da coleção na biblioteca. |
-| `tema` | Tema dos slides que não informam outro. O padrão é `padrao`. |
+| `tema` | Tema dos slides que não informam outro. O padrão é `default`. |
 | `acento` | Cor de destaque da coleção, em hexadecimal. |
 | `duracao_minutos` | Duração prevista. Liga a régua de ritmo do painel. |
 | `camera` | Canto livre para a câmera: `"direita"`, `"esquerda"` ou `false`. |
@@ -30,7 +30,7 @@ O primeiro bloco com `apresentacao` é o cabeçalho:
 ---
 apresentacao: "Título da aula"
 etiqueta: "Aula 03"
-tema: "padrao"
+tema: default"
 ---
 ```
 
@@ -52,7 +52,7 @@ Os outros campos dependem do layout e do tema. Cada tema tem a sua lista, em `sl
 
 ```markdown
 ---
-tema: tecnico
+tema: technical
 layout: codigo
 titulo: "Um serviço com réplicas"
 linguagem: yaml

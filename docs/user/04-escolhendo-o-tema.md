@@ -6,33 +6,33 @@ O tema decide a aparência e a estrutura dos slides. Cada tema tem layouts próp
 
 | Tema | Proporção | Quando usar |
 | --- | --- | --- |
-| `padrao` | 16:9 | Aula da Promovaweb, sala clara, material que vira PDF. |
-| `escuro` | 16:9 | Palco, sala escura, vídeo com o apresentador sobreposto. |
-| `lousa` | 16:9 | Clima de quadro de giz, oficina, iniciantes. |
+| `default` | 16:9 | Aula da Promovaweb, sala clara, material que vira PDF. |
+| `dark` | 16:9 | Palco, sala escura, vídeo com o apresentador sobreposto. |
+| `chalkboard` | 16:9 | Clima de quadro de giz, oficina, iniciantes. |
 | `editorial` | 16:9 | Palestra de ideias, relatório com números, texto corrido. |
-| `tecnico` | 16:9 | Programação, comandos e configuração. |
+| `technical` | 16:9 | Programação, comandos e configuração. |
 | `pitch` | 16:9 | Venda de um plano, curso ou serviço. |
-| `minimo` | 16:9 | Fala curta, com a voz carregando o conteúdo. |
-| `classico` | 4:3 | Projetor 4:3 e treinamento presencial. |
-| `cartaz` | 4:3 | Abertura de evento, vinheta, peça em 4:3. |
+| `minimal` | 16:9 | Fala curta, com a voz carregando o conteúdo. |
+| `classic` | 4:3 | Projetor 4:3 e treinamento presencial. |
+| `poster` | 4:3 | Abertura de evento, vinheta, peça em 4:3. |
 
-O padrão, o escuro e a lousa compartilham os mesmos 18 layouts e mudam só a aparência. Os outros seis têm layouts pensados para o próprio uso.
+O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a aparência. Os outros seis têm layouts pensados para o próprio uso.
 
-![Slide de código do tema Técnico](imagens/tecnico-03-codigo.png)
+![Slide de código do tema Technical](imagens/tecnico-03-codigo.png)
 
 ![Slide de números do tema Editorial](imagens/editorial-06-dados.png)
 
 ![Cartões de benefícios do tema Pitch](imagens/pitch-04-beneficios.png)
 
-![Lista de prática do tema Lousa](imagens/lousa-08-pratica.png)
+![Lista de prática do tema Chalkboard](imagens/lousa-08-pratica.png)
 
-![Duas colunas do tema Clássico, em 4:3](imagens/classico-04-duas-colunas.png)
+![Duas colunas do tema Classic, em 4:3](imagens/classico-04-duas-colunas.png)
 
-![Número do tema Cartaz, em 4:3](imagens/cartaz-03-numero.png)
+![Número do tema Poster, em 4:3](imagens/cartaz-03-numero.png)
 
-![Palavra do tema Mínimo](imagens/minimo-03-palavra.png)
+![Palavra do tema Minimal](imagens/minimo-03-palavra.png)
 
-![Comparação do tema Escuro](imagens/escuro-07-comparacao.png)
+![Comparação do tema Dark](imagens/escuro-07-comparacao.png)
 
 ## Consultar um tema
 
@@ -45,7 +45,7 @@ A saída lista cada layout com o uso e os campos, com um asterisco nos obrigató
 
 ## Misturar temas
 
-Uma aula da Promovaweb no tema padrão pode precisar de um slide de código. Esse slide recebe `tema: tecnico` e usa um layout do técnico. Os demais seguem no padrão. A trilha de partes, o número do slide e a área da câmera continuam em todos os slides.
+Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha de partes, o número do slide e a área da câmera continuam em todos os slides.
 
 ## O que todos os temas têm em comum
 

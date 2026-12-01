@@ -4,23 +4,23 @@ Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com uma apresentaçã
 
 Os exemplos e este arquivo são gerados por `bun run themes:generate`, a partir das definições em `src/slides/themes/`. Os prints saem de `bun run themes:previews`.
 
-## [Padrão](padrao/)
+## [Default](default/)
 
-[![Capa do tema Padrão](padrao/preview/01-capa.png)](padrao/)
+[![Capa do tema Default](default/preview/01-capa.png)](default/)
 
 Tema de aula da Promovaweb, claro, com capa e aberturas escuras. Proporção 16:9, 18 layouts: `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
 
-## [Escuro](escuro/)
+## [Dark](dark/)
 
-[![Capa do tema Escuro](escuro/preview/01-capa.png)](escuro/)
+[![Capa do tema Dark](dark/preview/01-capa.png)](dark/)
 
-Os mesmos layouts do tema padrão, com todos os slides em fundo escuro. Proporção 16:9, 18 layouts: `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+Os mesmos layouts do tema default, com todos os slides em fundo escuro. Proporção 16:9, 18 layouts: `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
 
-## [Lousa](lousa/)
+## [Chalkboard](chalkboard/)
 
-[![Capa do tema Lousa](lousa/preview/01-capa.png)](lousa/)
+[![Capa do tema Chalkboard](chalkboard/preview/01-capa.png)](chalkboard/)
 
-Os mesmos layouts do tema padrão, desenhados como um quadro de giz. Proporção 16:9, 18 layouts: `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+Os mesmos layouts do tema default, desenhados como um quadro de giz. Proporção 16:9, 18 layouts: `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
 
 ## [Editorial](editorial/)
 
@@ -28,9 +28,9 @@ Os mesmos layouts do tema padrão, desenhados como um quadro de giz. Proporção
 
 Tema de revista, com manchetes enormes, fios e colunas de texto. Proporção 16:9, 9 layouts: `capa`, `abertura`, `manchete`, `texto`, `destaque`, `dados`, `lista`, `imagem`, `encerramento`.
 
-## [Técnico](tecnico/)
+## [Technical](technical/)
 
-[![Capa do tema Técnico](tecnico/preview/01-capa.png)](tecnico/)
+[![Capa do tema Technical](technical/preview/01-capa.png)](technical/)
 
 Tema escuro para aula técnica, com blocos de código e de terminal. Proporção 16:9, 9 layouts: `capa`, `topico`, `codigo`, `terminal`, `passos`, `antes-depois`, `diagrama`, `resumo`, `fim`.
 
@@ -40,20 +40,20 @@ Tema escuro para aula técnica, com blocos de código e de terminal. Proporção
 
 Tema de apresentação comercial, do problema à chamada para ação. Proporção 16:9, 7 layouts: `capa`, `problema`, `solucao`, `beneficios`, `prova`, `plano`, `chamada`.
 
-## [Mínimo](minimo/)
+## [Minimal](minimal/)
 
-[![Capa do tema Mínimo](minimo/preview/01-capa.png)](minimo/)
+[![Capa do tema Minimal](minimal/preview/01-capa.png)](minimal/)
 
 Tema de uma ideia por slide, com muito espaço vazio. Proporção 16:9, 6 layouts: `capa`, `frase`, `palavra`, `lista`, `imagem-cheia`, `fim`.
 
-## [Clássico](classico/)
+## [Classic](classic/)
 
-[![Capa do tema Clássico](classico/preview/01-capa.png)](classico/)
+[![Capa do tema Classic](classic/preview/01-capa.png)](classic/)
 
 Tema claro em 4:3, no formato tradicional de título e conteúdo. Proporção 4:3, 7 layouts: `capa`, `texto`, `lista`, `duas-colunas`, `imagem`, `citacao`, `encerramento`.
 
-## [Cartaz](cartaz/)
+## [Poster](poster/)
 
-[![Capa do tema Cartaz](cartaz/preview/01-capa.png)](cartaz/)
+[![Capa do tema Poster](poster/preview/01-capa.png)](poster/)
 
 Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4:3, 6 layouts: `capa`, `frase`, `numero`, `lista`, `pergunta`, `fim`.

@@ -9,7 +9,7 @@
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "./content.ts";
-import { temas } from "./themes/definicoes.ts";
+import { legacyThemeIds, temas } from "./themes/definicoes.ts";
 import { camposGerais } from "./themes/tipos.ts";
 
 /** Severity of a finding. `fail` breaks the slide; `warn` is worth a look. */
@@ -71,7 +71,8 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
       collectionIssues.push({ level: "fail", message: `slidesfy.toml is not valid TOML: ${(error as Error).message}` });
     }
     if (!config) collectionIssues.push({ level: "warn", message: "No slidesfy.toml: default theme, camera area and labels use built-in defaults." });
-    if (settings.tema && !temas[settings.tema]) collectionIssues.push({ level: "fail", message: `Unknown default theme in slidesfy.toml: ${settings.tema}` });
+    if (settings.tema && legacyThemeIds[settings.tema]) collectionIssues.push({ level: "warn", message: `Theme ${settings.tema} was renamed to ${legacyThemeIds[settings.tema]}: update tema in slidesfy.toml.` });
+    else if (settings.tema && !temas[settings.tema]) collectionIssues.push({ level: "fail", message: `Unknown default theme in slidesfy.toml: ${settings.tema}` });
     const camera = settings.camera;
     if (camera !== undefined && camera !== true && camera !== false && camera !== "direita" && camera !== "esquerda" && camera !== "false") {
       collectionIssues.push({ level: "warn", message: `camera should be "direita", "esquerda" or false; got ${JSON.stringify(camera)}` });
@@ -127,7 +128,7 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
     dir,
     config,
     title: collection?.titulo ?? (settings.titulo || dir.split("/").pop() || dir),
-    theme: settings.tema ?? "padrao",
+    theme: legacyThemeIds[settings.tema ?? ""] ?? settings.tema ?? "default",
     camera: settings.camera === false || settings.camera === "false" ? "off" : settings.camera === "esquerda" ? "esquerda" : "direita",
     collectionIssues,
     presentations,

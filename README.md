@@ -32,8 +32,8 @@
 </p>
 
 <p align="center">
-  <img alt="Capa do tema Padrão" src="themes/padrao/preview/01-capa.png" width="49%">
-  <img alt="Slide de código do tema Técnico" src="themes/tecnico/preview/03-codigo.png" width="49%">
+  <img alt="Capa do tema Default" src="themes/default/preview/01-capa.png" width="49%">
+  <img alt="Slide de código do tema Technical" src="themes/technical/preview/03-codigo.png" width="49%">
 </p>
 
 ## O que é
@@ -82,7 +82,7 @@ meu-curso/
 ```toml
 # meu-curso/slidesfy.toml
 titulo = "Meu curso"
-tema = "padrao"
+tema = "default"
 duracao_minutos = 40
 camera = "direita"
 ```
@@ -145,20 +145,20 @@ No painel, as setas avançam e voltam, as setas para cima e para baixo pulam de 
 
 ```bash
 slidesfy themes             # lista os temas
-slidesfy themes tecnico     # layouts e campos de um tema
+slidesfy themes technical     # layouts e campos de um tema
 ```
 
 | Tema | Proporção | Para que serve |
 | --- | --- | --- |
-| [`padrao`](themes/padrao/) | 16:9 | Aula clara da Promovaweb. |
-| [`escuro`](themes/escuro/) | 16:9 | Palco, sala escura e vídeo. |
-| [`lousa`](themes/lousa/) | 16:9 | Quadro de giz, para oficinas. |
+| [`default`](themes/default/) | 16:9 | Aula clara da Promovaweb. |
+| [`dark`](themes/dark/) | 16:9 | Palco, sala escura e vídeo. |
+| [`chalkboard`](themes/chalkboard/) | 16:9 | Quadro de giz, para oficinas. |
 | [`editorial`](themes/editorial/) | 16:9 | Revista, com manchetes e números. |
-| [`tecnico`](themes/tecnico/) | 16:9 | Código e terminal. |
+| [`technical`](themes/technical/) | 16:9 | Código e terminal. |
 | [`pitch`](themes/pitch/) | 16:9 | Apresentação comercial. |
-| [`minimo`](themes/minimo/) | 16:9 | Uma ideia por slide. |
-| [`classico`](themes/classico/) | 4:3 | Título e conteúdo, para projetor 4:3. |
-| [`cartaz`](themes/cartaz/) | 4:3 | Uma frase por slide, em blocos de cor. |
+| [`minimal`](themes/minimal/) | 16:9 | Uma ideia por slide. |
+| [`classic`](themes/classic/) | 4:3 | Título e conteúdo, para projetor 4:3. |
+| [`poster`](themes/poster/) | 4:3 | Uma frase por slide, em blocos de cor. |
 
 A pasta [`themes/`](themes/) é a vitrine: cada tema tem uma apresentação de exemplo e os prints reais de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
 
@@ -172,7 +172,7 @@ O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, fro
 
 ## Uso com agentes
 
-As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, e cada tema tem a sua `slidesfy-tema-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
+As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, e cada tema tem a sua `slidesfy-theme-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add promovaweb/slidesfy

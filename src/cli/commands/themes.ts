@@ -24,7 +24,7 @@ export const themesCommand: Command = {
   name: "themes",
   description: "List the slide themes, or show the layouts and fields of one theme.",
   arguments: [{ name: "theme", description: "Theme id. Without it, lists every theme.", values: Object.keys(temas) }],
-  examples: ["slidesfy themes", "slidesfy themes tecnico", "slidesfy themes --json"],
+  examples: ["slidesfy themes", "slidesfy themes technical", "slidesfy themes --json"],
   exitCodes: [ExitCode.NOT_FOUND],
   run: (ctx) => {
     const id = ctx.args[0];

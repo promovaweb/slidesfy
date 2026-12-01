@@ -21,7 +21,7 @@ Todo command aceita `--json`.
 | `titulo` | nome da pasta | Nome da coleção. |
 | `descricao` | vazio | Frase da coleção. |
 | `acento` | `#15626A` | Cor de destaque. |
-| `tema` | `padrao` | Tema dos slides sem outro tema. |
+| `tema` | `default` | Tema dos slides sem outro tema. |
 | `duracao_minutos` | `0` | Duração prevista de cada apresentação. |
 | `camera` | `"direita"` | Canto da câmera: `"direita"`, `"esquerda"` ou `false`. |
 | `[rotulos]` | vazio | Etiqueta de cada layout. |

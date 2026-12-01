@@ -7,7 +7,7 @@ description: Cria, converte, revisa e apresenta slides no Slidesfy, o framework 
 
 Esta skill transforma um material (capítulo, roteiro, transcrição, pauta, Markdown solto) em uma apresentação do Slidesfy. O agente escreve só conteúdo: um `slidesfy.toml` por coleção e um Markdown por apresentação, com um bloco de frontmatter por slide. O layout, as cores e o movimento vêm do tema.
 
-Cada tema tem estrutura própria: layouts e campos diferentes. Por isso, depois de escolher o tema, carregue a skill `slidesfy-tema-<tema>` e escreva os slides com os layouts e campos dela.
+Cada tema tem estrutura própria: layouts e campos diferentes. Por isso, depois de escolher o tema, carregue a skill `slidesfy-theme-<tema>` e escreva os slides com os layouts e campos dela.
 
 ## Leitura prévia
 
@@ -15,7 +15,7 @@ Cada tema tem estrutura própria: layouts e campos diferentes. Por isso, depois 
 | --- | --- |
 | Formato da pasta, do `slidesfy.toml` e do Markdown | [references/esquema.md](references/esquema.md) e `slidesfy --skill slides` |
 | Escolher o tema | a tabela de [Passo 2](#2-escolher-o-tema), `slidesfy themes` e `slidesfy --skill themes` |
-| Layouts e campos do tema escolhido | a skill `slidesfy-tema-<tema>` ou `slidesfy themes <tema>` |
+| Layouts e campos do tema escolhido | a skill `slidesfy-theme-<tema>` ou `slidesfy themes <tema>` |
 | Montar a sequência e dividir em partes | [references/roteiro.md](references/roteiro.md) |
 | Escrever títulos, itens e a fala | [references/escrita.md](references/escrita.md) |
 | Diagnosticar, rodar e entregar | [references/conferencia.md](references/conferencia.md) |
@@ -44,21 +44,21 @@ Levante pelo material e pelo pedido: o assunto, o público, a duração, onde se
 
 | Situação | Tema |
 | --- | --- |
-| Aula da Promovaweb, sala clara, material que vira PDF | `padrao` |
-| Palco, sala escura, vídeo com o apresentador sobreposto | `escuro` |
-| Aula com clima de quadro, oficina, iniciantes | `lousa` |
+| Aula da Promovaweb, sala clara, material que vira PDF | `default` |
+| Palco, sala escura, vídeo com o apresentador sobreposto | `dark` |
+| Aula com clima de quadro, oficina, iniciantes | `chalkboard` |
 | Palestra de ideias, relatório com números, texto corrido | `editorial` |
-| Programação, DevOps, comandos e configuração | `tecnico` |
+| Programação, DevOps, comandos e configuração | `technical` |
 | Venda de plano, curso ou serviço; proposta para cliente | `pitch` |
-| Fala curta, com a voz carregando o conteúdo | `minimo` |
-| Projetor ou tela em 4:3, treinamento presencial | `classico` |
-| Abertura de evento, vinheta, peça para rede social em 4:3 | `cartaz` |
+| Fala curta, com a voz carregando o conteúdo | `minimal` |
+| Projetor ou tela em 4:3, treinamento presencial | `classic` |
+| Abertura de evento, vinheta, peça para rede social em 4:3 | `poster` |
 
-Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `tema: tecnico` e segue a estrutura do técnico. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
+Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `tema: technical` e segue a estrutura do técnico. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
 
 ### 3. Carregar a skill do tema
 
-Carregue `slidesfy-tema-<tema>` para cada tema usado. Ela traz cada layout, os campos obrigatórios, um exemplo pronto e o roteiro típico do tema.
+Carregue `slidesfy-theme-<tema>` para cada tema usado. Ela traz cada layout, os campos obrigatórios, um exemplo pronto e o roteiro típico do tema.
 
 ### 4. Montar o roteiro
 

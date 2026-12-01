@@ -1,6 +1,6 @@
 # Esquema resumido
 
-O formato completo está em `docs/slides.md`, também impresso por `slidesfy --skill slides`. Os layouts e campos de cada tema estão na skill `slidesfy-tema-<tema>`.
+O formato completo está em `docs/slides.md`, também impresso por `slidesfy --skill slides`. Os layouts e campos de cada tema estão na skill `slidesfy-theme-<tema>`.
 
 ## Pasta e metadados
 
@@ -17,7 +17,7 @@ Cada subpasta com um Markdown que começa por `---` é uma apresentação, em or
 titulo = "Nome do curso"
 descricao = "Uma frase sobre a coleção."
 acento = "#FF4A1C"        # cor de destaque
-tema = "padrao"           # tema dos slides sem outro tema
+tema = "default"           # tema dos slides sem outro tema
 duracao_minutos = 50      # liga a régua de ritmo do painel
 camera = "direita"        # canto livre para a câmera: direita, esquerda ou false
 
@@ -33,7 +33,7 @@ O primeiro bloco com `apresentacao` é o cabeçalho. Cada bloco seguinte é um s
 ---
 apresentacao: "Título da aula"
 etiqueta: "Aula 03"
-tema: "padrao"
+tema: default"
 ---
 
 ---

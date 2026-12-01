@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Gera, a partir das definições de tema, a skill de cada tema em `skills/slidesfy-tema-<id>/`
+ * Gera, a partir das definições de tema, a skill de cada tema em `skills/slidesfy-theme-<id>/`
  * e a apresentação de exemplo de cada tema em `exemplos/<id>/`.
  * Uso: `bun scripts/gerar.ts`, na pasta do Slidesfy.
  */
@@ -42,7 +42,7 @@ ${exemplo.trim()}
     .join("\n\n");
 
   return `---
-name: slidesfy-tema-${tema.id}
+name: slidesfy-theme-${tema.id}
 description: Escreve e converte slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb. ${tema.descricao} Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção ${tema.proporcao}. Layouts ${nomes}.
 ---
 
@@ -170,7 +170,7 @@ function leiaMe(tema: TemaDef): string {
     "",
     "## Como usar",
     "",
-    `No ${codigo("slidesfy.toml")} da pasta, ${codigo(`tema = "${tema.id}"`)}. Em um slide, ${codigo(`tema: ${tema.id}`)} no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill ${codigo(`slidesfy-tema-${tema.id}`)} traz a estrutura completa para um agente escrever os slides.`,
+    `No ${codigo("slidesfy.toml")} da pasta, ${codigo(`tema = "${tema.id}"`)}. Em um slide, ${codigo(`tema: ${tema.id}`)} no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill ${codigo(`slidesfy-theme-${tema.id}`)} traz a estrutura completa para um agente escrever os slides.`,
     "",
     "## Layouts",
     "",
@@ -205,7 +205,7 @@ function vitrine(): string {
 }
 
 for (const tema of Object.values(temas)) {
-  const pastaDaSkill = join(raiz, "skills", `slidesfy-tema-${tema.id}`);
+  const pastaDaSkill = join(raiz, "skills", `slidesfy-theme-${tema.id}`);
   mkdirSync(pastaDaSkill, { recursive: true });
   writeFileSync(join(pastaDaSkill, "SKILL.md"), skill(tema));
   const pastaDoExemplo = join(raiz, "themes", tema.id);
