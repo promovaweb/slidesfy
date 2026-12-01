@@ -39,7 +39,8 @@
     "themes:previews": "bun run scripts/previews.ts",
     "ebook": "bun .ebook/build-ebook.mjs",
     "ebook:verify": "bun .ebook/build-ebook.mjs --check",
-    "npm:readme": "bun run scripts/npm-readme.ts"
+    "npm:readme": "bun run scripts/npm-readme.ts",
+    "brand:logo": "bun run scripts/brand-logo.ts"
   },
   "engines": {
     "bun": ">=1.4.4"
