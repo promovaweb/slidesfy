@@ -2,6 +2,33 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.2.0] - 2026-12-01
+
+Pacote no npm, projeto criado pelo `init`, marca de cada projeto, vídeos nos slides e anotação durante a aula.
+
+### Adicionado
+
+- Pacote `@promovaweb/slidesfy` no npm. O invólucro baixa o binário da plataforma na primeira execução e o guarda em `~/.slidesfy/bin/`.
+- `slidesfy init [pasta] [--theme] [--title]`: cria o `slidesfy.toml`, as pastas `assets/brand`, `assets/images` e `assets/videos` e a primeira apresentação com os layouts do tema. Uma pasta que já é projeto não é sobrescrita.
+- `[marca]` no `slidesfy.toml`: nome, logo para fundo claro, logo para fundo escuro e cores por papel (`primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`), aplicadas sobre os temas.
+- Vídeo em todo campo de imagem (`.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv`). O vídeo roda mudo e em repetição na janela do público. O campo geral `som: true` liga o som.
+- Layout `imagem` no tema `poster`.
+- Paleta de anotação no painel: caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As marcas aparecem na hora na janela do público.
+- Skill `slidesfy-apply-theme`, que transforma um texto enviado em slides no tema do projeto.
+- O doctor confere os logos e as cores da marca e procura a mídia nas pastas de `assets/`.
+
+### Alterado
+
+- Os temas passam a ter ids em inglês: `default`, `dark`, `chalkboard`, `technical`, `minimal`, `classic` e `poster`. As skills viram `slidesfy-theme-<tema>` e `slidesfy-theme`. Os ids antigos continuam aceitos, e o doctor pede a troca.
+- O servidor roda um projeto por vez, sempre na porta 4321. A key `porta` sai do `slidesfy.toml`; a option `--port` continua.
+- Os endereços perdem o prefixo `/a/`: `/<aula>`, `/<aula>/painel` e `/<aula>/imprimir`. Os endereços antigos redirecionam com HTTP 301.
+- A mídia citada num slide é procurada na pasta da apresentação, na raiz do projeto, em `assets/images` e em `assets/videos`.
+- README, guia do usuário e documentação revisados pelas regras de escrita da Promovaweb.
+
+### Removido
+
+- O logo da Promovaweb embutido no binário. Sem `[marca]`, os slides mostram só o número do slide no rodapé.
+
 ## [0.1.0] - 2026-12-01
 
 Primeira versão pública do Slidesfy, o framework de slides da Promovaweb.
@@ -12,12 +39,13 @@ Primeira versão pública do Slidesfy, o framework de slides da Promovaweb.
 - `slidesfy serve`: servidor de apresentação para uma pasta de slides, com biblioteca, janela do público, painel do apresentador e impressão em PDF. Aceita qualquer nome de host, sincroniza as janelas por WebSocket e atualiza ao salvar um Markdown.
 - Formato de slides em Markdown com um bloco de frontmatter por slide, cabeçalho por apresentação e `slidesfy.toml` por coleção.
 - Nove temas com layouts próprios: `padrao`, `escuro`, `lousa`, `editorial`, `tecnico`, `pitch` e `minimo` em 16:9; `classico` e `cartaz` em 4:3. Uma apresentação pode misturar temas pelo campo `tema`.
-- Área reservada para a câmera da gravação no canto inferior direito, configurável por `camera`, e número do slide em todos os slides.
+- Área reservada para a câmera da gravação no canto inferior direito, configurável por `camera`.
+- Número do slide em todos os slides.
 - Ajuste automático do tamanho do texto, sem limite de slides nem de texto.
 - Painel do apresentador com fala, cronômetro, régua de ritmo, os dois próximos slides, linha do tempo por partes com marcadores de tempo real e previsto, ícones e tela cheia.
 - Janela do público com transições, tela cheia por clique duplo e desenho sobre o slide.
-- `slidesfy doctor`: diagnóstico de cada slide da pasta, com exit code 10 quando um slide falha, e a aba Slides da TUI com o mesmo diagnóstico.
-- `slidesfy themes`: catálogo de temas, e a aba Themes da TUI.
+- `slidesfy doctor`: diagnóstico de cada slide da pasta, com exit code 10 quando um slide falha. A aba Slides da TUI mostra o mesmo diagnóstico.
+- `slidesfy themes`: catálogo de temas, também na aba Themes da TUI.
 - Tools MCP `slides_doctor`, `themes_list` e `theme_show`.
 - Skills `slidesfy`, `slidesfy-tema`, `slidesfy-layout` e uma `slidesfy-tema-<tema>` por tema, gerada da definição do tema.
 - Vitrine em `themes/`, com uma apresentação de exemplo e os prints reais de cada layout de cada tema.
