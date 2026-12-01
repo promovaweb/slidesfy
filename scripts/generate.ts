@@ -137,6 +137,73 @@ function exemplo(tema: TemaDef): string {
 /** Imagem usada nos layouts de imagem das apresentações de exemplo. */
 const imagemDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#003E51"/><circle cx="1280" cy="180" r="420" fill="#01E3C4"/><circle cx="380" cy="900" r="300" fill="none" stroke="#01E3C4" stroke-width="6"/><rect x="160" y="300" width="760" height="400" rx="32" fill="#F2F8F9"/><rect x="220" y="370" width="420" height="36" rx="18" fill="#003E51"/><rect x="220" y="450" width="620" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="500" width="540" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="590" width="220" height="56" rx="28" fill="#01E3C4"/></svg>`;
 
+/** Nome do arquivo de print de um layout, igual ao que scripts/previews.ts grava. */
+const print = (i: number, layout: string) => `preview/${String(i + 1).padStart(2, "0")}-${layout}.png`;
+const tick = "`";
+const codigo = (texto: string) => tick + texto + tick;
+
+/** README da pasta de um tema na vitrine: aparência, uso e cada layout com o print e os campos. */
+function leiaMe(tema: TemaDef): string {
+  const layouts = tema.layouts.map((l, i) => [
+    `### ${codigo(l.nome)}`,
+    "",
+    `![Layout ${l.nome} do tema ${tema.nome}](${print(i, l.nome)})`,
+    "",
+    `${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}`,
+    "",
+    "| Campo | Forma | Obrigatório |",
+    "| --- | --- | --- |",
+    ...l.campos.map((c) => `| ${codigo(c.nome)} | ${formas[c.tipo]} | ${c.obrigatorio ? "sim" : "não"} |`),
+  ].join("\n")).join("\n\n");
+  return [
+    `# Tema ${tema.nome}`,
+    "",
+    `${tema.descricao} Proporção ${tema.proporcao}, desenhado em ${tema.largura} × ${tema.altura}.`,
+    "",
+    `![Capa do tema ${tema.nome}](${print(0, tema.layouts[0]!.nome)})`,
+    "",
+    tema.aparencia,
+    "",
+    "## Quando usar",
+    "",
+    ...tema.quandoUsar.map((q) => `- ${q}`),
+    "",
+    "## Como usar",
+    "",
+    `No ${codigo("slidesfy.toml")} da pasta, ${codigo(`tema = "${tema.id}"`)}. Em um slide, ${codigo(`tema: ${tema.id}`)} no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill ${codigo(`slidesfy-tema-${tema.id}`)} traz a estrutura completa para um agente escrever os slides.`,
+    "",
+    "## Layouts",
+    "",
+    layouts,
+    "",
+    "## Cuidados",
+    "",
+    ...tema.cuidados.map((c) => `- ${c}`),
+    "",
+  ].join("\n");
+}
+
+/** README da vitrine: um bloco por tema, com a capa, a proporção e o link para a pasta. */
+function vitrine(): string {
+  const blocos = Object.values(temas).map((tema) => [
+    `## [${tema.nome}](${tema.id}/)`,
+    "",
+    `[![Capa do tema ${tema.nome}](${tema.id}/${print(0, tema.layouts[0]!.nome)})](${tema.id}/)`,
+    "",
+    `${tema.descricao} Proporção ${tema.proporcao}, ${tema.layouts.length} layouts: ${tema.layouts.map((l) => codigo(l.nome)).join(", ")}.`,
+  ].join("\n")).join("\n\n");
+  return [
+    "# Temas do Slidesfy",
+    "",
+    `Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com uma apresentação de exemplo, um slide por layout, e os prints reais de cada layout em ${codigo("preview/")}. A pasta também é uma coleção do Slidesfy: ${codigo("slidesfy serve themes")} abre todos os exemplos no navegador.`,
+    "",
+    `Os exemplos e este arquivo são gerados por ${codigo("bun run themes:generate")}, a partir das definições em ${codigo("src/slides/themes/")}. Os prints saem de ${codigo("bun run themes:previews")}.`,
+    "",
+    blocos,
+    "",
+  ].join("\n");
+}
+
 for (const tema of Object.values(temas)) {
   const pastaDaSkill = join(raiz, "skills", `slidesfy-tema-${tema.id}`);
   mkdirSync(pastaDaSkill, { recursive: true });
@@ -145,6 +212,8 @@ for (const tema of Object.values(temas)) {
   mkdirSync(pastaDoExemplo, { recursive: true });
   writeFileSync(join(pastaDoExemplo, "slides.md"), exemplo(tema));
   writeFileSync(join(pastaDoExemplo, "exemplo.svg"), imagemDeExemplo);
+  writeFileSync(join(pastaDoExemplo, "README.md"), leiaMe(tema));
 }
+writeFileSync(join(raiz, "themes", "README.md"), vitrine());
 writeFileSync(join(raiz, "themes", "slidesfy.toml"), `# Coleção de exemplo: uma apresentação por tema, com um slide de cada layout.\ntitulo = "Temas do Slidesfy"\ndescricao = "Um slide de cada layout, em cada tema."\nacento = "#FF4A1C"\nduracao_minutos = 20\ncamera = "direita"        # canto reservado para a câmera: direita, esquerda ou false\n`);
 console.log(`${Object.keys(temas).length} temas: skills e exemplos gerados.`);

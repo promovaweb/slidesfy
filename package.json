@@ -35,7 +35,8 @@
     "validate": "bun run typecheck && bun test && bun run skills:check && bun run opencli:check && bun run docs:check && bun run build",
     "docs:check": "bun run scripts/check-docs.ts",
     "serve": "bun run src/main.ts serve",
-    "themes:generate": "bun run scripts/generate.ts"
+    "themes:generate": "bun run scripts/generate.ts",
+    "themes:previews": "bun run scripts/previews.ts"
   },
   "engines": {
     "bun": ">=1.4.4"
@@ -53,8 +54,9 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",
-    "typescript": "^7.0.2",
     "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "@types/react-dom": "^19.2.0",
+    "playwright": "1.63.0",
+    "typescript": "^7.0.2"
   }
 }
