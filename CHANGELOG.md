@@ -2,6 +2,19 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.3.0] - 2026-12-01
+
+### Adicionado
+
+- Lousa entre os slides: na linha do tempo do painel, o botão + entre duas miniaturas insere uma lousa em branco naquele ponto. O botão Nova lousa e a tecla `L` inserem depois do slide atual.
+- Layout `lousa`, válido em todos os temas, com os campos `lousa`, `fundo` (`branco`, `quadro` ou `escuro`) e `titulo`.
+- O desenho da lousa fica salvo em `lousas/lousa-NN.svg`, na pasta da apresentação, a cada traço. O SVG traz as marcas como formas vetoriais e os traços em JSON, que o Slidesfy carrega de volta.
+- O doctor avisa quando o arquivo de uma lousa ainda não existe.
+
+### Removido
+
+- Os botões e as teclas de parte anterior e próxima parte do painel.
+
 ## [0.2.2] - 2026-12-01
 
 ### Corrigido
