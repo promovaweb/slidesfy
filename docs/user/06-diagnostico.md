@@ -11,7 +11,7 @@ Meu curso
 /home/voce/meu-curso
 2 presentations, 25 slides, 1 failures, 2 warnings
 
-✓ aula-01  Comece com o que você tem  (12 slides, 4 parts, theme padrao)
+✓ meu-curso  Comece com o que você tem  (12 slides, 4 parts, theme default)
 ✗ aula-02  O problema certo  (13 slides, 4 parts, theme padrao, tecnico)
     ✗ slide 07 imagem: Image not found: tela.png
     ! slide 09 ideia: No speaker note (fala).

@@ -44,6 +44,7 @@ Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age so
 | Xis | 7 | Um clique deixa um ✗. |
 | Laser | 8 | Um ponto vermelho segue o mouse na janela do público e some quando o mouse sai do slide. |
 | Lupa | 9 | Aumenta a região em volta do mouse, nas duas janelas. |
+| Texto | 0 | Um clique abre uma caixa no ponto. Digite e tecle Enter; Esc desiste. A espessura escolhe o tamanho da letra. |
 | Borracha | E | Apaga a marca sob o mouse. |
 
 A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam guardadas por slide enquanto o servidor roda: ao voltar a um slide, elas continuam lá.
@@ -58,7 +59,7 @@ A lousa é um slide como os outros, com o layout `lousa`, válido em todos os te
 ---
 layout: lousa
 lousa: "lousas/lousa-01.svg"
-fundo: "branco"
+fundo: "preto"
 titulo: "Esboço da arquitetura"
 fala: "Desenhe o fluxo com a turma."
 ---
@@ -67,7 +68,7 @@ fala: "Desenhe o fluxo com a turma."
 | Campo | Função |
 | --- | --- |
 | `lousa` | Arquivo SVG do desenho, a partir da pasta da apresentação. Obrigatório. |
-| `fundo` | `branco` (padrão), `quadro`, em verde de giz, ou `escuro`. |
+| `fundo` | `preto` (padrão, com um brilho que se move bem devagar na janela do público), `branco`, `quadro`, em verde de giz, ou `escuro`. |
 | `titulo` | Título opcional no alto da lousa. |
 
 O SVG guarda cada marca como forma vetorial, então abre em qualquer editor de imagem vetorial e no navegador. Os traços também ficam em JSON dentro do próprio arquivo. O Slidesfy os carrega de volta para você continuar desenhando na aula seguinte. Mudanças feitas em outro editor aparecem nas miniaturas e na impressão, mas o próximo traço feito no Slidesfy grava o arquivo de novo a partir dos traços dele.

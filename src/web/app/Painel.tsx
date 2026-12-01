@@ -67,7 +67,7 @@ function agrupar(a: Apresentacao) {
   return grupos;
 }
 
-export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
+export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { id: string; colecao: Colecao; base?: string }) {
   const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa } = useApresentacao(id);
   const [criandoLousa, setCriandoLousa] = useState(false);
   const novaLousa = (depois: number) => {
@@ -86,6 +86,8 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
     if (!apresentacao) return;
     document.title = "Slidesfy";
     const tecla = (e: KeyboardEvent) => {
+      // Typing in a text box never triggers the presenter keys.
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable]")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
@@ -151,7 +153,7 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.();
   };
-  const abrirPublico = () => window.open(`/${encodeURIComponent(id)}`, "slidesfy-publico", "popup,width=1280,height=720");
+  const abrirPublico = () => window.open(base || "/", "slidesfy-publico", "popup,width=1280,height=720");
 
   return (
     <main className="painel">

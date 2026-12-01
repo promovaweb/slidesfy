@@ -14,11 +14,17 @@ export const LAYOUT_LOUSA = "lousa";
 /** Folder, inside the presentation folder, that keeps the whiteboard files. */
 export const PASTA_DAS_LOUSAS = "lousas";
 
-/** Board backgrounds: white board, green chalkboard and dark board. */
-export const FUNDOS_DA_LOUSA: Record<string, string> = { branco: "#FFFFFF", quadro: "#22342D", escuro: "#00161E" };
+/** Board backgrounds. Black is the default; white, green chalkboard and dark petrol are the alternatives. */
+export const FUNDOS_DA_LOUSA: Record<string, string> = { preto: "#0A0D10", branco: "#FFFFFF", quadro: "#22342D", escuro: "#00161E" };
+
+/** Background used when the slide does not set one. */
+export const FUNDO_PADRAO_DA_LOUSA = "preto";
 
 const escapar = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const num = (n: number) => String(Math.round(n * 10) / 10);
+
+/** Font size of a text mark from the palette width: 40, 56 or 80 pixels for the three widths. */
+export const tamanhoDoTexto = (espessura: number) => 24 + espessura * 4;
 
 /** One mark as an SVG element string, drawn the same way as the annotation layer. */
 export function marcaEmSvg(t: Traco): string {
@@ -47,14 +53,16 @@ export function marcaEmSvg(t: Traco): string {
       const s = 24 + e * 3;
       return `<path d="M${num(x0 - s)} ${num(y0 - s)}L${num(x0 + s)} ${num(y0 + s)}M${num(x0 + s)} ${num(y0 - s)}L${num(x0 - s)} ${num(y0 + s)}" ${base.replace(`stroke-width="${e}"`, `stroke-width="${e * 1.6}"`)}/>`;
     }
+    case "texto":
+      return `<text x="${num(x0)}" y="${num(y0)}" fill="${escapar(cor)}" font-family="Manrope, Inter, sans-serif" font-weight="700" font-size="${tamanhoDoTexto(e)}" dominant-baseline="middle">${escapar(t.texto ?? "")}</text>`;
     default:
       return `<polyline points="${t.pontos.map(num).join(" ")}" ${base}/>`;
   }
 }
 
 /** Builds the SVG file of a whiteboard: background, the marks as shapes and the strokes as JSON. */
-export function svgDaLousa(tracos: Traco[], largura: number, altura: number, fundo = "branco"): string {
-  const cor = FUNDOS_DA_LOUSA[fundo] ?? FUNDOS_DA_LOUSA.branco!;
+export function svgDaLousa(tracos: Traco[], largura: number, altura: number, fundo = FUNDO_PADRAO_DA_LOUSA): string {
+  const cor = FUNDOS_DA_LOUSA[fundo] ?? FUNDOS_DA_LOUSA[FUNDO_PADRAO_DA_LOUSA]!;
   const dados = JSON.stringify({ slidesfy: 1, fundo, tracos }).replace(/]]>/g, "]]]]><![CDATA[>");
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}">`,
@@ -86,7 +94,7 @@ export function lerLousa(arquivo: string): Traco[] {
 }
 
 /** Saves a whiteboard file, creating the folder when needed. */
-export function gravarLousa(arquivo: string, tracos: Traco[], largura: number, altura: number, fundo = "branco"): void {
+export function gravarLousa(arquivo: string, tracos: Traco[], largura: number, altura: number, fundo = FUNDO_PADRAO_DA_LOUSA): void {
   mkdirSync(dirname(arquivo), { recursive: true });
   writeFileSync(arquivo, svgDaLousa(tracos, largura, altura, fundo));
 }
@@ -107,7 +115,7 @@ export function proximaLousa(pastaDaApresentacao: string): string {
  */
 export function inserirLousa(arquivosMarkdown: string[], pastaDaApresentacao: string, depois: number, largura: number, altura: number): { indice: number; lousa: string } {
   const lousa = proximaLousa(pastaDaApresentacao);
-  const bloco = `---\nlayout: ${LAYOUT_LOUSA}\nlousa: "${lousa}"\nfala: "Lousa da aula."\n---\n\n`;
+  const bloco = `---\nlayout: ${LAYOUT_LOUSA}\nlousa: "${lousa}"\nfala: "Lousa em branco para desenhar ao vivo."\n---\n\n`;
   // Walks the slide blocks of every file in order and finds where the next block starts.
   let contados = 0;
   let destino: { arquivo: string; posicao: number } | null = null;

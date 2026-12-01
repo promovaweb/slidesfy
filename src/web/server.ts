@@ -14,7 +14,7 @@ import { temas } from "../slides/themes/definicoes.ts";
 import type { Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
 
 /** Tools accepted in a stroke message. */
-const ferramentas = new Set<FerramentaDeTraco>(["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis"]);
+const ferramentas = new Set<FerramentaDeTraco>(["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis", "texto"]);
 
 /** Fonts embedded in the binary. Logos and colors come from the project, in slidesfy.toml. */
 import manropeFont from "../../brand/fonts/manrope-latin.woff2" with { type: "file" };
@@ -81,7 +81,7 @@ export function startServer(options: ServerOptions): RunningServer {
       const arquivo = resolve(base, nome);
       if (!arquivo.startsWith(resolve(base) + "/")) return;
       const def = temas[slide.tema];
-      lousas.set(i, { arquivo, largura: def?.largura ?? 1920, altura: def?.altura ?? 1080, fundo: String(slide.campos["fundo"] ?? "branco") });
+      lousas.set(i, { arquivo, largura: def?.largura ?? 1920, altura: def?.altura ?? 1080, fundo: String(slide.campos["fundo"] ?? "preto") });
     });
     return lousas;
   }
@@ -112,7 +112,8 @@ export function startServer(options: ServerOptions): RunningServer {
       && t.pontos.length <= 20_000 && t.pontos.every((n) => typeof n === "number" && Number.isFinite(n))
       && (t.ferramenta === undefined || ferramentas.has(t.ferramenta))
       && (t.cor === undefined || (typeof t.cor === "string" && /^#[0-9a-f]{3,8}$/i.test(t.cor)))
-      && (t.espessura === undefined || (typeof t.espessura === "number" && t.espessura > 0 && t.espessura <= 80));
+      && (t.espessura === undefined || (typeof t.espessura === "number" && t.espessura > 0 && t.espessura <= 80))
+      && (t.texto === undefined || (typeof t.texto === "string" && t.texto.length <= 500));
   }
 
   const servidor = Bun.serve<{ id: string }, never>({
@@ -211,8 +212,8 @@ export function startServer(options: ServerOptions): RunningServer {
             // Atualiza o traço que já existe (o mouse ainda está se movendo) ou acrescenta um novo.
             const tracos = (daApresentacao[dados.s] ??= []);
             const k = tracos.findIndex((t) => t.id === dados.traco.id);
-            const { id, pontos, ferramenta, cor, espessura } = dados.traco as Traco;
-            const traco: Traco = { id, pontos, ferramenta, cor, espessura };
+            const { id, pontos, ferramenta, cor, espessura, texto } = dados.traco as Traco;
+            const traco: Traco = { id, pontos, ferramenta, cor, espessura, texto };
             if (k >= 0) tracos[k] = traco;
             else tracos.push(traco);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));

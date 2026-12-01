@@ -28,7 +28,7 @@ A pessoa entrega um texto e quer ver esse texto nos slides de um tema. O trabalh
 ### 1. Descobrir o tema e o destino
 
 - **Tema:** o do pedido; sem pedido, o `tema` do `slidesfy.toml`; sem `slidesfy.toml`, `default`. Ids antigos (`padrao`, `escuro`, `lousa`, `tecnico`, `minimo`, `classico`, `cartaz`) valem como `default`, `dark`, `chalkboard`, `technical`, `minimal`, `classic` e `poster`.
-- **Destino:** a apresentação que a pessoa indicou. Sem indicação, crie `<pasta-do-projeto>/<slug-do-assunto>/slides.md`. Sem projeto, rode `slidesfy init <pasta> --theme <tema>` e use a `aula-01/slides.md` criada, trocando os slides de exemplo pelo texto.
+- **Destino:** a apresentação que a pessoa indicou. Sem indicação, use o `slides.md` da raiz do projeto. Sem projeto, rode `slidesfy init <pasta> --theme <tema>` e use o `slides.md` criado, trocando os slides de exemplo pelo texto.
 - **Acréscimo ou troca:** acrescentar slides a uma apresentação existente é o padrão. Substituir slides só quando a pessoa pedir.
 
 ### 2. Carregar a estrutura do tema

@@ -11,22 +11,18 @@ meu-curso/
 │   ├── brand/          logos citados em [marca]
 │   ├── images/         imagens usadas em mais de uma apresentação
 │   └── videos/         vídeos usados nos slides
-├── aula-01/
-│   ├── slides.md       a apresentação
-│   └── tela.png        mídia só desta apresentação
-└── aula-02/
-    └── slides.md
+├── lousas/            lousas desenhadas no painel, em SVG
+└── slides.md           a apresentação
 ```
 
-O `{{bin}} init` cria essa estrutura, com a pasta `assets/` vazia e um `README.md` dentro dela.
+O `{{bin}} init` cria essa estrutura, com a pasta `assets/` vazia e um `README.md` dentro dela. Um projeto tem, em geral, uma apresentação: os arquivos Markdown da raiz. Para reunir várias apresentações no mesmo projeto, crie uma subpasta para cada uma, com o próprio Markdown.
 
 | Regra | Comportamento |
 | --- | --- |
-| Apresentação | Toda subpasta com um arquivo Markdown que começa por `---` vira uma apresentação. |
+| Apresentação | Os arquivos Markdown da raiz do projeto formam uma apresentação. Cada subpasta com um Markdown que começa por `---` vira outra. |
 | Vários arquivos | Os arquivos Markdown da mesma pasta são lidos em ordem alfabética e somados, como se fossem um só. |
-| Identificador | O nome da subpasta, como `aula-01`. Ele aparece no endereço `/aula-01`. |
+| Identificador | O nome da pasta da apresentação. Com uma apresentação só, os endereços são curtos: `/`, `/painel` e `/imprimir`. Com várias, cada uma fica em `/<pasta>`, e `/` mostra a biblioteca. |
 | Ordem | Alfabética, pelo nome da subpasta. Use números com zero à esquerda. |
-| Pasta única | Uma pasta com os Markdown soltos vale como uma apresentação. |
 | Ignorados | `README.md`, arquivos e subpastas iniciados por ponto e a pasta `node_modules`. |
 | Mídia | Imagens e vídeos entram pelo nome do arquivo. O Slidesfy procura o arquivo na pasta da apresentação, na raiz do projeto, em `assets/images` e em `assets/videos`, nessa ordem. Nenhum caminho sai da pasta do projeto. |
 | Assets | A pasta `assets/` não vira apresentação, porque não tem slides. |
@@ -106,7 +102,7 @@ O layout `lousa` vale em todos os temas. É um quadro em branco para desenhar du
 | Campo | Obrigatório | Função |
 | --- | --- | --- |
 | `lousa` | sim | Arquivo SVG do desenho, a partir da pasta da apresentação. |
-| `fundo` | não | `branco` (padrão), `quadro` ou `escuro`. |
+| `fundo` | não | `preto` (padrão), `branco`, `quadro` ou `escuro`. Nos fundos escuros, um brilho discreto se move devagar na janela do público. Com menos movimento pedido pelo sistema, ele fica parado. |
 | `titulo` | não | Título no alto da lousa. |
 
 O SVG traz o fundo, cada marca como forma vetorial e os traços em JSON no elemento `<metadata id="slidesfy-lousa">`, que o Slidesfy lê para recarregar o desenho. O doctor avisa quando o arquivo ainda não existe; ele é criado no primeiro traço.

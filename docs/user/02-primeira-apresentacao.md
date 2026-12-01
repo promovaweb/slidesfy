@@ -17,11 +17,10 @@ meu-curso/
 │   ├── brand/
 │   ├── images/
 │   └── videos/
-└── aula-01/
-    └── slides.md
+└── slides.md
 ```
 
-O tema padrão é o `default`. Para outro, use `--theme`, como em `slidesfy init meu-curso --theme editorial`. A primeira apresentação já vem com slides de exemplo do tema, prontos para trocar pelo seu texto.
+O tema padrão é o `default`. Para outro, use `--theme`, como em `slidesfy init meu-curso --theme editorial`. O `slides.md` já vem com slides de exemplo do tema, prontos para trocar pelo seu texto.
 
 O `slidesfy.toml` diz o nome da coleção, o tema e a duração prevista de cada aula:
 

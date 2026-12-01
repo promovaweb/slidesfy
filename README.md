@@ -83,11 +83,13 @@ meu-curso/
 ├── slidesfy.toml       título, tema, duração, câmera e marca
 ├── assets/
 │   ├── brand/          logos do projeto
-│   ├── images/         imagens usadas em várias aulas
+│   ├── images/         imagens dos slides
 │   └── videos/         vídeos
-└── aula-01/
-    └── slides.md       a primeira apresentação
+├── lousas/             lousas desenhadas na apresentação, em SVG
+└── slides.md           os slides, um bloco de frontmatter por slide
 ```
+
+Com uma apresentação só, os endereços não levam nome nenhum: o painel fica em `/painel` e a janela do público em `/`.
 
 Cada apresentação começa por um cabeçalho. Depois vem um bloco por slide, com o layout, os campos dele e a `fala`, que só você vê:
 
@@ -137,11 +139,11 @@ No painel, as setas avançam e voltam, `T` liga o cronômetro e `F` alterna a te
 
 ### Anotar durante a aula
 
-Abaixo do slide no ar fica a paleta de anotação: caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As teclas de 1 a 9 escolhem a ferramenta. `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. A turma vê cada marca na hora, na janela do público.
+Abaixo do slide no ar fica a paleta de anotação: caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa, texto e borracha, com seis cores e três espessuras. As teclas de 1 a 9 e o 0, que é o texto, escolhem a ferramenta. `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. A turma vê cada marca na hora, na janela do público.
 
 ### Lousa entre os slides
 
-Na linha do tempo do painel, o botão **+** entre duas miniaturas insere uma lousa em branco naquele ponto. O botão **Nova lousa** e a tecla `L` inserem depois do slide atual. A lousa entra no Markdown como `layout: lousa`, em qualquer tema. O desenho fica salvo em `lousas/lousa-01.svg`, na pasta da aula: um SVG que abre em qualquer editor vetorial e que o Slidesfy carrega de volta para você continuar desenhando.
+Na linha do tempo do painel, o botão **+** entre duas miniaturas insere uma lousa preta naquele ponto, com um brilho que se move bem devagar ao fundo. O botão **Nova lousa** e a tecla `L` inserem depois do slide atual. A lousa entra no Markdown como `layout: lousa`, em qualquer tema. O desenho fica salvo em `lousas/lousa-01.svg`, na pasta da aula: um SVG que abre em qualquer editor vetorial e que o Slidesfy carrega de volta para você continuar desenhando.
 
 ### Marca, imagens e vídeos
 

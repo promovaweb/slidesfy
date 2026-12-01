@@ -81,7 +81,7 @@ por `readSecret()`; grave com `setCredential()`; recupere com
 
 ## Novo projeto
 
-`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão, e a pasta quando ela não existe. Grava o `slidesfy.toml` e a primeira apresentação em `aula-01/slides.md`, com o layout de abertura do tema, três layouts de conteúdo e o de fecho. `--theme` escolhe o tema, `default` por padrão, e `--title` dá o título da coleção e da apresentação. O command nunca sobrescreve: uma pasta que já tem `slidesfy.toml` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
+`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão, e a pasta quando ela não existe. Grava o `slidesfy.toml`, as pastas de `assets/` e os slides em `slides.md`, na raiz do projeto, com o layout de abertura do tema, três layouts de conteúdo e o de fecho. `--theme` escolhe o tema, `default` por padrão, e `--title` dá o título da coleção e da apresentação. O command nunca sobrescreve: uma pasta que já tem `slidesfy.toml` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
 
 ## Servidor de apresentação
 

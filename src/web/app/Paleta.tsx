@@ -1,6 +1,6 @@
 /**
  * Annotation palette of the presenter panel: tools, colors, widths and the clear button.
- * Every tool has a number key; E is the eraser, Esc frees the mouse and Delete clears the slide.
+ * Every tool has a number key (0 is text); E is the eraser, Esc frees the mouse and Delete clears the slide.
  */
 import type { Ferramenta } from "./Desenho.tsx";
 import { Icone } from "./Icone.tsx";
@@ -17,6 +17,7 @@ export const FERRAMENTAS: { id: Ferramenta; nome: string; tecla: string }[] = [
   { id: "xis", nome: "Xis", tecla: "7" },
   { id: "laser", nome: "Laser", tecla: "8" },
   { id: "lupa", nome: "Lupa", tecla: "9" },
+  { id: "texto", nome: "Texto", tecla: "0" },
   { id: "borracha", nome: "Borracha", tecla: "E" },
 ];
 
@@ -39,6 +40,7 @@ export const ESPESSURAS = [
 
 /** Tool selected by a key press, or undefined when the key is not a palette key. */
 export function ferramentaDaTecla(tecla: string): Ferramenta | undefined {
+  if (tecla === "t" || tecla === "T") return undefined;
   if (tecla === "Escape") return "mao";
   return FERRAMENTAS.find((f) => f.tecla.toLowerCase() === tecla.toLowerCase())?.id;
 }

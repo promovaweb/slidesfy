@@ -2,6 +2,23 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.4.0] - 2026-12-01
+
+### Adicionado
+
+- Ferramenta de texto na paleta de anotação (tecla `0`): um clique abre uma caixa no ponto, Enter grava e Esc desiste. A espessura escolhe o tamanho da letra. O texto aparece na janela do público e fica salvo nas lousas.
+
+### Alterado
+
+- Projeto com uma apresentação só usa os endereços curtos `/`, `/painel` e `/imprimir`, sem o nome da pasta. O `serve` mostra os dois endereços.
+- O `slidesfy init` grava os slides em `slides.md`, na raiz do projeto, sem subpasta nem etiqueta de aula. Várias apresentações no mesmo projeto continuam possíveis, uma por subpasta.
+
+## [0.3.1] - 2026-12-01
+
+### Alterado
+
+- A lousa nova é preta por padrão (`fundo: preto`). Nos fundos escuros, um brilho discreto se move devagar na janela do público e fica parado quando o sistema pede menos movimento. O fundo `branco` continua disponível.
+
 ## [0.3.0] - 2026-12-01
 
 ### Adicionado
@@ -47,8 +64,8 @@ Pacote no npm, projeto criado pelo `init`, marca de cada projeto, vídeos nos sl
 
 ### Alterado
 
-- Os temas passam a ter ids em inglês: `default`, `dark`, `chalkboard`, `technical`, `minimal`, `classic` e `poster`. As skills viram `slidesfy-theme-<tema>` e `slidesfy-theme`. Os ids antigos continuam aceitos, e o doctor pede a troca.
-- O servidor roda um projeto por vez, sempre na porta 4321. A key `porta` sai do `slidesfy.toml`; a option `--port` continua.
+- Os temas passam a ter ids em inglês: `default`, `dark`, `chalkboard`, `technical`, `minimal`, `classic` e `poster`. As skills viram `slidesfy-theme-<tema>` e `slidesfy-theme`. Os ids antigos continuam aceitos. O doctor pede a troca.
+- O servidor roda um projeto por vez, na porta 4321 por padrão. A key `porta` sai do `slidesfy.toml`; a option `--port` continua.
 - Os endereços perdem o prefixo `/a/`: `/<aula>`, `/<aula>/painel` e `/<aula>/imprimir`. Os endereços antigos redirecionam com HTTP 301.
 - A mídia citada num slide é procurada na pasta da apresentação, na raiz do projeto, em `assets/images` e em `assets/videos`.
 - README, guia do usuário e documentação revisados pelas regras de escrita da Promovaweb.

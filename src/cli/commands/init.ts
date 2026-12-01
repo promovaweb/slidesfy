@@ -65,7 +65,7 @@ export function firstPresentation(title: string, theme: TemaDef): string {
   const layouts = theme.layouts;
   const middle = layouts.slice(1, -1).filter((l) => !l.campos.some((c) => c.tipo === "imagem")).slice(0, 3);
   const chosen = [layouts[0]!, ...middle, layouts[layouts.length - 1]!];
-  const header = bloco({ apresentacao: title, etiqueta: "Aula 01", tema: theme.id });
+  const header = bloco({ apresentacao: title, tema: theme.id });
   const slides = chosen.map((layout, index) => {
     const fields: Record<string, unknown> = { layout: layout.nome };
     if (index === 1) fields.parte = "Primeira parte";
@@ -95,11 +95,10 @@ export const initCommand: Command = {
     const configPath = join(dir, "slidesfy.toml");
     if (existsSync(configPath)) throw new AppError(ExitCode.USAGE, `${configPath} already exists: this directory is already a Slidesfy project.`);
     const title = String(ctx.options.title ?? (basename(dir) || "Slides"));
-    const lessonDir = join(dir, "aula-01");
-    const slidesPath = join(lessonDir, "slides.md");
+    const slidesPath = join(dir, "slides.md");
     if (existsSync(slidesPath)) throw new AppError(ExitCode.USAGE, `${slidesPath} already exists.`);
     try {
-      mkdirSync(lessonDir, { recursive: true });
+      mkdirSync(dir, { recursive: true });
       for (const folder of Object.values(ASSET_DIRS)) mkdirSync(join(dir, folder), { recursive: true });
       const readme = join(dir, "assets", "README.md");
       if (!existsSync(readme)) writeFileSync(readme, assetsReadme());

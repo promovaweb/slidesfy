@@ -99,13 +99,15 @@ test("todo exemplo de layout cumpre a estrutura do próprio tema", () => {
 const founders = resolve(import.meta.dir, "../../formacoes/founders/slides");
 
 // Runs only inside the Promovaweb Hub, where the Founders slides live next to this repository.
-test.skipIf(!existsSync(founders))("carrega a coleção do Founders sem avisos de estrutura", () => {
-  const pasta = founders;
-  const colecao = carregarColecao(pasta);
-  expect(colecao.apresentacoes).toHaveLength(16);
-  expect(colecao.apresentacoes.reduce((n, a) => n + a.avisos, 0)).toBe(0);
-  const aula1 = carregarApresentacao(pasta, "encontro-01")!;
-  expect(aula1.slides).toHaveLength(22);
+test.skipIf(!existsSync(founders))("carrega cada encontro do Founders, um projeto por encontro, sem avisos de estrutura", () => {
+  for (let n = 1; n <= 16; n++) {
+    const colecao = carregarColecao(resolve(founders, `encontro-${String(n).padStart(2, "0")}`));
+    expect(colecao.apresentacoes).toHaveLength(1);
+    expect(colecao.apresentacoes[0]!.avisos).toBe(0);
+  }
+  const aula1 = carregarApresentacao(resolve(founders, "encontro-01"), "encontro-01")!;
+  // Whiteboards created during a class do not count: they come and go with the encontro.
+  expect(aula1.slides.filter((s) => s.layout !== "lousa")).toHaveLength(22);
   expect(aula1.partes).toHaveLength(5);
-  expect(carregarApresentacao(pasta, "encontro-16")!.slides.at(-1)!.rotulo).toBe("Fechamento");
+  expect(carregarApresentacao(resolve(founders, "encontro-16"), "encontro-16")!.slides.at(-1)!.rotulo).toBe("Fechamento");
 });

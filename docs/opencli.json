@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "summary": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server.",
     "description": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {

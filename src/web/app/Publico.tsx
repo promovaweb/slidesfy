@@ -10,7 +10,7 @@ import { Palco } from "./Palco.tsx";
 import { Desenho, Lupa } from "./Desenho.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 
-export function Publico({ id }: { id: string }) {
+export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: string; base?: string }) {
   const { apresentacao, erro, estado, ir, desenhos, riscar, limpar, ponteiro } = useApresentacao(id);
   const anterior = useRef(estado.i);
   const [saida, setSaida] = useState<{ i: number; sentido: "frente" | "tras" } | null>(null);
@@ -38,13 +38,15 @@ export function Publico({ id }: { id: string }) {
     if (!apresentacao) return;
     document.title = "Slidesfy";
     const tecla = (e: KeyboardEvent) => {
+      // Typing in a text box never triggers the presenter keys.
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable]")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
       else if (e.key === "Home") ir({ i: 0, p: 0 });
       else if (e.key === "End") ir({ i: apresentacao.slides.length - 1, p: 0 });
       else if (e.key === "f" || e.key === "F") telaCheia();
-      else if (e.key === "p" || e.key === "P") window.open(`/${encodeURIComponent(id)}/painel`, "slidesfy-painel");
+      else if (e.key === "p" || e.key === "P") window.open(`${base}/painel`, "slidesfy-painel");
     };
     addEventListener("keydown", tecla);
     return () => removeEventListener("keydown", tecla);

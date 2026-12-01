@@ -11,11 +11,11 @@ meu-curso/
 │   ├── brand/       logos do projeto
 │   ├── images/      imagens compartilhadas
 │   └── videos/      vídeos
-├── aula-01/slides.md
-└── aula-02/slides.md
+├── lousas/          lousas desenhadas no painel
+└── slides.md        a apresentação
 ```
 
-`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Cada subpasta com um Markdown que começa por `---` é uma apresentação, em ordem alfabética. Use números com zero à esquerda no nome das pastas. Um slide cita imagem ou vídeo pelo nome do arquivo; o Slidesfy procura na pasta da apresentação, na raiz, em `assets/images` e em `assets/videos`. Todo campo de imagem aceita vídeo (`.mp4`, `.webm`, `.mov`).
+`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Um projeto, em geral, é uma apresentação, com os slides em `slides.md` na raiz. Para várias apresentações no mesmo projeto, cada uma ganha uma subpasta com o próprio Markdown. Um slide cita imagem ou vídeo pelo nome do arquivo; o Slidesfy procura na pasta da apresentação, na raiz, em `assets/images` e em `assets/videos`. Todo campo de imagem aceita vídeo (`.mp4`, `.webm`, `.mov`).
 
 ```toml
 titulo = "Nome do curso"
@@ -80,7 +80,7 @@ fala: "Peça uma resposta por tarefa."
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
 | `som` | não | Com `true`, o vídeo do slide toca com som. |
 
-O layout `lousa` vale em qualquer tema: `layout: lousa`, `lousa: "lousas/lousa-01.svg"`, `fundo` (`branco`, `quadro` ou `escuro`) e `titulo` opcional. Use quando a pessoa pedir um quadro em branco para desenhar na aula. O painel cria a lousa sozinho; o agente só escreve o bloco quando a lousa precisa entrar no roteiro.
+O layout `lousa` vale em qualquer tema: `layout: lousa`, `lousa: "lousas/lousa-01.svg"`, `fundo` (`preto`, o padrão, `branco`, `quadro` ou `escuro`) e `titulo` opcional. Use quando a pessoa pedir um quadro em branco para desenhar na aula. O painel cria a lousa sozinho; o agente só escreve o bloco quando a lousa precisa entrar no roteiro.
 
 ## Cuidados com o YAML
 

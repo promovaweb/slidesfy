@@ -74,7 +74,7 @@ export interface Estado {
 }
 
 /** Annotation tools that leave a mark on the slide. */
-export type FerramentaDeTraco = "caneta" | "marcador" | "seta" | "circulo" | "retangulo" | "check" | "xis";
+export type FerramentaDeTraco = "caneta" | "marcador" | "seta" | "circulo" | "retangulo" | "check" | "xis" | "texto";
 
 /** Um traço feito com o mouse sobre um slide, em coordenadas do próprio slide (1920 × 1080 no 16:9). */
 export interface Traco {
@@ -86,8 +86,10 @@ export interface Traco {
   ferramenta?: FerramentaDeTraco;
   /** Stroke color in hexadecimal. */
   cor?: string;
-  /** Stroke width in slide pixels. */
+  /** Stroke width in slide pixels. For text, it sets the font size. */
   espessura?: number;
+  /** Text of a `texto` mark, written at its first point. */
+  texto?: string;
 }
 
 /** Pointer shown to everyone while the presenter holds the mouse: laser dot or magnifier. */

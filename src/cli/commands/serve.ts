@@ -25,7 +25,9 @@ export const serveCommand: Command = {
       throw error;
     }
     const data = { dir: server.dir, port: server.port, url: server.url, title: server.title, presentations: server.presentations };
-    ctx.stderr(`Slidesfy, ${server.title}: ${server.presentations} presentations\nDirectory: ${server.dir}\nOpen: ${server.url}\nPress Ctrl+C to stop.`);
+    // A project with one presentation opens straight on its short addresses.
+    const open = server.presentations === 1 ? `Presenter: ${server.url}painel\nAudience: ${server.url}` : `Open: ${server.url}`;
+    ctx.stderr(`Slidesfy, ${server.title}: ${server.presentations} presentations\nDirectory: ${server.dir}\n${open}\nPress Ctrl+C to stop.`);
     // Keeps the process alive; Bun.serve holds the event loop until the process is interrupted.
     await new Promise<void>((done) => process.once("SIGINT", () => { server.stop(); done(); }));
     return { data, text: "Server stopped." };

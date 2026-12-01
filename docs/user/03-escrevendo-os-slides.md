@@ -4,7 +4,7 @@ O Slidesfy lê três coisas: a pasta da coleção, o `slidesfy.toml` e os arquiv
 
 ## A pasta da coleção
 
-Toda subpasta com um arquivo Markdown que começa por `---` é uma apresentação. As apresentações aparecem em ordem alfabética, então use números com zero à esquerda: `aula-01`, `aula-02`. Uma apresentação pode ter vários arquivos Markdown; eles são lidos em ordem alfabética, como um só. Imagens ficam na pasta da apresentação e entram pelo nome do arquivo.
+Os slides ficam em `slides.md`, na raiz do projeto. Uma apresentação pode ter vários arquivos Markdown; eles são lidos em ordem alfabética, como um só. Para várias apresentações no mesmo projeto, crie uma subpasta para cada uma; elas aparecem em ordem alfabética na biblioteca, então use números com zero à esquerda, como `parte-01` e `parte-02`. Imagens e vídeos entram pelo nome do arquivo.
 
 O Slidesfy ignora `README.md`, arquivos iniciados por ponto e a pasta `node_modules`. Ao salvar um arquivo, as janelas abertas atualizam o slide.
 

@@ -9,7 +9,8 @@
  * advances the slide in the audience window. After a mark, the click the browser fires on
  * release is stopped, so drawing never advances the slide.
  */
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { tamanhoDoTexto } from "../../slides/lousa.ts";
 import type { FerramentaDeTraco, Ponteiro, Traco } from "../../slides/types.ts";
 
 /** Every tool of the palette. `mao` leaves the mouse free for clicks on the slide. */
@@ -24,6 +25,9 @@ export const COR_PADRAO = "#FF2D55";
 const novoId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const formas = new Set<Ferramenta>(["seta", "circulo", "retangulo"]);
 const carimbos = new Set<Ferramenta>(["check", "xis"]);
+
+/** Approximate width of a text mark, for the eraser. */
+const larguraDoTexto = (t: Traco) => (t.texto ?? "").length * tamanhoDoTexto(t.espessura ?? 7) * 0.56;
 
 /** Points along a mark, used by the eraser to find what the mouse touched. */
 function amostras(t: Traco): number[][] {
@@ -44,6 +48,8 @@ function amostras(t: Traco): number[][] {
     case "check":
     case "xis":
       return [[x0, y0]];
+    case "texto":
+      return Array.from({ length: 11 }, (_, k) => [x0 + (larguraDoTexto(t) * k) / 10, y0]);
     default: {
       const pares: number[][] = [];
       for (let k = 0; k < p.length; k += 2) pares.push([p[k]!, p[k + 1]!]);
@@ -84,6 +90,8 @@ function Marca({ t }: { t: Traco }) {
       const s = 24 + e * 3;
       return <path d={`M${x0 - s} ${y0 - s}L${x0 + s} ${y0 + s}M${x0 + s} ${y0 - s}L${x0 - s} ${y0 + s}`} {...traco} strokeWidth={e * 1.6} />;
     }
+    case "texto":
+      return <text className="marca-texto" x={x0} y={y0} fill={cor} fontSize={tamanhoDoTexto(e)} dominantBaseline="middle">{t.texto}</text>;
     default:
       return <polyline points={t.pontos.join(" ")} {...traco} />;
   }
@@ -120,6 +128,9 @@ export function Desenho({
   const gesto = useRef<{ id: string; x: number; y: number; pontos: number[]; riscando: boolean; quadro: number } | null>(null);
   const desenhou = useRef(false);
   const quadroDoPonteiro = useRef(0);
+  /** Text being typed: where it starts on the slide, until Enter or a click elsewhere. */
+  const [escrevendo, setEscrevendo] = useState<{ x: number; y: number } | null>(null);
+  const caixa = useRef<HTMLInputElement>(null);
   const interativo = !!aoRiscar && ferramenta !== "mao";
   const apontando = ferramenta === "laser" || ferramenta === "lupa";
 
@@ -149,8 +160,28 @@ export function Desenho({
     });
   };
 
+  /** Saves the typed text as a mark, or drops it when empty. */
+  const concluirTexto = (valor: string) => {
+    const ponto = escrevendo;
+    // Only closes this box: a click elsewhere may have opened the next one already.
+    setEscrevendo((atual) => (atual === ponto ? null : atual));
+    if (!ponto || !valor.trim()) return;
+    aoRiscar?.({ id: novoId(), pontos: [ponto.x, ponto.y], ferramenta: "texto", cor, espessura, texto: valor.trim().slice(0, 500) });
+  };
+
   const inicio = (e: PointerEvent<SVGSVGElement>) => {
     if (e.button !== 0 || apontando) return;
+    if (ferramenta === "texto") {
+      // A click opens the text box at the point; the click itself must not advance the slide.
+      if ((e.target as Element).closest("foreignObject")) return;
+      e.preventDefault();
+      // A click elsewhere saves the open text first, then opens a new box.
+      if (escrevendo && caixa.current) concluirTexto(caixa.current.value);
+      const [x, y] = noSlide(e);
+      setEscrevendo({ x: x!, y: y! });
+      desenhou.current = true;
+      return;
+    }
     desenhou.current = false;
     gesto.current = { id: novoId(), x: e.clientX, y: e.clientY, pontos: noSlide(e), riscando: false, quadro: 0 };
     if (ferramenta === "borracha") {
@@ -165,7 +196,7 @@ export function Desenho({
     const g = gesto.current;
     if (!g || !aoRiscar) return;
     if (ferramenta === "borracha") return apagarEm(noSlide(e));
-    if (carimbos.has(ferramenta)) return;
+    if (carimbos.has(ferramenta) || ferramenta === "texto") return;
     if (!g.riscando) {
       if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < LIMIAR) return;
       g.riscando = true;
@@ -228,6 +259,24 @@ export function Desenho({
       }}
     >
       {tracos.map((t) => <Marca key={t.id} t={t} />)}
+      {escrevendo && (
+        <foreignObject key={`${escrevendo.x}-${escrevendo.y}`} x={escrevendo.x} y={escrevendo.y - tamanhoDoTexto(espessura) * 0.75} width={Math.max(200, largura - escrevendo.x - 40)} height={tamanhoDoTexto(espessura) * 1.5}>
+          <input
+            ref={caixa}
+            className="caixa-de-texto"
+            autoFocus
+            aria-label="Texto da anotação"
+            placeholder="Digite e tecle Enter"
+            style={{ color: cor, fontSize: tamanhoDoTexto(espessura) }}
+            onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
+              e.stopPropagation();
+              if (e.key === "Enter") concluirTexto(e.currentTarget.value);
+              else if (e.key === "Escape") setEscrevendo(null);
+            }}
+            onBlur={(e) => concluirTexto(e.currentTarget.value)}
+          />
+        </foreignObject>
+      )}
       {ponteiro?.modo === "laser" && (
         <g className="laser">
           <circle cx={ponteiro.x} cy={ponteiro.y} r={34} className="laser-brilho" />

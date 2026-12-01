@@ -9,11 +9,12 @@ import { dd, Logo, t } from "./pecas.tsx";
 import "./lousa.css";
 
 export function Lousa({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
-  const fundo = ["branco", "quadro", "escuro"].includes(t(c.fundo)) ? t(c.fundo) : "branco";
+  const fundo = ["preto", "branco", "quadro", "escuro"].includes(t(c.fundo)) ? t(c.fundo) : "preto";
   const arquivo = t(c.lousa);
   const src = arquivo ? `/arquivos/${encodeURIComponent(ctx.apresentacao.id)}/${arquivo.split("/").map(encodeURIComponent).join("/")}?v=${t(c.versao)}` : "";
   return (
-    <section className={`sf slide-lousa lousa-${fundo}`} aria-label={t(c.titulo) || "Lousa"}>
+    <section className={`sf slide-lousa lousa-${fundo} ${fundo === "branco" ? "" : "escuro"}`} aria-label={t(c.titulo) || "Lousa"}>
+      <div className="lousa-brilho" aria-hidden="true" />
       {src && !ctx.ativo && <img className="lousa-desenho" src={src} alt="" />}
       {t(c.titulo) && <h2 className="lousa-titulo">{t(c.titulo)}</h2>}
       <footer className="rodape lousa-rodape">

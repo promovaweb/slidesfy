@@ -38,6 +38,7 @@ test("the SVG keeps the strokes as shapes and as metadata that Slidesfy reads ba
   ];
   const svg = svgDaLousa(tracos, 1920, 1080, "quadro");
   expect(svg).toContain('<rect id="fundo" width="1920" height="1080" fill="#22342D"/>');
+  expect(svgDaLousa([], 10, 10)).toContain(`fill="#0A0D10"`);
   expect(svg).toContain("<polyline points=\"10 10 50 60 90 20\"");
   expect(tracosDaLousa(svg)).toEqual(tracos);
   const arquivo = join(aula(), "lousas/x.svg");
