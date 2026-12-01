@@ -2,6 +2,12 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.5.2] - 2026-12-01
+
+### Alterado
+
+- A verificação de design do repositório registra a Inter, fonte de texto da marca, como exceção da regra de fonte comum.
+
 ## [0.5.1] - 2026-12-01
 
 ### Alterado

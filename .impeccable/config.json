@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T22:53:32.538Z",
+        "reason": "Design system da Promovaweb: Manrope nos títulos e Inter no texto, fontes embutidas no Slidesfy (brand/fonts) e usadas por todos os temas"
+      }
+    ]
+  }
+}
