@@ -44,7 +44,7 @@ export function Publico({ id }: { id: string }) {
       else if (e.key === "Home") ir({ i: 0, p: 0 });
       else if (e.key === "End") ir({ i: apresentacao.slides.length - 1, p: 0 });
       else if (e.key === "f" || e.key === "F") telaCheia();
-      else if (e.key === "p" || e.key === "P") window.open(`/a/${encodeURIComponent(id)}/painel`, "slidesfy-painel");
+      else if (e.key === "p" || e.key === "P") window.open(`/${encodeURIComponent(id)}/painel`, "slidesfy-painel");
     };
     addEventListener("keydown", tecla);
     return () => removeEventListener("keydown", tecla);

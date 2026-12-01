@@ -5,9 +5,9 @@
 | Tela | Endereço | Para quem |
 | --- | --- | --- |
 | Biblioteca | `/` | Você, para escolher a apresentação. |
-| Painel do apresentador | `/a/<aula>/painel` | Você, durante a aula. |
-| Janela do público | `/a/<aula>` | A turma, no projetor ou na chamada. |
-| Impressão | `/a/<aula>/imprimir` | O PDF da aula. |
+| Painel do apresentador | `/<aula>/painel` | Você, durante a aula. |
+| Janela do público | `/<aula>` | A turma, no projetor ou na chamada. |
+| Impressão | `/<aula>/imprimir` | O PDF da aula. |
 
 O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, em outro computador ou no celular, e todas as janelas da mesma apresentação ficam no mesmo slide.
 

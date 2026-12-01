@@ -9,7 +9,7 @@ export const serveCommand: Command = {
   description: "Serve the presentations of a slides directory: library, audience window, presenter panel and print view.",
   arguments: [{ name: "dir", description: "Slides directory with slidesfy.toml and Markdown presentations. Defaults to the current directory." }],
   options: [
-    { name: "--port", aliases: ["-p"], description: "TCP port. Defaults to porta in slidesfy.toml, then 4321.", argument: { name: "port" } },
+    { name: "--port", aliases: ["-p"], description: "TCP port. Defaults to 4321.", argument: { name: "port" } },
     { name: "--dev", description: "Enable Bun hot reload while changing Slidesfy itself. Only accepts localhost." },
   ],
   examples: ["slidesfy serve", "slidesfy serve formacoes/founders/slides --port 5000"],

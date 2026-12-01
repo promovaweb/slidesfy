@@ -129,7 +129,7 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.();
   };
-  const abrirPublico = () => window.open(`/a/${encodeURIComponent(id)}`, "slidesfy-publico", "popup,width=1280,height=720");
+  const abrirPublico = () => window.open(`/${encodeURIComponent(id)}`, "slidesfy-publico", "popup,width=1280,height=720");
 
   return (
     <main className="painel">

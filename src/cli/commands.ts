@@ -15,16 +15,18 @@ import { tuiCommand } from "./commands/tui.ts";
 import { doctorCommand } from "./commands/doctor.ts";
 import { createCompletionCommand } from "./commands/completion.ts";
 import { serveCommand } from "./commands/serve.ts";
+import { initCommand } from "./commands/init.ts";
 import { themesCommand } from "./commands/themes.ts";
 import type { Command } from "./registry.ts";
 
 export const root: Command = {
   name: manifest.bin,
   description: manifest.description,
-  subcommands: [tuiCommand, serveCommand, doctorCommand, themesCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), createCompletionCommand(() => root)],
+  subcommands: [tuiCommand, initCommand, serveCommand, doctorCommand, themesCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), createCompletionCommand(() => root)],
   examples: [
     `${manifest.bin}`,
-    `${manifest.bin} serve formacoes/founders/slides`,
+    `${manifest.bin} init meu-curso`,
+    `${manifest.bin} serve meu-curso`,
     `${manifest.bin} doctor`,
     `${manifest.bin} themes tecnico`,
     `${manifest.bin} about --json`,

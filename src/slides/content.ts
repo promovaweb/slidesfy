@@ -18,7 +18,6 @@ export interface Configuracao {
   /** Tema padrão dos slides da coleção. */
   tema?: string;
   duracao_minutos?: number;
-  porta?: number;
   /** Área da câmera: `direita` (padrão), `esquerda` ou `false`. O valor `true` vale como `direita`. */
   camera?: boolean | string;
   /** Etiqueta de cada layout, mostrada acima do título. */

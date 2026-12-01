@@ -26,7 +26,7 @@ O doctor sai com o exit code 10 quando algum slide falha. Sem `slidesfy` instala
 ## Subir o servidor
 
 ```bash
-slidesfy serve caminho/da/pasta              # porta 4321 ou a do slidesfy.toml
+slidesfy serve caminho/da/pasta              # sempre em http://localhost:4321/
 slidesfy serve caminho/da/pasta --port 5000
 ```
 
@@ -35,9 +35,9 @@ No Hub da Promovaweb, `npm run slidesfy -- serve caminho/da/pasta` faz o mesmo. 
 | Tela | Endereço |
 | --- | --- |
 | Biblioteca | `/` |
-| Painel do apresentador | `/a/<pasta>/painel` |
-| Janela do público | `/a/<pasta>` |
-| Impressão | `/a/<pasta>/imprimir`, com `?notas` opcional |
+| Painel do apresentador | `/<pasta>/painel` |
+| Janela do público | `/<pasta>` |
+| Impressão | `/<pasta>/imprimir`, com `?notas` opcional |
 
 ## Conferência na tela
 

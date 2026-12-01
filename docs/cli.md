@@ -52,6 +52,7 @@ os dois: o envelope para a mensagem, o code para a classe da falha.
 | Command | Função |
 | --- | --- |
 | `tui [--tab <tab>]` | Abre a TUI. Exige TTY. |
+| `init [dir] [--theme <theme>] [--title <title>]` | Cria um projeto: `slidesfy.toml` e uma primeira apresentação no tema escolhido. |
 | `serve [dir] [--port <port>] [--dev]` | Serve as apresentações da pasta: biblioteca, janela do público, painel do apresentador e impressão. |
 | `doctor [dir] [--env]` | Diagnostica cada slide da pasta e o ambiente local. |
 | `themes [theme]` | Lista os temas ou mostra os layouts e campos de um tema. |
@@ -78,9 +79,13 @@ Segredos nunca entram por argument de linha de comando. Leia pelo stdin ou
 por `readSecret()`; grave com `setCredential()`; recupere com
 `getCredential()`, que encerra com exit code 4 quando o valor não existe.
 
+## Novo projeto
+
+`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão, e a pasta quando ela não existe. Grava o `slidesfy.toml` e a primeira apresentação em `aula-01/slides.md`, com o layout de abertura do tema, três layouts de conteúdo e o de fecho. `--theme` escolhe o tema, `default` por padrão, e `--title` dá o título da coleção e da apresentação. O command nunca sobrescreve: uma pasta que já tem `slidesfy.toml` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
+
 ## Servidor de apresentação
 
-`{{bin}} serve [dir]` sobe o servidor da pasta de slides, a atual por padrão. A pasta guarda o `slidesfy.toml` e as apresentações em Markdown, uma por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host, então o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. A porta vem de `--port`, da key `porta` do `slidesfy.toml` ou do padrão 4321. Os avisos de início vão para stderr, e o processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
+`{{bin}} serve [dir]` sobe o servidor da pasta de slides, a atual por padrão. A pasta guarda o `slidesfy.toml` e as apresentações em Markdown, uma por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host, então o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. O Slidesfy serve um projeto por vez, sempre na porta 4321; `--port` troca a porta quando ela estiver ocupada. Os endereços são `/` para a biblioteca, `/<apresentacao>` para a janela do público, `/<apresentacao>/painel` para o painel e `/<apresentacao>/imprimir` para a impressão. Os endereços da versão 0.1.0, com o prefixo `/a/`, redirecionam para os novos. Os avisos de início vão para stderr, e o processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
 
 A opção `--dev` liga a recarga de código do Bun, que só aceita `localhost`, e serve a quem altera o próprio Slidesfy. Uma pasta sem apresentação produz exit code 6.
 

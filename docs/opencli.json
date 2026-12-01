@@ -128,6 +128,89 @@
         ]
       },
       {
+        "name": "init",
+        "description": "Start a Slidesfy project: a slidesfy.toml and a first presentation in the chosen theme.",
+        "arguments": [
+          {
+            "name": "dir",
+            "description": "Project directory. Created when missing. Defaults to the current directory.",
+            "required": false
+          }
+        ],
+        "options": [
+          {
+            "name": "--theme",
+            "description": "Theme of the project.",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "theme",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "padrao",
+                  "escuro",
+                  "lousa",
+                  "editorial",
+                  "tecnico",
+                  "pitch",
+                  "minimo",
+                  "classico",
+                  "cartaz"
+                ]
+              }
+            ],
+            "metadata": [
+              {
+                "name": "x-default",
+                "value": "padrao"
+              }
+            ]
+          },
+          {
+            "name": "--title",
+            "description": "Title of the collection and of the first presentation. Defaults to the directory name.",
+            "arguments": [
+              {
+                "name": "title",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "slidesfy init meu-curso",
+          "slidesfy init palestra --theme editorial --title \"O código ficou barato\""
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 7,
+            "description": "PERMISSION: Permission denied on the file system."
+          }
+        ]
+      },
+      {
         "name": "serve",
         "description": "Serve the presentations of a slides directory: library, audience window, presenter panel and print view.",
         "arguments": [
@@ -140,7 +223,7 @@
         "options": [
           {
             "name": "--port",
-            "description": "TCP port. Defaults to porta in slidesfy.toml, then 4321.",
+            "description": "TCP port. Defaults to 4321.",
             "aliases": [
               "-p"
             ],
@@ -948,7 +1031,8 @@
     ],
     "examples": [
       "slidesfy",
-      "slidesfy serve formacoes/founders/slides",
+      "slidesfy init meu-curso",
+      "slidesfy serve meu-curso",
       "slidesfy doctor",
       "slidesfy themes tecnico",
       "slidesfy about --json",

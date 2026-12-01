@@ -1,4 +1,4 @@
-/** Escreve um objeto simples como frontmatter YAML: textos, números, listas de textos e listas de objetos. */
+/** Writes simple objects as YAML frontmatter blocks, used by the init command and the theme generator. */
 const texto = (v: unknown) => JSON.stringify(String(v));
 
 export function emYaml(campos: Record<string, unknown>): string {

@@ -20,7 +20,7 @@ const browser = await chromium.launch();
 try {
   for (const theme of Object.values(temas)) {
     const page = await browser.newPage({ viewport: { width: 2000, height: 1240 }, deviceScaleFactor: 0.5 });
-    await page.goto(`${server.url}a/${theme.id}/imprimir`);
+    await page.goto(`${server.url}${theme.id}/imprimir`);
     await page.waitForSelector(".pagina-slide");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);

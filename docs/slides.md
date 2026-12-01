@@ -18,7 +18,7 @@ meu-curso/
 | --- | --- |
 | Apresentação | Toda subpasta com um arquivo Markdown que começa por `---` vira uma apresentação. |
 | Vários arquivos | Os arquivos Markdown da mesma pasta são lidos em ordem alfabética e somados, como se fossem um só. |
-| Identificador | O nome da subpasta, como `aula-01`. Ele aparece no endereço `/a/aula-01`. |
+| Identificador | O nome da subpasta, como `aula-01`. Ele aparece no endereço `/aula-01`. |
 | Ordem | Alfabética, pelo nome da subpasta. Use números com zero à esquerda. |
 | Pasta única | Uma pasta com os Markdown soltos vale como uma apresentação. |
 | Ignorados | `README.md`, arquivos e subpastas iniciados por ponto e a pasta `node_modules`. |
@@ -37,7 +37,6 @@ Fica na raiz da pasta de slides. Todas as keys são opcionais.
 | `acento` | cor em hexadecimal | `#15626A` | Cor de destaque: etiqueta da apresentação, número do slide e detalhes dos temas que usam a cor. |
 | `tema` | id de tema | `padrao` | Tema dos slides que não informam outro. |
 | `duracao_minutos` | número | `0` | Duração prevista de cada apresentação. Liga a régua de ritmo e o marcador previsto do painel. |
-| `porta` | número | `4321` | Porta do `{{bin}} serve`. A option `--port` tem prioridade. |
 | `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo. Nenhum texto entra nele. |
 | `[rotulos]` | tabela de layout para texto | vazia | Etiqueta mostrada acima do título de cada layout. |
 | `[partes_por_layout]` | tabela de layout para texto | vazia | Parte de cada layout nas apresentações que não declaram partes nos slides. |

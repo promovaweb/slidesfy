@@ -7,7 +7,7 @@ import { existsSync, watch } from "node:fs";
 import { resolve } from "node:path";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
-import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
 import type { Desenhos, Estado, Traco } from "../slides/types.ts";
 
 /** Brand files embedded in the binary: fonts and the Promovaweb logos for light and dark backgrounds. */
@@ -23,11 +23,14 @@ const marca: Record<string, string> = {
   "logo-escuro.png": darkLogo,
 };
 
+/** Port of the presentation server. Slidesfy serves one project at a time, always on the same address. */
+export const DEFAULT_PORT = 4321;
+
 /** Options for {@link startServer}. */
 export interface ServerOptions {
   /** Slides directory: holds `slidesfy.toml` and the Markdown presentations. */
   dir: string;
-  /** TCP port. Falls back to `porta` in `slidesfy.toml`, then 4321. */
+  /** TCP port. Defaults to 4321: Slidesfy serves one project at a time. */
   port?: number;
   /** Enables Bun hot reload. Only accepts the `localhost` host name. */
   dev?: boolean;
@@ -72,12 +75,16 @@ export function startServer(options: ServerOptions): RunningServer {
   }
 
   const servidor = Bun.serve<{ id: string }, never>({
-    port: options.port ?? lerConfiguracao(pasta).porta ?? 4321,
+    port: options.port ?? DEFAULT_PORT,
     hostname: "0.0.0.0",
     development: options.dev ?? false,
     routes: {
       "/": pagina,
-      "/a/*": pagina,
+      // Addresses from 0.1.0 (/a/<id>/...) move to /<id>/....
+      "/a/*": (pedido: Request) => Response.redirect(new URL(pedido.url).pathname.slice(2) + new URL(pedido.url).search, 301),
+      "/:id": pagina,
+      "/:id/painel": pagina,
+      "/:id/imprimir": pagina,
       "/api/colecao": () => Response.json(carregarColecao(pasta)),
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
         const apresentacao = carregarApresentacao(pasta, pedido.params.id);

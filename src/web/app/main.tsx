@@ -8,7 +8,7 @@ import { Publico } from "./Publico.tsx";
 
 function App() {
   const colecao = useColecao();
-  const rota = location.pathname.match(/^\/a\/([^/]+)(?:\/(painel|imprimir))?\/?$/);
+  const rota = location.pathname.match(/^\/([^/]+)(?:\/(painel|imprimir))?\/?$/);
   if (!colecao) return <p className="aviso">Carregando o Slidesfy.</p>;
   if (!rota) return <Biblioteca colecao={colecao} />;
   const id = decodeURIComponent(rota[1]!);

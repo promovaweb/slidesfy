@@ -23,7 +23,6 @@ Todo command aceita `--json`.
 | `acento` | `#15626A` | Cor de destaque. |
 | `tema` | `padrao` | Tema dos slides sem outro tema. |
 | `duracao_minutos` | `0` | Duração prevista de cada apresentação. |
-| `porta` | `4321` | Porta do servidor. |
 | `camera` | `"direita"` | Canto da câmera: `"direita"`, `"esquerda"` ou `false`. |
 | `[rotulos]` | vazio | Etiqueta de cada layout. |
 | `[partes_por_layout]` | vazio | Parte de cada layout. |
@@ -43,9 +42,9 @@ Todo command aceita `--json`.
 | Tela | Endereço |
 | --- | --- |
 | Biblioteca | `/` |
-| Painel do apresentador | `/a/<aula>/painel` |
-| Janela do público | `/a/<aula>` |
-| Impressão | `/a/<aula>/imprimir` e `/a/<aula>/imprimir?notas` |
+| Painel do apresentador | `/<aula>/painel` |
+| Janela do público | `/<aula>` |
+| Impressão | `/<aula>/imprimir` e `/<aula>/imprimir?notas` |
 
 ## Exit codes
 

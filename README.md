@@ -133,9 +133,9 @@ slidesfy serve caminho/do/curso --port 5000
 | Tela | Endereço |
 | --- | --- |
 | Biblioteca | `/` |
-| Painel do apresentador | `/a/<aula>/painel` |
-| Janela do público | `/a/<aula>` |
-| Impressão em PDF | `/a/<aula>/imprimir`, com `?notas` para incluir a fala |
+| Painel do apresentador | `/<aula>/painel` |
+| Janela do público | `/<aula>` |
+| Impressão em PDF | `/<aula>/imprimir`, com `?notas` para incluir a fala |
 
 O servidor aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, e todas as janelas ficam sincronizadas. Ao salvar um Markdown, as janelas abertas atualizam o slide.
 

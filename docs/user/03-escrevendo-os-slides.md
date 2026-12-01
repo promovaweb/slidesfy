@@ -19,7 +19,6 @@ Todas as keys são opcionais:
 | `acento` | Cor de destaque da coleção, em hexadecimal. |
 | `duracao_minutos` | Duração prevista. Liga a régua de ritmo do painel. |
 | `camera` | Canto livre para a câmera: `"direita"`, `"esquerda"` ou `false`. |
-| `porta` | Porta do servidor. |
 | `[rotulos]` | Etiqueta de cada layout, acima do título. |
 | `[partes_por_layout]` | Parte de cada layout, para apresentações sem o campo `parte`. |
 

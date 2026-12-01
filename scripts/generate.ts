@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { temas } from "../src/slides/themes/definicoes.ts";
 import { camposGerais, type CampoDef, type TemaDef } from "../src/slides/themes/tipos.ts";
-import { bloco } from "./yaml.ts";
+import { bloco } from "../src/slides/yaml.ts";
 
 const raiz = resolve(import.meta.dir, "..");
 const formas: Record<string, string> = {
@@ -122,7 +122,7 @@ ${tema.cuidados.map((c) => `- ${c}`).join("\n")}
 ## Conferência
 
 1. Rode \`slidesfy doctor <pasta>\`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP \`slides_doctor\` dá o mesmo diagnóstico.
-2. Suba \`slidesfy serve <pasta>\` e abra \`/a/<apresentacao>/imprimir\` para ver todos os slides sem animação.
+2. Suba \`slidesfy serve <pasta>\` e abra \`/<apresentacao>/imprimir\` para ver todos os slides sem animação.
 3. Abra o painel da apresentação e passe pelos slides lendo a \`fala\`. O contorno tracejado mostra a área da câmera.
 4. A vitrine deste tema fica em \`themes/${tema.id}/\`, com a apresentação de exemplo e os prints reais de cada layout em \`preview/\`.
 `;

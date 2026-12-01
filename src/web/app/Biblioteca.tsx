@@ -23,8 +23,8 @@ export function Biblioteca({ colecao }: { colecao: Colecao }) {
               {a.avisos > 0 && <em><Icone nome="aviso" tamanho={14} />{a.avisos === 1 ? "1 aviso de estrutura" : `${a.avisos} avisos de estrutura`}</em>}
             </small>
             <div className="bib-acoes">
-              <a className="botao cheio" href={`/a/${encodeURIComponent(a.id)}/painel`}><Icone nome="apresentar" tamanho={18} />Apresentar</a>
-              <a className="botao" href={`/a/${encodeURIComponent(a.id)}`}><Icone nome="slides" tamanho={18} />Ver slides</a>
+              <a className="botao cheio" href={`/${encodeURIComponent(a.id)}/painel`}><Icone nome="apresentar" tamanho={18} />Apresentar</a>
+              <a className="botao" href={`/${encodeURIComponent(a.id)}`}><Icone nome="slides" tamanho={18} />Ver slides</a>
             </div>
           </li>
         ))}
