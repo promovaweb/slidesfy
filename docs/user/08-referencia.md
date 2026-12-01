@@ -26,6 +26,8 @@ Todo command aceita `--json`.
 | `camera` | `"direita"` | Canto da câmera: `"direita"`, `"esquerda"` ou `false`. |
 | `[rotulos]` | vazio | Etiqueta de cada layout. |
 | `[partes_por_layout]` | vazio | Parte de cada layout. |
+| `[marca]` | vazio | `nome`, `logo` e `logo_escuro` do projeto. |
+| `[marca.cores]` | vazio | Cores por papel: `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`. |
 
 ## Campos gerais do slide
 
@@ -36,6 +38,7 @@ Todo command aceita `--json`.
 | `fala` | Nota do apresentador. |
 | `parte` | Abre uma parte. |
 | `rotulo` | Troca a etiqueta do layout. |
+| `som` | Com `true`, o vídeo toca com som. |
 
 ## Telas do servidor
 

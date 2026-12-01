@@ -15,7 +15,7 @@ export const minimal: TemaDef = {
       exemplo: { palavra: "Corte", apoio: "A metade que importa fica." } },
     { nome: "lista", descricao: "Título pequeno e itens grandes, sem marcador.", quandoUsar: "Poucos pontos.", campos: [{ nome: "titulo", tipo: "texto", descricao: "Título pequeno." }, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "Itens. Entram um por vez." }],
       exemplo: { titulo: "Nesta semana", itens: ["Escreva o problema", "Reserve duas horas", "Mostre a dois clientes"] } },
-    { nome: "imagem-cheia", descricao: "Imagem ocupando o slide inteiro, com legenda em faixa.", quandoUsar: "Foto ou captura que fala sozinha.", campos: [{ nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Arquivo na pasta da apresentação." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
+    { nome: "imagem-cheia", descricao: "Imagem ocupando o slide inteiro, com legenda em faixa.", quandoUsar: "Foto ou captura que fala sozinha.", campos: [{ nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
       exemplo: { imagem: "exemplo.svg", legenda: "A primeira versão, no dia do lançamento." } },
     { nome: "fim", descricao: "Mensagem final e endereço.", quandoUsar: "Último slide.", campos: [{ nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Mensagem final." }, { nome: "link", tipo: "texto", descricao: "Endereço." }],
       exemplo: { titulo: "Comece hoje", link: "promovaweb.com" } },

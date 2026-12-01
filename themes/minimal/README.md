@@ -69,7 +69,7 @@ Imagem ocupando o slide inteiro, com legenda em faixa. Use para: foto ou captura
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `imagem` | nome de arquivo da pasta da apresentação | sim |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
 | `legenda` | texto de uma linha | não |
 
 ### `fim`

@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-poster
-description: Escreve e converte slides no tema Poster do Slidesfy, o framework de slides da Promovaweb. Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção 4:3. Layouts capa, frase, numero, lista, pergunta, fim.
+description: Escreve e converte slides no tema Poster do Slidesfy, o framework de slides da Promovaweb. Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção 4:3. Layouts capa, frase, numero, lista, pergunta, imagem, fim.
 ---
 
 # Slidesfy: tema Poster
@@ -15,7 +15,7 @@ Este arquivo é gerado por `slidesfy/scripts/gerar.ts` a partir de `slidesfy/src
 | --- | --- |
 | Identificador | `poster` |
 | Proporção | 4:3, desenhado em 1440 × 1080 |
-| Layouts | 6 |
+| Layouts | 7 |
 
 Proporção 4:3, fundos inteiros em petróleo, turquesa ou claro, alternados pelo layout. Uma frase ou um número ocupa quase o slide inteiro, em Manrope 800.
 
@@ -59,6 +59,7 @@ Valem em todo slide, de qualquer tema.
 | `fala` | texto de uma linha | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
 | `parte` | texto de uma linha | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
 | `rotulo` | texto de uma linha | não | Troca a etiqueta do layout neste slide. |
+| `som` | texto de uma linha | não | Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo. |
 
 ## Layouts
 
@@ -69,6 +70,7 @@ Valem em todo slide, de qualquer tema.
 | `numero` | Um dado. |
 | `lista` | Três ou quatro pontos. |
 | `pergunta` | Chamar a turma a responder. |
+| `imagem` | Foto, captura ou vídeo curto que abre um bloco. |
 | `fim` | Último slide. |
 
 ### `capa`
@@ -164,6 +166,24 @@ Pergunta gigante com ponto de interrogação ao fundo. Use para: chamar a turma 
 layout: "pergunta"
 pergunta: "Qual sistema você quer montar?"
 apoio: "Responda no chat, em duas frases."
+fala: "O que o apresentador faz neste slide."
+---
+```
+
+### `imagem`
+
+Imagem ou vídeo ocupando o slide, com uma frase grande por cima. Use para: foto, captura ou vídeo curto que abre um bloco.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim | Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos. |
+| `frase` | texto de uma linha | não | Frase sobre a imagem. |
+
+```markdown
+---
+layout: "imagem"
+imagem: "exemplo.svg"
+frase: "A primeira versão foi ao ar assim."
 fala: "O que o apresentador faz neste slide."
 ---
 ```

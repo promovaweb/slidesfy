@@ -104,7 +104,7 @@ Imagem sangrada à direita e título com legenda à esquerda. Use para: foto, ca
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
 | `titulo` | texto de uma linha | sim |
-| `imagem` | nome de arquivo da pasta da apresentação | sim |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
 | `legenda` | texto de uma linha | não |
 
 ### `encerramento`

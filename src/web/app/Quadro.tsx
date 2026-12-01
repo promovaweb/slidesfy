@@ -17,6 +17,33 @@ interface Propriedades {
   animado?: boolean;
   /** Desenha o contorno da área da câmera, para o apresentador conferir. */
   marcarCamera?: boolean;
+  /** Slide no ar: os vídeos tocam. Por padrão, só na janela do público. */
+  ativo?: boolean;
+}
+
+/**
+ * Brand colors of the project as CSS variables over the theme tokens. Each role maps to the
+ * variables of the base (.sf themes) and of the default family. Dark and chalkboard keep
+ * their own backgrounds and text: only the highlight color reaches them.
+ */
+const papeis: Record<string, { sf: string[]; claro: string[]; escuro: string[] }> = {
+  primaria: { sf: ["--petroleo", "--texto"], claro: ["--pet", "--tit", "--forma2", "--marca2"], escuro: [] },
+  profunda: { sf: ["--profundo"], claro: ["--deep"], escuro: [] },
+  destaque: { sf: ["--turquesa", "--borda", "--menta"], claro: ["--tur", "--forma", "--link-fundo"], escuro: ["--tur", "--forma", "--link-fundo"] },
+  destaque_escuro: { sf: ["--turquesa-escuro"], claro: ["--turd", "--ac"], escuro: [] },
+  fundo: { sf: ["--claro"], claro: ["--bg"], escuro: [] },
+};
+
+/** Builds the style rules of the project brand. Empty when the project sets no colors. */
+export function estiloDaMarca(cores: Record<string, string>): string {
+  const regra = (grupo: "sf" | "claro" | "escuro") =>
+    Object.entries(cores).flatMap(([papel, cor]) => (papeis[papel]?.[grupo] ?? []).map((v) => `${v}:${cor}`)).join(";");
+  const [sf, claro, escuro] = [regra("sf"), regra("claro"), regra("escuro")];
+  return [
+    sf && `.tema.com-marca .sf{${sf}}`,
+    claro && `.tema.com-marca:not(.tema-dark):not(.tema-chalkboard){${claro}}`,
+    escuro && `.tema.com-marca.tema-dark{${escuro}}`,
+  ].filter(Boolean).join("\n");
 }
 
 /** Tamanho de desenho do tema de um slide. Tema desconhecido usa Full HD. */
@@ -25,12 +52,13 @@ export function dimensoes(slide: Slide | undefined) {
   return { largura: def?.largura ?? 1920, altura: def?.altura ?? 1080 };
 }
 
-export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera }: Propriedades) {
+export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera, ativo = animado ?? false }: Propriedades) {
   const caixa = useRef<HTMLDivElement>(null);
   const tema = registro[slide.tema];
   const layout = tema?.layouts[slide.layout];
   const { largura, altura } = dimensoes(slide);
-  const ctx: Ctx = { apresentacao, slide, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo };
+  const ctx: Ctx = { apresentacao, slide, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo };
+  const marca = estiloDaMarca(apresentacao.marca?.cores ?? {});
 
   // Ajuste automático: diminui o corpo do slide até o conteúdo caber.
   useLayoutEffect(() => {
@@ -66,7 +94,8 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   }, [slide]);
 
   return (
-    <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${apresentacao.camera ? `com-camera camera-${apresentacao.camera}` : ""} ${apresentacao.camera && marcarCamera ? "marca-camera" : ""}`} style={{ width: largura, height: altura }}>
+    <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${apresentacao.camera ? `com-camera camera-${apresentacao.camera}` : ""} ${apresentacao.camera && marcarCamera ? "marca-camera" : ""} ${marca ? "com-marca" : ""}`} style={{ width: largura, height: altura }}>
+      {marca && <style>{marca}</style>}
       {layout ? (
         layout({ c: slide.campos, ctx })
       ) : (

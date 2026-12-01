@@ -17,6 +17,8 @@ export const poster: TemaDef = {
       exemplo: { titulo: "Nesta semana", itens: ["Escreva o problema", "Reserve duas horas", "Mostre a dois clientes"] } },
     { nome: "pergunta", descricao: "Pergunta gigante com ponto de interrogação ao fundo.", quandoUsar: "Chamar a turma a responder.", campos: [{ nome: "pergunta", tipo: "texto", obrigatorio: true, descricao: "A pergunta." }, { nome: "apoio", tipo: "texto", descricao: "Como responder." }, { nome: "fundo", tipo: "texto", descricao: "petroleo, turquesa ou claro." }],
       exemplo: { pergunta: "Qual sistema você quer montar?", apoio: "Responda no chat, em duas frases." } },
+    { nome: "imagem", descricao: "Imagem ou vídeo ocupando o slide, com uma frase grande por cima.", quandoUsar: "Foto, captura ou vídeo curto que abre um bloco.", campos: [{ nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos." }, { nome: "frase", tipo: "texto", descricao: "Frase sobre a imagem." }],
+      exemplo: { imagem: "exemplo.svg", frase: "A primeira versão foi ao ar assim." } },
     { nome: "fim", descricao: "Mensagem final e endereço.", quandoUsar: "Último slide.", campos: [{ nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Mensagem final." }, { nome: "link", tipo: "texto", descricao: "Endereço." }],
       exemplo: { titulo: "Até a próxima aula", link: "promovaweb.com" } },
   ],

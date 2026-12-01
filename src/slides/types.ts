@@ -23,8 +23,20 @@ export interface Slide {
 }
 
 /** Uma apresentação inteira, lida dos arquivos Markdown de uma pasta. */
+/** Brand of the project: logo addresses for light and dark backgrounds and colors by role. */
+export interface Marca {
+  nome: string;
+  /** Logo for light backgrounds. Empty when the project has no logo. */
+  logo: string;
+  /** Logo for dark backgrounds. Falls back to `logo`. */
+  logoEscuro: string;
+  /** Colors by role: primaria, profunda, destaque, destaque_escuro, fundo. */
+  cores: Record<string, string>;
+}
+
 export interface Apresentacao {
   id: string;
+  marca: Marca;
   /** Canto da área reservada para a câmera: `direita`, `esquerda` ou vazio, sem reserva. */
   camera: "direita" | "esquerda" | "";
   etiqueta: string;
@@ -51,6 +63,7 @@ export interface Colecao {
   acento: string;
   tema: string;
   duracaoMinutos: number;
+  marca: Marca;
   apresentacoes: ResumoDaApresentacao[];
 }
 

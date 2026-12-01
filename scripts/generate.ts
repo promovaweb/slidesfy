@@ -18,7 +18,7 @@ const formas: Record<string, string> = {
   objetos: "lista de objetos",
   markdown: "Markdown",
   codigo: "texto em bloco literal, com a barra vertical",
-  imagem: "nome de arquivo da pasta da apresentação",
+  imagem: "nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos)",
 };
 const linhaDeCampo = (c: CampoDef) => `| \`${c.nome}\` | ${formas[c.tipo]}${c.chaves ? ` com as chaves ${c.chaves.map((k) => `\`${k}\``).join(" e ")}` : ""} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${c.passos ? " Os itens entram um por vez a cada avanço." : ""} |`;
 

@@ -11,6 +11,8 @@ export interface Ctx {
   total: number;
   /** Diz se o item de índice `i` de uma lista com avanço já apareceu. */
   visivel: (i: number) => boolean;
+  /** True in the audience window and on the presenter's current slide: videos play only there. */
+  ativo: boolean;
 }
 
 /** Um layout recebe os campos do frontmatter e o contexto, e devolve a seção do slide. */
@@ -90,7 +92,12 @@ export function Itens({ itens, ctx, ordenada, className = "", inicio = 1 }: { it
 /** Imagem da pasta da apresentação. Sem arquivo, mostra a área reservada com o nome do campo. */
 export function Imagem({ arquivo, ctx, alt = "", className = "" }: { arquivo: string; ctx: Ctx; alt?: string; className?: string }) {
   if (!arquivo) return <div className={`imagem vazia ${className}`}>Imagem</div>;
-  const src = /^(https?:)?\/\//.test(arquivo) ? arquivo : `/arquivos/${encodeURIComponent(ctx.apresentacao.id)}/${arquivo}`;
+  const src = /^(https?:)?\/\//.test(arquivo) ? arquivo : `/arquivos/${encodeURIComponent(ctx.apresentacao.id)}/${arquivo.split("/").map(encodeURIComponent).join("/")}`;
+  // A video file plays muted and in a loop in any image field; `som: true` in the slide turns the sound on.
+  if (/\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(arquivo)) {
+    const som = ctx.slide.campos["som"] === true;
+    return <video key={src + String(ctx.ativo)} className={`imagem video ${className}`} src={src} autoPlay={ctx.ativo} muted={!som || !ctx.ativo} loop playsInline preload="metadata" aria-label={alt || undefined} />;
+  }
   return <img className={`imagem ${className}`} src={src} alt={alt} />;
 }
 
@@ -106,12 +113,14 @@ export function Trilha({ ctx }: { ctx: Ctx }) {
   );
 }
 
-/** Logo da Promovaweb nas duas versões. O CSS do tema mostra a que combina com o fundo. */
-export function Logo() {
+/** Project logo in both versions, from [marca] in slidesfy.toml. The theme CSS shows the one that fits the background. Without a logo, nothing is drawn. */
+export function Logo({ ctx }: { ctx: Ctx }) {
+  const { logo, logoEscuro, nome } = ctx.apresentacao.marca;
+  if (!logo) return null;
   return (
     <>
-      <img className="logo p-claro" alt="Promovaweb" src="/marca/logo-claro.png" />
-      <img className="logo p-escuro" alt="" src="/marca/logo-escuro.png" />
+      <img className="logo p-claro" alt={nome} src={logo} />
+      <img className="logo p-escuro" alt="" src={logoEscuro || logo} />
     </>
   );
 }
@@ -121,7 +130,7 @@ export function Rodape({ ctx }: { ctx: Ctx }) {
   return (
     <footer className="rodape">
       <span className="contador">{dd(ctx.posicao)} / {ctx.total}</span>
-      <Logo />
+      <Logo ctx={ctx} />
     </footer>
   );
 }

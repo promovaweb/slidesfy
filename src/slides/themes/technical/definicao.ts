@@ -20,7 +20,7 @@ export const technical: TemaDef = {
       exemplo: { titulo: "Faça agora", itens: ["Crie o arquivo stack.yaml", "Rode o deploy", "Confira os serviços"] } },
     { nome: "antes-depois", descricao: "Dois blocos de código lado a lado.", quandoUsar: "Comparar uma versão com a outra.", campos: [titulo, { nome: "antes", tipo: "codigo", obrigatorio: true, descricao: "Código antes da mudança." }, { nome: "depois", tipo: "codigo", obrigatorio: true, descricao: "Código depois da mudança." }],
       exemplo: { titulo: "Fixe a versão da imagem", antes: "image: nginx:latest", depois: "image: nginx:1.27" } },
-    { nome: "diagrama", descricao: "Imagem em área ampla, com legenda.", quandoUsar: "Arquitetura, fluxo ou captura de tela.", campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Arquivo na pasta da apresentação." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
+    { nome: "diagrama", descricao: "Imagem em área ampla, com legenda.", quandoUsar: "Arquitetura, fluxo ou captura de tela.", campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
       exemplo: { titulo: "A rede do cluster", imagem: "exemplo.svg", legenda: "Três nós gerentes e dois de trabalho." } },
     { nome: "resumo", descricao: "Lista de conferência com marcas turquesa.", quandoUsar: "Fechar um assunto.", campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "O que a turma leva." }],
       exemplo: { titulo: "O que fica desta aula", itens: ["Versão fixa na imagem", "Réplicas no deploy", "Stack em um arquivo"] } },

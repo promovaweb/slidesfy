@@ -5,22 +5,19 @@
  */
 import { existsSync, watch } from "node:fs";
 import { resolve } from "node:path";
+import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
 import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
 import type { Desenhos, Estado, Traco } from "../slides/types.ts";
 
-/** Brand files embedded in the binary: fonts and the Promovaweb logos for light and dark backgrounds. */
+/** Fonts embedded in the binary. Logos and colors come from the project, in slidesfy.toml. */
 import manropeFont from "../../brand/fonts/manrope-latin.woff2" with { type: "file" };
 import interFont from "../../brand/fonts/inter-latin.woff2" with { type: "file" };
-import lightLogo from "../../brand/logo/promovaweb-logo-light.png" with { type: "file" };
-import darkLogo from "../../brand/logo/promovaweb-logo-dark.png" with { type: "file" };
 
 const marca: Record<string, string> = {
   "manrope.woff2": manropeFont,
   "inter.woff2": interFont,
-  "logo-claro.png": lightLogo,
-  "logo-escuro.png": darkLogo,
 };
 
 /** Port of the presentation server. Slidesfy serves one project at a time, always on the same address. */
@@ -91,11 +88,17 @@ export function startServer(options: ServerOptions): RunningServer {
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
       },
       "/arquivos/:id/*": (pedido: Bun.BunRequest<"/arquivos/:id/*">) => {
+        // Media named by a slide: presentation folder, project root, assets/images, assets/videos.
         const base = pastaDaApresentacao(pasta, pedido.params.id);
         const relativo = decodeURIComponent(new URL(pedido.url).pathname.split("/").slice(3).join("/"));
-        const arquivo = base ? resolve(base, relativo) : "";
-        if (!base || !arquivo.startsWith(base + "/") || !existsSync(arquivo)) return new Response("Não encontrado", { status: 404 });
-        return new Response(Bun.file(arquivo));
+        const arquivo = base ? resolveMedia(pasta, base, relativo) : null;
+        return arquivo ? new Response(Bun.file(arquivo)) : new Response("Não encontrado", { status: 404 });
+      },
+      "/projeto/*": (pedido: Request) => {
+        // Project files referenced by slidesfy.toml, such as the logos in assets/brand.
+        const relativo = decodeURIComponent(new URL(pedido.url).pathname.slice("/projeto/".length));
+        const arquivo = projectFile(pasta, relativo);
+        return arquivo ? new Response(Bun.file(arquivo)) : new Response("Não encontrado", { status: 404 });
       },
       "/marca/:arquivo": (pedido: Bun.BunRequest<"/marca/:arquivo">) => {
         const caminho = marca[pedido.params.arquivo];

@@ -152,7 +152,7 @@ export function Painel({ id, colecao }: { id: string; colecao: Colecao }) {
           </div>
           <div className="quadro" onDoubleClick={telaCheia} title="Arrastar desenha no slide, também na janela do público. O botão direito apaga o desenho. Dois cliques alternam a tela cheia.">
             <Palco {...dimensoes(slide)}>
-              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera />
+              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera ativo />
               <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
             </Palco>
           </div>

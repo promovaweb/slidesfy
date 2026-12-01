@@ -49,8 +49,8 @@ Uma aula da Promovaweb no tema default pode precisar de um slide de código. Ess
 
 ## O que todos os temas têm em comum
 
-- As fontes Manrope e Inter e as cores da Promovaweb. A lousa é a exceção, com letras de giz.
+- As fontes Manrope e Inter e a paleta padrão, que o `[marca]` do projeto troca pelas cores dele. O chalkboard é a exceção, com letras de giz.
 - A área sem texto no canto da câmera.
-- O logo e o número do slide no canto oposto ao da câmera.
+- O logo do projeto, quando declarado, e o número do slide no canto oposto ao da câmera.
 - O ajuste automático do texto.
 - A animação de entrada na janela do público, desligada para quem pede menos movimento no sistema.

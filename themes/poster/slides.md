@@ -45,6 +45,13 @@ fala: "Layout pergunta. Chamar a turma a responder."
 ---
 
 ---
+layout: "imagem"
+imagem: "exemplo.svg"
+frase: "A primeira versão foi ao ar assim."
+fala: "Layout imagem. Foto, captura ou vídeo curto que abre um bloco."
+---
+
+---
 layout: "fim"
 titulo: "Até a próxima aula"
 link: "promovaweb.com"

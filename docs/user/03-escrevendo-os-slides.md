@@ -21,6 +21,25 @@ Todas as keys são opcionais:
 | `camera` | Canto livre para a câmera: `"direita"`, `"esquerda"` ou `false`. |
 | `[rotulos]` | Etiqueta de cada layout, acima do título. |
 | `[partes_por_layout]` | Parte de cada layout, para apresentações sem o campo `parte`. |
+| `[marca]` | Nome e logos do projeto, com os arquivos em `assets/brand/`. |
+| `[marca.cores]` | Cores da marca por papel: `primaria`, `profunda`, `destaque`, `destaque_escuro` e `fundo`. |
+
+## A marca e os arquivos do projeto
+
+O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam no `slidesfy.toml`:
+
+```toml
+[marca]
+nome = "Minha escola"
+logo = "assets/brand/logo.png"
+logo_escuro = "assets/brand/logo-dark.png"
+
+[marca.cores]
+primaria = "#3B1F6B"
+destaque = "#FF7A59"
+```
+
+Os logos ficam em `assets/brand/`. Imagens usadas em várias aulas ficam em `assets/images/` e vídeos em `assets/videos/`. Um slide cita o arquivo só pelo nome, como `imagem: abertura.mp4`, e o Slidesfy procura na pasta da aula e depois nas pastas de `assets/`. Todo campo de imagem aceita vídeo. O vídeo toca mudo e em repetição; `som: true` no slide liga o som.
 
 ## O cabeçalho da apresentação
 

@@ -6,13 +6,19 @@ Este tópico descreve os arquivos que o `{{bin}}` lê: a pasta de slides, o `sli
 
 ```text
 meu-curso/
-├── slidesfy.toml       metadados da coleção, opcional
+├── slidesfy.toml       metadados e marca do projeto
+├── assets/
+│   ├── brand/          logos citados em [marca]
+│   ├── images/         imagens usadas em mais de uma apresentação
+│   └── videos/         vídeos usados nos slides
 ├── aula-01/
 │   ├── slides.md       a apresentação
-│   └── tela.png        mídia usada nos slides
+│   └── tela.png        mídia só desta apresentação
 └── aula-02/
     └── slides.md
 ```
+
+O `{{bin}} init` cria essa estrutura, com a pasta `assets/` vazia e um `README.md` dentro dela.
 
 | Regra | Comportamento |
 | --- | --- |
@@ -22,7 +28,8 @@ meu-curso/
 | Ordem | Alfabética, pelo nome da subpasta. Use números com zero à esquerda. |
 | Pasta única | Uma pasta com os Markdown soltos vale como uma apresentação. |
 | Ignorados | `README.md`, arquivos e subpastas iniciados por ponto e a pasta `node_modules`. |
-| Mídia | Imagens ficam na pasta da apresentação e entram pelo nome do arquivo. |
+| Mídia | Imagens e vídeos entram pelo nome do arquivo. O Slidesfy procura o arquivo na pasta da apresentação, na raiz do projeto, em `assets/images` e em `assets/videos`, nessa ordem. Nenhum caminho sai da pasta do projeto. |
+| Assets | A pasta `assets/` não vira apresentação, porque não tem slides. |
 
 O servidor lê os arquivos a cada pedido. Ao salvar um Markdown, as janelas abertas atualizam o slide.
 
@@ -40,6 +47,8 @@ Fica na raiz da pasta de slides. Todas as keys são opcionais.
 | `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo. Nenhum texto entra nele. |
 | `[rotulos]` | tabela de layout para texto | vazia | Etiqueta mostrada acima do título de cada layout. |
 | `[partes_por_layout]` | tabela de layout para texto | vazia | Parte de cada layout nas apresentações que não declaram partes nos slides. |
+| `[marca]` | tabela | vazia | Marca do projeto: `nome`, `logo` e `logo_escuro`. Veja a seção "Marca do projeto". |
+| `[marca.cores]` | tabela de papel para cor | vazia | Cores da marca aplicadas sobre os temas. |
 
 ```toml
 titulo = "Promovaweb Founders"
@@ -56,6 +65,55 @@ pratica = "Prática do Founders"
 citacao = "O livro"
 historia = "O comentário"
 ```
+
+## Marca do projeto
+
+O Slidesfy não traz logo de nenhuma empresa. Cada projeto declara a própria marca no `slidesfy.toml`, com os arquivos em `assets/brand/`. Sem `[marca]`, os slides mostram só o número do slide no canto do rodapé.
+
+```toml
+[marca]
+nome = "Promovaweb"
+logo = "assets/brand/logo.png"              # para fundos claros
+logo_escuro = "assets/brand/logo-dark.png"  # para fundos escuros; sem ele, vale o logo
+
+[marca.cores]
+primaria = "#003E51"
+destaque = "#01E3C4"
+```
+
+| Key | Função |
+| --- | --- |
+| `nome` | Nome da marca, usado como texto alternativo do logo. |
+| `logo` | Caminho do logo a partir da raiz do projeto, ou endereço `https://`. Aparece no rodapé dos slides e na biblioteca. |
+| `logo_escuro` | Logo para slides de fundo escuro. |
+
+Cada cor de `[marca.cores]` tem um papel. O tema troca os próprios tons pelos da marca:
+
+| Papel | Onde aparece |
+| --- | --- |
+| `primaria` | Títulos, blocos escuros e texto principal. |
+| `profunda` | O fundo mais escuro dos slides de destaque. |
+| `destaque` | Formas, bordas, links e marcas de destaque. |
+| `destaque_escuro` | Destaque sobre fundo claro: etiquetas, números e detalhes. |
+| `fundo` | Fundo claro dos slides. |
+
+Os temas `dark` e `chalkboard` mantêm os próprios fundos e textos, para continuar legíveis, e recebem só a cor `destaque`. O doctor confere se os logos existem e se cada cor está em hexadecimal.
+
+## Imagens e vídeos
+
+Todo campo de imagem aceita também um vídeo. Os arquivos `.mp4`, `.webm`, `.mov`, `.m4v` e `.ogv` entram como vídeo; os demais, como imagem.
+
+```markdown
+---
+layout: imagem
+titulo: "A primeira versão no ar"
+imagem: lancamento.mp4
+som: true
+fala: "Deixe o vídeo rodar antes de comentar."
+---
+```
+
+O vídeo toca em repetição na janela do público e no slide atual do painel, mudo, a não ser que o slide traga `som: true`. Nas miniaturas e na impressão aparece parado. Prefira `.mp4` com H.264 ou `.webm`, que todos os navegadores tocam.
 
 ## Arquivo Markdown
 
@@ -121,8 +179,9 @@ Valem em todo slide, de qualquer tema.
 | `fala` | não | Nota do apresentador. Aparece no painel e na impressão com `?notas`, nunca na janela do público. |
 | `parte` | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela até a próxima. |
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
+| `som` | não | Com `true`, o vídeo do slide toca com som na janela do público. |
 
-Os demais campos dependem do layout. As formas possíveis são texto de uma linha, número, lista de textos, lista de objetos, texto em bloco literal do YAML (com a barra vertical, para código) e nome de arquivo de imagem.
+Os demais campos dependem do layout. As formas possíveis são texto de uma linha, número, lista de textos, lista de objetos, texto em bloco literal do YAML (com a barra vertical, para código) e nome de arquivo de imagem ou vídeo.
 
 Nos itens de lista e no corpo do slide, o Slidesfy entende negrito, itálico, código e link em Markdown. Os demais campos aparecem como foram escritos.
 

@@ -31,7 +31,7 @@ function moldura(ctx: Ctx, conteudo: ReactNode, rotuloAcessivel: string) {
       {conteudo}
       <footer className="rodape">
         <span className="contador">{dd(ctx.posicao)} / {ctx.total}</span>
-        <Logo />
+        <Logo ctx={ctx} />
       </footer>
     </section>
   );

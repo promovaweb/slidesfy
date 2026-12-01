@@ -26,7 +26,9 @@ Uma falha impede o slide de ser desenhado direito:
 | Tema desconhecido | Use um tema de `slidesfy themes`. |
 | O tema não tem o layout | Use um layout do tema do slide. |
 | Falta um campo obrigatório | Preencha o campo. |
-| Imagem não encontrada | Coloque o arquivo na pasta da apresentação. |
+| Mídia não encontrada | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
+| Logo da marca não encontrado | Confira o caminho de `logo` e `logo_escuro` em `[marca]`. |
+| Cor da marca inválida | Escreva a cor em hexadecimal, como `#15626A`. |
 | Frontmatter inválido | Corrija o YAML do bloco. |
 
 ## O que gera aviso

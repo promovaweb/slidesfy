@@ -11,7 +11,7 @@ import { legacyThemeIds, temas } from "./themes/definicoes.ts";
 
 /** Resolves a theme id, translating the ids of version 0.1.0. */
 export const resolveThemeId = (id: string) => legacyThemeIds[id] ?? id;
-import type { Apresentacao, Colecao, Slide } from "./types.ts";
+import type { Apresentacao, Colecao, Marca, Slide } from "./types.ts";
 
 /** Opções aceitas no `slidesfy.toml`. Todas são opcionais. */
 export interface Configuracao {
@@ -27,6 +27,17 @@ export interface Configuracao {
   rotulos?: Record<string, string>;
   /** Parte de cada layout nas apresentações que não declaram partes nos slides. */
   partes_por_layout?: Record<string, string>;
+  /** Brand of the project: logos in assets/brand and the colors applied to every theme. */
+  marca?: { nome?: string; logo?: string; logo_escuro?: string; cores?: Record<string, string> };
+}
+
+/** Brand of a project, ready for the web app: file addresses and colors by role. */
+export function marcaDoProjeto(config: Configuracao): Marca {
+  const m = config.marca ?? {};
+  const endereco = (f?: string) => (f ? (/^(https?:)?\/\//.test(f) ? f : `/projeto/${f.split("/").map(encodeURIComponent).join("/")}`) : "");
+  const cores: Record<string, string> = {};
+  for (const [papel, valor] of Object.entries(m.cores ?? {})) if (/^#[0-9a-f]{3,8}$/i.test(String(valor))) cores[papel] = String(valor);
+  return { nome: m.nome ?? "", logo: endereco(m.logo), logoEscuro: endereco(m.logo_escuro ?? m.logo), cores };
 }
 
 /** Tema usado quando nem o slide, nem a apresentação, nem a coleção informam um. */
@@ -127,7 +138,7 @@ export function montarApresentacao(id: string, conteudo: string, config: Configu
   });
   const pedido = cabecalho["camera"] ?? config.camera ?? true;
   const camera = pedido === false || pedido === "false" ? "" : pedido === "esquerda" ? "esquerda" : "direita";
-  return { id, camera, etiqueta: texto(cabecalho["etiqueta"]), titulo: texto(cabecalho["apresentacao"]) || id, partes, slides };
+  return { id, camera, marca: marcaDoProjeto(config), etiqueta: texto(cabecalho["etiqueta"]), titulo: texto(cabecalho["apresentacao"]) || id, partes, slides };
 }
 
 /** Junta o texto de todos os arquivos Markdown de slides de uma pasta. */
@@ -153,6 +164,7 @@ export function carregarColecao(pasta: string): Colecao {
     acento: config.acento ?? "#15626A",
     tema: resolveThemeId(config.tema ?? temaPadrao),
     duracaoMinutos: config.duracao_minutos ?? 0,
+    marca: marcaDoProjeto(config),
     apresentacoes: listarPastas(pasta).map((p) => {
       const a = montarApresentacao(p.id, lerPasta(p.caminho), config);
       return {

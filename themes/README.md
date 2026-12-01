@@ -56,4 +56,4 @@ Tema claro em 4:3, no formato tradicional de título e conteúdo. Proporção 4:
 
 [![Capa do tema Poster](poster/preview/01-capa.png)](poster/)
 
-Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4:3, 6 layouts: `capa`, `frase`, `numero`, `lista`, `pergunta`, `fim`.
+Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4:3, 7 layouts: `capa`, `frase`, `numero`, `lista`, `pergunta`, `imagem`, `fim`.

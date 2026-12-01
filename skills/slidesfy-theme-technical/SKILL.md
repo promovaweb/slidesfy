@@ -60,6 +60,7 @@ Valem em todo slide, de qualquer tema.
 | `fala` | texto de uma linha | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
 | `parte` | texto de uma linha | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
 | `rotulo` | texto de uma linha | não | Troca a etiqueta do layout neste slide. |
+| `som` | texto de uma linha | não | Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo. |
 
 ## Layouts
 
@@ -212,7 +213,7 @@ Imagem em área ampla, com legenda. Use para: arquitetura, fluxo ou captura de t
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto de uma linha | sim | Título do slide. |
-| `imagem` | nome de arquivo da pasta da apresentação | sim | Arquivo na pasta da apresentação. |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim | Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos. |
 | `legenda` | texto de uma linha | não | Legenda. |
 
 ```markdown

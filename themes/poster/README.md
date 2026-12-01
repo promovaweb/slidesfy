@@ -76,9 +76,20 @@ Pergunta gigante com ponto de interrogação ao fundo. Use para: chamar a turma 
 | `apoio` | texto de uma linha | não |
 | `fundo` | texto de uma linha | não |
 
+### `imagem`
+
+![Layout imagem do tema Poster](preview/06-imagem.png)
+
+Imagem ou vídeo ocupando o slide, com uma frase grande por cima. Use para: foto, captura ou vídeo curto que abre um bloco.
+
+| Campo | Forma | Obrigatório |
+| --- | --- | --- |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
+| `frase` | texto de uma linha | não |
+
 ### `fim`
 
-![Layout fim do tema Poster](preview/06-fim.png)
+![Layout fim do tema Poster](preview/07-fim.png)
 
 Mensagem final e endereço. Use para: último slide.
 

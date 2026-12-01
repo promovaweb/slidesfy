@@ -42,7 +42,7 @@ export const layoutsPadrao: LayoutDef[] = [
   { nome: "texto", descricao: "Título e texto livre em Markdown.", quandoUsar: "Conteúdo que não cabe nos outros layouts.", corpo: true, campos: [titulo],
     exemplo: { titulo: "Como os encontros funcionam" }, exemploDeCorpo: "Leia o capítulo antes do encontro.\n\n- Responda às perguntas por escrito\n- Leve **uma** dúvida" },
   { nome: "imagem", descricao: "Título à esquerda e imagem à direita, com legenda.", quandoUsar: "Foto, captura de tela ou diagrama.",
-    campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Arquivo na pasta da apresentação." }, { nome: "legenda", tipo: "texto", descricao: "Legenda da imagem." }],
+    campos: [titulo, { nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos." }, { nome: "legenda", tipo: "texto", descricao: "Legenda da imagem." }],
     exemplo: { titulo: "A primeira tela do sistema", imagem: "exemplo.svg", legenda: "Versão mostrada ao primeiro cliente." } },
   { nome: "proximo", rotulo: "Próximo encontro", descricao: "Fecho em fundo petróleo.", quandoUsar: "Gancho para o encontro seguinte.", campos: [titulo, apoio],
     exemplo: { titulo: "Próximo: comece pelo problema que você conhece", apoio: "Leia o capítulo 2." } },

@@ -8,7 +8,7 @@ export function Biblioteca({ colecao }: { colecao: Colecao }) {
   return (
     <main className="biblioteca">
       <header className="bib-topo">
-        <img alt="Promovaweb" src="/marca/logo-escuro.png" />
+        {colecao.marca?.logoEscuro && <img alt={colecao.marca.nome} src={colecao.marca.logoEscuro} />}
         <p>Slidesfy</p>
         <h1>{colecao.titulo}</h1>
         {colecao.descricao && <span>{colecao.descricao}</span>}

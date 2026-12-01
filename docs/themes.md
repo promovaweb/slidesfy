@@ -26,9 +26,9 @@ Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema p
 
 Todos os temas seguem o design system da Promovaweb e compartilham estas regras:
 
-- **Marca:** Manrope nos títulos e Inter no texto, cores da marca (petróleo `#003E51`, fundo profundo `#00161E`, turquesa `#01E3C4`, turquesa escuro `#15626A`) e o logo da Promovaweb. A exceção é a lousa, com letras manuscritas de giz.
+- **Marca:** Manrope nos títulos e Inter no texto, com a paleta padrão em petróleo `#003E51`, fundo profundo `#00161E`, turquesa `#01E3C4` e turquesa escuro `#15626A`. O `[marca]` do `slidesfy.toml` troca essas cores pelas do projeto e põe o logo dele no rodapé; sem marca, nenhum logo aparece. A exceção é o chalkboard, com letras manuscritas de giz.
 - **Área da câmera:** um retângulo de 448 × 252 px a 40 px das bordas, no canto inferior direito por padrão, fica sem texto. Formas e fundos podem passar por ali. A key `camera` do `slidesfy.toml` troca o lado ou desliga a reserva. No painel, o slide no ar mostra o contorno da área.
-- **Rodapé:** o logo e o número do slide (`06 / 22`) ficam no canto oposto ao da câmera, em todos os slides.
+- **Rodapé:** o logo do projeto, quando há, e o número do slide (`06 / 22`) ficam no canto oposto ao da câmera, em todos os slides.
 - **Trilha:** os temas com cabeçalho mostram as partes da apresentação, com a parte atual destacada.
 - **Ajuste do texto:** o conteúdo que não cabe é reduzido até caber na área livre.
 - **Movimento:** na janela do público, a troca de slide desliza na direção do avanço e os elementos entram em sequência. Com `prefers-reduced-motion`, nada se move. O painel e as miniaturas ficam parados.

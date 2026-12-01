@@ -7,11 +7,15 @@ O formato completo está em `docs/slides.md`, também impresso por `slidesfy --s
 ```text
 meu-curso/
 ├── slidesfy.toml
+├── assets/
+│   ├── brand/       logos do projeto
+│   ├── images/      imagens compartilhadas
+│   └── videos/      vídeos
 ├── aula-01/slides.md
 └── aula-02/slides.md
 ```
 
-Cada subpasta com um Markdown que começa por `---` é uma apresentação, em ordem alfabética. Use números com zero à esquerda no nome das pastas. Imagens ficam na pasta da apresentação.
+`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Cada subpasta com um Markdown que começa por `---` é uma apresentação, em ordem alfabética. Use números com zero à esquerda no nome das pastas. Um slide cita imagem ou vídeo pelo nome do arquivo; o Slidesfy procura na pasta da apresentação, na raiz, em `assets/images` e em `assets/videos`. Todo campo de imagem aceita vídeo (`.mp4`, `.webm`, `.mov`).
 
 ```toml
 titulo = "Nome do curso"
@@ -23,7 +27,18 @@ camera = "direita"        # canto livre para a câmera: direita, esquerda ou fal
 
 [rotulos]                 # etiqueta de cada layout, opcional
 pratica = "Prática da turma"
+
+[marca]                   # sem marca, os slides não mostram logo
+nome = "Minha escola"
+logo = "assets/brand/logo.png"
+logo_escuro = "assets/brand/logo-dark.png"
+
+[marca.cores]             # papéis: primaria, profunda, destaque, destaque_escuro, fundo
+primaria = "#3B1F6B"
+destaque = "#FF7A59"
 ```
+
+O pedido de "usar a marca da empresa" vira `[marca]`: copie os logos para `assets/brand/`, escreva as cores em hexadecimal e rode o doctor, que confere arquivos e cores.
 
 ## Arquivo Markdown
 
@@ -63,6 +78,7 @@ fala: "Peça uma resposta por tarefa."
 | `fala` | não, mas exigida por esta skill | Nota do apresentador. |
 | `parte` | não | Abre uma parte da apresentação com este nome. |
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
+| `som` | não | Com `true`, o vídeo do slide toca com som. |
 
 ## Cuidados com o YAML
 

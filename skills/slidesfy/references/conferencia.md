@@ -14,7 +14,9 @@ slidesfy doctor caminho/da/pasta --json   # para ler por script
 | Tema desconhecido | falha | Use um id de `slidesfy themes`. |
 | O tema não tem o layout | falha | Use um layout da skill do tema do slide. |
 | Falta o campo | falha | Preencha o campo obrigatório do layout. |
-| Image not found | falha | Coloque o arquivo na pasta da apresentação ou corrija o nome. |
+| Media not found | falha | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
+| Brand logo not found | falha | Corrija o caminho em `[marca]` ou copie o logo para `assets/brand/`. |
+| Brand color ... hexadecimal | falha | Escreva a cor como `#RRGGBB`. |
 | Frontmatter inválido | falha | Corrija o YAML do bloco: aspas, recuo, dois-pontos. |
 | Field is not part of layout | aviso | O campo é de outro layout ou tema. Renomeie ou leve o conteúdo para a `fala`. |
 | No speaker note | aviso | Escreva a `fala`. |

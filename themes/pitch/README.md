@@ -50,7 +50,7 @@ Painel com o título e a explicação à direita, com imagem opcional. Use para:
 | --- | --- | --- |
 | `titulo` | texto de uma linha | sim |
 | `apoio` | texto de uma linha | sim |
-| `imagem` | nome de arquivo da pasta da apresentação | não |
+| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | não |
 
 ### `beneficios`
 
