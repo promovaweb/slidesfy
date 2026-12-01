@@ -5,7 +5,7 @@ description: Aplica um tema do Slidesfy a um texto que a pessoa enviou e devolve
 
 # Slidesfy: aplicar o tema a um texto
 
-A pessoa entrega um texto e quer ver esse texto nos slides de um tema. O trabalho é de conversão: o conteúdo é o dela, a estrutura é a do tema. Nada além do texto recebido entra nos slides, e nada fora dos slides muda no projeto.
+A pessoa entrega um texto e quer ver esse texto nos slides de um tema. O trabalho é de conversão: o conteúdo é o dela, a estrutura é a do tema. Nada além do texto recebido entra nos slides. Nada fora dos slides muda no projeto.
 
 ## Leitura prévia
 
@@ -45,7 +45,7 @@ Leia o texto inteiro e marque as ideias, uma por slide:
 | Subtítulo ou mudança de assunto | campo `parte` no primeiro slide do bloco |
 | Lista de passos, tópicos ou tarefas | layout de lista, um item por linha da lista |
 | Número com o que ele mede | layout de número ou dado |
-| Frase citada de alguém | layout de citação, com o autor |
+| Frase citada, com o nome do autor | layout de citação |
 | Antes e depois, certo e errado | layout de comparação |
 | Parágrafo de explicação | layout de texto ou corpo em Markdown, com a frase principal no título |
 | Comando, código ou configuração | layout de código (no `technical`, ou `tema: technical` só nesse slide) |

@@ -2,14 +2,14 @@
 
 `slidesfy serve` sobe o servidor da pasta de slides. As telas abrem no navegador:
 
-| Tela | Endereço | Para quem |
+| Tela | Endereço | Uso |
 | --- | --- | --- |
 | Biblioteca | `/` | Você, para escolher a apresentação. |
 | Painel do apresentador | `/<aula>/painel` | Você, durante a aula. |
 | Janela do público | `/<aula>` | A turma, no projetor ou na chamada. |
 | Impressão | `/<aula>/imprimir` | O PDF da aula. |
 
-O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, em outro computador ou no celular, e todas as janelas da mesma apresentação ficam no mesmo slide.
+O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, em outro computador ou no celular. Todas as janelas da mesma apresentação ficam no mesmo slide.
 
 ## O painel
 
@@ -24,13 +24,13 @@ O painel mostra o slide no ar à esquerda, com os controles logo abaixo. À dire
 | Ligar e pausar o cronômetro | T |
 | Tela cheia | F, ou dois cliques no slide |
 
-O cronômetro guarda o tempo mesmo se a página recarregar. Com `duracao_minutos` no `slidesfy.toml`, a régua de ritmo compara o tempo decorrido com o ponto onde o slide atual deveria estar, e a frase ao lado diz se você está adiantado, no ritmo ou atrasado. Na linha do tempo, o marcador "Agora" mostra o slide no ar e o marcador "Previsto" mostra onde você deveria estar.
+O cronômetro guarda o tempo mesmo se a página recarregar. Com `duracao_minutos` no `slidesfy.toml`, a régua de ritmo compara o tempo decorrido com o ponto onde o slide atual deveria estar. A frase ao lado diz se você está adiantado, no ritmo ou atrasado. Na linha do tempo, o marcador "Agora" mostra o slide no ar e o marcador "Previsto" mostra onde você deveria estar.
 
 Um clique numa miniatura leva a turma direto para aquele slide.
 
 ## Anotar no slide
 
-Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age sobre o slide do painel, e cada marca aparece na mesma hora na janela do público.
+Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age sobre o slide do painel. Cada marca aparece na mesma hora na janela do público.
 
 | Ferramenta | Tecla | O que faz |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age so
 | Xis | 7 | Um clique deixa um ✗. |
 | Laser | 8 | Um ponto vermelho segue o mouse na janela do público e some quando o mouse sai do slide. |
 | Lupa | 9 | Aumenta a região em volta do mouse, nas duas janelas. |
-| Borracha | E | Apaga a marca que o mouse tocar. |
+| Borracha | E | Apaga a marca sob o mouse. |
 
 A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam guardadas por slide enquanto o servidor roda: ao voltar a um slide, elas continuam lá.
 

@@ -1,6 +1,6 @@
 # Temas
 
-Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de frontmatter de cada layout, a aparência e a orientação para quem escreve os slides. O Markdown de um slide segue a estrutura do tema dele. Uma apresentação pode misturar temas, slide a slide.
+Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de frontmatter de cada layout, a aparência e a orientação de escrita dos slides. O Markdown de um slide segue a estrutura do tema dele. Uma apresentação pode misturar temas, slide a slide.
 
 ## Catálogo
 
@@ -16,11 +16,11 @@ Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de f
 | `classic` | 4:3 | 7 | Título e conteúdo no formato tradicional, para projetor 4:3. |
 | `poster` | 4:3 | 6 | Tipografia enorme e blocos de cor, uma frase por slide. |
 
-`{{bin}} themes` lista os temas e `{{bin}} themes <tema>` mostra os layouts e campos de um deles. A tool MCP `theme_show` devolve a mesma definição a um agente. A pasta `themes/` do repositório é a vitrine: cada tema tem uma apresentação de exemplo, um slide por layout, e os prints reais em `themes/<tema>/preview/`.
+`{{bin}} themes` lista os temas e `{{bin}} themes <tema>` mostra os layouts e campos de um deles. A tool MCP `theme_show` devolve a mesma definição a um agente. A pasta `themes/` do repositório é a vitrine. Cada tema tem ali uma apresentação de exemplo, com um slide por layout. Os prints reais ficam em `themes/<tema>/preview/`.
 
 ## Skills por tema
 
-Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto, e o roteiro para converter um Markdown qualquer para a estrutura do tema. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
+Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto. Traz também o roteiro para converter um Markdown qualquer para a estrutura do tema. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
 
 ## Elementos comuns
 
@@ -28,7 +28,7 @@ Todos os temas seguem o design system da Promovaweb e compartilham estas regras:
 
 - **Marca:** Manrope nos títulos e Inter no texto, com a paleta padrão em petróleo `#003E51`, fundo profundo `#00161E`, turquesa `#01E3C4` e turquesa escuro `#15626A`. O `[marca]` do `slidesfy.toml` troca essas cores pelas do projeto e põe o logo dele no rodapé; sem marca, nenhum logo aparece. A exceção é o chalkboard, com letras manuscritas de giz.
 - **Área da câmera:** um retângulo de 448 × 252 px a 40 px das bordas, no canto inferior direito por padrão, fica sem texto. Formas e fundos podem passar por ali. A key `camera` do `slidesfy.toml` troca o lado ou desliga a reserva. No painel, o slide no ar mostra o contorno da área.
-- **Rodapé:** o logo do projeto, quando há, e o número do slide (`06 / 22`) ficam no canto oposto ao da câmera, em todos os slides.
+- **Rodapé:** o número do slide (`06 / 22`) fica no canto oposto ao da câmera, em todos os slides, ao lado do logo do projeto quando ele existe.
 - **Trilha:** os temas com cabeçalho mostram as partes da apresentação, com a parte atual destacada.
 - **Ajuste do texto:** o conteúdo que não cabe é reduzido até caber na área livre.
 - **Movimento:** na janela do público, a troca de slide desliza na direção do avanço e os elementos entram em sequência. Com `prefers-reduced-motion`, nada se move. O painel e as miniaturas ficam parados.
@@ -51,16 +51,16 @@ Os componentes usam as peças de `src/web/app/pecas.tsx`: leitura de campos, tex
 ## Como criar um tema
 
 1. Crie `src/slides/themes/<tema>/definicao.ts` com a proporção, o tamanho de desenho (1920 × 1080 para 16:9, 1440 × 1080 para 4:3), a aparência, o quando usar, os cuidados, o roteiro e os layouts. Cada layout traz descrição, quando usar, campos e um exemplo completo.
-2. Crie `Tema.tsx` com um componente por layout. Toda seção leva a classe `sf` e um `<Rodape>`, e o conteúdo fica dentro de um elemento `.corpo`, que respeita a área da câmera.
+2. Crie `Tema.tsx` com um componente por layout. Toda seção leva a classe `sf` e um `<Rodape>`. O conteúdo fica dentro de um elemento `.corpo`, que respeita a área da câmera.
 3. Crie `tema.css` com seletores iniciados pela classe do tema e importe `../base.css`.
 4. Registre o tema em `definicoes.ts` e em `src/web/app/temas.ts`.
-5. Rode `bun run themes:generate` para criar a skill e a apresentação de exemplo, e `bun run themes:previews` para os prints.
+5. Rode `bun run themes:generate` para criar a skill e a apresentação de exemplo. Depois rode `bun run themes:previews` para os prints.
 6. Rode `{{bin}} doctor themes` e confira os prints: nenhum texto pode sair da área nem entrar na área da câmera.
 7. Acrescente o tema ao catálogo deste arquivo.
 
 ## Como criar um layout em um tema existente
 
-Acrescente o layout à definição do tema, com campos e exemplo, e o componente correspondente em `Tema.tsx`. Um campo de lista que entra item por item recebe `passos: true`. Depois, gere a skill, o exemplo e os prints, como num tema novo.
+Acrescente o layout à definição do tema, com campos e exemplo. Em `Tema.tsx`, crie o componente correspondente. Um campo de lista que entra item por item recebe `passos: true`. Depois, gere a skill, o exemplo e os prints, como num tema novo.
 
 ## O que não fazer
 

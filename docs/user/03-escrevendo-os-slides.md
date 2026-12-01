@@ -39,7 +39,7 @@ primaria = "#3B1F6B"
 destaque = "#FF7A59"
 ```
 
-Os logos ficam em `assets/brand/`. Imagens usadas em várias aulas ficam em `assets/images/` e vídeos em `assets/videos/`. Um slide cita o arquivo só pelo nome, como `imagem: abertura.mp4`, e o Slidesfy procura na pasta da aula e depois nas pastas de `assets/`. Todo campo de imagem aceita vídeo. O vídeo toca mudo e em repetição; `som: true` no slide liga o som.
+Os logos ficam em `assets/brand/`. Imagens usadas em várias aulas ficam em `assets/images/` e vídeos em `assets/videos/`. Um slide cita o arquivo só pelo nome, como `imagem: abertura.mp4`. O Slidesfy procura o arquivo na pasta da aula e depois nas pastas de `assets/`. Todo campo de imagem aceita vídeo. O vídeo roda mudo e em repetição; `som: true` no slide liga o som.
 
 ## O cabeçalho da apresentação
 
@@ -103,7 +103,7 @@ Não use uma linha só com `---` dentro do texto, porque ela abre outro bloco.
 
 ## Tamanho do texto
 
-Não há limite de slides nem de texto. Quando o conteúdo não cabe, o Slidesfy diminui o tamanho até caber, sem invadir a área da câmera. Texto muito reduzido perde leitura para quem assiste de longe. Quando um slide fica pequeno demais, divida em dois.
+Não há limite de slides nem de texto. Quando o conteúdo não cabe, o Slidesfy diminui o tamanho até caber, sem invadir a área da câmera. Texto muito reduzido fica difícil de ler no fundo da sala. Quando um slide fica pequeno demais, divida em dois.
 
 ## Cuidados com o YAML
 

@@ -38,7 +38,7 @@ Todo command aceita `--json`.
 | `fala` | Nota do apresentador. |
 | `parte` | Abre uma parte. |
 | `rotulo` | Troca a etiqueta do layout. |
-| `som` | Com `true`, o vídeo toca com som. |
+| `som` | Com `true`, o vídeo sai com som. |
 
 ## Telas do servidor
 

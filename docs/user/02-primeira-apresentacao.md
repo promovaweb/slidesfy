@@ -4,14 +4,24 @@ Este capítulo monta uma aula de três slides e abre a apresentação no navegad
 
 ## A pasta
 
-Uma coleção de slides é uma pasta com um `slidesfy.toml` e uma subpasta por apresentação:
+Uma coleção de slides é uma pasta com um `slidesfy.toml` e uma subpasta por apresentação. O `slidesfy init` monta essa pasta:
+
+```bash
+slidesfy init meu-curso --title "Meu curso"
+```
 
 ```text
 meu-curso/
 ├── slidesfy.toml
+├── assets/
+│   ├── brand/
+│   ├── images/
+│   └── videos/
 └── aula-01/
     └── slides.md
 ```
+
+O tema padrão é o `default`. Para outro, use `--theme`, como em `slidesfy init meu-curso --theme editorial`. A primeira apresentação já vem com slides de exemplo do tema, prontos para trocar pelo seu texto.
 
 O `slidesfy.toml` diz o nome da coleção, o tema e a duração prevista de cada aula:
 

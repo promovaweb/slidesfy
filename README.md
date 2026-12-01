@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/promovaweb/slidesfy/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/promovaweb/slidesfy"></a>
+  <a href="https://www.npmjs.com/package/@promovaweb/slidesfy"><img alt="npm" src="https://img.shields.io/npm/v/@promovaweb/slidesfy"></a>
   <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/github/license/promovaweb/slidesfy"></a>
 </p>
 
@@ -38,54 +39,57 @@
 
 ## O que é
 
-O Slidesfy é o jeito da Promovaweb de montar aulas e apresentações. Você escreve cada slide como um bloco de frontmatter em um arquivo Markdown, escolhe um tema e roda `slidesfy serve` na pasta. O navegador mostra a apresentação com a marca aplicada, e um painel do apresentador mostra a fala, o tempo e os próximos slides. Cada tema reserva um canto da tela sem texto para a câmera, então o slide já sai pronto para a edição da aula gravada.
+Cada slide do Slidesfy é um bloco de frontmatter em um arquivo Markdown. Você escolhe um tema, escreve os campos do layout e roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Todo tema deixa um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição.
 
 | Modo | Como entrar | Para quê |
 | --- | --- | --- |
 | Servidor | `slidesfy serve [pasta]` | Apresentar no navegador: biblioteca, janela do público, painel e impressão. |
-| CLI | `slidesfy doctor`, `slidesfy themes` | Diagnosticar os slides e consultar os temas, em texto ou `--json`. |
+| CLI | `slidesfy init`, `slidesfy doctor`, `slidesfy themes` | Criar um projeto, diagnosticar os slides e consultar os temas, em texto ou `--json`. |
 | TUI | `slidesfy`, sem argumentos | Ver no terminal o diagnóstico de cada slide da pasta e o catálogo de temas. |
 | MCP | `slidesfy mcp` | Dar a um agente o catálogo de temas e o diagnóstico dos slides. |
-| Skills | `skills/` | Ensinar um agente a escrever e converter slides em cada tema. |
+| Skills | `skills/` | Ensinar um agente a escrever slides em cada tema. |
 
 ## Instalação
 
-Baixe o binário da sua plataforma na [última release](https://github.com/promovaweb/slidesfy/releases/latest), dê permissão de execução e coloque-o no `PATH`:
+Com o Node.js 18 ou mais novo:
+
+```bash
+npm install -g @promovaweb/slidesfy
+slidesfy --version
+```
+
+O pacote baixa o binário da sua plataforma na primeira execução. Para rodar sem instalar, use `npx @promovaweb/slidesfy`. Para atualizar, rode `npm install -g @promovaweb/slidesfy@latest`.
+
+Sem Node.js, baixe o binário na [última release](https://github.com/promovaweb/slidesfy/releases/latest). Há versões para Linux (x64 e arm64), macOS (Intel e Apple Silicon) e Windows:
 
 ```bash
 chmod +x slidesfy-linux-x64
 sudo mv slidesfy-linux-x64 /usr/local/bin/slidesfy
-slidesfy --version
 ```
-
-Há binários para Linux (x64 e arm64), macOS (Intel e Apple Silicon) e Windows. Para rodar a partir do código, com o [Bun](https://bun.sh) 1.4.4 ou mais novo:
-
-```bash
-git clone https://github.com/promovaweb/slidesfy.git
-cd slidesfy && bun install
-bun run src/main.ts --help
-```
-
-Para atualizar, baixe o binário da release nova no lugar do antigo.
 
 ## Primeiros passos
 
-Crie uma pasta para o curso, um `slidesfy.toml` e uma pasta por aula:
+```bash
+slidesfy init meu-curso --title "Meu curso"
+cd meu-curso
+slidesfy doctor        # confere cada slide contra o tema
+slidesfy serve         # abre em http://localhost:4321/
+```
+
+O `init` cria o projeto no tema `default`. Use `--theme` para escolher outro:
 
 ```text
 meu-curso/
-├── slidesfy.toml
+├── slidesfy.toml       título, tema, duração, câmera e marca
+├── assets/
+│   ├── brand/          logos do projeto
+│   ├── images/         imagens usadas em várias aulas
+│   └── videos/         vídeos
 └── aula-01/
-    └── slides.md
+    └── slides.md       a primeira apresentação
 ```
 
-```toml
-# meu-curso/slidesfy.toml
-titulo = "Meu curso"
-tema = "default"
-duracao_minutos = 40
-camera = "direita"
-```
+Cada apresentação começa por um cabeçalho. Depois vem um bloco por slide, com o layout, os campos dele e a `fala`, que só você vê:
 
 ```markdown
 ---
@@ -112,23 +116,13 @@ fala: "Peça que cada um escreva o dia da primeira tarefa."
 ---
 ```
 
-Confira e apresente:
-
-```bash
-cd meu-curso
-slidesfy doctor        # confere cada slide contra o tema
-slidesfy serve         # abre em http://localhost:4321/
-```
-
-Na biblioteca, **Apresentar** abre o painel. O botão **Abrir janela do público** abre a apresentação em outra janela, para o projetor ou para a chamada.
+Na biblioteca, **Apresentar** abre o painel. O botão **Abrir janela do público** leva a apresentação para outra janela, que vai para o projetor ou para a chamada.
 
 ## Uso
 
 ### Apresentar
 
-```bash
-slidesfy serve caminho/do/curso --port 5000
-```
+O Slidesfy serve um projeto por vez, no endereço `http://localhost:4321/`. A option `--port` troca a porta quando a 4321 estiver ocupada.
 
 | Tela | Endereço |
 | --- | --- |
@@ -137,22 +131,41 @@ slidesfy serve caminho/do/curso --port 5000
 | Janela do público | `/<aula>` |
 | Impressão em PDF | `/<aula>/imprimir`, com `?notas` para incluir a fala |
 
-O servidor aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, e todas as janelas ficam sincronizadas. Ao salvar um Markdown, as janelas abertas atualizam o slide.
+O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma aula ficam no mesmo slide. Ao salvar um Markdown, as janelas abertas mostram a mudança.
 
-No painel, as setas avançam e voltam, as setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
+No painel, as setas avançam e voltam. As setas para cima e para baixo pulam de parte, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
 
-Abaixo do slide no ar, a paleta de anotação traz caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As teclas de 1 a 9 escolhem a ferramenta, `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. Tudo aparece na hora na janela do público.
+### Anotar durante a aula
+
+Abaixo do slide no ar fica a paleta de anotação: caneta, marca-texto, seta, círculo, retângulo, check, xis, laser, lupa e borracha, com seis cores e três espessuras. As teclas de 1 a 9 escolhem a ferramenta. `E` é a borracha, `Esc` solta o mouse e `Delete` limpa o slide. A turma vê cada marca na hora, na janela do público.
+
+### Marca, imagens e vídeos
+
+O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam no `slidesfy.toml`, com os arquivos em `assets/brand/`:
+
+```toml
+[marca]
+nome = "Minha escola"
+logo = "assets/brand/logo.png"
+logo_escuro = "assets/brand/logo-dark.png"
+
+[marca.cores]
+primaria = "#3B1F6B"
+destaque = "#FF7A59"
+```
+
+Todo campo de imagem aceita também um vídeo (`.mp4`, `.webm`, `.mov`). O slide cita o arquivo pelo nome. O Slidesfy procura o arquivo na pasta da aula, em `assets/images/` e em `assets/videos/`. O vídeo roda mudo e em repetição na janela do público. Com `som: true` no slide, ele sai com som.
 
 ### Temas
 
 ```bash
 slidesfy themes             # lista os temas
-slidesfy themes technical     # layouts e campos de um tema
+slidesfy themes technical   # layouts e campos de um tema
 ```
 
 | Tema | Proporção | Para que serve |
 | --- | --- | --- |
-| [`default`](themes/default/) | 16:9 | Aula clara da Promovaweb. |
+| [`default`](themes/default/) | 16:9 | Aula em fundo claro, com capa e aberturas escuras. |
 | [`dark`](themes/dark/) | 16:9 | Palco, sala escura e vídeo. |
 | [`chalkboard`](themes/chalkboard/) | 16:9 | Quadro de giz, para oficinas. |
 | [`editorial`](themes/editorial/) | 16:9 | Revista, com manchetes e números. |
@@ -162,7 +175,7 @@ slidesfy themes technical     # layouts e campos de um tema
 | [`classic`](themes/classic/) | 4:3 | Título e conteúdo, para projetor 4:3. |
 | [`poster`](themes/poster/) | 4:3 | Uma frase por slide, em blocos de cor. |
 
-A pasta [`themes/`](themes/) é a vitrine: cada tema tem uma apresentação de exemplo e os prints reais de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
+A pasta [`themes/`](themes/) mostra cada tema com uma apresentação de exemplo e os prints de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
 
 ### Diagnóstico
 
@@ -170,15 +183,22 @@ A pasta [`themes/`](themes/) é a vitrine: cada tema tem uma apresentação de e
 slidesfy doctor caminho/do/curso
 ```
 
-O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, frontmatter válido e imagens presentes. Também avisa de campos ignorados, slides sem fala e apresentações sem partes. Abrir o `slidesfy` sem argumentos na pasta mostra o mesmo diagnóstico na TUI, que atualiza ao salvar um arquivo.
+O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, frontmatter válido e mídia presente. Confere também os logos e as cores da marca. Campos ignorados, slides sem fala e apresentações sem partes aparecem como aviso. O `slidesfy` sem argumentos, aberto na pasta, mostra o mesmo diagnóstico na TUI e atualiza a cada arquivo salvo.
 
 ## Uso com agentes
 
-As skills da pasta `skills/` ensinam um agente a montar slides no Slidesfy: a `slidesfy` conduz o trabalho, a `slidesfy-apply-theme` transforma um texto colado em slides no tema do projeto, e cada tema tem a sua `slidesfy-theme-<tema>`, com os layouts, os campos e o roteiro para converter um Markdown para a estrutura do tema. Instale-as com o [skills](https://github.com/vercel-labs/skills):
+A pasta `skills/` ensina um agente a montar slides no Slidesfy. Instale as skills com o [skills](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add promovaweb/slidesfy
 ```
+
+| Skill | Para quê |
+| --- | --- |
+| `slidesfy` | Montar uma aula inteira a partir de um material: tema, partes, slides, fala e conferência. |
+| `slidesfy-apply-theme` | Transformar um texto colado em slides no tema do projeto, sem mexer no resto. |
+| `slidesfy-theme-<tema>` | Layouts, campos e exemplo de cada tema. Há uma por tema. |
+| `slidesfy-theme` e `slidesfy-layout` | Criar um tema ou um layout. |
 
 Para o agente consultar os temas e diagnosticar os slides, configure o servidor MCP no cliente:
 
@@ -192,7 +212,7 @@ Para o agente consultar os temas e diagnosticar os slides, configure o servidor 
 | `theme_show` | Layouts e campos de um tema. |
 | `slides_doctor` | Diagnóstico de uma pasta de slides. |
 
-Todas as tools só leem.
+Nenhuma tool grava arquivos.
 
 ## Saída para scripts
 
@@ -217,12 +237,12 @@ A tabela completa está em `slidesfy --skill exit-codes`.
 
 ## Arquivos
 
-O Slidesfy lê a pasta de slides e não grava nela. As preferências da TUI ficam em `~/.slidesfy/`. `slidesfy doctor --env` confere o ambiente.
+Só o `slidesfy init` grava na pasta do projeto. Os outros commands apenas leem os slides. As preferências da TUI ficam em `~/.slidesfy/`. O invólucro do npm guarda o binário em `~/.slidesfy/bin/`. `slidesfy doctor --env` confere o ambiente.
 
 ## Documentação
 
 - `slidesfy --skill`: a documentação completa, embutida no binário.
-- `slidesfy --skill slides`: o formato da pasta, do `slidesfy.toml` e do Markdown.
+- `slidesfy --skill slides`: o formato da pasta, do `slidesfy.toml`, da marca e do Markdown.
 - `slidesfy --skill themes`: os temas, a área da câmera e como criar um tema.
 - [Vitrine de temas](themes/).
 
@@ -250,7 +270,7 @@ Desenvolvimento, testes, criação de temas e publicação estão no [CONTRIBUTI
 
 ## Promovaweb
 
-O Slidesfy é mantido pela [Promovaweb](https://promovaweb.com), que ensina automação, IA e desenvolvimento para quem constrói o próprio sistema. Conheça os [planos da Promovaweb](https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=slidesfy).
+O Slidesfy é mantido pela [Promovaweb](https://promovaweb.com), escola de automação, IA e desenvolvimento para empreendedores e desenvolvedores que constroem o próprio sistema. Conheça os [planos da Promovaweb](https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=slidesfy).
 
 ## Licença
 

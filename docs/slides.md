@@ -97,7 +97,7 @@ Cada cor de `[marca.cores]` tem um papel. O tema troca os próprios tons pelos d
 | `destaque_escuro` | Destaque sobre fundo claro: etiquetas, números e detalhes. |
 | `fundo` | Fundo claro dos slides. |
 
-Os temas `dark` e `chalkboard` mantêm os próprios fundos e textos, para continuar legíveis, e recebem só a cor `destaque`. O doctor confere se os logos existem e se cada cor está em hexadecimal.
+Os temas `dark` e `chalkboard` mantêm os próprios fundos e textos, para continuar legíveis. Deles, só a cor `destaque` muda. O doctor confere se os logos existem e se cada cor está em hexadecimal.
 
 ## Imagens e vídeos
 
@@ -113,7 +113,7 @@ fala: "Deixe o vídeo rodar antes de comentar."
 ---
 ```
 
-O vídeo toca em repetição na janela do público e no slide atual do painel, mudo, a não ser que o slide traga `som: true`. Nas miniaturas e na impressão aparece parado. Prefira `.mp4` com H.264 ou `.webm`, que todos os navegadores tocam.
+O vídeo roda em repetição na janela do público e no slide atual do painel, sem som. Com `som: true` no slide, o som sai na janela do público. Nas miniaturas e na impressão, o vídeo aparece parado. Prefira `.mp4` com H.264 ou `.webm`, formatos que todos os navegadores reproduzem.
 
 ## Arquivo Markdown
 
@@ -179,7 +179,7 @@ Valem em todo slide, de qualquer tema.
 | `fala` | não | Nota do apresentador. Aparece no painel e na impressão com `?notas`, nunca na janela do público. |
 | `parte` | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela até a próxima. |
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
-| `som` | não | Com `true`, o vídeo do slide toca com som na janela do público. |
+| `som` | não | Com `true`, o vídeo do slide sai com som na janela do público. |
 
 Os demais campos dependem do layout. As formas possíveis são texto de uma linha, número, lista de textos, lista de objetos, texto em bloco literal do YAML (com a barra vertical, para código) e nome de arquivo de imagem ou vídeo.
 
@@ -194,7 +194,7 @@ A apresentação é dividida em partes, mostradas na trilha do alto dos slides e
 | Algum slide traz o campo `parte` | Cada slide com `parte` abre uma parte. Os slides anteriores à primeira ficam sem parte. |
 | Nenhum slide traz `parte` | Cada slide entra na parte que `[partes_por_layout]` dá ao layout dele. |
 
-No painel, os slides sem parte do começo aparecem no grupo `Abertura`, e os do fim no grupo `Fecho`.
+No painel, os slides sem parte do começo aparecem no grupo `Abertura`. Os do fim ficam no grupo `Fecho`.
 
 ## Avanço por itens
 
@@ -206,4 +206,4 @@ Não há limite de slides nem de texto. Quando o conteúdo não cabe na área do
 
 ## Diagnóstico
 
-`{{bin}} doctor` confere cada slide contra a estrutura do tema dele. A aba Slides da TUI mostra o mesmo diagnóstico, e a tool MCP `slides_doctor` o devolve a um agente.
+`{{bin}} doctor` confere cada slide contra a estrutura do tema dele. A aba Slides da TUI mostra o mesmo diagnóstico. A tool MCP `slides_doctor` o devolve a um agente.

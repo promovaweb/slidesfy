@@ -1,6 +1,6 @@
 # Contribuindo com o Slidesfy
 
-Este guia é para quem desenvolve, revisa ou mantém o Slidesfy. Para instalar e usar, leia o [README.md](README.md).
+Este guia acompanha o desenvolvimento, a revisão e a manutenção do Slidesfy. Para instalar e usar, leia o [README.md](README.md).
 
 O Slidesfy é um binário Bun em TypeScript, criado com o [Termfy Starter Kit](https://github.com/promovaweb/termfy-starter-kit). O mesmo executável abre a TUI, roda como CLI, sobe o servidor MCP por stdio e serve as apresentações no navegador. A interface do navegador e os layouts dos temas são React, empacotados pelo próprio Bun e embutidos no binário.
 
@@ -52,7 +52,7 @@ scripts/                  build, geração de skills e exemplos, prints e confer
 tests/                    testes do kit e do Slidesfy
 ```
 
-O kit pede código em inglês. Os módulos que vieram do Slidesfy original (`src/slides/` e `src/web/`) ainda têm identificadores em português; código novo entra em inglês, e a tradução desses módulos fica para uma versão própria.
+O kit pede código em inglês. Os módulos que vieram do Slidesfy original (`src/slides/` e `src/web/`) ainda têm identificadores em português; código novo entra em inglês. A tradução desses módulos fica para uma versão própria.
 
 ## Temas
 
@@ -78,7 +78,7 @@ bun run validate            # typecheck, testes, skills, OpenCLI, docs e build
 
 ## Commits e pull requests
 
-Um commit por etapa, com mensagem em português que diga o que muda para quem usa. O pull request descreve a mudança, o teste feito e, quando muda a tela, prints antes e depois.
+Um commit por etapa, com mensagem em português que diga o que muda no uso. O pull request descreve a mudança, o teste feito e, quando muda a tela, prints antes e depois.
 
 ## Publicação
 

@@ -41,7 +41,7 @@ slidesfy themes             # todos os temas
 slidesfy themes editorial   # layouts e campos do editorial
 ```
 
-A saída lista cada layout com o uso e os campos, com um asterisco nos obrigatórios. A aba Themes da TUI mostra o mesmo catálogo. No repositório do Slidesfy, a pasta `themes/` traz uma apresentação de exemplo de cada tema, com um slide por layout, e os prints de cada layout.
+A saída lista cada layout com o uso e os campos, com um asterisco nos obrigatórios. A aba Themes da TUI mostra o mesmo catálogo. No repositório do Slidesfy, a pasta `themes/` traz uma apresentação de exemplo de cada tema, com um slide por layout. Os prints de cada layout ficam ao lado.
 
 ## Misturar temas
 
@@ -51,6 +51,6 @@ Uma aula da Promovaweb no tema default pode precisar de um slide de código. Ess
 
 - As fontes Manrope e Inter e a paleta padrão, que o `[marca]` do projeto troca pelas cores dele. O chalkboard é a exceção, com letras de giz.
 - A área sem texto no canto da câmera.
-- O logo do projeto, quando declarado, e o número do slide no canto oposto ao da câmera.
+- O número do slide no canto oposto ao da câmera, ao lado do logo do projeto quando ele existe.
 - O ajuste automático do texto.
-- A animação de entrada na janela do público, desligada para quem pede menos movimento no sistema.
+- A animação de entrada na janela do público. Ela fica desligada quando o sistema pede menos movimento.
