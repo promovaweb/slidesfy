@@ -1,6 +1,6 @@
 {
   "name": "slidesfy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server.",
   "type": "module",
   "private": true,

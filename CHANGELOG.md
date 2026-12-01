@@ -2,6 +2,14 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.2.1] - 2026-12-01
+
+Primeira versão no npm, como `@promovaweb/slidesfy`. Traz tudo da 0.2.0, que ficou sem binários.
+
+### Corrigido
+
+- O teste de layout da TUI deixou de depender da posição inicial da lista de settings. Ele falhava no runner do GitHub e impediu a release da 0.2.0.
+
 ## [0.2.0] - 2026-12-01
 
 Pacote no npm, projeto criado pelo `init`, marca de cada projeto, vídeos nos slides e anotação durante a aula.
