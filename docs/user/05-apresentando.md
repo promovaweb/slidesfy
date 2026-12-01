@@ -24,7 +24,7 @@ O painel mostra o slide no ar à esquerda, com os controles logo abaixo. À dire
 | Ligar e pausar o cronômetro | T |
 | Tela cheia | F, ou dois cliques no slide |
 
-O cronômetro guarda o tempo mesmo se a página recarregar. Com `duracao_minutos` no `slidesfy.toml`, a régua de ritmo compara o tempo decorrido com o ponto onde o slide atual deveria estar. A frase ao lado diz se você está adiantado, no ritmo ou atrasado. Na linha do tempo, o marcador "Agora" mostra o slide no ar e o marcador "Previsto" mostra onde você deveria estar.
+O cronômetro guarda o tempo mesmo se a página recarregar. Com `duracao_minutos` no `slidesfy.json`, a régua de ritmo compara o tempo decorrido com o ponto onde o slide atual deveria estar. A frase ao lado diz se você está adiantado, no ritmo ou atrasado. Na linha do tempo, o marcador "Agora" mostra o slide no ar e o marcador "Previsto" mostra onde você deveria estar.
 
 Um clique numa miniatura leva a turma direto para aquele slide.
 
@@ -47,31 +47,24 @@ Abaixo do slide no ar fica a paleta de anotação. A ferramenta escolhida age so
 | Texto | 0 | Um clique abre uma caixa no ponto. Digite e tecle Enter; Esc desiste. A espessura escolhe o tamanho da letra. |
 | Borracha | E | Apaga a marca sob o mouse. |
 
-A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam guardadas por slide enquanto o servidor roda: ao voltar a um slide, elas continuam lá.
+A paleta também tem seis cores e três espessuras. Escolher uma cor volta para a caneta quando a ferramenta ativa não desenha. O botão **Limpar**, a tecla Delete ou o botão direito do mouse apagam todas as anotações do slide. As anotações ficam salvas no próprio slide, no `slidesfy.json`: ao voltar a um slide, ou ao abrir o projeto outro dia, elas continuam lá.
 
 ## Lousa entre os slides
 
 Na linha do tempo, passe o mouse entre duas miniaturas: aparece um botão **+**, que insere uma lousa em branco ali. O botão **Nova lousa**, ao lado de Avançar, insere a lousa depois do slide atual. A tecla L faz o mesmo. O painel vai direto para a lousa nova.
 
-A lousa é um slide como os outros, com o layout `lousa`, válido em todos os temas. O Slidesfy acrescenta o bloco no Markdown da aula e cria o arquivo em `lousas/lousa-01.svg`, na pasta da apresentação. Tudo o que você desenha com a paleta fica salvo nesse arquivo, a cada traço:
+A lousa é um slide como os outros, com o layout `lousa`, válido em todos os temas. O Slidesfy acrescenta o slide no `slidesfy.json`, e tudo o que você desenha com a paleta fica salvo no próprio slide, na chave `anotacoes`, a cada traço. Na aula seguinte, a lousa volta como você deixou.
 
-```markdown
----
-layout: lousa
-lousa: "lousas/lousa-01.svg"
-fundo: "preto"
-titulo: "Esboço da arquitetura"
-fala: "Desenhe o fluxo com a turma."
----
+```json
+{ "layout": "lousa", "fundo": "preto", "titulo": "Esboço da arquitetura", "fala": "Desenhe o fluxo com a turma." }
 ```
 
 | Campo | Função |
 | --- | --- |
-| `lousa` | Arquivo SVG do desenho, a partir da pasta da apresentação. Obrigatório. |
 | `fundo` | `preto` (padrão, com um brilho que se move bem devagar na janela do público), `branco`, `quadro`, em verde de giz, ou `escuro`. |
 | `titulo` | Título opcional no alto da lousa. |
 
-O SVG guarda cada marca como forma vetorial, então abre em qualquer editor de imagem vetorial e no navegador. Os traços também ficam em JSON dentro do próprio arquivo. O Slidesfy os carrega de volta para você continuar desenhando na aula seguinte. Mudanças feitas em outro editor aparecem nas miniaturas e na impressão, mas o próximo traço feito no Slidesfy grava o arquivo de novo a partir dos traços dele.
+Para tirar uma lousa, passe o mouse na miniatura dela, na linha do tempo, e clique na lixeira do canto. O painel pede confirmação e remove o slide com o desenho.
 
 ## A janela do público
 

@@ -1,4 +1,5 @@
 /** Peças compartilhadas pelos temas: leitura de campos, texto em Markdown, listas com avanço, imagem, trilha e rodapé. */
+import { campoDeMidia } from "../../slides/midia.ts";
 import type { ReactNode } from "react";
 import type { Apresentacao, Slide } from "../../slides/types.ts";
 
@@ -15,7 +16,7 @@ export interface Ctx {
   ativo: boolean;
 }
 
-/** Um layout recebe os campos do frontmatter e o contexto, e devolve a seção do slide. */
+/** Um layout recebe os campos do slide e o contexto, e devolve a seção do slide. */
 export type Layout = (p: { c: Record<string, unknown>; ctx: Ctx }) => ReactNode;
 
 /** Lê um campo como texto. */
@@ -90,15 +91,29 @@ export function Itens({ itens, ctx, ordenada, className = "", inicio = 1 }: { it
 }
 
 /** Imagem da pasta da apresentação. Sem arquivo, mostra a área reservada com o nome do campo. */
-export function Imagem({ arquivo, ctx, alt = "", className = "" }: { arquivo: string; ctx: Ctx; alt?: string; className?: string }) {
-  if (!arquivo) return <div className={`imagem vazia ${className}`}>Imagem</div>;
-  const src = /^(https?:)?\/\//.test(arquivo) ? arquivo : `/arquivos/${encodeURIComponent(ctx.apresentacao.id)}/${arquivo.split("/").map(encodeURIComponent).join("/")}`;
+/** Address of a project file or of a URL, ready for the browser. */
+export const enderecoDaMidia = (ctx: Ctx, arquivo: string) =>
+  /^(https?:)?\/\//.test(arquivo) ? arquivo : `/arquivos/${encodeURIComponent(ctx.apresentacao.id)}/${arquivo.split("/").map(encodeURIComponent).join("/")}`;
+
+/**
+ * Image or video of a slide. The value is a file name, a URL, or an object with src, alt,
+ * caption and credit; the credit shows in a small line over the media.
+ */
+export function Imagem({ arquivo: valor, ctx, alt: altDoLayout = "", className = "" }: { arquivo: unknown; ctx: Ctx; alt?: string; className?: string }) {
+  const midia = campoDeMidia(valor);
+  if (!midia) return <div className={`imagem vazia ${className}`}>Imagem</div>;
+  const arquivo = midia.src;
+  const alt = midia.alt || altDoLayout || midia.legenda;
+  const src = enderecoDaMidia(ctx, arquivo);
+  const credito = midia.credito ? <small className="credito-da-midia">{midia.credito}</small> : null;
   // A video file plays muted and in a loop in any image field; `som: true` in the slide turns the sound on.
   if (/\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(arquivo)) {
     const som = ctx.slide.campos["som"] === true;
-    return <video key={src + String(ctx.ativo)} className={`imagem video ${className}`} src={src} autoPlay={ctx.ativo} muted={!som || !ctx.ativo} loop playsInline preload="metadata" aria-label={alt || undefined} />;
+    const video = <video key={src + String(ctx.ativo)} className={`imagem video ${className}`} src={src} autoPlay={ctx.ativo} muted={!som || !ctx.ativo} loop playsInline preload="metadata" aria-label={alt || undefined} />;
+    return credito ? <>{video}{credito}</> : video;
   }
-  return <img className={`imagem ${className}`} src={src} alt={alt} />;
+  const imagem = <img className={`imagem ${className}`} src={src} alt={alt} />;
+  return credito ? <>{imagem}{credito}</> : imagem;
 }
 
 /** Trilha de partes da apresentação, com a parte atual marcada. */
@@ -113,7 +128,7 @@ export function Trilha({ ctx }: { ctx: Ctx }) {
   );
 }
 
-/** Project logo in both versions, from [marca] in slidesfy.toml. The theme CSS shows the one that fits the background. Without a logo, nothing is drawn. */
+/** Project logo in both versions, from marca in slidesfy.json. The theme CSS shows the one that fits the background. Without a logo, nothing is drawn. */
 export function Logo({ ctx }: { ctx: Ctx }) {
   const { logo, logoEscuro, nome } = ctx.apresentacao.marca;
   if (!logo) return null;

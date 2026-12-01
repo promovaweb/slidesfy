@@ -1,6 +1,6 @@
 # Temas do Slidesfy
 
-Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com uma apresentação de exemplo, um slide por layout, e os prints reais de cada layout em `preview/`. A pasta também é uma coleção do Slidesfy: `slidesfy serve themes` abre todos os exemplos no navegador.
+Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com um projeto de exemplo (`slidesfy.json`, um slide por layout) e os prints reais de cada layout em `preview/`. Para ver um tema no navegador, rode `slidesfy serve themes/<tema>`.
 
 Os exemplos e este arquivo são gerados por `bun run themes:generate`, a partir das definições em `src/slides/themes/`. Os prints saem de `bun run themes:previews`.
 

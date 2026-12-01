@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Apresentação no tema Technical",
+  "descricao": "Uma frase sobre a apresentação.",
+  "etiqueta": "Encontro 01",
+  "tema": "technical",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "marca": {
+    "nome": "Minha marca",
+    "logo": "assets/brand/logo.png",
+    "logo_escuro": "assets/brand/logo-dark.png",
+    "cores": {
+      "primaria": "#003E51",
+      "profunda": "#00161E",
+      "destaque": "#01E3C4",
+      "destaque_escuro": "#15626A",
+      "fundo": "#F2F8F9"
+    }
+  },
+  "rotulos": {
+    "capa": "Etiqueta do layout"
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Deploy com Docker Swarm",
+      "apoio": "Do compose ao serviço no ar.",
+      "modulo": "devops / aula 04",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "topico",
+      "parte": "Stack",
+      "titulo": "O arquivo da stack",
+      "apoio": "Serviços, redes e volumes em um arquivo só.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "codigo",
+      "titulo": "Um serviço com réplicas",
+      "linguagem": "yaml",
+      "codigo": "services:\n  web:\n    image: nginx:1.27\n    deploy:\n      replicas: 3",
+      "notas": [
+        "image fixa a versão",
+        "replicas define as cópias"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "terminal",
+      "titulo": "Subindo a stack",
+      "linhas": [
+        "$ docker stack deploy -c stack.yaml app",
+        "Creating service app_web",
+        "$ docker service ls"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "passos",
+      "titulo": "Faça agora",
+      "itens": [
+        "Crie o arquivo stack.yaml",
+        "Rode o deploy",
+        "Confira os serviços"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "antes-depois",
+      "titulo": "Fixe a versão da imagem",
+      "antes": "image: nginx:latest",
+      "depois": "image: nginx:1.27",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "diagrama",
+      "titulo": "A rede do cluster",
+      "imagem": "exemplo.svg",
+      "legenda": "Três nós gerentes e dois de trabalho.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "resumo",
+      "titulo": "O que fica desta aula",
+      "itens": [
+        "Versão fixa na imagem",
+        "Réplicas no deploy",
+        "Stack em um arquivo"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Na próxima aula, o Traefik",
+      "apoio": "Traga a stack de hoje rodando.",
+      "link": "promovaweb.com/docs",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lousa",
+      "parte": "Mídia e lousa",
+      "fundo": "preto",
+      "titulo": "Esboço da arquitetura",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "video",
+      "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "legenda": "Demonstração do painel",
+      "inicio": "90",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "tweet",
+      "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+      "legenda": "O anúncio da semana",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "audio",
+      "audio": "depoimento.mp3",
+      "titulo": "O primeiro cliente",
+      "apoio": "Depoimento gravado em março",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "capa",
+      "titulo": "Deploy com Docker Swarm",
+      "apoio": "Do compose ao serviço no ar.",
+      "modulo": "devops / aula 04",
+      "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
+      "tema": "technical",
+      "som": false,
+      "audio": "assets/vinheta.mp3",
+      "rotulo": "Etiqueta só deste slide"
+    }
+  ]
+}

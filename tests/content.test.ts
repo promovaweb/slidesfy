@@ -1,64 +1,39 @@
-import { expect, test } from "bun:test";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { carregarApresentacao, carregarColecao, montarApresentacao, separarBlocos } from "../src/slides/content.ts";
+import { afterAll, expect, test } from "bun:test";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { carregarApresentacao, carregarColecao, montarDoProjeto } from "../src/slides/content.ts";
+import { gravarProjetoJson, type ProjetoJson } from "../src/slides/projeto.ts";
+import type { Apresentacao } from "../src/slides/types.ts";
 import { avancar, proximaParte, voltar } from "../src/web/app/navegacao.ts";
 import { temas } from "../src/slides/themes/definicoes.ts";
 
-const texto = `---
-apresentacao: "Título da aula"
-etiqueta: "Aula 03"
-tema: "editorial"
----
+/** Writes a project in a temporary folder and returns its presentation. */
+function projeto(dados: ProjetoJson): Apresentacao {
+  const dir = mkdtempSync(join(tmpdir(), "content-"));
+  pastas.push(dir);
+  gravarProjetoJson(dir, dados);
+  return montarDoProjeto("aula-03", dir);
+}
+const pastas: string[] = [];
+afterAll(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
 
----
-layout: capa
-titulo: Abertura
-fala: Receba a turma.
----
+const aula: ProjetoJson = {
+  titulo: "Título da aula",
+  etiqueta: "Aula 03",
+  tema: "editorial",
+  slides: [
+    { layout: "capa", titulo: "Abertura", fala: "Receba a turma." },
+    { layout: "abertura", parte: "Primeira parte", titulo: "Primeira parte" },
+    { layout: "lista", titulo: "Lista", itens: ["Um", "Dois"] },
+    { tema: "poster", layout: "frase", parte: "Segunda parte", frase: "Uma frase" },
+    { layout: "texto", titulo: "Texto livre", corpo: "Um parágrafo com **negrito**." },
+    { layout: "nao-existe" },
+  ],
+};
 
----
-layout: abertura
-parte: Primeira parte
-titulo: Primeira parte
----
-
----
-layout: lista
-titulo: Lista
-itens:
-  - Um
-  - Dois
----
-
----
-tema: poster
-layout: frase
-parte: Segunda parte
-frase: Uma frase
----
-
----
-layout: texto
-titulo: Texto livre
----
-
-Um parágrafo com **negrito**.
-
----
-layout: nao-existe
----
-`;
-
-test("separa os blocos de frontmatter e o corpo de cada slide", () => {
-  const blocos = separarBlocos(texto);
-  expect(blocos).toHaveLength(7);
-  expect(blocos[3]!.campos["itens"]).toEqual(["Um", "Dois"]);
-  expect(blocos[5]!.corpo).toBe("Um parágrafo com **negrito**.");
-});
-
-test("resolve o tema de cada slide, as partes, os passos e os avisos", () => {
-  const a = montarApresentacao("aula-03", texto, { tema: "default" });
+test("resolve o tema de cada slide, as partes, os passos, o corpo e os avisos", () => {
+  const a = projeto(aula);
   expect(a.titulo).toBe("Título da aula");
   expect(a.etiqueta).toBe("Aula 03");
   expect(a.slides.map((s) => s.tema)).toEqual(["editorial", "editorial", "editorial", "poster", "editorial", "editorial"]);
@@ -67,18 +42,19 @@ test("resolve o tema de cada slide, as partes, os passos e os avisos", () => {
   expect(a.slides[0]!.fala).toBe("Receba a turma.");
   expect(a.slides[2]!.passos).toBe(2);
   expect(a.slides[2]!.avisos).toEqual([]);
+  expect(a.slides[4]!.corpo).toBe("Um parágrafo com **negrito**.");
   expect(a.slides[5]!.avisos[0]).toContain("não tem o layout");
 });
 
-test("avisa quando falta um campo obrigatório e usa o tema da coleção sem outro tema", () => {
-  const a = montarApresentacao("x", "---\nlayout: historia\ntitulo: Só o título\n---\n", { tema: "dark", rotulos: { historia: "Caso" } });
+test("avisa quando falta um campo obrigatório e usa o tema do projeto sem outro tema", () => {
+  const a = projeto({ tema: "dark", rotulos: { historia: "Caso" }, slides: [{ layout: "historia", titulo: "Só o título" }] });
   expect(a.slides[0]!.tema).toBe("dark");
   expect(a.slides[0]!.rotulo).toBe("Caso");
   expect(a.slides[0]!.avisos).toEqual(["Falta o campo cena", "Falta o campo licao"]);
 });
 
 test("avança item por item, volta e pula para a parte seguinte", () => {
-  const a = montarApresentacao("aula-03", texto, {});
+  const a = projeto(aula);
   expect(avancar(a, { i: 2, p: 0 })).toEqual({ i: 2, p: 1 });
   expect(avancar(a, { i: 2, p: 2 })).toEqual({ i: 3, p: 0 });
   expect(voltar(a, { i: 3, p: 0 })).toEqual({ i: 2, p: 2 });
@@ -86,12 +62,11 @@ test("avança item por item, volta e pula para a parte seguinte", () => {
 });
 
 test("todo exemplo de layout cumpre a estrutura do próprio tema", () => {
-  const pasta = resolve(import.meta.dir, "../themes");
-  const colecao = carregarColecao(pasta);
-  expect(colecao.apresentacoes).toHaveLength(Object.keys(temas).length);
-  for (const resumo of colecao.apresentacoes) {
-    const a = carregarApresentacao(pasta, resumo.id)!;
-    expect(a.slides).toHaveLength(temas[resumo.id]!.layouts.length);
+  for (const id of Object.keys(temas)) {
+    const pasta = resolve(import.meta.dir, "../themes", id);
+    expect(carregarColecao(pasta).apresentacoes).toHaveLength(1);
+    const a = carregarApresentacao(pasta, id)!;
+    expect(a.slides).toHaveLength(temas[id]!.layouts.length);
     expect(a.slides.flatMap((s) => s.avisos)).toEqual([]);
   }
 });

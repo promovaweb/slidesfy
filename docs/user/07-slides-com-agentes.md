@@ -1,6 +1,6 @@
 # Slides com agentes
 
-Um agente de código, como o Claude Code, o Codex ou o OpenCode, consegue escrever slides no Slidesfy a partir de um capítulo, um roteiro ou um Markdown solto. Ele precisa saber a estrutura do tema e conferir o resultado. As skills e o servidor MCP dão as duas coisas.
+Um agente de código, como o Claude Code, o Codex ou o OpenCode, consegue escrever slides no Slidesfy a partir de um capítulo, um roteiro ou um texto solto. Ele precisa saber a estrutura do tema e conferir o resultado. As skills e o servidor MCP dão as duas coisas.
 
 ## As skills
 
@@ -14,7 +14,7 @@ npx skills add promovaweb/slidesfy
 | --- | --- |
 | `slidesfy` | O trabalho inteiro: escolher o tema, montar o roteiro em partes, escrever os slides com a fala, rodar o doctor e conferir na tela. |
 | `slidesfy-apply-theme` | Aplicar o tema a um texto enviado: o texto vira slides no tema do projeto, sem mexer no resto. |
-| `slidesfy-theme-<tema>` | A estrutura de um tema: cada layout, os campos, um exemplo pronto e como converter um Markdown para o tema. Há uma por tema. |
+| `slidesfy-theme-<tema>` | A estrutura de um tema: cada layout, os campos e um modelo completo do `slidesfy.json` com todas as opções. Há uma por tema. |
 | `slidesfy-theme` | Como criar ou alterar um tema. |
 | `slidesfy-layout` | Como criar um layout novo em um tema. |
 
@@ -25,7 +25,7 @@ Monte os slides da aula 2 do curso no tema default do Slidesfy, a partir do
 capítulo 2. A aula tem 50 minutos e termina com três tarefas para a semana.
 ```
 
-O agente carrega a skill `slidesfy`, depois a `slidesfy-theme-default`, escreve o Markdown e roda o doctor antes de entregar.
+O agente carrega a skill `slidesfy`, depois a `slidesfy-theme-default`, escreve o `slidesfy.json` e roda o doctor antes de entregar.
 
 Para um trecho pronto, basta colar o texto e pedir para aplicar o tema:
 
@@ -34,7 +34,7 @@ Aplique o tema do projeto a este texto e acrescente os slides na aula 3:
 <texto>
 ```
 
-A skill `slidesfy-apply-theme` lê o tema no `slidesfy.toml`, corta o texto em uma ideia por slide, escolhe o layout de cada trecho e põe na `fala` o que não cabe na tela. Só o arquivo da aula muda.
+A skill `slidesfy-apply-theme` lê o tema no `slidesfy.json`, corta o texto em uma ideia por slide, escolhe o layout de cada trecho e põe na `fala` o que não cabe na tela. Só os slides novos entram no arquivo.
 
 ## O servidor MCP
 

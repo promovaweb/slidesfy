@@ -1,10 +1,10 @@
 /**
  * Contrato de um tema do Slidesfy. Um tema é um pacote: proporção, layouts,
- * a estrutura de frontmatter de cada layout e a orientação para o agente que escreve os slides.
+ * os campos de cada layout no slidesfy.json e a orientação para o agente que escreve os slides.
  * A skill de cada tema é gerada a partir desta definição.
  */
 
-/** Forma de um campo do frontmatter. */
+/** Forma de um campo de slide. */
 export type TipoDeCampo = "texto" | "lista" | "objetos" | "markdown" | "codigo" | "imagem" | "numero";
 
 export interface CampoDef {
@@ -25,11 +25,11 @@ export interface LayoutDef {
   campos: CampoDef[];
   /** Etiqueta padrão mostrada acima do título, quando o layout tem etiqueta. */
   rotulo?: string;
-  /** Usa o texto em Markdown abaixo do frontmatter. */
+  /** Usa o texto em Markdown do campo corpo. */
   corpo?: boolean;
-  /** Exemplo completo de frontmatter, usado na skill e na apresentação de exemplo. */
+  /** Exemplo dos campos do layout, usado na skill, no modelo e no projeto de exemplo. */
   exemplo: Record<string, unknown>;
-  /** Exemplo do texto em Markdown abaixo do frontmatter. */
+  /** Exemplo do texto do campo corpo. */
   exemploDeCorpo?: string;
 }
 
@@ -56,4 +56,5 @@ export const camposGerais: CampoDef[] = [
   { nome: "parte", tipo: "texto", descricao: "Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela." },
   { nome: "rotulo", tipo: "texto", descricao: "Troca a etiqueta do layout neste slide." },
   { nome: "som", tipo: "texto", descricao: "Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo." },
+  { nome: "audio", tipo: "imagem", descricao: "Áudio do slide (.mp3, .wav, .ogg, .m4a), tocado na janela do público quando o slide entra. Aceita arquivo do projeto, URL ou objeto com src." },
 ];

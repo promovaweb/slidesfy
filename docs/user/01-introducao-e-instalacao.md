@@ -1,6 +1,6 @@
 # Introdução e instalação
 
-Uma aula costuma começar como texto: um capítulo, um roteiro, a transcrição de um encontro. Com o Slidesfy, esse texto vira apresentação sem passar por um editor de slides. Cada slide é um bloco de frontmatter em um arquivo Markdown, com o layout e os campos do tema escolhido. O visual, as cores da marca e o movimento vêm do tema.
+Uma aula costuma começar como texto: um capítulo, um roteiro, a transcrição de um encontro. Com o Slidesfy, esse texto vira apresentação sem passar por um editor de slides. O projeto inteiro fica num arquivo, o `slidesfy.json`, escrito por um agente com o layout e os campos do tema escolhido. O visual, as cores da marca e o movimento vêm do tema.
 
 ![Capa do tema Default](imagens/padrao-01-capa.png)
 
@@ -10,7 +10,7 @@ Uma aula costuma começar como texto: um capítulo, um roteiro, a transcrição 
 - **Nove temas.** Cada tema tem layouts próprios, em 16:9 ou 4:3. Uma apresentação pode misturar temas.
 - **Área da câmera.** Todo tema deixa o canto inferior direito sem texto, para a imagem da câmera entrar na edição da aula gravada.
 - **Diagnóstico.** `slidesfy doctor` confere cada slide contra a estrutura do tema dele.
-- **Agentes.** Skills e um servidor MCP ensinam um agente a escrever e converter slides em cada tema.
+- **Agentes.** Skills e um servidor MCP ensinam um agente a escrever o projeto em cada tema.
 
 ## Instalação
 

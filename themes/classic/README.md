@@ -14,7 +14,7 @@ Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto e
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "classic"`. Em um slide, `tema: classic` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-classic` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "classic"`. Em um slide só, `"tema": "classic"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-classic` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,9 +26,9 @@ Título centralizado à esquerda sobre faixa petróleo. Use para: primeiro slide
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `autor` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `autor` | texto | não |
 
 ### `texto`
 
@@ -38,7 +38,7 @@ Título no alto e texto em Markdown. Use para: explicação em parágrafos ou t�
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 
 ### `lista`
 
@@ -48,7 +48,7 @@ Título no alto e itens com marcador. Use para: tópicos da aula.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `duas-colunas`
@@ -59,7 +59,7 @@ Título e duas colunas com subtítulo e itens. Use para: comparação ou dois gr
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `esquerda` | lista de textos | sim |
 | `direita` | lista de textos | sim |
 
@@ -71,9 +71,9 @@ Título no alto e imagem ocupando a área central. Use para: captura de tela ou 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `legenda` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `legenda` | texto | não |
 
 ### `citacao`
 
@@ -83,8 +83,8 @@ Citação centralizada com aspas turquesa. Use para: frase de terceiro, com font
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `citacao` | texto de uma linha | sim |
-| `fonte` | texto de uma linha | não |
+| `citacao` | texto | sim |
+| `fonte` | texto | não |
 
 ### `encerramento`
 
@@ -94,9 +94,9 @@ Faixa petróleo com a mensagem final e o endereço. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `link` | texto | não |
 
 ## Cuidados
 

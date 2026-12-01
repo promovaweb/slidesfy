@@ -1,0 +1,125 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Apresentação no tema Classic",
+  "descricao": "Uma frase sobre a apresentação.",
+  "etiqueta": "Encontro 01",
+  "tema": "classic",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "marca": {
+    "nome": "Minha marca",
+    "logo": "assets/brand/logo.png",
+    "logo_escuro": "assets/brand/logo-dark.png",
+    "cores": {
+      "primaria": "#003E51",
+      "profunda": "#00161E",
+      "destaque": "#01E3C4",
+      "destaque_escuro": "#15626A",
+      "fundo": "#F2F8F9"
+    }
+  },
+  "rotulos": {
+    "capa": "Etiqueta do layout"
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Introdução ao n8n",
+      "apoio": "Automação para iniciantes.",
+      "autor": "Promovaweb",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "texto",
+      "parte": "Primeira parte",
+      "titulo": "O que é um fluxo",
+      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os nós executam\n- O resultado é gravado",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lista",
+      "titulo": "O que você vai aprender",
+      "itens": [
+        "Criar um fluxo",
+        "Ligar um gatilho",
+        "Tratar um erro"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "duas-colunas",
+      "titulo": "Nuvem ou servidor próprio",
+      "esquerda": [
+        "Nuvem",
+        "Começa em minutos",
+        "Custo por execução"
+      ],
+      "direita": [
+        "Servidor próprio",
+        "Controle dos dados",
+        "Custo fixo"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "imagem",
+      "titulo": "A tela do editor",
+      "imagem": "exemplo.svg",
+      "legenda": "Nós ligados da esquerda para a direita.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "citacao",
+      "citacao": "Automatize a tarefa que você já fez à mão três vezes.",
+      "fonte": "Regra da aula",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "encerramento",
+      "titulo": "Obrigado",
+      "apoio": "Na próxima aula, o primeiro fluxo.",
+      "link": "promovaweb.com",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lousa",
+      "parte": "Mídia e lousa",
+      "fundo": "preto",
+      "titulo": "Esboço da arquitetura",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "video",
+      "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "legenda": "Demonstração do painel",
+      "inicio": "90",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "tweet",
+      "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+      "legenda": "O anúncio da semana",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "audio",
+      "audio": "depoimento.mp3",
+      "titulo": "O primeiro cliente",
+      "apoio": "Depoimento gravado em março",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "capa",
+      "titulo": "Introdução ao n8n",
+      "apoio": "Automação para iniciantes.",
+      "autor": "Promovaweb",
+      "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
+      "tema": "classic",
+      "som": false,
+      "audio": "assets/vinheta.mp3",
+      "rotulo": "Etiqueta só deste slide"
+    }
+  ]
+}

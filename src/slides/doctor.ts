@@ -3,14 +3,16 @@
  *
  * Reads a slides directory the same way the presentation server does and reports, for every
  * presentation and every slide, what breaks the slide (unknown theme or layout, missing
- * required field, invalid frontmatter, missing image) and what deserves a look (unknown field,
+ * required field, invalid slidesfy.json, missing media) and what deserves a look (unknown field,
  * missing speaker note, presentation without parts). Read-only: it never writes files.
  */
-import { existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "./content.ts";
 import { legacyThemeIds, temas } from "./themes/definicoes.ts";
-import { LAYOUT_LOUSA } from "./lousa.ts";
+import { universais } from "./universais.ts";
+import { ARQUIVO_DO_PROJETO, lerProjetoJson, temProjetoJson } from "./projeto.ts";
+import { campoDeMidia } from "./midia.ts";
 import { BRAND_COLOR_ROLES, isRemote, projectFile, resolveMedia } from "./media.ts";
 import { camposGerais } from "./themes/tipos.ts";
 
@@ -42,7 +44,7 @@ export interface PresentationReport {
 /** Full diagnosis of a slides directory. */
 export interface SlidesReport {
   dir: string;
-  /** Whether the directory has a `slidesfy.toml`. */
+  /** Whether the directory holds a slidesfy.json, itself or in its subdirectories. */
   config: boolean;
   title: string;
   /** Default theme of the collection. */
@@ -61,69 +63,65 @@ const generalFields = new Set(camposGerais.map((c) => c.nome));
 export function diagnoseSlides(dirInput: string): SlidesReport {
   const dir = resolve(dirInput);
   const collectionIssues: SlideIssue[] = [];
-  const configPath = join(dir, "slidesfy.toml");
-  const config = existsSync(configPath);
-  let settings: ReturnType<typeof lerConfiguracao> = {};
-  if (!existsSync(dir)) {
-    collectionIssues.push({ level: "fail", message: `Directory not found: ${dir}` });
-  } else {
+  if (!existsSync(dir)) collectionIssues.push({ level: "fail", message: `Directory not found: ${dir}` });
+
+  // Every project folder must hold a readable slidesfy.json before its slides can be read.
+  const candidates = existsSync(dir) ? (temProjetoJson(dir) ? [dir] : readdirSync(dir).map((n) => join(dir, n)).filter((p) => !basename(p).startsWith(".") && statSync(p).isDirectory() && temProjetoJson(p))) : [];
+  const unreadable = new Set<string>();
+  for (const folder of candidates) {
     try {
-      settings = lerConfiguracao(dir);
+      lerProjetoJson(folder);
     } catch (error) {
-      collectionIssues.push({ level: "fail", message: `slidesfy.toml is not valid TOML: ${(error as Error).message}` });
+      unreadable.add(folder);
+      collectionIssues.push({ level: "fail", message: candidates.length > 1 ? `${basename(folder)}: ${(error as Error).message}` : (error as Error).message });
     }
-    if (!config) collectionIssues.push({ level: "warn", message: "No slidesfy.toml: default theme, camera area and labels use built-in defaults." });
-    if (settings.tema && legacyThemeIds[settings.tema]) collectionIssues.push({ level: "warn", message: `Theme ${settings.tema} was renamed to ${legacyThemeIds[settings.tema]}: update tema in slidesfy.toml.` });
-    else if (settings.tema && !temas[settings.tema]) collectionIssues.push({ level: "fail", message: `Unknown default theme in slidesfy.toml: ${settings.tema}` });
+  }
+  const folders = existsSync(dir) ? listarPastas(dir).filter((p) => !unreadable.has(p.caminho)) : [];
+  if (existsSync(dir) && candidates.length === 0) collectionIssues.push({ level: "fail", message: `No ${ARQUIVO_DO_PROJETO} in the directory or its subdirectories: run slidesfy init to start a project.` });
+
+  const presentations: PresentationReport[] = folders.map(({ id, caminho: folder }) => {
+    const presentation = carregarApresentacao(dir, id)!;
+    const settings = lerConfiguracao(folder);
+    const issues: SlideIssue[] = [];
+    if (presentation.slides.length === 0) issues.push({ level: "fail", message: "slidesfy.json has no slide." });
+    if (!settings.titulo) issues.push({ level: "warn", message: "No titulo in slidesfy.json: the folder name is used as title." });
+    if (settings.tema && legacyThemeIds[settings.tema]) issues.push({ level: "warn", message: `Theme ${settings.tema} was renamed to ${legacyThemeIds[settings.tema]}: update tema in slidesfy.json.` });
+    else if (settings.tema && !temas[settings.tema]) issues.push({ level: "fail", message: `Unknown project theme: ${settings.tema}` });
     const camera = settings.camera;
     if (camera !== undefined && camera !== true && camera !== false && camera !== "direita" && camera !== "esquerda" && camera !== "false") {
-      collectionIssues.push({ level: "warn", message: `camera should be "direita", "esquerda" or false; got ${JSON.stringify(camera)}` });
+      issues.push({ level: "warn", message: `camera should be "direita", "esquerda" or false; got ${JSON.stringify(camera)}` });
     }
     // Brand: logo files inside the project and colors by known role, in hexadecimal.
     const brand = settings.marca ?? {};
     for (const key of ["logo", "logo_escuro"] as const) {
       const file = brand[key];
-      if (file && !isRemote(file) && !projectFile(dir, file)) collectionIssues.push({ level: "fail", message: `Brand ${key} not found: ${file}` });
+      if (file && !isRemote(file) && !projectFile(folder, file)) issues.push({ level: "fail", message: `Brand ${key} not found: ${file}` });
     }
     for (const [role, value] of Object.entries(brand.cores ?? {})) {
-      if (!(BRAND_COLOR_ROLES as readonly string[]).includes(role)) collectionIssues.push({ level: "warn", message: `Unknown brand color role ${role}: use ${BRAND_COLOR_ROLES.join(", ")}.` });
-      else if (!/^#[0-9a-f]{3,8}$/i.test(String(value))) collectionIssues.push({ level: "fail", message: `Brand color ${role} should be hexadecimal, like #15626A; got ${JSON.stringify(value)}` });
+      if (!(BRAND_COLOR_ROLES as readonly string[]).includes(role)) issues.push({ level: "warn", message: `Unknown brand color role ${role}: use ${BRAND_COLOR_ROLES.join(", ")}.` });
+      else if (!/^#[0-9a-f]{3,8}$/i.test(String(value))) issues.push({ level: "fail", message: `Brand color ${role} should be hexadecimal, like #15626A; got ${JSON.stringify(value)}` });
     }
-  }
-
-  const folders = existsSync(dir) ? listarPastas(dir) : [];
-  if (existsSync(dir) && folders.length === 0) collectionIssues.push({ level: "fail", message: "No presentation found: no Markdown file with frontmatter in the directory or its subdirectories." });
-
-  const presentations: PresentationReport[] = folders.map(({ id }) => {
-    const presentation = carregarApresentacao(dir, id)!;
-    const folder = pastaDaApresentacao(dir, id) ?? dir;
-    const issues: SlideIssue[] = [];
-    if (presentation.slides.length === 0) issues.push({ level: "fail", message: "The presentation has a header but no slide." });
-    if (presentation.titulo === id) issues.push({ level: "warn", message: "No header block with apresentacao: the folder name is used as title." });
     presentation.slides.forEach((slide, index) => {
       const at = { slide: index + 1, theme: slide.tema, layout: slide.layout };
       for (const aviso of slide.avisos) issues.push({ level: "fail", ...at, message: aviso });
-      const layout = temas[slide.tema]?.layouts.find((l) => l.nome === slide.layout);
+      const layout = universais[slide.layout] ?? temas[slide.tema]?.layouts.find((l) => l.nome === slide.layout);
       if (layout) {
         const known = new Set(layout.campos.map((c) => c.nome));
         for (const field of Object.keys(slide.campos)) {
           if (!known.has(field) && !generalFields.has(field)) issues.push({ level: "warn", ...at, message: `Field ${field} is not part of layout ${slide.layout} and is ignored.` });
         }
         for (const field of layout.campos.filter((c) => c.tipo === "imagem")) {
-          const file = String(slide.campos[field.nome] ?? "");
-          if (file && !isRemote(file) && !resolveMedia(dir, folder, file)) issues.push({ level: "fail", ...at, message: `Media not found: ${file} (looked in the presentation folder, the project root, assets/images and assets/videos)` });
+          const file = campoDeMidia(slide.campos[field.nome])?.src ?? "";
+          if (file && !isRemote(file) && !resolveMedia(folder, folder, file)) issues.push({ level: "fail", ...at, message: `Media not found: ${file} (looked in the project root, assets/images and assets/videos)` });
         }
         for (const field of layout.campos.filter((c) => c.tipo === "lista" && c.obrigatorio)) {
           const value = slide.campos[field.nome];
           if (value !== undefined && !Array.isArray(value)) issues.push({ level: "warn", ...at, message: `Field ${field.nome} should be a list.` });
         }
-        if (layout.corpo && !slide.corpo) issues.push({ level: "warn", ...at, message: "Layout reads the Markdown text below the frontmatter, but the slide has none." });
+        if (layout.corpo && !slide.corpo) issues.push({ level: "warn", ...at, message: "Layout reads the corpo field, but the slide has none." });
       }
-      if (slide.layout === LAYOUT_LOUSA) {
-        const file = String(slide.campos["lousa"] ?? "");
-        if (file && !existsSync(resolve(folder, file))) issues.push({ level: "warn", ...at, message: `Whiteboard file not found: ${file}. It is created on the first stroke.` });
-        if (file && !file.toLowerCase().endsWith(".svg")) issues.push({ level: "warn", ...at, message: "The whiteboard file should be an .svg." });
-      }
+      const audio = campoDeMidia(slide.campos["audio"])?.src ?? "";
+      if (audio && !isRemote(audio) && !resolveMedia(folder, folder, audio)) issues.push({ level: "fail", ...at, message: `Audio not found: ${audio}` });
       if (!slide.fala) issues.push({ level: "warn", ...at, message: "No speaker note (fala)." });
     });
     if (presentation.slides.length > 6 && presentation.partes.length === 0) issues.push({ level: "warn", message: "No parts: the timeline and the slide trail stay empty." });
@@ -141,9 +139,11 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
 
   const all = [...collectionIssues, ...presentations.flatMap((p) => p.issues)];
   const collection = existsSync(dir) && folders.length ? carregarColecao(dir) : undefined;
+  // Settings shown in the summary: the project itself, or the first project of a library.
+  const settings = folders[0] ? lerConfiguracao(folders[0].caminho) : {};
   return {
     dir,
-    config,
+    config: candidates.length > 0,
     title: collection?.titulo ?? (settings.titulo || dir.split("/").pop() || dir),
     theme: legacyThemeIds[settings.tema ?? ""] ?? settings.tema ?? "default",
     camera: settings.camera === false || settings.camera === "false" ? "off" : settings.camera === "esquerda" ? "esquerda" : "direita",

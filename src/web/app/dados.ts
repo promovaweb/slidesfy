@@ -120,7 +120,15 @@ export function useApresentacao(id: string) {
     ir({ i: indice, p: 0 });
   }, [id, carregar, ir]);
 
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa };
+  /** Removes the whiteboard slide `indice`, reloads the presentation and keeps the presenter on a valid slide. */
+  const removerLousa = useCallback(async (indice: number) => {
+    const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/lousas/${indice}`, { method: "DELETE" });
+    if (!resposta.ok) throw new Error((await resposta.json().catch(() => ({}))).erro ?? "Não foi possível remover a lousa");
+    await carregar();
+    if (posicao.i >= indice) ir({ i: Math.max(0, posicao.i - (posicao.i > indice || posicao.i > 0 ? 1 : 0)), p: 0 });
+  }, [id, carregar, ir, posicao.i]);
+
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa };
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */

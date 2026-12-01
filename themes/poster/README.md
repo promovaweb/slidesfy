@@ -14,7 +14,7 @@ Proporção 4:3, fundos inteiros em petróleo, turquesa ou claro, alternados pel
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "poster"`. Em um slide, `tema: poster` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-poster` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "poster"`. Em um slide só, `"tema": "poster"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-poster` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,8 +26,8 @@ Título gigante sobre petróleo, com círculo turquesa. Use para: primeiro slide
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `frase`
 
@@ -37,8 +37,8 @@ Uma frase ocupando o slide. Use para: afirmação forte.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `frase` | texto de uma linha | sim |
-| `fundo` | texto de uma linha | não |
+| `frase` | texto | sim |
+| `fundo` | texto | não |
 
 ### `numero`
 
@@ -48,9 +48,9 @@ Número gigante com legenda embaixo. Use para: um dado.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `numero` | texto de uma linha | sim |
-| `legenda` | texto de uma linha | sim |
-| `fundo` | texto de uma linha | não |
+| `numero` | texto | sim |
+| `legenda` | texto | sim |
+| `fundo` | texto | não |
 
 ### `lista`
 
@@ -60,9 +60,9 @@ Título e itens grandes, numerados. Use para: três ou quatro pontos.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
-| `fundo` | texto de uma linha | não |
+| `fundo` | texto | não |
 
 ### `pergunta`
 
@@ -72,9 +72,9 @@ Pergunta gigante com ponto de interrogação ao fundo. Use para: chamar a turma 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `pergunta` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `fundo` | texto de uma linha | não |
+| `pergunta` | texto | sim |
+| `apoio` | texto | não |
+| `fundo` | texto | não |
 
 ### `imagem`
 
@@ -84,8 +84,8 @@ Imagem ou vídeo ocupando o slide, com uma frase grande por cima. Use para: foto
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `frase` | texto de uma linha | não |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `frase` | texto | não |
 
 ### `fim`
 
@@ -95,8 +95,8 @@ Mensagem final e endereço. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `link` | texto | não |
 
 ## Cuidados
 

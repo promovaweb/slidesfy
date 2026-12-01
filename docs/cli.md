@@ -52,7 +52,8 @@ os dois: o envelope para a mensagem, o code para a classe da falha.
 | Command | Função |
 | --- | --- |
 | `tui [--tab <tab>]` | Abre a TUI. Exige TTY. |
-| `init [dir] [--theme <theme>] [--title <title>]` | Cria um projeto: `slidesfy.toml` e uma primeira apresentação no tema escolhido. |
+| `init [dir] [--theme <theme>] [--title <title>]` | Cria um projeto: `slidesfy.json` com os primeiros slides no tema escolhido e as pastas de `assets/`. |
+| `schema` | Imprime o JSON Schema do `slidesfy.json`, com todos os layouts e campos. |
 | `serve [dir] [--port <port>] [--dev]` | Serve as apresentações da pasta: biblioteca, janela do público, painel do apresentador e impressão. |
 | `doctor [dir] [--env]` | Diagnostica cada slide da pasta e o ambiente local. |
 | `themes [theme]` | Lista os temas ou mostra os layouts e campos de um tema. |
@@ -81,21 +82,23 @@ por `readSecret()`; grave com `setCredential()`; recupere com
 
 ## Novo projeto
 
-`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão, e a pasta quando ela não existe. Grava o `slidesfy.toml`, as pastas de `assets/` e os slides em `slides.md`, na raiz do projeto, com o layout de abertura do tema, três layouts de conteúdo e o de fecho. `--theme` escolhe o tema, `default` por padrão, e `--title` dá o título da coleção e da apresentação. O command nunca sobrescreve: uma pasta que já tem `slidesfy.toml` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
+`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão. A pasta é criada quando não existe. O command grava o `slidesfy.json`, com as configurações e os primeiros slides (o layout de abertura do tema, três layouts de conteúdo e o de fecho). Cria também as pastas `assets/brand`, `assets/images` e `assets/videos`. `--theme` escolhe o tema, `default` por padrão. `--title` dá o título. O command nunca sobrescreve: uma pasta que já tem `slidesfy.json` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
+
+`{{bin}} schema` imprime o JSON Schema do `slidesfy.json`: as configurações, a marca, todos os layouts de todos os temas com os campos de cada um, os layouts universais e as formas de mídia. Com `--json`, o schema vem em `data`. O agente valida com ele o arquivo que escreve.
 
 ## Servidor de apresentação
 
-`{{bin}} serve [dir]` sobe o servidor da pasta de slides, a atual por padrão. A pasta guarda o `slidesfy.toml` e as apresentações em Markdown, uma por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host, então o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. O Slidesfy serve um projeto por vez, sempre na porta 4321; `--port` troca a porta quando ela estiver ocupada. Os endereços são `/` para a biblioteca, `/<apresentacao>` para a janela do público, `/<apresentacao>/painel` para o painel e `/<apresentacao>/imprimir` para a impressão. Os endereços da versão 0.1.0, com o prefixo `/a/`, redirecionam para os novos. Os avisos de início vão para stderr, e o processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
+`{{bin}} serve [dir]` sobe o servidor do projeto, a pasta atual por padrão. A pasta guarda o `slidesfy.json`. Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. O Slidesfy serve um projeto por vez, na porta 4321 por padrão; `--port` troca a porta quando ela estiver ocupada. Num projeto, os endereços são `/` para a janela do público, `/painel` para o painel e `/imprimir` para a impressão. Numa biblioteca, `/` mostra a lista e cada apresentação fica em `/<apresentacao>`, `/<apresentacao>/painel` e `/<apresentacao>/imprimir`. Os avisos de início vão para stderr. O processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
 
-A opção `--dev` liga a recarga de código do Bun, que só aceita `localhost`, e serve a quem altera o próprio Slidesfy. Uma pasta sem apresentação produz exit code 6.
+A opção `--dev` liga a recarga de código do Bun, que só aceita `localhost`. Ela serve ao desenvolvimento do próprio Slidesfy. Uma pasta sem apresentação produz exit code 6.
 
 ## Temas
 
-`{{bin}} themes` lista os temas com proporção e número de layouts. `{{bin}} themes <theme>` mostra a aparência do tema e cada layout com os campos de frontmatter, marcando os obrigatórios. Um tema desconhecido produz exit code 6. Com `--json`, `data` traz a lista de temas ou a definição completa do tema.
+`{{bin}} themes` lista os temas com proporção e número de layouts. `{{bin}} themes <theme>` mostra a aparência do tema e cada layout com os campos, marcando os obrigatórios. Um tema desconhecido produz exit code 6. Com `--json`, `data` traz a lista de temas ou a definição completa do tema.
 
 ## Diagnóstico e completion
 
-`{{bin}} doctor [dir]` lê cada apresentação da pasta, a atual por padrão, e confere cada slide: tema e layout conhecidos, campos obrigatórios, frontmatter válido e imagens presentes falham; campo fora do layout, slide sem `fala`, layout de texto sem texto e apresentação longa sem partes geram aviso. Também confere o `slidesfy.toml`: arquivo ausente gera aviso, tema padrão desconhecido falha. Um slide que falha produz exit code 10. Em JSON, `data` contém `{ slides, environment, ok }`; `slides` traz o resumo, os achados da coleção e cada apresentação com `status` e `issues`.
+`{{bin}} doctor [dir]` lê cada apresentação da pasta, a atual por padrão. Ele confere cada slide: tema e layout conhecidos, campos obrigatórios, `slidesfy.json` válido e mídia presente falham; campo fora do layout, slide sem `fala`, layout de texto sem texto e apresentação longa sem partes geram aviso. Também confere as configurações do projeto: pasta sem `slidesfy.json` ou JSON inválido falham, tema do projeto desconhecido falha, logo ausente e cor fora do hexadecimal falham. Um slide que falha produz exit code 10. Em JSON, `data` contém `{ slides, environment, ok }`; `slides` traz o resumo, os achados da coleção e cada apresentação com `status` e `issues`.
 
 Com `--env`, o doctor confere só o ambiente: Bun 1.4.4 ou superior, TTY de stdin/stdout,
 pasta de dados com 0700, leitura de settings.json, origem da master key,

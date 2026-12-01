@@ -1,11 +1,11 @@
 ---
 name: slidesfy
-description: Cria, converte, revisa e apresenta slides no Slidesfy, o framework de slides da Promovaweb (binário slidesfy, em Bun e React). Use quando a pessoa pedir slides, apresentação, deck, aula em slides, material para apresentar um curso, um encontro, uma palestra ou uma reunião, quando pedir para converter um Markdown, um roteiro ou um capítulo em slides, ou quando citar Slidesfy, slidesfy.toml, slidesfy doctor ou slidesfy serve. Cobre a escolha do tema, o roteiro em partes, a escrita do Markdown com um frontmatter por slide, a nota de fala, o diagnóstico e a conferência na tela.
+description: Cria, converte, revisa e apresenta slides no Slidesfy, o framework de slides da Promovaweb (binário slidesfy, em Bun e React). Use quando a pessoa pedir slides, apresentação, deck, aula em slides, material para apresentar um curso, um encontro, uma palestra ou uma reunião, quando pedir para transformar um roteiro, um capítulo ou um texto em slides, ou quando citar Slidesfy, slidesfy.json, slidesfy doctor ou slidesfy serve. Cobre a escolha do tema, o roteiro em partes, a escrita do slidesfy.json com um objeto por slide, a nota de fala, o diagnóstico e a conferência na tela.
 ---
 
 # Slidesfy
 
-Esta skill transforma um material (capítulo, roteiro, transcrição, pauta, Markdown solto) em uma apresentação do Slidesfy. O agente escreve só conteúdo: um `slidesfy.toml` por coleção e um Markdown por apresentação, com um bloco de frontmatter por slide. O layout, as cores e o movimento vêm do tema.
+Esta skill transforma um material (capítulo, roteiro, transcrição, pauta, texto solto) em uma apresentação do Slidesfy. O agente escreve só conteúdo, no `slidesfy.json` do projeto: configurações no topo e um objeto por slide em `slides`. O layout, as cores e o movimento vêm do tema.
 
 Cada tema tem estrutura própria: layouts e campos diferentes. Por isso, depois de escolher o tema, carregue a skill `slidesfy-theme-<tema>` e escreva os slides com os layouts e campos dela.
 
@@ -15,7 +15,7 @@ Quando a pessoa só entrega um trecho de texto e pede para aplicar o tema, use a
 
 | Tarefa | Onde ler |
 | --- | --- |
-| Formato da pasta, do `slidesfy.toml` e do Markdown | [references/esquema.md](references/esquema.md) e `slidesfy --skill slides` |
+| Formato do `slidesfy.json`, da mídia e da marca | [references/esquema.md](references/esquema.md), `slidesfy --skill slides` e `slidesfy schema` |
 | Escolher o tema | a tabela de [Passo 2](#2-escolher-o-tema), `slidesfy themes` e `slidesfy --skill themes` |
 | Layouts e campos do tema escolhido | a skill `slidesfy-theme-<tema>` ou `slidesfy themes <tema>` |
 | Montar a sequência e dividir em partes | [references/roteiro.md](references/roteiro.md) |
@@ -26,11 +26,11 @@ Com o servidor MCP do Slidesfy configurado, as tools `themes_list`, `theme_show`
 
 ## Regras
 
-1. **Só conteúdo na pasta do curso.** Nada de HTML, CSS, cor ou tamanho de fonte no Markdown. O que nenhum layout cobre vira pedido de layout novo, pela skill `slidesfy-layout`.
+1. **Só conteúdo na pasta do curso.** Nada de HTML, CSS, cor ou tamanho de fonte nos campos. O que nenhum layout cobre vira pedido de layout novo, pela skill `slidesfy-layout`.
 2. **A estrutura é a do tema.** Use só os layouts e os campos da skill do tema do slide. Campo de outro tema é ignorado e o doctor avisa.
-3. **O texto vem da fonte.** História, número, citação e nome saem do material recebido. Não invente caso, cifra, depoimento nem experiência de quem vai apresentar.
+3. **O texto vem da fonte.** História, número, citação e nome saem do material recebido. Não invente caso, cifra, depoimento nem experiência atribuída ao apresentador.
 4. **Um slide, uma ideia.** Não há limite de texto, mas o texto longo é reduzido até caber e perde leitura. Divida o slide em vez de apertar.
-5. **Toda apresentação tem partes.** Marque o começo de cada bloco com o campo `parte`. A trilha e a linha do tempo do painel dependem disso.
+5. **Toda apresentação tem partes.** Marque o começo de cada parte com o campo `parte`. A trilha e a linha do tempo do painel dependem disso.
 6. **Todo slide tem `fala`.** A nota diz ao apresentador o que fazer naquele slide, em uma a três frases.
 7. **A área da câmera fica livre.** Os temas já reservam o canto inferior (direito por padrão). Não tente posicionar texto ali.
 8. **O doctor aprova a estrutura.** A apresentação só está pronta com `slidesfy doctor` sem falhas e a conferência na tela feita.
@@ -56,7 +56,7 @@ Levante pelo material e pelo pedido: o assunto, o público, a duração, onde se
 | Projetor ou tela em 4:3, treinamento presencial | `classic` |
 | Abertura de evento, vinheta, peça para rede social em 4:3 | `poster` |
 
-Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `tema: technical` e segue a estrutura do técnico. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
+Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `"tema": "technical"` e segue a estrutura do technical. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
 
 ### 3. Carregar a skill do tema
 
@@ -68,9 +68,9 @@ Siga [references/roteiro.md](references/roteiro.md) e o roteiro da skill do tema
 
 ### 5. Escrever os arquivos
 
-Crie a pasta da apresentação e o Markdown no formato de [references/esquema.md](references/esquema.md), com os layouts da skill do tema e a escrita de [references/escrita.md](references/escrita.md). Em uma coleção nova, crie o `slidesfy.toml` com título, descrição, cor de destaque, tema, duração e o canto da câmera.
+Sem projeto, rode `slidesfy init <pasta> --theme <tema>`. Comece pelo `modelo.json` da skill do tema, que traz todos os layouts e opções, e escreva o `slidesfy.json` no formato de [references/esquema.md](references/esquema.md), com os layouts da skill do tema e a escrita de [references/escrita.md](references/escrita.md). Preencha título, etiqueta, tema, duração, câmera e, quando houver, a marca.
 
-Para converter um Markdown existente, siga a seção "Converter um Markdown para este tema" da skill do tema: uma ideia por slide, layout escolhido pela função da ideia, texto copiado da origem e a `fala` com o que fica fora da tela.
+Para transformar um texto pronto em slides, siga a seção "Converter um texto para este tema" da skill do tema, ou use a skill `slidesfy-apply-theme` quando a pessoa só entregou um trecho.
 
 ### 6. Diagnosticar e conferir
 

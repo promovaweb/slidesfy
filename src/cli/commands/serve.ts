@@ -7,7 +7,7 @@ import type { Command } from "../registry.ts";
 export const serveCommand: Command = {
   name: "serve",
   description: "Serve the presentations of a slides directory: library, audience window, presenter panel and print view.",
-  arguments: [{ name: "dir", description: "Slides directory with slidesfy.toml and Markdown presentations. Defaults to the current directory." }],
+  arguments: [{ name: "dir", description: "Project directory with slidesfy.json, or a directory of projects. Defaults to the current directory." }],
   options: [
     { name: "--port", aliases: ["-p"], description: "TCP port. Defaults to 4321.", argument: { name: "port" } },
     { name: "--dev", description: "Enable Bun hot reload while changing Slidesfy itself. Only accepts localhost." },

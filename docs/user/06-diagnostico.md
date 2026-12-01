@@ -27,13 +27,13 @@ Uma falha impede o slide de ser desenhado direito:
 | O tema não tem o layout | Use um layout do tema do slide. |
 | Falta um campo obrigatório | Preencha o campo. |
 | Mídia não encontrada | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
-| Logo da marca não encontrado | Confira o caminho de `logo` e `logo_escuro` em `[marca]`. |
+| Logo da marca não encontrado | Confira o caminho de `logo` e `logo_escuro` em `marca`. |
 | Cor da marca inválida | Escreva a cor em hexadecimal, como `#15626A`. |
-| Frontmatter inválido | Corrija o YAML do bloco. |
+| slidesfy.json inválido | Corrija o JSON no ponto indicado: aspas duplas, vírgula entre os itens e nenhuma vírgula depois do último. |
 
 ## O que gera aviso
 
-Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um `slidesfy.toml` ausente também gera aviso.
+Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um projeto sem `titulo` também gera aviso.
 
 ## Na TUI
 

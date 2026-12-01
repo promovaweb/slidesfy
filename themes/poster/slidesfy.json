@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Poster",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "poster",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "Comece pequeno",
+      "apoio": "Aula aberta da Promovaweb."
+    },
+    {
+      "layout": "frase",
+      "parte": "Layouts",
+      "fala": "Layout frase. Afirmação forte.",
+      "frase": "O não você já tem, então conquiste o sim.",
+      "fundo": "turquesa"
+    },
+    {
+      "layout": "numero",
+      "fala": "Layout numero. Um dado.",
+      "numero": "90",
+      "legenda": "dias para a primeira versão no ar",
+      "fundo": "claro"
+    },
+    {
+      "layout": "lista",
+      "fala": "Layout lista. Três ou quatro pontos.",
+      "titulo": "Nesta semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas",
+        "Mostre a dois clientes"
+      ]
+    },
+    {
+      "layout": "pergunta",
+      "fala": "Layout pergunta. Chamar a turma a responder.",
+      "pergunta": "Qual sistema você quer montar?",
+      "apoio": "Responda no chat, em duas frases."
+    },
+    {
+      "layout": "imagem",
+      "fala": "Layout imagem. Foto, captura ou vídeo curto que abre um bloco.",
+      "imagem": "exemplo.svg",
+      "frase": "A primeira versão foi ao ar assim."
+    },
+    {
+      "layout": "fim",
+      "fala": "Layout fim. Último slide.",
+      "titulo": "Até a próxima aula",
+      "link": "promovaweb.com"
+    }
+  ]
+}

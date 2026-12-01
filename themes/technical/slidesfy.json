@@ -1,0 +1,89 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Technical",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "technical",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "Deploy com Docker Swarm",
+      "apoio": "Do compose ao serviço no ar.",
+      "modulo": "devops / aula 04"
+    },
+    {
+      "layout": "topico",
+      "fala": "Layout topico. Começo de cada assunto.",
+      "parte": "Stack",
+      "titulo": "O arquivo da stack",
+      "apoio": "Serviços, redes e volumes em um arquivo só."
+    },
+    {
+      "layout": "codigo",
+      "fala": "Layout codigo. Explicar um trecho de código.",
+      "titulo": "Um serviço com réplicas",
+      "linguagem": "yaml",
+      "codigo": "services:\n  web:\n    image: nginx:1.27\n    deploy:\n      replicas: 3",
+      "notas": [
+        "image fixa a versão",
+        "replicas define as cópias"
+      ]
+    },
+    {
+      "layout": "terminal",
+      "fala": "Layout terminal. Mostrar comandos e a saída deles.",
+      "titulo": "Subindo a stack",
+      "linhas": [
+        "$ docker stack deploy -c stack.yaml app",
+        "Creating service app_web",
+        "$ docker service ls"
+      ]
+    },
+    {
+      "layout": "passos",
+      "fala": "Layout passos. Roteiro para a turma executar.",
+      "titulo": "Faça agora",
+      "itens": [
+        "Crie o arquivo stack.yaml",
+        "Rode o deploy",
+        "Confira os serviços"
+      ]
+    },
+    {
+      "layout": "antes-depois",
+      "fala": "Layout antes-depois. Comparar uma versão com a outra.",
+      "titulo": "Fixe a versão da imagem",
+      "antes": "image: nginx:latest",
+      "depois": "image: nginx:1.27"
+    },
+    {
+      "layout": "diagrama",
+      "fala": "Layout diagrama. Arquitetura, fluxo ou captura de tela.",
+      "titulo": "A rede do cluster",
+      "imagem": "exemplo.svg",
+      "legenda": "Três nós gerentes e dois de trabalho."
+    },
+    {
+      "layout": "resumo",
+      "fala": "Layout resumo. Fechar um assunto.",
+      "titulo": "O que fica desta aula",
+      "itens": [
+        "Versão fixa na imagem",
+        "Réplicas no deploy",
+        "Stack em um arquivo"
+      ]
+    },
+    {
+      "layout": "fim",
+      "fala": "Layout fim. Último slide.",
+      "titulo": "Na próxima aula, o Traefik",
+      "apoio": "Traga a stack de hoje rodando.",
+      "link": "promovaweb.com/docs"
+    }
+  ]
+}

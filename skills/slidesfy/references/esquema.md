@@ -1,90 +1,88 @@
 # Esquema resumido
 
-O formato completo está em `docs/slides.md`, também impresso por `slidesfy --skill slides`. Os layouts e campos de cada tema estão na skill `slidesfy-theme-<tema>`.
+O formato completo está em `slidesfy --skill slides`. O JSON Schema sai de `slidesfy schema` (ou da tool MCP `slides_schema`), e a skill de cada tema traz um `modelo.json` com todas as opções do tema.
 
-## Pasta e metadados
+## Pasta e arquivo
 
 ```text
 meu-curso/
-├── slidesfy.toml
-├── assets/
-│   ├── brand/       logos do projeto
-│   ├── images/      imagens compartilhadas
-│   └── videos/      vídeos
-├── lousas/          lousas desenhadas no painel
-└── slides.md        a apresentação
+├── slidesfy.json    o projeto inteiro
+└── assets/
+    ├── brand/       logos do projeto
+    ├── images/      imagens
+    └── videos/      vídeos
 ```
 
-`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Um projeto, em geral, é uma apresentação, com os slides em `slides.md` na raiz. Para várias apresentações no mesmo projeto, cada uma ganha uma subpasta com o próprio Markdown. Um slide cita imagem ou vídeo pelo nome do arquivo; o Slidesfy procura na pasta da apresentação, na raiz, em `assets/images` e em `assets/videos`. Todo campo de imagem aceita vídeo (`.mp4`, `.webm`, `.mov`).
+`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Um projeto é uma apresentação. Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta, como os encontros de um curso.
 
-```toml
-titulo = "Nome do curso"
-descricao = "Uma frase sobre a coleção."
-acento = "#FF4A1C"        # cor de destaque
-tema = "default"           # tema dos slides sem outro tema
-duracao_minutos = 50      # liga a régua de ritmo do painel
-camera = "direita"        # canto livre para a câmera: direita, esquerda ou false
-
-[rotulos]                 # etiqueta de cada layout, opcional
-pratica = "Prática da turma"
-
-[marca]                   # sem marca, os slides não mostram logo
-nome = "Minha escola"
-logo = "assets/brand/logo.png"
-logo_escuro = "assets/brand/logo-dark.png"
-
-[marca.cores]             # papéis: primaria, profunda, destaque, destaque_escuro, fundo
-primaria = "#3B1F6B"
-destaque = "#FF7A59"
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Nome da apresentação",
+  "descricao": "Uma frase sobre ela.",
+  "etiqueta": "Encontro 01",
+  "tema": "default",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 50,
+  "camera": "direita",
+  "marca": { "nome": "Minha escola", "logo": "assets/brand/logo.png", "logo_escuro": "assets/brand/logo-dark.png", "cores": { "primaria": "#3B1F6B", "destaque": "#FF7A59" } },
+  "rotulos": { "pratica": "Prática da turma" },
+  "slides": []
+}
 ```
 
-O pedido de "usar a marca da empresa" vira `[marca]`: copie os logos para `assets/brand/`, escreva as cores em hexadecimal e rode o doctor, que confere arquivos e cores.
+O pedido de "usar a marca da empresa" vira `marca`: copie os logos para `assets/brand/`, escreva as cores em hexadecimal (papéis `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`) e rode o doctor, que confere arquivos e cores.
 
-## Arquivo Markdown
+## Slides
 
-O primeiro bloco com `apresentacao` é o cabeçalho. Cada bloco seguinte é um slide. O texto abaixo de um bloco é o corpo, usado pelos layouts de texto livre.
+`slides` é a lista dos slides, na ordem da apresentação. Cada slide é um objeto:
 
-```markdown
----
-apresentacao: "Título da aula"
-etiqueta: "Aula 03"
-tema: default"
----
-
----
-layout: capa
-titulo: "Título da aula"
-apoio: "Uma frase de apoio."
-fala: "O que o apresentador faz neste slide."
----
-
----
-layout: pratica
-parte: "O primeiro passo"
-titulo: "Três tarefas para a semana"
-itens:
-  - "Primeira tarefa"
-  - "Segunda tarefa"
-fala: "Peça uma resposta por tarefa."
----
+```json
+{
+  "layout": "historia",
+  "parte": "Como eu comecei",
+  "titulo": "Montei a empresa sozinho",
+  "cena": "Fiquei um ano inteiro sozinho na empresa.",
+  "licao": "Quis saber primeiro se o negócio daria certo.",
+  "fala": "Conte o tempo nos grupos, respondendo dúvidas."
+}
 ```
 
-## Campos gerais
+## Chaves gerais
 
-| Campo | Obrigatório | Função |
+| Chave | Obrigatória | Função |
 | --- | --- | --- |
-| `layout` | sim | Layout do tema. |
-| `tema` | não | Tema do slide. Sem ele, vale o do cabeçalho e depois o do `slidesfy.toml`. |
-| `fala` | não, mas exigida por esta skill | Nota do apresentador. |
-| `parte` | não | Abre uma parte da apresentação com este nome. |
+| `layout` | sim | Layout do tema do slide, ou universal: `lousa`, `video`, `tweet`, `audio`. |
+| `tema` | não | Tema do slide, quando foge do tema do projeto. |
+| `fala` | não, mas use sempre | Nota do apresentador, vista só no painel. |
+| `parte` | não | Abre uma parte com este nome. |
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
-| `som` | não | Com `true`, o vídeo do slide toca com som. |
+| `corpo` | não | Texto em Markdown, nos layouts que leem o corpo. |
+| `som` | não | Com `true`, o vídeo do slide sai com som. |
+| `audio` | não | Áudio reproduzido quando o slide entra. |
+| `anotacoes` | não | Escrita pelo Slidesfy quando o apresentador desenha. Preserve como está. |
 
-O layout `lousa` vale em qualquer tema: `layout: lousa`, `lousa: "lousas/lousa-01.svg"`, `fundo` (`preto`, o padrão, `branco`, `quadro` ou `escuro`) e `titulo` opcional. Use quando a pessoa pedir um quadro em branco para desenhar na aula. O painel cria a lousa sozinho; o agente só escreve o bloco quando a lousa precisa entrar no roteiro.
+## Mídia
 
-## Cuidados com o YAML
+Campos de imagem, vídeo e áudio aceitam o nome de um arquivo (procurado na raiz, em `assets/images` e em `assets/videos`), uma URL, ou um objeto com metadados:
 
-- Use aspas em textos com dois-pontos, aspas, `#` ou que comecem por número.
-- Listas usam um hífen e um espaço por item, com dois espaços de recuo abaixo do campo.
-- Código vai em bloco literal: `codigo: |` e as linhas com dois espaços de recuo.
-- Uma linha só com `---` dentro do texto abre outro bloco. Evite.
+```json
+{ "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
+```
+
+Vídeo em tela cheia, post do X e áudio entram pelos layouts universais:
+
+```json
+{ "layout": "video", "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "legenda": "Demonstração", "fala": "Deixe rodar." }
+{ "layout": "tweet", "tweet": "https://x.com/usuario/status/123", "fala": "Leia o post em voz alta." }
+{ "layout": "audio", "audio": "depoimento.mp3", "titulo": "O primeiro cliente", "apoio": "Depoimento gravado", "fala": "Ouça com a turma." }
+{ "layout": "lousa", "fundo": "preto", "titulo": "Esboço", "fala": "Desenhe ao vivo." }
+```
+
+## Cuidados com o JSON
+
+- Aspas duplas em todas as chaves e textos; uma aspa dentro do texto vira `\"`.
+- Vírgula entre os itens e nenhuma vírgula depois do último item.
+- Quebra de linha dentro de um texto vira `\n`, como nos campos de código.
+- Depois de escrever, rode `slidesfy doctor <pasta>`: JSON inválido aparece como falha, com a posição do erro.

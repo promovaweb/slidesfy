@@ -110,7 +110,7 @@ export function createSlidesScreen(dir = process.cwd()): Screen {
         return stateView(renderer, theme, icons, {
           kind: "empty",
           title: "No presentation in this directory",
-          message: `${dir}\nOpen the TUI inside a slides directory, the one with slidesfy.toml, or start one with slidesfy init.`,
+          message: `${dir}\nOpen the TUI inside a project, the folder with slidesfy.json, or start one with slidesfy init.`,
           action: { key: "r", label: "diagnose again", onPress: ctx.refresh },
         });
       }

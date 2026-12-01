@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Classic",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "classic",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "Introdução ao n8n",
+      "apoio": "Automação para iniciantes.",
+      "autor": "Promovaweb"
+    },
+    {
+      "layout": "texto",
+      "parte": "Layouts",
+      "fala": "Layout texto. Explicação em parágrafos ou tópicos livres.",
+      "titulo": "O que é um fluxo",
+      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os nós executam\n- O resultado é gravado"
+    },
+    {
+      "layout": "lista",
+      "fala": "Layout lista. Tópicos da aula.",
+      "titulo": "O que você vai aprender",
+      "itens": [
+        "Criar um fluxo",
+        "Ligar um gatilho",
+        "Tratar um erro"
+      ]
+    },
+    {
+      "layout": "duas-colunas",
+      "fala": "Layout duas-colunas. Comparação ou dois grupos.",
+      "titulo": "Nuvem ou servidor próprio",
+      "esquerda": [
+        "Nuvem",
+        "Começa em minutos",
+        "Custo por execução"
+      ],
+      "direita": [
+        "Servidor próprio",
+        "Controle dos dados",
+        "Custo fixo"
+      ]
+    },
+    {
+      "layout": "imagem",
+      "fala": "Layout imagem. Captura de tela ou diagrama.",
+      "titulo": "A tela do editor",
+      "imagem": "exemplo.svg",
+      "legenda": "Nós ligados da esquerda para a direita."
+    },
+    {
+      "layout": "citacao",
+      "fala": "Layout citacao. Frase de terceiro, com fonte.",
+      "citacao": "Automatize a tarefa que você já fez à mão três vezes.",
+      "fonte": "Regra da aula"
+    },
+    {
+      "layout": "encerramento",
+      "fala": "Layout encerramento. Último slide.",
+      "titulo": "Obrigado",
+      "apoio": "Na próxima aula, o primeiro fluxo.",
+      "link": "promovaweb.com"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ export const layouts: Record<string, Layout> = {
   texto: ({ c, ctx }) => comTitulo(ctx, t(c.titulo), <Texto md={ctx.slide.corpo} />),
   lista: ({ c, ctx }) => comTitulo(ctx, t(c.titulo), <Itens itens={l(c.itens)} ctx={ctx} />),
   "duas-colunas": ({ c, ctx }) => comTitulo(ctx, t(c.titulo), <div className="cl-colunas">{coluna(c.esquerda, ctx)}{coluna(c.direita, ctx)}</div>),
-  imagem: ({ c, ctx }) => comTitulo(ctx, t(c.titulo), <><div className="cl-figura"><Imagem arquivo={t(c.imagem)} ctx={ctx} alt={t(c.legenda)} /></div>{t(c.legenda) && <p className="cl-legenda">{t(c.legenda)}</p>}</>),
+  imagem: ({ c, ctx }) => comTitulo(ctx, t(c.titulo), <><div className="cl-figura"><Imagem arquivo={c.imagem} ctx={ctx} alt={t(c.legenda)} /></div>{t(c.legenda) && <p className="cl-legenda">{t(c.legenda)}</p>}</>),
   citacao: ({ c, ctx }) => <section className="sf sf-cl cl-citacao"><div className="corpo"><span className="cl-aspas cresce" aria-hidden="true">“</span><blockquote>{t(c.citacao)}</blockquote>{t(c.fonte) && <p className="cl-autor">{t(c.fonte)}</p>}</div><Rodape ctx={ctx} /></section>,
   encerramento: ({ c, ctx }) => <section className="sf sf-cl cl-encerramento escuro"><div className="corpo"><h2>{t(c.titulo)}</h2><div className="cl-fio risca" /><p className="cl-apoio">{t(c.apoio)}</p>{t(c.link) && <p className="cl-link">{t(c.link)}</p>}</div><Rodape ctx={ctx} /></section>,
 };

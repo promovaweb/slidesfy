@@ -16,6 +16,6 @@ export const layouts: Record<string, Layout> = {
   numero: ({ c, ctx }) => cartaz(ctx, c.fundo, "claro", <div className="corpo"><p className="cz-num cresce">{t(c.numero)}</p><p className="cz-apoio">{t(c.legenda)}</p></div>),
   lista: ({ c, ctx }) => cartaz(ctx, c.fundo, "claro", <div className="corpo"><h2>{t(c.titulo)}</h2><Itens itens={l(c.itens)} ctx={ctx} ordenada /></div>),
   pergunta: ({ c, ctx }) => cartaz(ctx, c.fundo, "turquesa", <><span className="cz-interrogacao cresce" aria-hidden="true">?</span><div className="corpo"><h2>{t(c.pergunta)}</h2><p className="cz-apoio">{t(c.apoio)}</p></div></>),
-  imagem: ({ c, ctx }) => cartaz(ctx, "petroleo", "petroleo", <><div className="cz-foto"><Imagem arquivo={t(c.imagem)} ctx={ctx} alt={t(c.frase)} /></div>{t(c.frase) && <div className="corpo"><h2>{t(c.frase)}</h2></div>}</>),
+  imagem: ({ c, ctx }) => cartaz(ctx, "petroleo", "petroleo", <><div className="cz-foto"><Imagem arquivo={c.imagem} ctx={ctx} alt={t(c.frase)} /></div>{t(c.frase) && <div className="corpo"><h2>{t(c.frase)}</h2></div>}</>),
   fim: ({ c, ctx }) => cartaz(ctx, "petroleo", "petroleo", <><div className="cz-circulo cresce" /><div className="corpo"><h2>{t(c.titulo)}</h2>{t(c.link) && <p className="cz-link">{t(c.link)}</p>}</div></>),
 };

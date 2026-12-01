@@ -15,7 +15,7 @@ Fundo quase branco, títulos em petróleo e destaques em turquesa. Capa, fecho, 
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "default"`. Em um slide, `tema: default` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-default` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "default"`. Em um slide só, `"tema": "default"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-default` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -27,8 +27,8 @@ Abertura em fundo petróleo, com a etiqueta da apresentação acima do título. 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `parte`
 
@@ -38,8 +38,8 @@ Abertura de parte em fundo profundo, com a contagem Parte N de total. Use para: 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `ideia`
 
@@ -49,8 +49,8 @@ Linha turquesa, título grande e uma frase de apoio. Use para: uma afirmação q
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `citacao`
 
@@ -60,8 +60,8 @@ Aspas grandes e a passagem em branco sobre fundo profundo. Use para: passagem de
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `citacao` | texto de uma linha | sim |
-| `fonte` | texto de uma linha | sim |
+| `citacao` | texto | sim |
+| `fonte` | texto | sim |
 
 ### `numero`
 
@@ -71,8 +71,8 @@ Número em Display turquesa com a legenda ao lado. Use para: um dado que resume 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `numero` | texto de uma linha | sim |
-| `legenda` | texto de uma linha | sim |
+| `numero` | texto | sim |
+| `legenda` | texto | sim |
 
 ### `historia`
 
@@ -82,9 +82,9 @@ Título à esquerda e um cartão com a cena e a lição. Use para: um caso real.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `cena` | texto de uma linha | sim |
-| `licao` | texto de uma linha | sim |
+| `titulo` | texto | sim |
+| `cena` | texto | sim |
+| `licao` | texto | sim |
 
 ### `comparacao`
 
@@ -94,7 +94,7 @@ Título e dois cartões lado a lado. Use para: diferença entre duas coisas.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `esquerda` | lista de textos | sim |
 | `direita` | lista de textos | sim |
 
@@ -106,7 +106,7 @@ Etiqueta em destaque, título e itens numerados. Use para: passos, regras ou tar
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `lista`
@@ -117,7 +117,7 @@ Título e itens com marcador turquesa. Use para: lista sem ordem.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `aplicativo`
@@ -128,7 +128,7 @@ Lista com faixa turquesa na borda esquerda. Use para: primeira de um par de list
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `software-house`
@@ -139,7 +139,7 @@ Lista com faixa petróleo na borda esquerda. Use para: segunda de um par de list
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `plano`
@@ -150,7 +150,7 @@ Lista com marcador na cor de destaque. Use para: o que uma oferta inclui.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `perguntas`
@@ -161,7 +161,7 @@ Fundo branco e perguntas com números grandes. Use para: perguntas para a turma.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `caminho`
@@ -172,7 +172,7 @@ Grade de duas colunas com itens numerados, todos juntos. Use para: visão do per
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 | `inicio` | número | não |
 
@@ -184,7 +184,7 @@ Título e texto livre em Markdown. Use para: conteúdo que não cabe nos outros 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 
 ### `imagem`
 
@@ -194,9 +194,9 @@ Título à esquerda e imagem à direita, com legenda. Use para: foto, captura de
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `legenda` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `legenda` | texto | não |
 
 ### `proximo`
 
@@ -206,8 +206,8 @@ Fecho em fundo petróleo. Use para: gancho para o encontro seguinte.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `convite`
 
@@ -217,11 +217,11 @@ Fecho em fundo petróleo com o endereço em destaque. Use para: chamada para aç
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `link` | texto | não |
 
 ## Cuidados
 
 - Intercale slides escuros (parte, citacao, numero) para a tela não ficar clara por muitos slides seguidos.
-- Evite cor de destaque muito clara no slidesfy.toml, porque ela some no fundo claro.
+- Evite cor de destaque muito clara no slidesfy.json, porque ela some no fundo claro.

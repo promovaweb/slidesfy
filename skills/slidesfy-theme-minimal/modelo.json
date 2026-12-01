@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Apresentação no tema Minimal",
+  "descricao": "Uma frase sobre a apresentação.",
+  "etiqueta": "Encontro 01",
+  "tema": "minimal",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "marca": {
+    "nome": "Minha marca",
+    "logo": "assets/brand/logo.png",
+    "logo_escuro": "assets/brand/logo-dark.png",
+    "cores": {
+      "primaria": "#003E51",
+      "profunda": "#00161E",
+      "destaque": "#01E3C4",
+      "destaque_escuro": "#15626A",
+      "fundo": "#F2F8F9"
+    }
+  },
+  "rotulos": {
+    "capa": "Etiqueta do layout"
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Menos",
+      "apoio": "O que o Getting Real ensina sobre começar.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "frase",
+      "parte": "Primeira parte",
+      "frase": "Para lançar, bastou cortar um item da lista.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "palavra",
+      "palavra": "Corte",
+      "apoio": "A metade que importa fica.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lista",
+      "titulo": "Nesta semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas",
+        "Mostre a dois clientes"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "imagem-cheia",
+      "imagem": "exemplo.svg",
+      "legenda": "A primeira versão, no dia do lançamento.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Comece hoje",
+      "link": "promovaweb.com",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lousa",
+      "parte": "Mídia e lousa",
+      "fundo": "preto",
+      "titulo": "Esboço da arquitetura",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "video",
+      "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "legenda": "Demonstração do painel",
+      "inicio": "90",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "tweet",
+      "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+      "legenda": "O anúncio da semana",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "audio",
+      "audio": "depoimento.mp3",
+      "titulo": "O primeiro cliente",
+      "apoio": "Depoimento gravado em março",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "capa",
+      "titulo": "Menos",
+      "apoio": "O que o Getting Real ensina sobre começar.",
+      "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
+      "tema": "minimal",
+      "som": false,
+      "audio": "assets/vinheta.mp3",
+      "rotulo": "Etiqueta só deste slide"
+    }
+  ]
+}

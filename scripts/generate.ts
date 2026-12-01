@@ -1,56 +1,112 @@
 #!/usr/bin/env bun
 /**
- * Gera, a partir das definições de tema, a skill de cada tema em `skills/slidesfy-theme-<id>/`
- * e a apresentação de exemplo de cada tema em `exemplos/<id>/`.
- * Uso: `bun scripts/gerar.ts`, na pasta do Slidesfy.
+ * Generates, from the theme definitions: the skill of each theme in
+ * `skills/slidesfy-theme-<id>/` (SKILL.md plus a complete `modelo.json` with every layout
+ * and field), the showcase project of each theme in `themes/<id>/slidesfy.json`, the
+ * showcase README files and the JSON Schema in `schema/slidesfy.schema.json`.
+ * Usage: `bun run themes:generate`, in the Slidesfy folder.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { temas } from "../src/slides/themes/definicoes.ts";
-import { camposGerais, type CampoDef, type TemaDef } from "../src/slides/themes/tipos.ts";
-import { bloco } from "../src/slides/yaml.ts";
+import { camposGerais, type CampoDef, type LayoutDef, type TemaDef } from "../src/slides/themes/tipos.ts";
+import { layoutsUniversais } from "../src/slides/universais.ts";
+import { ENDERECO_DO_SCHEMA, type ProjetoJson, type SlideJson } from "../src/slides/projeto.ts";
+import { construirSchema } from "../src/slides/schema.ts";
 
 const raiz = resolve(import.meta.dir, "..");
 const formas: Record<string, string> = {
-  texto: "texto de uma linha",
+  texto: "texto",
   numero: "número",
   lista: "lista de textos",
   objetos: "lista de objetos",
-  markdown: "Markdown",
-  codigo: "texto em bloco literal, com a barra vertical",
-  imagem: "nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos)",
+  markdown: "texto em Markdown",
+  codigo: "texto com quebras de linha (\\n)",
+  imagem: "mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito }",
 };
 const linhaDeCampo = (c: CampoDef) => `| \`${c.nome}\` | ${formas[c.tipo]}${c.chaves ? ` com as chaves ${c.chaves.map((k) => `\`${k}\``).join(" e ")}` : ""} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${c.passos ? " Os itens entram um por vez a cada avanço." : ""} |`;
+const json = (valor: unknown) => JSON.stringify(valor, null, 2);
+
+/** A value for a field the layout example leaves out, so the template shows every option. */
+function valorDeModelo(c: CampoDef): unknown {
+  switch (c.tipo) {
+    case "numero": return "90";
+    case "lista": return ["Primeiro item", "Segundo item", "Terceiro item"];
+    case "objetos": return [Object.fromEntries((c.chaves ?? ["texto"]).map((k) => [k, `Texto de ${k}`]))];
+    case "imagem": return { src: "assets/images/exemplo.png", alt: "Descrição da imagem", legenda: "Legenda", credito: "Crédito" };
+    case "codigo": return "linha 1\nlinha 2";
+    default: return `Texto do campo ${c.nome}`;
+  }
+}
+
+/** One slide of a layout: the example values plus, in the template, every other field. */
+function slideDe(l: LayoutDef, completo: boolean, extra: Partial<SlideJson> = {}): SlideJson {
+  const slide: SlideJson = { layout: l.nome, ...extra, ...l.exemplo };
+  if (completo) for (const c of l.campos) if (!(c.nome in slide) && c.nome !== "lousa") slide[c.nome] = valorDeModelo(c);
+  if (l.corpo) slide.corpo = l.exemploDeCorpo ?? "Texto em **Markdown** do slide.";
+  slide.fala = extra.fala ?? "O que o apresentador faz neste slide.";
+  return slide;
+}
+
+/** Complete project template of a theme: settings, every layout with every field and the universal layouts. */
+function modelo(tema: TemaDef): ProjetoJson {
+  return {
+    $schema: ENDERECO_DO_SCHEMA,
+    versao: 1,
+    titulo: `Apresentação no tema ${tema.nome}`,
+    descricao: "Uma frase sobre a apresentação.",
+    etiqueta: "Encontro 01",
+    tema: tema.id,
+    acento: "#FF4A1C",
+    duracao_minutos: 40,
+    camera: "direita",
+    marca: { nome: "Minha marca", logo: "assets/brand/logo.png", logo_escuro: "assets/brand/logo-dark.png", cores: { primaria: "#003E51", profunda: "#00161E", destaque: "#01E3C4", destaque_escuro: "#15626A", fundo: "#F2F8F9" } },
+    rotulos: Object.fromEntries(tema.layouts.slice(0, 1).map((l) => [l.nome, "Etiqueta do layout"])),
+    slides: [
+      ...tema.layouts.map((l, i) => slideDe(l, true, i === 1 ? { parte: "Primeira parte" } : {})),
+      ...layoutsUniversais.map((l, i) => slideDe(l, true, i === 0 ? { parte: "Mídia e lousa" } : {})),
+      { ...slideDe(tema.layouts[0]!, false), tema: tema.id, som: false, audio: "assets/vinheta.mp3", rotulo: "Etiqueta só deste slide", fala: "Campos gerais: tema, rotulo, som e audio valem em qualquer slide." },
+    ],
+  };
+}
 
 function skill(tema: TemaDef): string {
   const nomes = tema.layouts.map((l) => l.nome).join(", ");
-  const layouts = tema.layouts
-    .map((l) => {
-      const exemplo = bloco({ layout: l.nome, ...l.exemplo, fala: "O que o apresentador faz neste slide." }, l.exemploDeCorpo);
-      return `### \`${l.nome}\`
+  const layouts = tema.layouts.map((l) => `### \`${l.nome}\`
 
-${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}${l.rotulo ? ` Etiqueta padrão: ${l.rotulo}.` : ""}${l.corpo ? " O texto em Markdown abaixo do frontmatter vira o conteúdo do slide." : ""}
+${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}${l.rotulo ? ` Etiqueta padrão: ${l.rotulo}.` : ""}${l.corpo ? " O campo `corpo`, em Markdown, vira o conteúdo do slide." : ""}
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 ${l.campos.map(linhaDeCampo).join("\n")}
 
-\`\`\`markdown
-${exemplo.trim()}
-\`\`\``;
-    })
-    .join("\n\n");
+\`\`\`json
+${json(slideDe(l, false))}
+\`\`\``).join("\n\n");
+  const universais = layoutsUniversais.map((l) => `### \`${l.nome}\`
+
+${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+${l.campos.filter((c) => c.nome !== "lousa").map(linhaDeCampo).join("\n")}
+
+\`\`\`json
+${json(slideDe(l, false))}
+\`\`\``).join("\n\n");
 
   return `---
 name: slidesfy-theme-${tema.id}
-description: Escreve e converte slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb. ${tema.descricao} Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção ${tema.proporcao}. Layouts ${nomes}.
+description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporção ${tema.proporcao}. Layouts ${nomes}, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema ${tema.nome}
 
-Esta skill traz a estrutura de Markdown do tema \`${tema.id}\`. Cada tema do Slidesfy tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
+Esta skill traz a estrutura do tema \`${tema.id}\` no \`slidesfy.json\`, o arquivo único do projeto. Cada tema tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
 
-Este arquivo é gerado por \`slidesfy/scripts/gerar.ts\` a partir de \`slidesfy/src/temas/\`. Para mudar a estrutura, altere a definição do tema e gere de novo.
+O arquivo [modelo.json](modelo.json) é um projeto completo neste tema, com todos os layouts, todos os campos e os layouts universais. Comece por ele: copie para \`slidesfy.json\`, troque o conteúdo e apague os slides que não servem.
+
+Esta skill e o modelo são gerados por \`bun run themes:generate\` a partir de \`src/slides/themes/\`. Para mudar a estrutura, altere a definição do tema e gere de novo.
 
 ## O tema
 
@@ -58,7 +114,7 @@ Este arquivo é gerado por \`slidesfy/scripts/gerar.ts\` a partir de \`slidesfy/
 | --- | --- |
 | Identificador | \`${tema.id}\` |
 | Proporção | ${tema.proporcao}, desenhado em ${tema.largura} × ${tema.altura} |
-| Layouts | ${tema.layouts.length} |
+| Layouts | ${tema.layouts.length}, mais os universais \`lousa\`, \`video\`, \`tweet\` e \`audio\` |
 
 ${tema.aparencia}
 
@@ -68,21 +124,13 @@ ${tema.quandoUsar.map((q) => `- ${q}`).join("\n")}
 
 ## Estrutura do arquivo
 
-Cada apresentação é uma pasta com um ou mais arquivos Markdown, lidos em ordem alfabética. O arquivo é uma sequência de blocos de frontmatter YAML entre linhas \`---\`. O primeiro bloco é o cabeçalho da apresentação. Cada bloco seguinte é um slide.
+O projeto é a pasta com o \`slidesfy.json\` e a pasta \`assets/\` (\`brand/\`, \`images/\`, \`videos/\`). O JSON traz as configurações no topo e os slides em \`slides\`, na ordem da apresentação:
 
-\`\`\`markdown
----
-apresentacao: "Título da apresentação"
-etiqueta: "Aula 01"
-tema: "${tema.id}"
----
-
-${bloco({ layout: tema.layouts[0]!.nome, ...tema.layouts[0]!.exemplo, fala: "O que o apresentador faz neste slide." }).trim()}
+\`\`\`json
+${json({ $schema: ENDERECO_DO_SCHEMA, versao: 1, titulo: "Título da apresentação", etiqueta: "Encontro 01", tema: tema.id, duracao_minutos: 40, camera: "direita", slides: [slideDe(tema.layouts[0]!, false)] })}
 \`\`\`
 
-O tema de um slide vem do campo \`tema\` do próprio slide. Sem ele, vale o \`tema\` do cabeçalho da apresentação e, por último, o \`tema\` do \`slidesfy.toml\` da pasta. Uma apresentação pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema.
-
-Dentro do texto de um slide, não use uma linha só com \`---\`, porque ela abre outro bloco.
+O tema de um slide vem do campo \`tema\` do próprio slide e, sem ele, do \`tema\` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com \`slidesfy schema\` (JSON Schema) e \`slidesfy doctor\`.
 
 ## Campos gerais
 
@@ -91,6 +139,18 @@ Valem em todo slide, de qualquer tema.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 ${camposGerais.map(linhaDeCampo).join("\n")}
+| \`corpo\` | texto em Markdown | não | Texto livre, para os layouts que leem o corpo. |
+| \`anotacoes\` | lista de traços | não | Escrito pelo Slidesfy quando o apresentador desenha no painel. Preserve como está. |
+
+## Mídia
+
+Campos de imagem, vídeo e áudio aceitam o nome de um arquivo do projeto (procurado na raiz, em \`assets/images\` e em \`assets/videos\`), uma URL, ou um objeto com metadados:
+
+\`\`\`json
+{ "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
+\`\`\`
+
+Arquivos \`.mp4\`, \`.webm\` e \`.mov\` num campo de imagem tocam como vídeo, mudos e em repetição; \`"som": true\` liga o som. O campo geral \`audio\` toca um áudio quando o slide entra.
 
 ## Layouts
 
@@ -100,49 +160,66 @@ ${tema.layouts.map((l) => `| \`${l.nome}\` | ${l.quandoUsar} |`).join("\n")}
 
 ${layouts}
 
+## Layouts universais
+
+Valem em qualquer tema e desenham o próprio palco escuro.
+
+${universais}
+
 ## Roteiro neste tema
 
 ${tema.roteiro.map((r) => `- ${r}`).join("\n")}
 
-## Converter um Markdown para este tema
+## Converter um texto para este tema
 
-1. Leia o arquivo de origem inteiro e separe as ideias, uma por slide.
+1. Leia o texto de origem inteiro e separe as ideias, uma por slide.
 2. Para cada ideia, escolha o layout pela tabela "Layouts". Quando a ideia não couber em um layout, divida em dois slides.
-3. Escreva o bloco do slide com \`layout\` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
+3. Escreva o objeto do slide com \`layout\` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
 4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
 5. Escreva o campo \`fala\` de cada slide com o que o apresentador conta além da tela.
 6. Marque o começo de cada parte com o campo geral \`parte\`.
-7. Slide vindo de outro tema: troque o \`layout\` pelo equivalente daqui e renomeie os campos. Campo sem equivalente vai para a \`fala\`.
+7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais \`video\`, \`tweet\` e \`audio\`.
 
 ## Cuidados
 
 ${tema.cuidados.map((c) => `- ${c}`).join("\n")}
 - Texto longo é reduzido automaticamente para caber no slide. Prefira dividir o slide a depender da redução.
+- O \`slidesfy.json\` precisa continuar um JSON válido: aspas duplas, vírgulas entre os itens e nenhuma vírgula depois do último.
 
 ## Conferência
 
 1. Rode \`slidesfy doctor <pasta>\`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP \`slides_doctor\` dá o mesmo diagnóstico.
-2. Suba \`slidesfy serve <pasta>\` e abra \`/<apresentacao>/imprimir\` para ver todos os slides sem animação.
-3. Abra o painel da apresentação e passe pelos slides lendo a \`fala\`. O contorno tracejado mostra a área da câmera.
-4. A vitrine deste tema fica em \`themes/${tema.id}/\`, com a apresentação de exemplo e os prints reais de cada layout em \`preview/\`.
+2. Suba \`slidesfy serve <pasta>\` e abra \`/imprimir\` para ver todos os slides sem animação.
+3. Abra \`/painel\` e passe pelos slides lendo a \`fala\`. O contorno tracejado mostra a área da câmera.
+4. A vitrine deste tema fica em \`themes/${tema.id}/\`, com o projeto de exemplo e os prints reais de cada layout em \`preview/\`.
 `;
 }
 
-function exemplo(tema: TemaDef): string {
-  const cabecalho = bloco({ apresentacao: `Tema ${tema.nome}`, etiqueta: "Exemplo", tema: tema.id });
-  const slides = tema.layouts.map((l, i) => bloco({ layout: l.nome, ...(i === 1 && !("parte" in l.exemplo) ? { parte: "Layouts" } : {}), ...l.exemplo, fala: `Layout ${l.nome}. ${l.quandoUsar}` }, l.exemploDeCorpo));
-  return [cabecalho, ...slides].join("\n");
+/** Showcase project of a theme: one slide of each layout, with the example values. */
+function exemplo(tema: TemaDef): ProjetoJson {
+  return {
+    $schema: ENDERECO_DO_SCHEMA,
+    versao: 1,
+    titulo: `Tema ${tema.nome}`,
+    descricao: "Um slide de cada layout.",
+    etiqueta: "Exemplo",
+    tema: tema.id,
+    acento: "#FF4A1C",
+    duracao_minutos: 20,
+    camera: "direita",
+    slides: tema.layouts.map((l, i) => slideDe(l, false, { ...(i === 1 && !("parte" in l.exemplo) ? { parte: "Layouts" } : {}), fala: `Layout ${l.nome}. ${l.quandoUsar}` })),
+  };
 }
 
-/** Imagem usada nos layouts de imagem das apresentações de exemplo. */
+/** Image used by the image layouts of the showcase projects. */
 const imagemDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#003E51"/><circle cx="1280" cy="180" r="420" fill="#01E3C4"/><circle cx="380" cy="900" r="300" fill="none" stroke="#01E3C4" stroke-width="6"/><rect x="160" y="300" width="760" height="400" rx="32" fill="#F2F8F9"/><rect x="220" y="370" width="420" height="36" rx="18" fill="#003E51"/><rect x="220" y="450" width="620" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="500" width="540" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="590" width="220" height="56" rx="28" fill="#01E3C4"/></svg>`;
 
-/** Nome do arquivo de print de um layout, igual ao que scripts/previews.ts grava. */
+/** Name of the print of a layout, the same that scripts/previews.ts writes. */
 const print = (i: number, layout: string) => `preview/${String(i + 1).padStart(2, "0")}-${layout}.png`;
 const tick = "`";
 const codigo = (texto: string) => tick + texto + tick;
 
-/** README da pasta de um tema na vitrine: aparência, uso e cada layout com o print e os campos. */
+/** README of a theme folder in the showcase: appearance, use and every layout with its print and fields. */
 function leiaMe(tema: TemaDef): string {
   const layouts = tema.layouts.map((l, i) => [
     `### ${codigo(l.nome)}`,
@@ -170,7 +247,7 @@ function leiaMe(tema: TemaDef): string {
     "",
     "## Como usar",
     "",
-    `No ${codigo("slidesfy.toml")} da pasta, ${codigo(`tema = "${tema.id}"`)}. Em um slide, ${codigo(`tema: ${tema.id}`)} no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill ${codigo(`slidesfy-theme-${tema.id}`)} traz a estrutura completa para um agente escrever os slides.`,
+    `No ${codigo("slidesfy.json")} do projeto, ${codigo(`"tema": "${tema.id}"`)}. Em um slide só, ${codigo(`"tema": "${tema.id}"`)} no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill ${codigo(`slidesfy-theme-${tema.id}`)} traz o modelo completo para um agente escrever os slides.`,
     "",
     "## Layouts",
     "",
@@ -183,7 +260,7 @@ function leiaMe(tema: TemaDef): string {
   ].join("\n");
 }
 
-/** README da vitrine: um bloco por tema, com a capa, a proporção e o link para a pasta. */
+/** Showcase README: one block per theme, with the cover, the ratio and the link to the folder. */
 function vitrine(): string {
   const blocos = Object.values(temas).map((tema) => [
     `## [${tema.nome}](${tema.id}/)`,
@@ -195,7 +272,7 @@ function vitrine(): string {
   return [
     "# Temas do Slidesfy",
     "",
-    `Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com uma apresentação de exemplo, um slide por layout, e os prints reais de cada layout em ${codigo("preview/")}. A pasta também é uma coleção do Slidesfy: ${codigo("slidesfy serve themes")} abre todos os exemplos no navegador.`,
+    `Esta pasta é a vitrine dos temas. Cada tema tem uma pasta com um projeto de exemplo (${codigo("slidesfy.json")}, um slide por layout) e os prints reais de cada layout em ${codigo("preview/")}. Para ver um tema no navegador, rode ${codigo("slidesfy serve themes/<tema>")}.`,
     "",
     `Os exemplos e este arquivo são gerados por ${codigo("bun run themes:generate")}, a partir das definições em ${codigo("src/slides/themes/")}. Os prints saem de ${codigo("bun run themes:previews")}.`,
     "",
@@ -208,12 +285,14 @@ for (const tema of Object.values(temas)) {
   const pastaDaSkill = join(raiz, "skills", `slidesfy-theme-${tema.id}`);
   mkdirSync(pastaDaSkill, { recursive: true });
   writeFileSync(join(pastaDaSkill, "SKILL.md"), skill(tema));
+  writeFileSync(join(pastaDaSkill, "modelo.json"), `${json(modelo(tema))}\n`);
   const pastaDoExemplo = join(raiz, "themes", tema.id);
-  mkdirSync(pastaDoExemplo, { recursive: true });
-  writeFileSync(join(pastaDoExemplo, "slides.md"), exemplo(tema));
-  writeFileSync(join(pastaDoExemplo, "exemplo.svg"), imagemDeExemplo);
+  mkdirSync(join(pastaDoExemplo, "assets", "images"), { recursive: true });
+  writeFileSync(join(pastaDoExemplo, "slidesfy.json"), `${json(exemplo(tema))}\n`);
+  writeFileSync(join(pastaDoExemplo, "assets", "images", "exemplo.svg"), imagemDeExemplo);
   writeFileSync(join(pastaDoExemplo, "README.md"), leiaMe(tema));
 }
 writeFileSync(join(raiz, "themes", "README.md"), vitrine());
-writeFileSync(join(raiz, "themes", "slidesfy.toml"), `# Coleção de exemplo: uma apresentação por tema, com um slide de cada layout.\ntitulo = "Temas do Slidesfy"\ndescricao = "Um slide de cada layout, em cada tema."\nacento = "#FF4A1C"\nduracao_minutos = 20\ncamera = "direita"        # canto reservado para a câmera: direita, esquerda ou false\n`);
-console.log(`${Object.keys(temas).length} temas: skills e exemplos gerados.`);
+mkdirSync(join(raiz, "schema"), { recursive: true });
+writeFileSync(join(raiz, "schema", "slidesfy.schema.json"), `${json(construirSchema())}\n`);
+console.log(`${Object.keys(temas).length} temas: skills, modelos, exemplos e schema gerados.`);

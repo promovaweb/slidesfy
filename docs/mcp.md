@@ -20,7 +20,8 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 
 | Tool | Entrada | Saída |
 | --- | --- | --- |
-| `slides_doctor` | `dir` | diagnóstico da pasta de slides, com achados por slide; `isError: true` se algum slide falha |
+| `slides_doctor` | `dir` | diagnóstico do projeto, com achados por slide; `isError: true` se algum slide falha |
+| `slides_schema` | nenhum | JSON Schema do `slidesfy.json`, com todos os layouts e campos de todos os temas |
 | `themes_list` | nenhuma | temas com proporção, tamanho e nomes dos layouts |
 | `theme_show` | `theme` | aparência, uso, cuidados, roteiro e campos de cada layout; `isError` quando o tema não existe |
 | `doctor` | nenhuma | `{ checks, ok }` do ambiente; `isError: true` se houver `fail` |

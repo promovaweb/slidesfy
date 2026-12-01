@@ -8,15 +8,16 @@ import { resolve } from "node:path";
 import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
-import { arquivosDeSlides, carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
-import { gravarLousa, inserirLousa, LAYOUT_LOUSA, lerLousa } from "../slides/lousa.ts";
+import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import { FALA_DA_LOUSA, FUNDO_PADRAO_DA_LOUSA, LAYOUT_LOUSA } from "../slides/lousa.ts";
+import { ARQUIVO_DO_PROJETO, gravarProjetoJson, lerProjetoJson, type ProjetoJson } from "../slides/projeto.ts";
 import { temas } from "../slides/themes/definicoes.ts";
 import type { Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
 
 /** Tools accepted in a stroke message. */
 const ferramentas = new Set<FerramentaDeTraco>(["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis", "texto"]);
 
-/** Fonts embedded in the binary. Logos and colors come from the project, in slidesfy.toml. */
+/** Fonts embedded in the binary. Logos and colors come from the project, in slidesfy.json. */
 import manropeFont from "../../brand/fonts/manrope-latin.woff2" with { type: "file" };
 import interFont from "../../brand/fonts/inter-latin.woff2" with { type: "file" };
 
@@ -30,7 +31,7 @@ export const DEFAULT_PORT = 4321;
 
 /** Options for {@link startServer}. */
 export interface ServerOptions {
-  /** Slides directory: holds `slidesfy.toml` and the Markdown presentations. */
+  /** Project directory with slidesfy.json, or a directory whose subdirectories are projects. */
   dir: string;
   /** TCP port. Defaults to 4321: Slidesfy serves one project at a time. */
   port?: number;
@@ -61,7 +62,7 @@ export class NoPresentationsError extends Error {}
 export function startServer(options: ServerOptions): RunningServer {
   const pasta = resolve(options.dir);
   if (!existsSync(pasta) || listarPastas(pasta).length === 0) {
-    throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for Markdown files with frontmatter in the directory and its subdirectories.`);
+    throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   }
   /** Posição de cada apresentação, guardada para a janela que abre depois já entrar no slide certo. */
   const estados = new Map<string, Estado>();
@@ -69,40 +70,58 @@ export function startServer(options: ServerOptions): RunningServer {
   const desenhos = new Map<string, Desenhos>();
   type Conexao = ServerWebSocket<{ id: string }>;
 
-  /** Whiteboard slides of a presentation: slide index to file, board size and background. */
-  function lousasDe(id: string) {
-    const lousas = new Map<number, { arquivo: string; largura: number; altura: number; fundo: string }>();
-    const apresentacao = carregarApresentacao(pasta, id);
-    const base = pastaDaApresentacao(pasta, id);
-    if (!apresentacao || !base) return lousas;
-    apresentacao.slides.forEach((slide, i) => {
-      const nome = String(slide.campos["lousa"] ?? "");
-      if (slide.layout !== LAYOUT_LOUSA || !nome) return;
-      const arquivo = resolve(base, nome);
-      if (!arquivo.startsWith(resolve(base) + "/")) return;
-      const def = temas[slide.tema];
-      lousas.set(i, { arquivo, largura: def?.largura ?? 1920, altura: def?.altura ?? 1080, fundo: String(slide.campos["fundo"] ?? "preto") });
-    });
-    return lousas;
-  }
-
-  /** Loads the saved strokes of each whiteboard that has no drawing in memory yet. */
-  function carregarLousas(id: string) {
-    const daApresentacao = desenhos.get(id) ?? {};
-    for (const [i, lousa] of lousasDe(id)) if (daApresentacao[i] === undefined) daApresentacao[i] = lerLousa(lousa.arquivo);
-    desenhos.set(id, daApresentacao);
-  }
-
-  /** Saves a whiteboard to disk a moment after the last stroke, so a moving pen writes the file once. */
+  /** Projects whose saved drawings are already in memory, and the time of the last write of each one. */
+  const carregados = new Set<string>();
+  const ultimaGravacao = new Map<string, number>();
+  /** Pending writes of slidesfy.json, one per project: a moving pen writes the file once. */
   const gravacoes = new Map<string, ReturnType<typeof setTimeout>>();
-  function salvarLousa(id: string, s: number) {
-    const chave = `${id}:${s}`;
-    clearTimeout(gravacoes.get(chave));
-    gravacoes.set(chave, setTimeout(() => {
-      gravacoes.delete(chave);
-      const lousa = lousasDe(id).get(s);
-      if (lousa) gravarLousa(lousa.arquivo, desenhos.get(id)?.[s] ?? [], lousa.largura, lousa.altura, lousa.fundo);
-    }, 300));
+
+  /** Loads the drawings saved in slidesfy.json: annotations and whiteboard strokes, by slide. */
+  function carregarDoProjeto(id: string, base: string) {
+    const daApresentacao: Desenhos = {};
+    try {
+      lerProjetoJson(base)?.slides.forEach((slide, i) => {
+        if (Array.isArray(slide?.anotacoes) && slide.anotacoes.length) daApresentacao[i] = slide.anotacoes;
+      });
+    } catch {
+      // An invalid file keeps the drawings in memory; the doctor reports the error.
+      return;
+    }
+    desenhos.set(id, daApresentacao);
+    carregados.add(id);
+  }
+
+  /** Copies the drawings in memory into the slides of a project read from disk. */
+  function comDesenhos(id: string, projeto: ProjetoJson): ProjetoJson {
+    // Nothing in memory yet means no window drew: the file already holds every drawing.
+    if (!carregados.has(id)) return projeto;
+    const daApresentacao = desenhos.get(id) ?? {};
+    projeto.slides.forEach((slide, i) => {
+      if (daApresentacao[i]?.length) slide.anotacoes = daApresentacao[i];
+      else delete slide.anotacoes;
+    });
+    return projeto;
+  }
+
+  /** Writes the project, remembering the time so the file watcher does not reload our own write. */
+  function gravar(id: string, base: string, projeto: ProjetoJson) {
+    ultimaGravacao.set(id, Date.now());
+    gravarProjetoJson(base, projeto);
+  }
+
+  /** Writes the drawings of a presentation into slidesfy.json now. */
+  function gravarDesenhosAgora(id: string) {
+    clearTimeout(gravacoes.get(id));
+    gravacoes.delete(id);
+    const base = pastaDaApresentacao(pasta, id);
+    const projeto = base ? lerProjetoJson(base) : null;
+    if (base && projeto) gravar(id, base, comDesenhos(id, projeto));
+  }
+
+  /** Saves the drawings of a presentation into slidesfy.json, a moment after the last stroke. */
+  function salvarDesenhos(id: string) {
+    clearTimeout(gravacoes.get(id));
+    gravacoes.set(id, setTimeout(() => gravarDesenhosAgora(id), 300));
   }
 
   /** Confere se a mensagem traz um traço válido: identificador curto e pontos numéricos em pares. */
@@ -133,27 +152,37 @@ export function startServer(options: ServerOptions): RunningServer {
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
       },
       "/api/apresentacoes/:id/lousas": {
-        // Inserts a whiteboard after the slide `depois` and moves the drawings of the next slides one place ahead.
+        // Inserts a whiteboard after the slide `depois`, keeping the drawings of the other slides in place.
         POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/lousas">) => {
           const id = pedido.params.id;
           const base = pastaDaApresentacao(pasta, id);
-          const apresentacao = carregarApresentacao(pasta, id);
-          if (!base || !apresentacao) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+          const projeto = base ? lerProjetoJson(base) : null;
+          if (!base || !projeto) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
           const corpo = (await pedido.json().catch(() => ({}))) as { depois?: unknown };
-          const depois = Number.isInteger(corpo.depois) ? Math.max(-1, Math.min(Number(corpo.depois), apresentacao.slides.length - 1)) : apresentacao.slides.length - 1;
-          const def = temas[apresentacao.slides[Math.max(0, depois)]?.tema ?? ""];
-          try {
-            const { indice, lousa } = inserirLousa(arquivosDeSlides(base), base, depois, def?.largura ?? 1920, def?.altura ?? 1080);
-            const antigos = desenhos.get(id) ?? {};
-            const novos: Desenhos = {};
-            for (const [k, tracos] of Object.entries(antigos)) novos[Number(k) >= indice ? Number(k) + 1 : Number(k)] = tracos;
-            novos[indice] = [];
-            desenhos.set(id, novos);
-            servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: novos }));
-            return Response.json({ indice, lousa });
-          } catch (erro) {
-            return Response.json({ erro: (erro as Error).message }, { status: 500 });
-          }
+          const ultimo = projeto.slides.length - 1;
+          const depois = Number.isInteger(corpo.depois) ? Math.max(-1, Math.min(Number(corpo.depois), ultimo)) : ultimo;
+          const indice = depois + 1;
+          comDesenhos(id, projeto).slides.splice(indice, 0, { layout: LAYOUT_LOUSA, fundo: FUNDO_PADRAO_DA_LOUSA, fala: FALA_DA_LOUSA });
+          gravar(id, base, projeto);
+          carregarDoProjeto(id, base);
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+          return Response.json({ indice });
+        },
+      },
+      "/api/apresentacoes/:id/lousas/:indice": {
+        // Removes a whiteboard slide and its drawing, moving the drawings of the next slides one place back.
+        DELETE: (pedido: Bun.BunRequest<"/api/apresentacoes/:id/lousas/:indice">) => {
+          const id = pedido.params.id;
+          const indice = Number(pedido.params.indice);
+          const base = pastaDaApresentacao(pasta, id);
+          const projeto = base ? lerProjetoJson(base) : null;
+          if (!base || !projeto || !Number.isInteger(indice)) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+          if (projeto.slides[indice]?.layout !== LAYOUT_LOUSA) return Response.json({ erro: "Esse slide não é uma lousa." }, { status: 400 });
+          comDesenhos(id, projeto).slides.splice(indice, 1);
+          gravar(id, base, projeto);
+          carregarDoProjeto(id, base);
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+          return Response.json({ removido: indice });
         },
       },
       "/arquivos/:id/*": (pedido: Bun.BunRequest<"/arquivos/:id/*">) => {
@@ -164,7 +193,7 @@ export function startServer(options: ServerOptions): RunningServer {
         return arquivo ? new Response(Bun.file(arquivo)) : new Response("Não encontrado", { status: 404 });
       },
       "/projeto/*": (pedido: Request) => {
-        // Project files referenced by slidesfy.toml, such as the logos in assets/brand.
+        // Project files referenced by slidesfy.json, such as the logos in assets/brand.
         const relativo = decodeURIComponent(new URL(pedido.url).pathname.slice("/projeto/".length));
         const arquivo = projectFile(pasta, relativo);
         return arquivo ? new Response(Bun.file(arquivo)) : new Response("Não encontrado", { status: 404 });
@@ -187,7 +216,10 @@ export function startServer(options: ServerOptions): RunningServer {
       open(ws: Conexao) {
         ws.subscribe(ws.data.id);
         ws.send(JSON.stringify({ tipo: "vai", ...(estados.get(ws.data.id) ?? { i: 0, p: 0 }) }));
-        carregarLousas(ws.data.id);
+        if (!carregados.has(ws.data.id)) {
+          const base = pastaDaApresentacao(pasta, ws.data.id);
+          if (base) carregarDoProjeto(ws.data.id, base);
+        }
         ws.send(JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(ws.data.id) ?? {} }));
       },
       message(ws: Conexao, mensagem) {
@@ -217,16 +249,16 @@ export function startServer(options: ServerOptions): RunningServer {
             if (k >= 0) tracos[k] = traco;
             else tracos.push(traco);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));
-            salvarLousa(ws.data.id, dados.s);
+            salvarDesenhos(ws.data.id);
           } else if (dados.tipo === "apaga" && typeof dados.id === "string") {
             // Eraser: removes one stroke of the slide.
             daApresentacao[dados.s] = (daApresentacao[dados.s] ?? []).filter((t) => t.id !== dados.id);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "apaga", s: dados.s, id: dados.id }));
-            salvarLousa(ws.data.id, dados.s);
+            salvarDesenhos(ws.data.id);
           } else if (dados.tipo === "limpa") {
             delete daApresentacao[dados.s];
             ws.publish(ws.data.id, JSON.stringify({ tipo: "limpa", s: dados.s }));
-            salvarLousa(ws.data.id, dados.s);
+            salvarDesenhos(ws.data.id);
           }
         } catch {
           // Mensagem fora do formato é ignorada.
@@ -235,14 +267,26 @@ export function startServer(options: ServerOptions): RunningServer {
     },
   });
 
-  /** Avisa as janelas abertas quando um conteudo.md ou o slidesfy.toml muda, para lerem o conteúdo de novo. */
+  /** Tells the open windows when a slidesfy.json changes, so they read the project again. */
   let aviso: ReturnType<typeof setTimeout> | undefined;
   const observador = watch(pasta, { recursive: true }, (_evento, arquivo) => {
-    // Markdown, settings and whiteboard files: a saved whiteboard refreshes thumbnails and print.
-    if (!arquivo || !/\.(md|toml|svg)$/.test(String(arquivo))) return;
+    // Only the project file matters: slides, settings and saved drawings live in it.
+    if (!arquivo || !String(arquivo).endsWith(ARQUIVO_DO_PROJETO)) return;
+    const nome = String(arquivo);
     clearTimeout(aviso);
     aviso = setTimeout(() => {
-      for (const { id } of listarPastas(pasta)) servidor.publish(id, JSON.stringify({ tipo: "conteudo" }));
+      // The folder may be gone (a deleted project, or a test that cleaned up): nothing to tell.
+      let projetos: { id: string }[] = [];
+      try { projetos = listarPastas(pasta); } catch { return; }
+      for (const { id } of projetos) {
+        // An agent changed slidesfy.json: drawings follow the file, since slides may have moved.
+        const base = pastaDaApresentacao(pasta, id);
+        if (base && nome.endsWith(ARQUIVO_DO_PROJETO) && Date.now() - (ultimaGravacao.get(id) ?? 0) > 1000 && !gravacoes.has(id)) {
+          carregarDoProjeto(id, base);
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+        }
+        servidor.publish(id, JSON.stringify({ tipo: "conteudo" }));
+      }
     }, 120);
   });
 
@@ -254,6 +298,11 @@ export function startServer(options: ServerOptions): RunningServer {
     title: colecao.titulo,
     presentations: colecao.apresentacoes.length,
     stop: () => {
+      clearTimeout(aviso);
+      // Strokes still waiting for the write are saved before the server stops.
+      for (const id of [...gravacoes.keys()]) {
+        try { gravarDesenhosAgora(id); } catch { /* folder gone */ }
+      }
       observador.close();
       servidor.stop(true);
     },

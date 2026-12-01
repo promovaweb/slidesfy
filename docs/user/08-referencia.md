@@ -14,20 +14,21 @@
 
 Todo command aceita `--json`.
 
-## Keys do `slidesfy.toml`
+## Chaves do `slidesfy.json`
 
-| Key | Padrão | Função |
+| Chave | Padrão | Função |
 | --- | --- | --- |
-| `titulo` | nome da pasta | Nome da coleção. |
-| `descricao` | vazio | Frase da coleção. |
+| `titulo` | nome da pasta | Título da apresentação. |
+| `descricao` | vazio | Frase da apresentação. |
+| `etiqueta` | vazio | Etiqueta acima do título. |
 | `acento` | `#15626A` | Cor de destaque. |
 | `tema` | `default` | Tema dos slides sem outro tema. |
-| `duracao_minutos` | `0` | Duração prevista de cada apresentação. |
+| `duracao_minutos` | `0` | Duração prevista. |
 | `camera` | `"direita"` | Canto da câmera: `"direita"`, `"esquerda"` ou `false`. |
-| `[rotulos]` | vazio | Etiqueta de cada layout. |
-| `[partes_por_layout]` | vazio | Parte de cada layout. |
-| `[marca]` | vazio | `nome`, `logo` e `logo_escuro` do projeto. |
-| `[marca.cores]` | vazio | Cores por papel: `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`. |
+| `rotulos` | vazio | Etiqueta de cada layout. |
+| `partes_por_layout` | vazio | Parte de cada layout. |
+| `marca` | vazio | `nome`, `logo`, `logo_escuro` e `cores` por papel: `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`. |
+| `slides` | | Os slides, na ordem da apresentação. |
 
 ## Campos gerais do slide
 

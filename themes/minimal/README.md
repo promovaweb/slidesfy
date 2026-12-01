@@ -14,7 +14,7 @@ Fundo claro, um único elemento por slide alinhado ao centro vertical, tipografi
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "minimal"`. Em um slide, `tema: minimal` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-minimal` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "minimal"`. Em um slide só, `"tema": "minimal"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-minimal` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,8 +26,8 @@ Título e uma linha, com o ponto turquesa. Use para: primeiro slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `frase`
 
@@ -37,7 +37,7 @@ Uma frase centralizada na altura do slide. Use para: cada ideia da fala.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `frase` | texto de uma linha | sim |
+| `frase` | texto | sim |
 
 ### `palavra`
 
@@ -47,8 +47,8 @@ Uma palavra gigante e uma linha pequena. Use para: ponto de virada.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `palavra` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `palavra` | texto | sim |
+| `apoio` | texto | não |
 
 ### `lista`
 
@@ -58,7 +58,7 @@ Título pequeno e itens grandes, sem marcador. Use para: poucos pontos.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | não |
+| `titulo` | texto | não |
 | `itens` | lista de textos | sim |
 
 ### `imagem-cheia`
@@ -69,8 +69,8 @@ Imagem ocupando o slide inteiro, com legenda em faixa. Use para: foto ou captura
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `legenda` | texto de uma linha | não |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `legenda` | texto | não |
 
 ### `fim`
 
@@ -80,8 +80,8 @@ Mensagem final e endereço. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `link` | texto | não |
 
 ## Cuidados
 

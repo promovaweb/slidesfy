@@ -10,7 +10,7 @@
 <h1 align="center">Slidesfy</h1>
 
 <p align="center">
-  Slides de aula em Markdown, com temas prontos, painel do apresentador e área livre para a câmera da gravação.
+  Slides de aula num arquivo JSON escrito por agentes, com temas prontos, painel do apresentador, lousa e área livre para a câmera da gravação.
 </p>
 
 <p align="center">
@@ -39,12 +39,12 @@
 
 ## O que é
 
-Cada slide do Slidesfy é um bloco de frontmatter em um arquivo Markdown. Você escolhe um tema, escreve os campos do layout e roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Todo tema deixa um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição.
+Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações, a marca e os slides. Um agente escreve o arquivo a partir do seu pedido, no tema que você escolher. Você roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Todo tema deixa um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição.
 
 | Modo | Como entrar | Para quê |
 | --- | --- | --- |
 | Servidor | `slidesfy serve [pasta]` | Apresentar no navegador: biblioteca, janela do público, painel e impressão. |
-| CLI | `slidesfy init`, `slidesfy doctor`, `slidesfy themes` | Criar um projeto, diagnosticar os slides e consultar os temas, em texto ou `--json`. |
+| CLI | `slidesfy init`, `doctor`, `themes`, `schema` | Criar um projeto, diagnosticar os slides, consultar os temas e o JSON Schema, em texto ou `--json`. |
 | TUI | `slidesfy`, sem argumentos | Ver no terminal o diagnóstico de cada slide da pasta e o catálogo de temas. |
 | MCP | `slidesfy mcp` | Dar a um agente o catálogo de temas e o diagnóstico dos slides. |
 | Skills | `skills/` | Ensinar um agente a escrever slides em cada tema. |
@@ -73,52 +73,35 @@ sudo mv slidesfy-linux-x64 /usr/local/bin/slidesfy
 slidesfy init meu-curso --title "Meu curso"
 cd meu-curso
 slidesfy doctor        # confere cada slide contra o tema
-slidesfy serve         # abre em http://localhost:4321/
+slidesfy serve         # painel em http://localhost:4321/painel
 ```
 
 O `init` cria o projeto no tema `default`. Use `--theme` para escolher outro:
 
 ```text
 meu-curso/
-├── slidesfy.toml       título, tema, duração, câmera e marca
-├── assets/
-│   ├── brand/          logos do projeto
-│   ├── images/         imagens dos slides
-│   └── videos/         vídeos
-├── lousas/             lousas desenhadas na apresentação, em SVG
-└── slides.md           os slides, um bloco de frontmatter por slide
+├── slidesfy.json       configurações, marca, slides, falas, lousas e anotações
+└── assets/
+    ├── brand/          logos do projeto
+    ├── images/         imagens dos slides
+    └── videos/         vídeos
 ```
 
-Com uma apresentação só, os endereços não levam nome nenhum: o painel fica em `/painel` e a janela do público em `/`.
+Os endereços não levam nome nenhum: o painel fica em `/painel` e a janela do público em `/`. Cada slide é um objeto com o layout, os campos dele e a `fala`, que só você vê:
 
-Cada apresentação começa por um cabeçalho. Depois vem um bloco por slide, com o layout, os campos dele e a `fala`, que só você vê:
-
-```markdown
----
-apresentacao: "Comece com o que você tem"
-etiqueta: "Aula 01"
----
-
----
-layout: capa
-titulo: "Comece com o que você tem"
-apoio: "Aula 1 do curso."
-fala: "Receba a turma e diga o objetivo da aula."
----
-
----
-layout: pratica
-parte: "O primeiro passo"
-titulo: "Três tarefas para a semana"
-itens:
-  - "Escreva o problema"
-  - "Reserve duas horas por dia"
-  - "Mostre a ideia a dois clientes"
-fala: "Peça que cada um escreva o dia da primeira tarefa."
----
+```json
+{
+  "titulo": "Comece com o que você tem",
+  "etiqueta": "Aula 01",
+  "tema": "default",
+  "slides": [
+    { "layout": "capa", "titulo": "Comece com o que você tem", "apoio": "Aula 1 do curso.", "fala": "Receba a turma e diga o objetivo da aula." },
+    { "layout": "pratica", "parte": "O primeiro passo", "titulo": "Três tarefas para a semana", "itens": ["Escreva o problema", "Reserve duas horas por dia", "Mostre a ideia a dois clientes"], "fala": "Peça que cada um escreva o dia da primeira tarefa." }
+  ]
+}
 ```
 
-Na biblioteca, **Apresentar** abre o painel. O botão **Abrir janela do público** leva a apresentação para outra janela, que vai para o projetor ou para a chamada.
+No painel, o botão **Abrir janela do público** leva a apresentação para outra janela, que vai para o projetor ou para a chamada.
 
 ## Uso
 
@@ -133,7 +116,7 @@ O Slidesfy serve um projeto por vez, no endereço `http://localhost:4321/`. A op
 | Janela do público | `/<aula>` |
 | Impressão em PDF | `/<aula>/imprimir`, com `?notas` para incluir a fala |
 
-O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma aula ficam no mesmo slide. Ao salvar um Markdown, as janelas abertas mostram a mudança.
+O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma aula ficam no mesmo slide. Quando o `slidesfy.json` muda, as janelas abertas mostram a mudança.
 
 No painel, as setas avançam e voltam, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
 
@@ -143,24 +126,17 @@ Abaixo do slide no ar fica a paleta de anotação: caneta, marca-texto, seta, c�
 
 ### Lousa entre os slides
 
-Na linha do tempo do painel, o botão **+** entre duas miniaturas insere uma lousa preta naquele ponto, com um brilho que se move bem devagar ao fundo. O botão **Nova lousa** e a tecla `L` inserem depois do slide atual. A lousa entra no Markdown como `layout: lousa`, em qualquer tema. O desenho fica salvo em `lousas/lousa-01.svg`, na pasta da aula: um SVG que abre em qualquer editor vetorial e que o Slidesfy carrega de volta para você continuar desenhando.
+Na linha do tempo do painel, o botão **+** entre duas miniaturas insere uma lousa preta naquele ponto, com um brilho que se move bem devagar ao fundo. O botão **Nova lousa** e a tecla `L` inserem depois do slide atual. A lixeira na miniatura remove a lousa. A lousa é um slide `lousa`, em qualquer tema, com o desenho salvo no próprio slide do `slidesfy.json`. As anotações dos outros slides também ficam salvas.
 
-### Marca, imagens e vídeos
+### Marca, mídia e embeds
 
-O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam no `slidesfy.toml`, com os arquivos em `assets/brand/`:
+O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam em `marca`, com os arquivos em `assets/brand/`:
 
-```toml
-[marca]
-nome = "Minha escola"
-logo = "assets/brand/logo.png"
-logo_escuro = "assets/brand/logo-dark.png"
-
-[marca.cores]
-primaria = "#3B1F6B"
-destaque = "#FF7A59"
+```json
+"marca": { "nome": "Minha escola", "logo": "assets/brand/logo.png", "logo_escuro": "assets/brand/logo-dark.png", "cores": { "primaria": "#3B1F6B", "destaque": "#FF7A59" } }
 ```
 
-Todo campo de imagem aceita também um vídeo (`.mp4`, `.webm`, `.mov`). O slide cita o arquivo pelo nome. O Slidesfy procura o arquivo na pasta da aula, em `assets/images/` e em `assets/videos/`. O vídeo roda mudo e em repetição na janela do público. Com `som: true` no slide, ele sai com som.
+Todo campo de mídia aceita o nome de um arquivo do projeto, uma URL ou um objeto com `src`, `alt`, `legenda` e `credito`. Um vídeo num campo de imagem roda mudo e em repetição; `"som": true` liga o som. Quatro layouts valem em qualquer tema: `video` (tela cheia, arquivo ou YouTube), `tweet` (post do X no centro, sobre fundo preto com movimento discreto), `audio` e `lousa`.
 
 ### Temas
 
@@ -189,7 +165,7 @@ A pasta [`themes/`](themes/) mostra cada tema com uma apresentação de exemplo 
 slidesfy doctor caminho/do/curso
 ```
 
-O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, frontmatter válido e mídia presente. Confere também os logos e as cores da marca. Campos ignorados, slides sem fala e apresentações sem partes aparecem como aviso. O `slidesfy` sem argumentos, aberto na pasta, mostra o mesmo diagnóstico na TUI e atualiza a cada arquivo salvo.
+O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, JSON válido e mídia presente. Confere também os logos e as cores da marca. Campos ignorados, slides sem fala e apresentações sem partes aparecem como aviso. O `slidesfy` sem argumentos, aberto na pasta, mostra o mesmo diagnóstico na TUI e atualiza a cada arquivo salvo.
 
 ## Uso com agentes
 
@@ -248,7 +224,8 @@ Só o `slidesfy init` grava na pasta do projeto. Os outros commands apenas leem 
 ## Documentação
 
 - `slidesfy --skill`: a documentação completa, embutida no binário.
-- `slidesfy --skill slides`: o formato da pasta, do `slidesfy.toml`, da marca e do Markdown.
+- `slidesfy --skill slides`: o formato do `slidesfy.json`, da mídia, da marca e dos layouts universais.
+- `slidesfy schema`: o JSON Schema do `slidesfy.json`.
 - `slidesfy --skill themes`: os temas, a área da câmera e como criar um tema.
 - [Vitrine de temas](themes/).
 

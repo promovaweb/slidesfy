@@ -2,6 +2,31 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.5.0] - 2026-12-01
+
+O projeto inteiro passa a ser um arquivo JSON, escrito por agentes.
+
+### Adicionado
+
+- `slidesfy.json`: configurações, marca, slides, falas, lousas e anotações num arquivo só, na pasta do projeto. Imagens, vídeos e áudios ficam em `assets/`, citados pelo nome.
+- Campos de mídia aceitam arquivo do projeto, URL ou objeto com `src`, `alt`, `legenda` e `credito`. O crédito aparece sobre a mídia.
+- Layouts universais, válidos em todos os temas: `video` (tela cheia, arquivo ou YouTube), `tweet` (post do X no centro, sobre fundo preto com movimento discreto) e `audio` (título sobre fundo escuro, com o som na janela do público). O campo geral `audio` toca um áudio em qualquer slide.
+- As anotações do painel ficam salvas no próprio slide, em `anotacoes`, e voltam ao abrir o projeto. Miniaturas e impressão mostram os desenhos salvos.
+- Lixeira na miniatura de uma lousa, na linha do tempo, para remover a lousa com o desenho.
+- `slidesfy schema` e a tool MCP `slides_schema`: JSON Schema do `slidesfy.json`, gerado dos temas, também em `schema/slidesfy.schema.json`.
+- A skill de cada tema traz um `modelo.json` com o projeto completo no tema: todos os layouts, todas as opções e os layouts universais.
+- Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta.
+
+### Alterado
+
+- `slidesfy init` grava o `slidesfy.json`.
+- A vitrine `themes/` tem um projeto JSON por tema.
+- Skills, guia e documentação descrevem o formato JSON.
+
+### Removido
+
+- Os projetos em Markdown com `slidesfy.toml` e as lousas em SVG. O formato antigo não abre mais.
+
 ## [0.4.0] - 2026-12-01
 
 ### Adicionado

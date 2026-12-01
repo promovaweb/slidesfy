@@ -10,7 +10,7 @@ import type { TemaDef } from "./tipos.ts";
 
 export const temas: Record<string, TemaDef> = { default: defaultTheme, dark, chalkboard, editorial, technical, pitch, minimal, classic, poster };
 
-/** Theme ids of version 0.1.0, still accepted in slidesfy.toml and in the frontmatter. The doctor warns about them. */
+/** Theme ids of version 0.1.0, still accepted in slidesfy.json. The doctor warns about them. */
 export const legacyThemeIds: Record<string, string> = {
   padrao: "default", escuro: "dark", lousa: "chalkboard", tecnico: "technical", minimo: "minimal", classico: "classic", cartaz: "poster",
 };

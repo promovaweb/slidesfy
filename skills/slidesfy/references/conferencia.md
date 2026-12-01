@@ -17,11 +17,11 @@ slidesfy doctor caminho/da/pasta --json   # para ler por script
 | Media not found | falha | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
 | Brand logo not found | falha | Corrija o caminho em `[marca]` ou copie o logo para `assets/brand/`. |
 | Brand color ... hexadecimal | falha | Escreva a cor como `#RRGGBB`. |
-| Frontmatter inválido | falha | Corrija o YAML do bloco: aspas, recuo, dois-pontos. |
+| slidesfy.json is not valid JSON | falha | Corrija o JSON na posição indicada: aspas duplas, vírgulas, colchetes. |
 | Field is not part of layout | aviso | O campo é de outro layout ou tema. Renomeie ou leve o conteúdo para a `fala`. |
 | No speaker note | aviso | Escreva a `fala`. |
-| Layout reads the Markdown text | aviso | Escreva o corpo abaixo do bloco ou troque de layout. |
-| No parts | aviso | Marque o começo de cada bloco com `parte`. |
+| Layout reads the corpo field | aviso | Escreva o campo `corpo` ou troque de layout. |
+| No parts | aviso | Marque o começo de cada parte com `parte`. |
 
 O doctor sai com o exit code 10 quando algum slide falha. Sem `slidesfy` instalado, a tool MCP `slides_doctor` devolve o mesmo diagnóstico.
 

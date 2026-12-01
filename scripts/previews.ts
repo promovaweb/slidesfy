@@ -2,8 +2,8 @@
 /**
  * Takes real screenshots of every layout of every theme for the showcase in `themes/`.
  *
- * Starts the presentation server on `themes/`, opens the print view of each theme's
- * sample presentation in Chromium and writes one PNG per slide to
+ * Starts the presentation server on each theme project, `themes/<id>/`, opens its print view
+ * in Chromium and writes one PNG per slide to
  * `themes/<id>/preview/NN-<layout>.png`, at half resolution to keep the repository light.
  * Existing files with the same name are overwritten; a renamed layout leaves its old file behind.
  * Usage: `bun run themes:previews`. Needs the Playwright Chromium (`bunx playwright install chromium`).
@@ -15,12 +15,13 @@ import { temas } from "../src/slides/themes/definicoes.ts";
 import { startServer } from "../src/web/server.ts";
 
 const root = resolve(import.meta.dir, "..", "themes");
-const server = startServer({ dir: root, port: 0 });
 const browser = await chromium.launch();
 try {
   for (const theme of Object.values(temas)) {
+    // Each theme folder is a project with one presentation, so its print view is /imprimir.
+    const server = startServer({ dir: join(root, theme.id), port: 0 });
     const page = await browser.newPage({ viewport: { width: 2000, height: 1240 }, deviceScaleFactor: 0.5 });
-    await page.goto(`${server.url}${theme.id}/imprimir`);
+    await page.goto(`${server.url}imprimir`);
     await page.waitForSelector(".pagina-slide");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);
@@ -33,8 +34,8 @@ try {
     }
     console.log(`✓ ${theme.id}: ${slides.length} previews`);
     await page.close();
+    server.stop();
   }
 } finally {
   await browser.close();
-  server.stop();
 }

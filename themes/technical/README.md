@@ -14,7 +14,7 @@ Fundo profundo com grade de pontos, títulos em Manrope, etiquetas e código em 
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "technical"`. Em um slide, `tema: technical` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-technical` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "technical"`. Em um slide só, `"tema": "technical"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-technical` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,9 +26,9 @@ Título grande com o módulo em fonte monoespaçada. Use para: primeiro slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `modulo` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `modulo` | texto | não |
 
 ### `topico`
 
@@ -38,8 +38,8 @@ Abertura de assunto, com marcador de comentário. Use para: começo de cada assu
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `codigo`
 
@@ -49,9 +49,9 @@ Bloco de código à esquerda e notas à direita. Use para: explicar um trecho de
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `linguagem` | texto de uma linha | não |
-| `codigo` | texto em bloco literal, com a barra vertical | sim |
+| `titulo` | texto | sim |
+| `linguagem` | texto | não |
+| `codigo` | texto com quebras de linha (\n) | sim |
 | `notas` | lista de textos | não |
 
 ### `terminal`
@@ -62,7 +62,7 @@ Sessão de terminal em largura inteira. Use para: mostrar comandos e a saída de
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `linhas` | lista de textos | sim |
 
 ### `passos`
@@ -73,7 +73,7 @@ Passos numerados em fonte monoespaçada. Use para: roteiro para a turma executar
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `antes-depois`
@@ -84,9 +84,9 @@ Dois blocos de código lado a lado. Use para: comparar uma versão com a outra.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `antes` | texto em bloco literal, com a barra vertical | sim |
-| `depois` | texto em bloco literal, com a barra vertical | sim |
+| `titulo` | texto | sim |
+| `antes` | texto com quebras de linha (\n) | sim |
+| `depois` | texto com quebras de linha (\n) | sim |
 
 ### `diagrama`
 
@@ -96,9 +96,9 @@ Imagem em área ampla, com legenda. Use para: arquitetura, fluxo ou captura de t
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `legenda` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `legenda` | texto | não |
 
 ### `resumo`
 
@@ -108,7 +108,7 @@ Lista de conferência com marcas turquesa. Use para: fechar um assunto.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `fim`
@@ -119,9 +119,9 @@ Encerramento com endereço em fonte monoespaçada. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `link` | texto | não |
 
 ## Cuidados
 

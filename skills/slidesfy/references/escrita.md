@@ -1,6 +1,6 @@
 # Escrita dos slides
 
-O slide é lido de longe e em poucos segundos. O apresentador conta a história. A tela guarda só o que precisa ficar na memória.
+O slide é lido de longe e em poucos segundos. A história fica com o apresentador, na fala. A tela guarda só o que precisa ficar na memória.
 
 ## Títulos
 
@@ -22,7 +22,7 @@ O slide é lido de longe e em poucos segundos. O apresentador conta a história.
 
 O campo `fala` fala com o apresentador, no imperativo: "Relate", "Pergunte", "Mostre". Ela diz:
 
-- o que contar além do que está na tela;
+- o que dizer além do que está na tela;
 - a pergunta a fazer para a turma;
 - a ponte para o slide seguinte, quando ela não for evidente.
 

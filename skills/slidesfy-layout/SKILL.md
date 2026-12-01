@@ -5,7 +5,7 @@ description: Cria ou altera um layout de slide em um tema do Slidesfy, o framewo
 
 # Slidesfy: criar ou alterar um layout
 
-Um layout é a composição de um tipo de slide dentro de um tema, com um conjunto de campos de frontmatter. Cada tema tem os próprios layouts. Um layout novo entra no tema que precisa dele; quando vários temas precisam, ele entra em cada um, com a mesma lista de campos.
+Um layout é a composição de um tipo de slide dentro de um tema, com um conjunto de campos no objeto do slide. Cada tema tem os próprios layouts. Um layout novo entra no tema que precisa dele; quando vários temas precisam, ele entra em cada um, com a mesma lista de campos.
 
 ## Leitura prévia
 
@@ -26,7 +26,7 @@ Um layout é a composição de um tipo de slide dentro de um tema, com um conjun
 
 ## Passos
 
-1. **Descrever o layout.** Nome, função, quando usar, campos obrigatórios e opcionais, e um exemplo de frontmatter. Mostre à pessoa antes de programar quando o layout for novo.
+1. **Descrever o layout.** Nome, função, quando usar, campos obrigatórios e opcionais, e um exemplo do objeto do slide em JSON. Mostre à pessoa antes de programar quando o layout for novo.
 2. **Definição.** Acrescente o `LayoutDef` à lista de layouts do tema, com `exemplo` completo.
 3. **Componente.** Acrescente a entrada ao objeto `layouts` de `Tema.tsx`.
 4. **Estilo.** Acrescente as regras a `tema.css`, sob a classe do tema e do layout.
@@ -37,4 +37,4 @@ Um layout é a composição de um tipo de slide dentro de um tema, com um conjun
 
 ## Saída
 
-Informe o tema, o nome do layout, os campos, o exemplo de Markdown pronto para copiar, o resultado do doctor, o print conferido e os arquivos alterados.
+Informe o tema, o nome do layout, os campos, o exemplo em JSON pronto para copiar, o resultado do doctor, o print conferido e os arquivos alterados.

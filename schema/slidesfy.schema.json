@@ -1,0 +1,1934 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "title": "Slidesfy project",
+  "description": "A whole Slidesfy project in one file: settings, brand, slides, notes and saved drawings. Media files stay next to it, in assets/.",
+  "type": "object",
+  "required": [
+    "slides"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "versao": {
+      "const": 1
+    },
+    "titulo": {
+      "type": "string",
+      "description": "Title of the presentation."
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "etiqueta": {
+      "type": "string",
+      "description": "Short label shown above the title, as \"Encontro 01\"."
+    },
+    "tema": {
+      "enum": [
+        "default",
+        "dark",
+        "chalkboard",
+        "editorial",
+        "technical",
+        "pitch",
+        "minimal",
+        "classic",
+        "poster"
+      ],
+      "default": "default"
+    },
+    "acento": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{3,8}$"
+    },
+    "duracao_minutos": {
+      "type": "number",
+      "description": "Planned duration. Enables the pace ruler of the panel."
+    },
+    "camera": {
+      "description": "Corner kept free for the camera.",
+      "oneOf": [
+        {
+          "enum": [
+            "direita",
+            "esquerda"
+          ]
+        },
+        {
+          "const": false
+        }
+      ]
+    },
+    "marca": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string",
+          "description": "Logo for light backgrounds, as assets/brand/logo.png."
+        },
+        "logo_escuro": {
+          "type": "string",
+          "description": "Logo for dark backgrounds."
+        },
+        "cores": {
+          "type": "object",
+          "properties": {
+            "primaria": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{3,8}$"
+            },
+            "profunda": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{3,8}$"
+            },
+            "destaque": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{3,8}$"
+            },
+            "destaque_escuro": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{3,8}$"
+            },
+            "fundo": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{3,8}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "rotulos": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Label of each layout, shown above the title."
+    },
+    "partes_por_layout": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "layout"
+        ],
+        "properties": {
+          "layout": {
+            "enum": [
+              "capa",
+              "parte",
+              "ideia",
+              "citacao",
+              "numero",
+              "historia",
+              "comparacao",
+              "pratica",
+              "lista",
+              "aplicativo",
+              "software-house",
+              "plano",
+              "perguntas",
+              "caminho",
+              "texto",
+              "imagem",
+              "proximo",
+              "convite",
+              "abertura",
+              "manchete",
+              "destaque",
+              "dados",
+              "encerramento",
+              "topico",
+              "codigo",
+              "terminal",
+              "passos",
+              "antes-depois",
+              "diagrama",
+              "resumo",
+              "fim",
+              "problema",
+              "solucao",
+              "beneficios",
+              "prova",
+              "chamada",
+              "frase",
+              "palavra",
+              "imagem-cheia",
+              "duas-colunas",
+              "pergunta",
+              "lousa",
+              "video",
+              "tweet",
+              "audio"
+            ],
+            "description": "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio."
+          },
+          "tema": {
+            "enum": [
+              "default",
+              "dark",
+              "chalkboard",
+              "editorial",
+              "technical",
+              "pitch",
+              "minimal",
+              "classic",
+              "poster"
+            ],
+            "description": "Theme of this slide. Without it, the project theme."
+          },
+          "fala": {
+            "description": "Nota do apresentador. Aparece só no painel e na impressão com notas.",
+            "type": "string"
+          },
+          "parte": {
+            "description": "Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela.",
+            "type": "string"
+          },
+          "rotulo": {
+            "description": "Troca a etiqueta do layout neste slide.",
+            "type": "string"
+          },
+          "som": {
+            "type": "boolean",
+            "description": "true plays the video of the slide with sound."
+          },
+          "audio": {
+            "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "src"
+                ],
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": "File or URL."
+                  },
+                  "alt": {
+                    "type": "string",
+                    "description": "Alternative text."
+                  },
+                  "legenda": {
+                    "type": "string",
+                    "description": "Caption."
+                  },
+                  "credito": {
+                    "type": "string",
+                    "description": "Credit, shown over the media."
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "corpo": {
+            "type": "string",
+            "description": "Markdown text, for layouts that read a free text body."
+          },
+          "anotacoes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A mark drawn in the presenter panel and saved by Slidesfy.",
+              "required": [
+                "id",
+                "pontos"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "pontos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "x0, y0, x1, y1… in slide pixels."
+                },
+                "ferramenta": {
+                  "enum": [
+                    "caneta",
+                    "marcador",
+                    "seta",
+                    "circulo",
+                    "retangulo",
+                    "check",
+                    "xis",
+                    "texto"
+                  ]
+                },
+                "cor": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{3,8}$"
+                },
+                "espessura": {
+                  "type": "number"
+                },
+                "texto": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Written by Slidesfy when the presenter draws. Keep it as it is."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "capa"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout capa (default, dark, chalkboard, editorial, technical, pitch, minimal, classic, poster).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que completa o título.",
+                  "type": "string"
+                },
+                "edicao": {
+                  "description": "Data, número ou nome da edição.",
+                  "type": "string"
+                },
+                "modulo": {
+                  "description": "Nome do módulo ou da trilha.",
+                  "type": "string"
+                },
+                "autor": {
+                  "description": "Autor ou data.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "parte"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout parte (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que completa o título.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "ideia"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout ideia (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que completa o título.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "citacao"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout citacao (default, dark, chalkboard, classic).",
+              "properties": {
+                "citacao": {
+                  "description": "Texto exato da passagem.",
+                  "type": "string"
+                },
+                "fonte": {
+                  "description": "Obra e trecho, separados por vírgula.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "citacao",
+                "fonte"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "numero"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout numero (default, dark, chalkboard, poster).",
+              "properties": {
+                "numero": {
+                  "description": "Algarismos ou palavras.",
+                  "type": "string"
+                },
+                "legenda": {
+                  "description": "O que o número mede.",
+                  "type": "string"
+                },
+                "fundo": {
+                  "description": "petroleo, turquesa ou claro.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "numero",
+                "legenda"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "historia"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout historia (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "cena": {
+                  "description": "O que aconteceu.",
+                  "type": "string"
+                },
+                "licao": {
+                  "description": "O que o caso mostra.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "cena",
+                "licao"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "comparacao"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout comparacao (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "esquerda": {
+                  "description": "Dois itens: o nome do lado e a frase.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "direita": {
+                  "description": "Dois itens: o nome do lado e a frase.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "esquerda",
+                "direita"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "pratica"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout pratica (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "lista"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout lista (default, dark, chalkboard, editorial, minimal, classic, poster).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "fundo": {
+                  "description": "petroleo, turquesa ou claro.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "aplicativo"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout aplicativo (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "software-house"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout software-house (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "plano"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout plano (default, dark, chalkboard, pitch).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "observacao": {
+                  "description": "Condição ou prazo.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "perguntas"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout perguntas (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Frases paralelas. Entram uma por vez a cada avanço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "caminho"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout caminho (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Etapas do percurso.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inicio": {
+                  "description": "Primeiro número da lista.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "texto"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout texto (default, dark, chalkboard, editorial, classic).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "imagem"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout imagem (default, dark, chalkboard, editorial, classic, poster).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "imagem": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "legenda": {
+                  "description": "Legenda da imagem.",
+                  "type": "string"
+                },
+                "frase": {
+                  "description": "Frase sobre a imagem.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "imagem"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "proximo"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout proximo (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que completa o título.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "convite"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout convite (default, dark, chalkboard).",
+              "properties": {
+                "titulo": {
+                  "description": "Frase principal do slide, escrita como afirmação.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que completa o título.",
+                  "type": "string"
+                },
+                "link": {
+                  "description": "Endereço mostrado em uma pílula.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "abertura"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout abertura (editorial).",
+              "properties": {
+                "titulo": {
+                  "description": "Manchete do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase que apresenta a parte.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "manchete"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout manchete (editorial).",
+              "properties": {
+                "titulo": {
+                  "description": "Manchete do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Linha fina.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "destaque"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout destaque (editorial).",
+              "properties": {
+                "frase": {
+                  "description": "A frase em destaque.",
+                  "type": "string"
+                },
+                "autor": {
+                  "description": "Autor ou fonte da frase.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "frase"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "dados"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout dados (editorial).",
+              "properties": {
+                "titulo": {
+                  "description": "Manchete do slide.",
+                  "type": "string"
+                },
+                "dados": {
+                  "description": "Cada item traz valor e legenda.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "valor": {
+                        "type": "string"
+                      },
+                      "legenda": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "dados"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "encerramento"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout encerramento (editorial, classic).",
+              "properties": {
+                "titulo": {
+                  "description": "Manchete do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Frase final.",
+                  "type": "string"
+                },
+                "link": {
+                  "description": "Endereço.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "topico"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout topico (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "O que o assunto cobre.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "codigo"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout codigo (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "linguagem": {
+                  "description": "Nome da linguagem, mostrado no canto do bloco.",
+                  "type": "string"
+                },
+                "codigo": {
+                  "description": "O trecho, em bloco literal do YAML.",
+                  "type": "string"
+                },
+                "notas": {
+                  "description": "Observações sobre o trecho. Entram uma por vez.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "codigo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "terminal"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout terminal (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "linhas": {
+                  "description": "Linhas da sessão. Comandos começam com cifrão e espaço.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "linhas"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "passos"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout passos (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Os passos, em ordem.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "antes-depois"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout antes-depois (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "antes": {
+                  "description": "Código antes da mudança.",
+                  "type": "string"
+                },
+                "depois": {
+                  "description": "Código depois da mudança.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "antes",
+                "depois"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "diagrama"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout diagrama (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "imagem": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "legenda": {
+                  "description": "Legenda.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "imagem"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "resumo"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout resumo (technical).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "O que a turma leva.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "fim"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout fim (technical, minimal, poster).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Próximo passo.",
+                  "type": "string"
+                },
+                "link": {
+                  "description": "Endereço.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "problema"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout problema (pitch).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Dores, uma por item.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "solucao"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout solucao (pitch).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Explicação.",
+                  "type": "string"
+                },
+                "imagem": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "titulo",
+                "apoio"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "beneficios"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout beneficios (pitch).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "cartoes": {
+                  "description": "Cada cartão traz titulo e texto.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "titulo": {
+                        "type": "string"
+                      },
+                      "texto": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "cartoes"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "prova"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout prova (pitch).",
+              "properties": {
+                "depoimento": {
+                  "description": "Texto exato.",
+                  "type": "string"
+                },
+                "autor": {
+                  "description": "Nome do autor.",
+                  "type": "string"
+                },
+                "cargo": {
+                  "description": "Papel ou empresa.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "depoimento",
+                "autor"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "chamada"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout chamada (pitch).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "O que acontece depois.",
+                  "type": "string"
+                },
+                "link": {
+                  "description": "Endereço da ação.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo",
+                "link"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "frase"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout frase (minimal, poster).",
+              "properties": {
+                "frase": {
+                  "description": "A frase.",
+                  "type": "string"
+                },
+                "fundo": {
+                  "description": "petroleo, turquesa ou claro.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "frase"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "palavra"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout palavra (minimal).",
+              "properties": {
+                "palavra": {
+                  "description": "Uma ou duas palavras.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Linha pequena abaixo.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "palavra"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "imagem-cheia"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout imagem-cheia (minimal).",
+              "properties": {
+                "imagem": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "legenda": {
+                  "description": "Legenda.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "imagem"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "duas-colunas"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout duas-colunas (classic).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "esquerda": {
+                  "description": "Primeiro item é o subtítulo. Os demais são tópicos.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "direita": {
+                  "description": "Primeiro item é o subtítulo. Os demais são tópicos.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "titulo",
+                "esquerda",
+                "direita"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "pergunta"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout pergunta (poster).",
+              "properties": {
+                "pergunta": {
+                  "description": "A pergunta.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Como responder.",
+                  "type": "string"
+                },
+                "fundo": {
+                  "description": "petroleo, turquesa ou claro.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pergunta"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "lousa"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout lousa (every theme).",
+              "properties": {
+                "fundo": {
+                  "description": "preto (padrão, com brilho discreto em movimento), branco, quadro (verde de giz) ou escuro.",
+                  "type": "string"
+                },
+                "titulo": {
+                  "description": "Título opcional no alto da lousa.",
+                  "type": "string"
+                },
+                "lousa": {
+                  "description": "Só em projetos em Markdown anteriores à 0.5.0: arquivo SVG da lousa. No slidesfy.json, os traços ficam em anotacoes.",
+                  "type": "string"
+                }
+              },
+              "required": []
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "video"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout video (every theme).",
+              "properties": {
+                "video": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "inicio": {
+                  "description": "Segundo em que o vídeo começa.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "legenda": {
+                  "description": "Linha discreta no rodapé, sobre o vídeo.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "video"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "tweet"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout tweet (every theme).",
+              "properties": {
+                "tweet": {
+                  "description": "Link do post, como https://x.com/usuario/status/123.",
+                  "type": "string"
+                },
+                "legenda": {
+                  "description": "Linha discreta abaixo do post.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tweet"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "audio"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout audio (every theme).",
+              "properties": {
+                "audio": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "titulo": {
+                  "description": "O que o público está ouvindo.",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "Quem fala ou de onde vem o áudio.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "audio",
+                "titulo"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -44,4 +44,4 @@ Monte o roteiro assim antes de escrever:
 
 ## Aulas de uma série
 
-Em um curso com várias apresentações, mantenha a mesma estrutura em todas. Quando as aulas seguem um formato fixo, deixe as partes por conta de `[partes_por_layout]` no `slidesfy.toml` e use o campo `parte` só nas aulas especiais, como a primeira e a última.
+Em um curso com várias apresentações, mantenha a mesma estrutura em todas. Quando as aulas seguem um formato fixo, monte as partes com `partes_por_layout` no `slidesfy.json` e use o campo `parte` só nas aulas especiais, como a primeira e a última.

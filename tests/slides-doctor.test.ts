@@ -1,6 +1,6 @@
 /** Verifies the slides doctor: findings per slide, exit codes, MCP tools and the themes catalog. */
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -9,20 +9,22 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { diagnoseSlides, formatSlidesReport } from "../src/slides/doctor.ts";
 import { registerSlidesTools } from "../src/mcp/tools/slides.ts";
 import { ExitCode } from "../src/app/exit-codes.ts";
+import { gravarProjetoJson } from "../src/slides/projeto.ts";
 
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "slides-"));
-  writeFileSync(join(dir, "slidesfy.toml"), 'titulo = "Curso"\ntema = "default"\n');
   mkdirSync(join(dir, "aula-01"));
-  writeFileSync(join(dir, "aula-01", "slides.md"), [
-    "---\napresentacao: Aula 1\netiqueta: Aula 01\n---",
-    "---\nlayout: capa\ntitulo: Abertura\nfala: Receba a turma.\n---",
-    "---\nlayout: historia\ntitulo: Sem cena\nfala: Conte.\n---",
-    "---\nlayout: imagem\ntitulo: Tela\nimagem: falta.png\nfala: Mostre.\n---",
-    "---\nlayout: ideia\ntitulo: Campo a mais\ncor: azul\n---",
-    "---\ntema: inexistente\nlayout: capa\ntitulo: X\nfala: Y\n---",
-  ].join("\n\n"));
+  gravarProjetoJson(join(dir, "aula-01"), {
+    titulo: "Aula 1", etiqueta: "Aula 01", tema: "default",
+    slides: [
+      { layout: "capa", titulo: "Abertura", fala: "Receba a turma." },
+      { layout: "historia", titulo: "Sem cena", fala: "Conte." },
+      { layout: "imagem", titulo: "Tela", imagem: "falta.png", fala: "Mostre." },
+      { layout: "ideia", titulo: "Campo a mais", cor: "azul" },
+      { tema: "inexistente", layout: "capa", titulo: "X", fala: "Y" },
+    ],
+  });
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -32,28 +34,32 @@ test("reports failures and warnings slide by slide", () => {
   expect(report.summary).toMatchObject({ presentations: 1, slides: 5 });
   const issues = report.presentations[0]!.issues.map((i) => `${i.level} ${i.slide} ${i.message}`);
   expect(issues).toContain("fail 2 Falta o campo cena");
-  expect(issues).toContain("fail 3 Media not found: falta.png (looked in the presentation folder, the project root, assets/images and assets/videos)");
+  expect(issues).toContain("fail 3 Media not found: falta.png (looked in the project root, assets/images and assets/videos)");
   expect(issues).toContain("warn 4 Field cor is not part of layout ideia and is ignored.");
   expect(issues).toContain("warn 4 No speaker note (fala).");
   expect(issues).toContain("fail 5 Tema desconhecido: inexistente");
   expect(formatSlidesReport(report)).toContain("✗ aula-01");
 });
 
-test("a directory without presentations fails and an unknown default theme is reported", () => {
+test("a directory without a project fails and an unknown project theme is reported", () => {
   const empty = mkdtempSync(join(tmpdir(), "slides-empty-"));
-  writeFileSync(join(empty, "slidesfy.toml"), 'tema = "nenhum"\n');
+  const unknown = mkdtempSync(join(tmpdir(), "slides-theme-"));
+  gravarProjetoJson(unknown, { titulo: "X", tema: "nenhum", slides: [{ layout: "capa", titulo: "X", fala: "Y" }] });
   try {
     const report = diagnoseSlides(empty);
     expect(report.ok).toBe(false);
-    expect(report.collectionIssues.map((i) => i.message).join("\n")).toContain("Unknown default theme in slidesfy.toml: nenhum");
-    expect(report.collectionIssues.map((i) => i.message).join("\n")).toContain("No presentation found");
-  } finally { rmSync(empty, { recursive: true, force: true }); }
+    expect(report.collectionIssues.map((i) => i.message).join("\n")).toContain("No slidesfy.json");
+    expect(diagnoseSlides(unknown).presentations[0]!.issues.map((i) => i.message)).toContain("Unknown project theme: nenhum");
+  } finally { rmSync(empty, { recursive: true, force: true }); rmSync(unknown, { recursive: true, force: true }); }
 });
 
-test("every theme showcase presentation passes the doctor", () => {
-  const report = diagnoseSlides(resolve(import.meta.dir, "../themes"));
-  expect(report.summary.fail).toBe(0);
-  expect(report.presentations.length).toBeGreaterThanOrEqual(9);
+test("every theme showcase project passes the doctor", () => {
+  for (const id of ["default", "dark", "chalkboard", "editorial", "technical", "pitch", "minimal", "classic", "poster"]) {
+    const report = diagnoseSlides(resolve(import.meta.dir, "../themes", id));
+    expect(report.summary.fail).toBe(0);
+    expect(report.summary.warn).toBe(0);
+    expect(report.presentations).toHaveLength(1);
+  }
 });
 
 test("CLI doctor exits with SLIDES when a slide fails", () => {
@@ -70,7 +76,7 @@ test("MCP exposes slides_doctor, themes_list and theme_show", async () => {
   const [left, right] = InMemoryTransport.createLinkedPair();
   await server.connect(left); await client.connect(right);
   try {
-    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["slides_doctor", "themes_list", "theme_show"]);
+    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["slides_doctor", "slides_schema", "themes_list", "theme_show"]);
     const doctor = await client.callTool({ name: "slides_doctor", arguments: { dir } });
     expect(doctor.isError).toBe(true);
     const list = await client.callTool({ name: "themes_list", arguments: {} });
@@ -84,12 +90,11 @@ test("MCP exposes slides_doctor, themes_list and theme_show", async () => {
 test("theme ids of 0.1.0 still work and the doctor asks to rename them", () => {
   const old = mkdtempSync(join(tmpdir(), "slides-legacy-"));
   try {
-    writeFileSync(join(old, "slidesfy.toml"), 'tema = "padrao"\n');
-    writeFileSync(join(old, "slides.md"), "---\ntema: tecnico\nlayout: capa\ntitulo: X\nfala: Y\n---\n");
+    gravarProjetoJson(old, { titulo: "X", tema: "padrao", slides: [{ tema: "tecnico", layout: "capa", titulo: "X", fala: "Y" }] });
     const report = diagnoseSlides(old);
     expect(report.theme).toBe("default");
     expect(report.presentations[0]!.themes).toEqual(["technical"]);
     expect(report.summary.fail).toBe(0);
-    expect(report.collectionIssues.map((i) => i.message).join("\n")).toContain("renamed to default");
+    expect(report.presentations[0]!.issues.map((i) => i.message).join("\n")).toContain("renamed to default");
   } finally { rmSync(old, { recursive: true, force: true }); }
 });

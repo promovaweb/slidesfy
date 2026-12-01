@@ -17,7 +17,7 @@ test("every theme starts a project that passes the doctor", () => {
     const target = join(dir, theme);
     const result = run(target, "--theme", theme);
     expect(result.exitCode).toBe(ExitCode.SUCCESS);
-    expect(existsSync(join(target, "slidesfy.toml"))).toBe(true);
+    expect(existsSync(join(target, "slidesfy.json"))).toBe(true);
     const report = diagnoseSlides(target);
     expect(report.summary.fail).toBe(0);
     expect(report.presentations[0]!.themes).toEqual([theme]);

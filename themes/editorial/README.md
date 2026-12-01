@@ -14,7 +14,7 @@ Papel claro, fio petróleo no alto com a etiqueta e o número da página, manche
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "editorial"`. Em um slide, `tema: editorial` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-editorial` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "editorial"`. Em um slide só, `"tema": "editorial"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-editorial` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,9 +26,9 @@ Manchete gigante sobre papel claro, com a edição no fio do alto. Use para: pri
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `edicao` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `edicao` | texto | não |
 
 ### `abertura`
 
@@ -38,8 +38,8 @@ Fundo petróleo com o numeral da parte em tamanho gigante. Use para: começo de 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `manchete`
 
@@ -49,8 +49,8 @@ Uma manchete de largura inteira e uma linha fina. Use para: afirmação principa
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `texto`
 
@@ -60,7 +60,7 @@ Título à esquerda e texto em Markdown em duas colunas. Use para: explicação 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 
 ### `destaque`
 
@@ -70,8 +70,8 @@ Frase grande com barra turquesa e autoria. Use para: citação ou frase para gua
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `frase` | texto de uma linha | sim |
-| `autor` | texto de uma linha | não |
+| `frase` | texto | sim |
+| `autor` | texto | não |
 
 ### `dados`
 
@@ -81,7 +81,7 @@ Título e uma fileira de números com legenda, separados por fios. Use para: doi
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `dados` | lista de objetos | sim |
 
 ### `lista`
@@ -92,7 +92,7 @@ Título à esquerda e itens numerados com fios à direita. Use para: passos ou t
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `imagem`
@@ -103,9 +103,9 @@ Imagem sangrada à direita e título com legenda à esquerda. Use para: foto, ca
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim |
-| `legenda` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim |
+| `legenda` | texto | não |
 
 ### `encerramento`
 
@@ -115,9 +115,9 @@ Fundo petróleo, manchete final e endereço. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `link` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `link` | texto | não |
 
 ## Cuidados
 

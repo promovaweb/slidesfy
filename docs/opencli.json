@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "summary": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server.",
     "description": "Slides in Markdown with themes: presentation server, presenter panel with annotations, slide diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -129,7 +129,7 @@
       },
       {
         "name": "init",
-        "description": "Start a Slidesfy project: a slidesfy.toml and a first presentation in the chosen theme.",
+        "description": "Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, and the asset folders.",
         "arguments": [
           {
             "name": "dir",
@@ -174,7 +174,7 @@
           },
           {
             "name": "--title",
-            "description": "Title of the collection and of the first presentation. Defaults to the directory name.",
+            "description": "Title of the project. Defaults to the directory name.",
             "arguments": [
               {
                 "name": "title",
@@ -216,7 +216,7 @@
         "arguments": [
           {
             "name": "dir",
-            "description": "Slides directory with slidesfy.toml and Markdown presentations. Defaults to the current directory.",
+            "description": "Project directory with slidesfy.json, or a directory of projects. Defaults to the current directory.",
             "required": false
           }
         ],
@@ -352,6 +352,28 @@
           {
             "code": 6,
             "description": "NOT_FOUND: Requested resource does not exist."
+          }
+        ]
+      },
+      {
+        "name": "schema",
+        "description": "Print the JSON Schema of slidesfy.json, with every layout and field of every theme.",
+        "examples": [
+          "slidesfy schema",
+          "slidesfy schema > slidesfy.schema.json"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
           }
         ]
       },

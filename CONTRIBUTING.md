@@ -37,7 +37,10 @@ src/
   skill/                  documentação embutida (--skill)
   tui/                    TUI; screens/slides.ts e screens/themes.ts são do Slidesfy
   slides/
-    content.ts            leitura da pasta, do slidesfy.toml e do Markdown com frontmatter
+    content.ts            leitura do projeto: slidesfy.json e bibliotecas de projetos
+    projeto.ts            formato do slidesfy.json: tipos, leitura e gravação
+    schema.ts             JSON Schema gerado dos temas e dos layouts universais
+    universais.ts         layouts de todos os temas: lousa, video, tweet e audio
     doctor.ts             diagnóstico dos slides, usado pelo CLI, pela TUI e pelo MCP
     types.ts              tipos compartilhados entre servidor e navegador
     themes/               um pacote por tema: definicao.ts, Tema.tsx e tema.css
@@ -56,7 +59,7 @@ O kit pede código em inglês. Os módulos que vieram do Slidesfy original (`src
 
 ## Temas
 
-Cada tema é um pacote em `src/slides/themes/<tema>/`. A definição em `definicao.ts` é a fonte da verdade: dela saem a skill `skills/slidesfy-theme-<tema>/SKILL.md`, a apresentação `themes/<tema>/slides.md`, o README da vitrine e a validação do doctor. Depois de criar ou alterar um tema ou um layout:
+Cada tema é um pacote em `src/slides/themes/<tema>/`. A definição em `definicao.ts` é a fonte da verdade: dela saem a skill `skills/slidesfy-theme-<tema>/SKILL.md`, o modelo `skills/slidesfy-theme-<tema>/modelo.json`, o projeto `themes/<tema>/slidesfy.json`, o schema `schema/slidesfy.schema.json`, o README da vitrine e a validação do doctor. Depois de criar ou alterar um tema ou um layout:
 
 ```bash
 bun run themes:generate     # skills, exemplos e READMEs da vitrine

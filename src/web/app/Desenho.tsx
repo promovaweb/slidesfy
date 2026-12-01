@@ -59,7 +59,7 @@ function amostras(t: Traco): number[][] {
 }
 
 /** Draws one mark with its tool, color and width. */
-function Marca({ t }: { t: Traco }) {
+export function Marca({ t }: { t: Traco }) {
   const cor = t.cor ?? COR_PADRAO;
   const e = t.espessura ?? 7;
   const [x0 = 0, y0 = 0, x1 = x0, y1 = y0] = t.pontos;

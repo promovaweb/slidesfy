@@ -1,0 +1,125 @@
+/**
+ * JSON Schema of slidesfy.json, built from the theme definitions and the universal layouts.
+ * Agents validate the file they write against it. A slide is checked by its layout: the
+ * schema lists the fields of every layout name, and the doctor checks the layout against the
+ * theme of each slide, which the schema cannot know.
+ */
+import { ENDERECO_DO_SCHEMA } from "./projeto.ts";
+import { camposGerais, type CampoDef } from "./themes/tipos.ts";
+import { temas } from "./themes/definicoes.ts";
+import { layoutsUniversais } from "./universais.ts";
+import { BRAND_COLOR_ROLES } from "./media.ts";
+
+type Esquema = Record<string, unknown>;
+
+const midia: Esquema = {
+  description: "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+  oneOf: [
+    { type: "string" },
+    {
+      type: "object",
+      required: ["src"],
+      properties: {
+        src: { type: "string", description: "File or URL." },
+        alt: { type: "string", description: "Alternative text." },
+        legenda: { type: "string", description: "Caption." },
+        credito: { type: "string", description: "Credit, shown over the media." },
+      },
+      additionalProperties: false,
+    },
+  ],
+};
+
+const traco: Esquema = {
+  type: "object",
+  description: "A mark drawn in the presenter panel and saved by Slidesfy.",
+  required: ["id", "pontos"],
+  properties: {
+    id: { type: "string" },
+    pontos: { type: "array", items: { type: "number" }, description: "x0, y0, x1, y1… in slide pixels." },
+    ferramenta: { enum: ["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis", "texto"] },
+    cor: { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" },
+    espessura: { type: "number" },
+    texto: { type: "string" },
+  },
+};
+
+/** Schema of one field, by its kind. */
+function campo(c: CampoDef): Esquema {
+  const base = { description: c.descricao };
+  switch (c.tipo) {
+    case "numero": return { ...base, type: ["number", "string"] };
+    case "lista": return { ...base, type: "array", items: { type: "string" } };
+    case "objetos": return { ...base, type: "array", items: { type: "object", properties: Object.fromEntries((c.chaves ?? []).map((k) => [k, { type: "string" }])) } };
+    case "imagem": return { ...base, ...midia };
+    default: return { ...base, type: "string" };
+  }
+}
+
+/** Builds the JSON Schema of the project file. */
+export function construirSchema(): Esquema {
+  const layouts = new Map<string, { temas: string[]; campos: Map<string, CampoDef> }>();
+  const registrar = (nome: string, tema: string, campos: CampoDef[]) => {
+    const atual = layouts.get(nome) ?? { temas: [] as string[], campos: new Map<string, CampoDef>() };
+    atual.temas.push(tema);
+    for (const c of campos) if (!atual.campos.has(c.nome)) atual.campos.set(c.nome, c);
+    layouts.set(nome, atual);
+  };
+  for (const tema of Object.values(temas)) for (const l of tema.layouts) registrar(l.nome, tema.id, l.campos);
+  for (const l of layoutsUniversais) registrar(l.nome, "*", l.campos);
+
+  const gerais: Esquema = Object.fromEntries(camposGerais.filter((c) => c.nome !== "layout").map((c) => [c.nome, campo(c)]));
+  gerais.tema = { enum: Object.keys(temas), description: "Theme of this slide. Without it, the project theme." };
+  gerais.som = { type: "boolean", description: "true plays the video of the slide with sound." };
+  gerais.corpo = { type: "string", description: "Markdown text, for layouts that read a free text body." };
+  gerais.anotacoes = { type: "array", items: traco, description: "Written by Slidesfy when the presenter draws. Keep it as it is." };
+
+  const porLayout = [...layouts].map(([nome, { temas: deTemas, campos }]) => ({
+    if: { properties: { layout: { const: nome } }, required: ["layout"] },
+    then: {
+      description: `Layout ${nome} (${deTemas.includes("*") ? "every theme" : deTemas.join(", ")}).`,
+      properties: Object.fromEntries([...campos.values()].map((c) => [c.nome, campo(c)])),
+      required: [...campos.values()].filter((c) => c.obrigatorio).map((c) => c.nome),
+    },
+  }));
+
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: ENDERECO_DO_SCHEMA,
+    title: "Slidesfy project",
+    description: "A whole Slidesfy project in one file: settings, brand, slides, notes and saved drawings. Media files stay next to it, in assets/.",
+    type: "object",
+    required: ["slides"],
+    properties: {
+      $schema: { type: "string" },
+      versao: { const: 1 },
+      titulo: { type: "string", description: "Title of the presentation." },
+      descricao: { type: "string" },
+      etiqueta: { type: "string", description: "Short label shown above the title, as \"Encontro 01\"." },
+      tema: { enum: Object.keys(temas), default: "default" },
+      acento: { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" },
+      duracao_minutos: { type: "number", description: "Planned duration. Enables the pace ruler of the panel." },
+      camera: { description: "Corner kept free for the camera.", oneOf: [{ enum: ["direita", "esquerda"] }, { const: false }] },
+      marca: {
+        type: "object",
+        properties: {
+          nome: { type: "string" },
+          logo: { type: "string", description: "Logo for light backgrounds, as assets/brand/logo.png." },
+          logo_escuro: { type: "string", description: "Logo for dark backgrounds." },
+          cores: { type: "object", properties: Object.fromEntries(BRAND_COLOR_ROLES.map((p) => [p, { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" }])), additionalProperties: false },
+        },
+      },
+      rotulos: { type: "object", additionalProperties: { type: "string" }, description: "Label of each layout, shown above the title." },
+      partes_por_layout: { type: "object", additionalProperties: { type: "string" } },
+      slides: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["layout"],
+          properties: { layout: { enum: [...layouts.keys()], description: "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio." }, ...gerais },
+          allOf: porLayout,
+        },
+      },
+    },
+  };
+}

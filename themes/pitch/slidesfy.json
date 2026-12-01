@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Pitch",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "pitch",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "O Plano Founders",
+      "apoio": "Doze meses ao lado do seu projeto."
+    },
+    {
+      "layout": "problema",
+      "parte": "Layouts",
+      "fala": "Layout problema. Situação atual do público.",
+      "titulo": "O sistema fica pronto e não sai",
+      "itens": [
+        "A lista de ajustes não acaba",
+        "Nenhum cliente viu a tela",
+        "O preço ainda não existe"
+      ]
+    },
+    {
+      "layout": "solucao",
+      "fala": "Layout solucao. Como a oferta resolve.",
+      "titulo": "Um encontro por dia útil",
+      "apoio": "Você traz o projeto e sai com a próxima tarefa definida."
+    },
+    {
+      "layout": "beneficios",
+      "fala": "Layout beneficios. O que o cliente ganha.",
+      "titulo": "O que você passa a ter",
+      "cartoes": [
+        {
+          "titulo": "Direção",
+          "texto": "Uma próxima tarefa a cada encontro."
+        },
+        {
+          "titulo": "Companhia",
+          "texto": "Uma turma construindo junto."
+        },
+        {
+          "titulo": "Revisão",
+          "texto": "Outros olhos sobre o seu sistema."
+        }
+      ]
+    },
+    {
+      "layout": "prova",
+      "fala": "Layout prova. Fala real de cliente ou aluno.",
+      "depoimento": "Texto exato do depoimento recebido.",
+      "autor": "Nome do autor",
+      "cargo": "Papel ou empresa"
+    },
+    {
+      "layout": "plano",
+      "fala": "Layout plano. Conteúdo da oferta.",
+      "titulo": "Doze meses de plano",
+      "itens": [
+        "Encontro por dia útil",
+        "Consultoria individual",
+        "Formação Vibe Coding"
+      ],
+      "observacao": "Entrada a qualquer momento."
+    },
+    {
+      "layout": "chamada",
+      "fala": "Layout chamada. Último slide.",
+      "titulo": "Traga o seu sistema",
+      "apoio": "Fale com a equipe e veja como entrar.",
+      "link": "promovaweb.com/planos/founders"
+    }
+  ]
+}

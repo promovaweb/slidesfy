@@ -1,5 +1,5 @@
 /**
- * Desenha um slide com o tema e o layout que o frontmatter dele informa.
+ * Desenha um slide com o tema e o layout que o slide informa no slidesfy.json.
  * Reduz o conteúdo do slide quando o texto não cabe, para nenhum texto ficar cortado.
  */
 import { useLayoutEffect, useRef } from "react";
@@ -7,6 +7,10 @@ import type { Apresentacao, Slide } from "../../slides/types.ts";
 import type { Ctx } from "./pecas.tsx";
 import { registro } from "./temas.ts";
 import { Lousa } from "./Lousa.tsx";
+import { Audio, Tweet, Video } from "./Universais.tsx";
+import { Marca } from "./Desenho.tsx";
+import { campoDeMidia } from "../../slides/midia.ts";
+import { enderecoDaMidia } from "./pecas.tsx";
 
 interface Propriedades {
   apresentacao: Apresentacao;
@@ -97,8 +101,22 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   return (
     <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${apresentacao.camera ? `com-camera camera-${apresentacao.camera}` : ""} ${apresentacao.camera && marcarCamera ? "marca-camera" : ""} ${marca ? "com-marca" : ""}`} style={{ width: largura, height: altura }}>
       {marca && <style>{marca}</style>}
+      {/* Audio of the slide plays only where the slide is live: the audience window and the presenter current slide. */}
+      {ativo && campoDeMidia(slide.campos["audio"]) ? <audio key={campoDeMidia(slide.campos["audio"])!.src} src={enderecoDaMidia(ctx, campoDeMidia(slide.campos["audio"])!.src)} autoPlay muted={!animado} /> : null}
+      {/* Drawings saved in slidesfy.json, where there is no live annotation layer: thumbnails, print and the magnifier. */}
+      {!ativo && slide.anotacoes?.length ? (
+        <svg className="desenho anotacoes-salvas" viewBox={`0 0 ${largura} ${altura}`} aria-hidden="true">
+          {slide.anotacoes.map((t) => <Marca key={t.id} t={t} />)}
+        </svg>
+      ) : null}
       {slide.layout === "lousa" ? (
         <Lousa c={slide.campos} ctx={ctx} />
+      ) : slide.layout === "video" ? (
+        <Video c={slide.campos} ctx={ctx} />
+      ) : slide.layout === "tweet" ? (
+        <Tweet c={slide.campos} ctx={ctx} />
+      ) : slide.layout === "audio" ? (
+        <Audio c={slide.campos} ctx={ctx} />
       ) : layout ? (
         layout({ c: slide.campos, ctx })
       ) : (

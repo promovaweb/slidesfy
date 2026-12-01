@@ -5,7 +5,7 @@ description: Cria ou altera um tema do Slidesfy, o framework de slides da Promov
 
 # Slidesfy: criar ou alterar um tema
 
-Um tema do Slidesfy é um pacote: proporção, layouts com os campos de frontmatter, componentes React, estilos, uma apresentação de exemplo, prints reais e uma skill `slidesfy-theme-<tema>` gerada da definição. Todos os temas seguem o design system da Promovaweb.
+Um tema do Slidesfy é um pacote: proporção, layouts com os campos, componentes React, estilos, um projeto de exemplo (`themes/<tema>/slidesfy.json`), um modelo completo (`modelo.json`), prints reais e uma skill `slidesfy-theme-<tema>` gerada da definição. Todos os temas seguem o design system da Promovaweb.
 
 ## Leitura prévia
 

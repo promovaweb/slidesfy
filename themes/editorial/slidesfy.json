@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Editorial",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "editorial",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "O código ficou barato",
+      "apoio": "O que muda para o profissional que monta sistemas.",
+      "edicao": "Dezembro de 2026"
+    },
+    {
+      "layout": "abertura",
+      "fala": "Layout abertura. Começo de cada parte.",
+      "parte": "O problema",
+      "titulo": "O problema",
+      "apoio": "Por que tanto sistema pronto continua sem cliente."
+    },
+    {
+      "layout": "manchete",
+      "fala": "Layout manchete. Afirmação principal de um trecho.",
+      "titulo": "Escolher o que construir virou o trabalho",
+      "apoio": "Com o agente escrevendo o código, sobra a parte que ninguém faz por você."
+    },
+    {
+      "layout": "texto",
+      "fala": "Layout texto. Explicação que precisa de parágrafos.",
+      "titulo": "Como ler este material",
+      "corpo": "Cada parte abre com uma pergunta do público.\n\nA resposta vem em **uma manchete**, um número ou uma frase em destaque.\n\n- Leia a manchete\n- Olhe o número\n- Guarde a frase"
+    },
+    {
+      "layout": "destaque",
+      "fala": "Layout destaque. Citação ou frase para guardar.",
+      "frase": "Fazer menos não autoriza fazer mal feito.",
+      "autor": "Luiz Eduardo, na aula 1"
+    },
+    {
+      "layout": "dados",
+      "fala": "Layout dados. Dois a quatro números lado a lado.",
+      "titulo": "O plano em números",
+      "dados": [
+        {
+          "valor": "12",
+          "legenda": "meses de acompanhamento"
+        },
+        {
+          "valor": "16",
+          "legenda": "aulas no percurso"
+        },
+        {
+          "valor": "90",
+          "legenda": "dias para a primeira versão"
+        }
+      ]
+    },
+    {
+      "layout": "lista",
+      "fala": "Layout lista. Passos ou tópicos.",
+      "titulo": "Três tarefas para a semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas por dia",
+        "Mostre a ideia a dois clientes"
+      ]
+    },
+    {
+      "layout": "imagem",
+      "fala": "Layout imagem. Foto, captura ou diagrama.",
+      "titulo": "A primeira tela",
+      "imagem": "exemplo.svg",
+      "legenda": "A versão mostrada ao primeiro cliente."
+    },
+    {
+      "layout": "encerramento",
+      "fala": "Layout encerramento. Último slide.",
+      "titulo": "Comece nesta semana",
+      "apoio": "As três tarefas cabem em sete dias.",
+      "link": "promovaweb.com"
+    }
+  ]
+}

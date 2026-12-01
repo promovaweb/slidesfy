@@ -68,7 +68,7 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { id: string; colecao: Colecao; base?: string }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa } = useApresentacao(id);
   const [criandoLousa, setCriandoLousa] = useState(false);
   const novaLousa = (depois: number) => {
     if (criandoLousa) return;
@@ -221,7 +221,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
               </span>
               <Icone nome="avancar" tamanho={28} />
             </button>
-            <button type="button" className="tecla nova-lousa-tecla" onClick={() => novaLousa(estado.i)} disabled={criandoLousa} title="Insere uma lousa em branco depois deste slide, salva em lousas/ como SVG">
+            <button type="button" className="tecla nova-lousa-tecla" onClick={() => novaLousa(estado.i)} disabled={criandoLousa} title="Insere uma lousa depois deste slide. O desenho fica salvo no slidesfy.json">
               <Icone nome="caneta" tamanho={22} />
               <span className="tecla-texto"><span>Nova<br />lousa</span><kbd>L</kbd></span>
             </button>
@@ -318,6 +318,20 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
                         </Palco>
                         <span className="num">{i + 1}</span>
                       </button>
+                      {apresentacao.slides[i]!.layout === "lousa" && (
+                        <button
+                          type="button"
+                          className="remover-lousa"
+                          onClick={() => {
+                            if (!confirm(`Remover a lousa do slide ${i + 1} e o desenho dela?`)) return;
+                            removerLousa(i).catch((e: Error) => alert(e.message));
+                          }}
+                          title={`Remover a lousa do slide ${i + 1}`}
+                          aria-label={`Remover a lousa do slide ${i + 1}`}
+                        >
+                          <Icone nome="limpar" tamanho={13} />
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="nova-lousa"

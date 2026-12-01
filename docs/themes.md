@@ -1,6 +1,6 @@
 # Temas
 
-Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de frontmatter de cada layout, a aparência e a orientação de escrita dos slides. O Markdown de um slide segue a estrutura do tema dele. Uma apresentação pode misturar temas, slide a slide.
+Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de cada layout, a aparência e a orientação de escrita dos slides. Cada slide do `slidesfy.json` segue a estrutura do tema dele. Uma apresentação pode misturar temas, slide a slide.
 
 ## Catálogo
 
@@ -20,14 +20,14 @@ Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de f
 
 ## Skills por tema
 
-Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto. Traz também o roteiro para converter um Markdown qualquer para a estrutura do tema. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
+Cada tema tem uma skill `slidesfy-theme-<tema>`, gerada da definição do tema por `bun run themes:generate`. A skill traz o quando usar, cada layout com os campos e um exemplo pronto, os layouts universais e um `modelo.json` com o projeto completo no tema, todas as opções preenchidas. Para pedir slides a um agente, cite o tema; ele carrega a skill correspondente.
 
 ## Elementos comuns
 
 Todos os temas seguem o design system da Promovaweb e compartilham estas regras:
 
-- **Marca:** Manrope nos títulos e Inter no texto, com a paleta padrão em petróleo `#003E51`, fundo profundo `#00161E`, turquesa `#01E3C4` e turquesa escuro `#15626A`. O `[marca]` do `slidesfy.toml` troca essas cores pelas do projeto e põe o logo dele no rodapé; sem marca, nenhum logo aparece. A exceção é o chalkboard, com letras manuscritas de giz.
-- **Área da câmera:** um retângulo de 448 × 252 px a 40 px das bordas, no canto inferior direito por padrão, fica sem texto. Formas e fundos podem passar por ali. A key `camera` do `slidesfy.toml` troca o lado ou desliga a reserva. No painel, o slide no ar mostra o contorno da área.
+- **Marca:** Manrope nos títulos e Inter no texto, com a paleta padrão em petróleo `#003E51`, fundo profundo `#00161E`, turquesa `#01E3C4` e turquesa escuro `#15626A`. A `marca` do `slidesfy.json` troca essas cores pelas do projeto e põe o logo dele no rodapé; sem marca, nenhum logo aparece. A exceção é o chalkboard, com letras manuscritas de giz.
+- **Área da câmera:** um retângulo de 448 × 252 px a 40 px das bordas, no canto inferior direito por padrão, fica sem texto. Formas e fundos podem passar por ali. A chave `camera` do `slidesfy.json` troca o lado ou desliga a reserva. No painel, o slide no ar mostra o contorno da área.
 - **Rodapé:** o número do slide (`06 / 22`) fica no canto oposto ao da câmera, em todos os slides, ao lado do logo do projeto quando ele existe.
 - **Trilha:** os temas com cabeçalho mostram as partes da apresentação, com a parte atual destacada.
 - **Ajuste do texto:** o conteúdo que não cabe é reduzido até caber na área livre.
@@ -64,7 +64,7 @@ Acrescente o layout à definição do tema, com campos e exemplo. Em `Tema.tsx`,
 
 ## O que não fazer
 
-- Não coloque cor, tamanho de fonte ou HTML no Markdown dos slides.
+- Não coloque cor, tamanho de fonte ou HTML nos campos dos slides.
 - Não copie um tema para dentro da pasta de um curso.
 - Não carregue fonte, script ou imagem de endereço externo.
 - Não ponha texto na área da câmera.

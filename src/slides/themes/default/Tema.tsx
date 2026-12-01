@@ -148,7 +148,7 @@ export const layouts: Record<string, Layout> = {
       <Titulo c={c} faixas={[[40, 76], [50, 68], [200, 60]]} />
       {t(c.legenda) && <p className="apoio a2">{t(c.legenda)}</p>}
     </div>
-    <Imagem arquivo={t(c.imagem)} ctx={ctx} alt={t(c.legenda)} className="a2" />
+    <Imagem arquivo={c.imagem} ctx={ctx} alt={t(c.legenda)} className="a2" />
   </div>, t(c.titulo)),
   proximo: fecho,
   convite: fecho,

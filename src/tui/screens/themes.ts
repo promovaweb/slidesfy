@@ -1,7 +1,7 @@
 /**
  * Themes tab: the theme catalog. A table lists every theme with its ratio and layout
  * count; the detail panel shows the appearance, when to use it and every layout with
- * its frontmatter fields, so the author can write slides without leaving the terminal.
+ * its fields, so the author can write slides without leaving the terminal.
  */
 import { BoxRenderable, TextRenderable } from "@opentui/core";
 import { describeTheme, listThemes } from "../../cli/commands/themes.ts";

@@ -14,7 +14,7 @@ mesma configuração (`~/.{{bin}}/settings.json`), o mesmo cofre de credenciais
 
 ## Mapa
 
-- [slides.md](slides.md): pasta de slides, `slidesfy.toml`, formato do Markdown com frontmatter por slide, partes e avanço por itens.
+- [slides.md](slides.md): pasta do projeto, `slidesfy.json`, mídia, layouts universais, anotações, marca, partes e avanço por itens.
 - [themes.md](themes.md): catálogo de temas, elementos comuns, área da câmera e como criar um tema ou um layout.
 - [cli.md](cli.md): commands, opções globais, convenções de saída e a referência gerada do registry.
 - [tui.md](tui.md): abas, teclas, tema e como criar uma screen.

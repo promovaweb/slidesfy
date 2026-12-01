@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Tema Minimal",
+  "descricao": "Um slide de cada layout.",
+  "etiqueta": "Exemplo",
+  "tema": "minimal",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "fala": "Layout capa. Primeiro slide.",
+      "titulo": "Menos",
+      "apoio": "O que o Getting Real ensina sobre começar."
+    },
+    {
+      "layout": "frase",
+      "parte": "Layouts",
+      "fala": "Layout frase. Cada ideia da fala.",
+      "frase": "Para lançar, bastou cortar um item da lista."
+    },
+    {
+      "layout": "palavra",
+      "fala": "Layout palavra. Ponto de virada.",
+      "palavra": "Corte",
+      "apoio": "A metade que importa fica."
+    },
+    {
+      "layout": "lista",
+      "fala": "Layout lista. Poucos pontos.",
+      "titulo": "Nesta semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas",
+        "Mostre a dois clientes"
+      ]
+    },
+    {
+      "layout": "imagem-cheia",
+      "fala": "Layout imagem-cheia. Foto ou captura que fala sozinha.",
+      "imagem": "exemplo.svg",
+      "legenda": "A primeira versão, no dia do lançamento."
+    },
+    {
+      "layout": "fim",
+      "fala": "Layout fim. Último slide.",
+      "titulo": "Comece hoje",
+      "link": "promovaweb.com"
+    }
+  ]
+}

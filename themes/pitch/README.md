@@ -14,7 +14,7 @@ Painel petróleo à esquerda com o título e área clara à direita com o conte�
 
 ## Como usar
 
-No `slidesfy.toml` da pasta, `tema = "pitch"`. Em um slide, `tema: pitch` no frontmatter. A apresentação de exemplo deste tema está em [slides.md](slides.md), com um slide de cada layout, e a skill `slidesfy-theme-pitch` traz a estrutura completa para um agente escrever os slides.
+No `slidesfy.json` do projeto, `"tema": "pitch"`. Em um slide só, `"tema": "pitch"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-pitch` traz o modelo completo para um agente escrever os slides.
 
 ## Layouts
 
@@ -26,8 +26,8 @@ Título grande sobre petróleo com círculo turquesa. Use para: primeiro slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
 
 ### `problema`
 
@@ -37,7 +37,7 @@ Painel com o título e lista de dores à direita. Use para: situação atual do 
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
 
 ### `solucao`
@@ -48,9 +48,9 @@ Painel com o título e a explicação à direita, com imagem opcional. Use para:
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | sim |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | não |
+| `titulo` | texto | sim |
+| `apoio` | texto | sim |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não |
 
 ### `beneficios`
 
@@ -60,7 +60,7 @@ Título e cartões em grade. Use para: o que o cliente ganha.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `cartoes` | lista de objetos | sim |
 
 ### `prova`
@@ -71,9 +71,9 @@ Depoimento em destaque com autoria. Use para: fala real de cliente ou aluno.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `depoimento` | texto de uma linha | sim |
-| `autor` | texto de uma linha | sim |
-| `cargo` | texto de uma linha | não |
+| `depoimento` | texto | sim |
+| `autor` | texto | sim |
+| `cargo` | texto | não |
 
 ### `plano`
 
@@ -83,9 +83,9 @@ Lista de inclusões com marcas de conferência. Use para: conteúdo da oferta.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
+| `titulo` | texto | sim |
 | `itens` | lista de textos | sim |
-| `observacao` | texto de uma linha | não |
+| `observacao` | texto | não |
 
 ### `chamada`
 
@@ -95,9 +95,9 @@ Chamada para ação com o endereço em pílula turquesa. Use para: último slide
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
-| `titulo` | texto de uma linha | sim |
-| `apoio` | texto de uma linha | não |
-| `link` | texto de uma linha | sim |
+| `titulo` | texto | sim |
+| `apoio` | texto | não |
+| `link` | texto | sim |
 
 ## Cuidados
 

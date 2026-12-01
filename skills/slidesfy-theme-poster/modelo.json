@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Apresentação no tema Poster",
+  "descricao": "Uma frase sobre a apresentação.",
+  "etiqueta": "Encontro 01",
+  "tema": "poster",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "marca": {
+    "nome": "Minha marca",
+    "logo": "assets/brand/logo.png",
+    "logo_escuro": "assets/brand/logo-dark.png",
+    "cores": {
+      "primaria": "#003E51",
+      "profunda": "#00161E",
+      "destaque": "#01E3C4",
+      "destaque_escuro": "#15626A",
+      "fundo": "#F2F8F9"
+    }
+  },
+  "rotulos": {
+    "capa": "Etiqueta do layout"
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Comece pequeno",
+      "apoio": "Aula aberta da Promovaweb.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "frase",
+      "parte": "Primeira parte",
+      "frase": "O não você já tem, então conquiste o sim.",
+      "fundo": "turquesa",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "numero",
+      "numero": "90",
+      "legenda": "dias para a primeira versão no ar",
+      "fundo": "claro",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lista",
+      "titulo": "Nesta semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas",
+        "Mostre a dois clientes"
+      ],
+      "fundo": "Texto do campo fundo",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "pergunta",
+      "pergunta": "Qual sistema você quer montar?",
+      "apoio": "Responda no chat, em duas frases.",
+      "fundo": "Texto do campo fundo",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "imagem",
+      "imagem": "exemplo.svg",
+      "frase": "A primeira versão foi ao ar assim.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Até a próxima aula",
+      "link": "promovaweb.com",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lousa",
+      "parte": "Mídia e lousa",
+      "fundo": "preto",
+      "titulo": "Esboço da arquitetura",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "video",
+      "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "legenda": "Demonstração do painel",
+      "inicio": "90",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "tweet",
+      "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+      "legenda": "O anúncio da semana",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "audio",
+      "audio": "depoimento.mp3",
+      "titulo": "O primeiro cliente",
+      "apoio": "Depoimento gravado em março",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "capa",
+      "titulo": "Comece pequeno",
+      "apoio": "Aula aberta da Promovaweb.",
+      "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
+      "tema": "poster",
+      "som": false,
+      "audio": "assets/vinheta.mp3",
+      "rotulo": "Etiqueta só deste slide"
+    }
+  ]
+}

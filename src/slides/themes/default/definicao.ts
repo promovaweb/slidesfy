@@ -63,7 +63,7 @@ export const defaultTheme: TemaDef = {
   descricao: "Tema de aula da Promovaweb, claro, com capa e aberturas escuras.",
   aparencia: "Fundo quase branco, títulos em petróleo e destaques em turquesa. Capa, fecho, citação, número e abertura de parte ficam em fundo escuro. Manrope nos títulos e Inter no texto. Trilha de partes no alto de cada slide.",
   quandoUsar: ["Aula ao vivo com compartilhamento de tela.", "Sala clara ou projetor fraco.", "Material que também vira PDF.", "Apresentação institucional da marca."],
-  cuidados: ["Intercale slides escuros (parte, citacao, numero) para a tela não ficar clara por muitos slides seguidos.", "Evite cor de destaque muito clara no slidesfy.toml, porque ela some no fundo claro."],
+  cuidados: ["Intercale slides escuros (parte, citacao, numero) para a tela não ficar clara por muitos slides seguidos.", "Evite cor de destaque muito clara no slidesfy.json, porque ela some no fundo claro."],
   roteiro, layouts: layoutsPadrao,
 };
 

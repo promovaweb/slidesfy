@@ -2,13 +2,13 @@
 
 /** Um slide lido do Markdown e já resolvido pelo servidor. */
 export interface Slide {
-  /** Tema do slide: o do frontmatter, o da apresentação ou o da coleção. */
+  /** Tema do slide: o do próprio slide ou o do projeto. */
   tema: string;
   /** Layout do tema que desenha o slide. */
   layout: string;
-  /** Campos do frontmatter, como vieram do arquivo. */
+  /** Campos do slide no slidesfy.json, sem as chaves gerais. */
   campos: Record<string, unknown>;
-  /** Texto em Markdown escrito abaixo do frontmatter do slide. */
+  /** Texto em Markdown do campo corpo. */
   corpo: string;
   /** Nota do apresentador. */
   fala: string;
@@ -20,6 +20,8 @@ export interface Slide {
   passos: number;
   /** Problemas encontrados ao conferir o slide com a estrutura do tema. */
   avisos: string[];
+  /** Drawings saved in slidesfy.json: annotations, or the board of a whiteboard slide. */
+  anotacoes?: Traco[];
 }
 
 /** Uma apresentação inteira, lida dos arquivos Markdown de uma pasta. */
@@ -56,7 +58,7 @@ export interface ResumoDaApresentacao {
   avisos: number;
 }
 
-/** A coleção descrita pelo `slidesfy.toml` da pasta em que o comando rodou. */
+/** A pasta em que o comando rodou: um projeto, ou uma biblioteca de projetos nas subpastas. */
 export interface Colecao {
   titulo: string;
   descricao: string;

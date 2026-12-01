@@ -1,13 +1,15 @@
 ---
 name: slidesfy-theme-chalkboard
-description: Escreve e converte slides no tema Chalkboard do Slidesfy, o framework de slides da Promovaweb. Os mesmos layouts do tema default, desenhados como um quadro de giz. Use quando o slidesfy.toml da pasta ou o frontmatter de um slide trouxer tema chalkboard, quando a pessoa pedir slides no tema Chalkboard, ou quando pedir para converter um Markdown para a estrutura deste tema. Proporção 16:9. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite.
+description: Escreve slides no tema Chalkboard do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Os mesmos layouts do tema default, desenhados como um quadro de giz. Use quando o slidesfy.json trouxer tema chalkboard, quando a pessoa pedir slides no tema Chalkboard, ou quando pedir para converter um texto para a estrutura deste tema. Proporção 16:9. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema Chalkboard
 
-Esta skill traz a estrutura de Markdown do tema `chalkboard`. Cada tema do Slidesfy tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
+Esta skill traz a estrutura do tema `chalkboard` no `slidesfy.json`, o arquivo único do projeto. Cada tema tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
 
-Este arquivo é gerado por `slidesfy/scripts/gerar.ts` a partir de `slidesfy/src/temas/`. Para mudar a estrutura, altere a definição do tema e gere de novo.
+O arquivo [modelo.json](modelo.json) é um projeto completo neste tema, com todos os layouts, todos os campos e os layouts universais. Comece por ele: copie para `slidesfy.json`, troque o conteúdo e apague os slides que não servem.
+
+Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `src/slides/themes/`. Para mudar a estrutura, altere a definição do tema e gere de novo.
 
 ## O tema
 
@@ -15,7 +17,7 @@ Este arquivo é gerado por `slidesfy/scripts/gerar.ts` a partir de `slidesfy/src
 | --- | --- |
 | Identificador | `chalkboard` |
 | Proporção | 16:9, desenhado em 1920 × 1080 |
-| Layouts | 18 |
+| Layouts | 18, mais os universais `lousa`, `video`, `tweet` e `audio` |
 
 Quadro verde com moldura de madeira, títulos em Caveat Brush e texto em Patrick Hand. Cartões, linhas e formas em traço de giz, com giz amarelo, rosa e azul nos destaques.
 
@@ -27,26 +29,29 @@ Quadro verde com moldura de madeira, títulos em Caveat Brush e texto em Patrick
 
 ## Estrutura do arquivo
 
-Cada apresentação é uma pasta com um ou mais arquivos Markdown, lidos em ordem alfabética. O arquivo é uma sequência de blocos de frontmatter YAML entre linhas `---`. O primeiro bloco é o cabeçalho da apresentação. Cada bloco seguinte é um slide.
+O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `images/`, `videos/`). O JSON traz as configurações no topo e os slides em `slides`, na ordem da apresentação:
 
-```markdown
----
-apresentacao: "Título da apresentação"
-etiqueta: "Aula 01"
-tema: "chalkboard"
----
-
----
-layout: "capa"
-titulo: "Comece o seu sistema com o que você tem hoje"
-apoio: "Aula 1 do curso."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Título da apresentação",
+  "etiqueta": "Encontro 01",
+  "tema": "chalkboard",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Comece o seu sistema com o que você tem hoje",
+      "apoio": "Aula 1 do curso.",
+      "fala": "O que o apresentador faz neste slide."
+    }
+  ]
+}
 ```
 
-O tema de um slide vem do campo `tema` do próprio slide. Sem ele, vale o `tema` do cabeçalho da apresentação e, por último, o `tema` do `slidesfy.toml` da pasta. Uma apresentação pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema.
-
-Dentro do texto de um slide, não use uma linha só com `---`, porque ela abre outro bloco.
+O tema de um slide vem do campo `tema` do próprio slide e, sem ele, do `tema` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com `slidesfy schema` (JSON Schema) e `slidesfy doctor`.
 
 ## Campos gerais
 
@@ -54,12 +59,25 @@ Valem em todo slide, de qualquer tema.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `tema` | texto de uma linha | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
-| `layout` | texto de uma linha | sim | Layout do tema que desenha o slide. |
-| `fala` | texto de uma linha | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
-| `parte` | texto de uma linha | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
-| `rotulo` | texto de uma linha | não | Troca a etiqueta do layout neste slide. |
-| `som` | texto de uma linha | não | Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo. |
+| `tema` | texto | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
+| `layout` | texto | sim | Layout do tema que desenha o slide. |
+| `fala` | texto | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
+| `parte` | texto | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
+| `rotulo` | texto | não | Troca a etiqueta do layout neste slide. |
+| `som` | texto | não | Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo. |
+| `audio` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não | Áudio do slide (.mp3, .wav, .ogg, .m4a), tocado na janela do público quando o slide entra. Aceita arquivo do projeto, URL ou objeto com src. |
+| `corpo` | texto em Markdown | não | Texto livre, para os layouts que leem o corpo. |
+| `anotacoes` | lista de traços | não | Escrito pelo Slidesfy quando o apresentador desenha no painel. Preserve como está. |
+
+## Mídia
+
+Campos de imagem, vídeo e áudio aceitam o nome de um arquivo do projeto (procurado na raiz, em `assets/images` e em `assets/videos`), uma URL, ou um objeto com metadados:
+
+```json
+{ "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
+```
+
+Arquivos `.mp4`, `.webm` e `.mov` num campo de imagem tocam como vídeo, mudos e em repetição; `"som": true` liga o som. O campo geral `audio` toca um áudio quando o slide entra.
 
 ## Layouts
 
@@ -90,16 +108,16 @@ Abertura em fundo petróleo, com a etiqueta da apresentação acima do título. 
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `apoio` | texto de uma linha | não | Frase que completa o título. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `apoio` | texto | não | Frase que completa o título. |
 
-```markdown
----
-layout: "capa"
-titulo: "Comece o seu sistema com o que você tem hoje"
-apoio: "Aula 1 do curso."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "capa",
+  "titulo": "Comece o seu sistema com o que você tem hoje",
+  "apoio": "Aula 1 do curso.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `parte`
@@ -108,17 +126,17 @@ Abertura de parte em fundo profundo, com a contagem Parte N de total. Use para: 
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `apoio` | texto de uma linha | não | Frase que completa o título. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `apoio` | texto | não | Frase que completa o título. |
 
-```markdown
----
-layout: "parte"
-parte: "Comecei com pouco"
-titulo: "Comecei com pouco"
-apoio: "Duas histórias e uma mudança a seu favor."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "parte",
+  "parte": "Comecei com pouco",
+  "titulo": "Comecei com pouco",
+  "apoio": "Duas histórias e uma mudança a seu favor.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `ideia`
@@ -127,16 +145,16 @@ Linha turquesa, título grande e uma frase de apoio. Use para: uma afirmação q
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `apoio` | texto de uma linha | não | Frase que completa o título. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `apoio` | texto | não | Frase que completa o título. |
 
-```markdown
----
-layout: "ideia"
-titulo: "O livro é de 2006 e ficou mais útil com a IA"
-apoio: "O trabalho difícil passou a ser escolher o problema."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "ideia",
+  "titulo": "O livro é de 2006 e ficou mais útil com a IA",
+  "apoio": "O trabalho difícil passou a ser escolher o problema.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `citacao`
@@ -145,16 +163,16 @@ Aspas grandes e a passagem em branco sobre fundo profundo. Use para: passagem de
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `citacao` | texto de uma linha | sim | Texto exato da passagem. |
-| `fonte` | texto de uma linha | sim | Obra e trecho, separados por vírgula. |
+| `citacao` | texto | sim | Texto exato da passagem. |
+| `fonte` | texto | sim | Obra e trecho, separados por vírgula. |
 
-```markdown
----
-layout: "citacao"
-citacao: "Menos massa, menos software, menos funcionalidades."
-fonte: "Getting Real, Introdução"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "citacao",
+  "citacao": "Menos massa, menos software, menos funcionalidades.",
+  "fonte": "Getting Real, Introdução",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `numero`
@@ -163,16 +181,16 @@ Número em Display turquesa com a legenda ao lado. Use para: um dado que resume 
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `numero` | texto de uma linha | sim | Algarismos ou palavras. |
-| `legenda` | texto de uma linha | sim | O que o número mede. |
+| `numero` | texto | sim | Algarismos ou palavras. |
+| `legenda` | texto | sim | O que o número mede. |
 
-```markdown
----
-layout: "numero"
-numero: "noventa dias"
-legenda: "O prazo para ter alguma coisa real nas mãos."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "numero",
+  "numero": "noventa dias",
+  "legenda": "O prazo para ter alguma coisa real nas mãos.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `historia`
@@ -181,18 +199,18 @@ Título à esquerda e um cartão com a cena e a lição. Use para: um caso real.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `cena` | texto de uma linha | sim | O que aconteceu. |
-| `licao` | texto de uma linha | sim | O que o caso mostra. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `cena` | texto | sim | O que aconteceu. |
+| `licao` | texto | sim | O que o caso mostra. |
 
-```markdown
----
-layout: "historia"
-titulo: "Montei a empresa sozinho, com uma webcam simples"
-cena: "Fiquei um ano inteiro sozinho na empresa."
-licao: "Quis saber primeiro se o negócio daria certo."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "historia",
+  "titulo": "Montei a empresa sozinho, com uma webcam simples",
+  "cena": "Fiquei um ano inteiro sozinho na empresa.",
+  "licao": "Quis saber primeiro se o negócio daria certo.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `comparacao`
@@ -201,22 +219,24 @@ Título e dois cartões lado a lado. Use para: diferença entre duas coisas.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `esquerda` | lista de textos | sim | Dois itens: o nome do lado e a frase. |
 | `direita` | lista de textos | sim | Dois itens: o nome do lado e a frase. |
 
-```markdown
----
-layout: "comparacao"
-titulo: "Escrever código deixou de ser a barreira"
-esquerda:
-  - "Antes"
-  - "Cada recurso custava duas semanas."
-direita:
-  - "Hoje"
-  - "O agente faz em duas horas."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "comparacao",
+  "titulo": "Escrever código deixou de ser a barreira",
+  "esquerda": [
+    "Antes",
+    "Cada recurso custava duas semanas."
+  ],
+  "direita": [
+    "Hoje",
+    "O agente faz em duas horas."
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `pratica`
@@ -225,19 +245,20 @@ Etiqueta em destaque, título e itens numerados. Use para: passos, regras ou tar
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "pratica"
-titulo: "Três tarefas para a semana"
-itens:
-  - "Escreva o problema"
-  - "Reserve duas horas por dia"
-  - "Mostre a ideia a dois clientes"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "pratica",
+  "titulo": "Três tarefas para a semana",
+  "itens": [
+    "Escreva o problema",
+    "Reserve duas horas por dia",
+    "Mostre a ideia a dois clientes"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `lista`
@@ -246,20 +267,21 @@ Título e itens com marcador turquesa. Use para: lista sem ordem.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "lista"
-rotulo: "Resumo"
-titulo: "O que levar desta aula"
-itens:
-  - "Comece pequeno"
-  - "Corte a lista"
-  - "Mostre cedo"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "lista",
+  "rotulo": "Resumo",
+  "titulo": "O que levar desta aula",
+  "itens": [
+    "Comece pequeno",
+    "Corte a lista",
+    "Mostre cedo"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `aplicativo`
@@ -268,18 +290,19 @@ Lista com faixa turquesa na borda esquerda. Use para: primeira de um par de list
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "aplicativo"
-titulo: "No aplicativo próprio, comece pelo problema"
-itens:
-  - "Escreva o problema"
-  - "Escolha o cliente"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "aplicativo",
+  "titulo": "No aplicativo próprio, comece pelo problema",
+  "itens": [
+    "Escreva o problema",
+    "Escolha o cliente"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `software-house`
@@ -288,18 +311,19 @@ Lista com faixa petróleo na borda esquerda. Use para: segunda de um par de list
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "software-house"
-titulo: "Na software house, o corte entra na proposta"
-itens:
-  - "Prazo fixo"
-  - "Escopo ajustável"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "software-house",
+  "titulo": "Na software house, o corte entra na proposta",
+  "itens": [
+    "Prazo fixo",
+    "Escopo ajustável"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `plano`
@@ -308,18 +332,19 @@ Lista com marcador na cor de destaque. Use para: o que uma oferta inclui. Etique
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "plano"
-titulo: "O que acompanha o plano"
-itens:
-  - "Um encontro por dia útil"
-  - "Uma consultoria individual"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "plano",
+  "titulo": "O que acompanha o plano",
+  "itens": [
+    "Um encontro por dia útil",
+    "Uma consultoria individual"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `perguntas`
@@ -328,18 +353,19 @@ Fundo branco e perguntas com números grandes. Use para: perguntas para a turma.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Frases paralelas. Entram uma por vez a cada avanço. Os itens entram um por vez a cada avanço. |
 
-```markdown
----
-layout: "perguntas"
-titulo: "Escreva agora, no chat"
-itens:
-  - "Qual sistema você quer montar?"
-  - "Qual problema ele resolve?"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "perguntas",
+  "titulo": "Escreva agora, no chat",
+  "itens": [
+    "Qual sistema você quer montar?",
+    "Qual problema ele resolve?"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `caminho`
@@ -348,43 +374,40 @@ Grade de duas colunas com itens numerados, todos juntos. Use para: visão do per
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 | `itens` | lista de textos | sim | Etapas do percurso. |
 | `inicio` | número | não | Primeiro número da lista. |
 
-```markdown
----
-layout: "caminho"
-titulo: "As quatro primeiras aulas"
-inicio: 1
-itens:
-  - "Comece com o que tem"
-  - "O problema que você conhece"
-  - "Pouco tempo a seu favor"
-  - "O cliente certo"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "caminho",
+  "titulo": "As quatro primeiras aulas",
+  "inicio": 1,
+  "itens": [
+    "Comece com o que tem",
+    "O problema que você conhece",
+    "Pouco tempo a seu favor",
+    "O cliente certo"
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `texto`
 
-Título e texto livre em Markdown. Use para: conteúdo que não cabe nos outros layouts. O texto em Markdown abaixo do frontmatter vira o conteúdo do slide.
+Título e texto livre em Markdown. Use para: conteúdo que não cabe nos outros layouts. O campo `corpo`, em Markdown, vira o conteúdo do slide.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
 
-```markdown
----
-layout: "texto"
-titulo: "Como os encontros funcionam"
-fala: "O que o apresentador faz neste slide."
----
-
-Leia o capítulo antes do encontro.
-
-- Responda às perguntas por escrito
-- Leve **uma** dúvida
+```json
+{
+  "layout": "texto",
+  "titulo": "Como os encontros funcionam",
+  "corpo": "Leia o capítulo antes do encontro.\n\n- Responda às perguntas por escrito\n- Leve **uma** dúvida",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `imagem`
@@ -393,18 +416,18 @@ Título à esquerda e imagem à direita, com legenda. Use para: foto, captura de
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `imagem` | nome do arquivo de imagem ou vídeo (pasta da apresentação, assets/images ou assets/videos) | sim | Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos. |
-| `legenda` | texto de uma linha | não | Legenda da imagem. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `imagem` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos. |
+| `legenda` | texto | não | Legenda da imagem. |
 
-```markdown
----
-layout: "imagem"
-titulo: "A primeira tela do sistema"
-imagem: "exemplo.svg"
-legenda: "Versão mostrada ao primeiro cliente."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "imagem",
+  "titulo": "A primeira tela do sistema",
+  "imagem": "exemplo.svg",
+  "legenda": "Versão mostrada ao primeiro cliente.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `proximo`
@@ -413,16 +436,16 @@ Fecho em fundo petróleo. Use para: gancho para o encontro seguinte. Etiqueta pa
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `apoio` | texto de uma linha | não | Frase que completa o título. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `apoio` | texto | não | Frase que completa o título. |
 
-```markdown
----
-layout: "proximo"
-titulo: "Próximo: comece pelo problema que você conhece"
-apoio: "Leia o capítulo 2."
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "proximo",
+  "titulo": "Próximo: comece pelo problema que você conhece",
+  "apoio": "Leia o capítulo 2.",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ### `convite`
@@ -431,18 +454,97 @@ Fecho em fundo petróleo com o endereço em destaque. Use para: chamada para aç
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
-| `titulo` | texto de uma linha | sim | Frase principal do slide, escrita como afirmação. |
-| `apoio` | texto de uma linha | não | Frase que completa o título. |
-| `link` | texto de uma linha | não | Endereço mostrado em uma pílula. |
+| `titulo` | texto | sim | Frase principal do slide, escrita como afirmação. |
+| `apoio` | texto | não | Frase que completa o título. |
+| `link` | texto | não | Endereço mostrado em uma pílula. |
 
-```markdown
----
-layout: "convite"
-titulo: "O seu sistema começa nesta semana"
-apoio: "Veja como entrar na turma."
-link: "promovaweb.com/planos/founders"
-fala: "O que o apresentador faz neste slide."
----
+```json
+{
+  "layout": "convite",
+  "titulo": "O seu sistema começa nesta semana",
+  "apoio": "Veja como entrar na turma.",
+  "link": "promovaweb.com/planos/founders",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+## Layouts universais
+
+Valem em qualquer tema e desenham o próprio palco escuro.
+
+### `lousa`
+
+Quadro para desenhar ao vivo com a paleta do painel. Os traços ficam salvos no próprio slide, em anotacoes. Use para: explicar algo desenhando durante a apresentação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `fundo` | texto | não | preto (padrão, com brilho discreto em movimento), branco, quadro (verde de giz) ou escuro. |
+| `titulo` | texto | não | Título opcional no alto da lousa. |
+
+```json
+{
+  "layout": "lousa",
+  "fundo": "preto",
+  "titulo": "Esboço da arquitetura",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `video`
+
+Vídeo em tela cheia, sobre fundo preto. Arquivo do projeto, link do YouTube ou link de um arquivo de vídeo. Use para: mostrar uma demonstração, um depoimento ou um trecho de vídeo inteiro na tela.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `video` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Arquivo (.mp4, .webm, .mov) em assets/videos, link do YouTube (youtube.com/watch, youtu.be, shorts) ou objeto com src, alt, legenda e credito. |
+| `inicio` | número | não | Segundo em que o vídeo começa. |
+| `legenda` | texto | não | Linha discreta no rodapé, sobre o vídeo. |
+
+```json
+{
+  "layout": "video",
+  "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "legenda": "Demonstração do painel",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `tweet`
+
+Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto. Use para: trazer uma frase, um anúncio ou uma discussão pública para a apresentação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `tweet` | texto | sim | Link do post, como https://x.com/usuario/status/123. |
+| `legenda` | texto | não | Linha discreta abaixo do post. |
+
+```json
+{
+  "layout": "tweet",
+  "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+  "legenda": "O anúncio da semana",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `audio`
+
+Áudio tocado na janela do público, com título e apoio sobre fundo escuro com movimento discreto. Use para: tocar um depoimento, um trecho de podcast ou uma gravação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `audio` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Arquivo (.mp3, .wav, .ogg, .m4a) do projeto, link do áudio ou objeto com src e credito. |
+| `titulo` | texto | sim | O que o público está ouvindo. |
+| `apoio` | texto | não | Quem fala ou de onde vem o áudio. |
+
+```json
+{
+  "layout": "audio",
+  "audio": "depoimento.mp3",
+  "titulo": "O primeiro cliente",
+  "apoio": "Depoimento gravado em março",
+  "fala": "O que o apresentador faz neste slide."
+}
 ```
 
 ## Roteiro neste tema
@@ -452,15 +554,15 @@ fala: "O que o apresentador faz neste slide."
 - Depois de uma historia, tire a conclusão com ideia, numero ou comparacao.
 - Inclua pelo menos um slide de perguntas ou pratica para a turma agir.
 
-## Converter um Markdown para este tema
+## Converter um texto para este tema
 
-1. Leia o arquivo de origem inteiro e separe as ideias, uma por slide.
+1. Leia o texto de origem inteiro e separe as ideias, uma por slide.
 2. Para cada ideia, escolha o layout pela tabela "Layouts". Quando a ideia não couber em um layout, divida em dois slides.
-3. Escreva o bloco do slide com `layout` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
+3. Escreva o objeto do slide com `layout` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
 4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
 5. Escreva o campo `fala` de cada slide com o que o apresentador conta além da tela.
 6. Marque o começo de cada parte com o campo geral `parte`.
-7. Slide vindo de outro tema: troque o `layout` pelo equivalente daqui e renomeie os campos. Campo sem equivalente vai para a `fala`.
+7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais `video`, `tweet` e `audio`.
 
 ## Cuidados
 
@@ -469,10 +571,11 @@ fala: "O que o apresentador faz neste slide."
 - Endereços e números longos perdem leitura em letra manuscrita.
 - As fontes manuscritas não fazem parte da marca.
 - Texto longo é reduzido automaticamente para caber no slide. Prefira dividir o slide a depender da redução.
+- O `slidesfy.json` precisa continuar um JSON válido: aspas duplas, vírgulas entre os itens e nenhuma vírgula depois do último.
 
 ## Conferência
 
 1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
-2. Suba `slidesfy serve <pasta>` e abra `/<apresentacao>/imprimir` para ver todos os slides sem animação.
-3. Abra o painel da apresentação e passe pelos slides lendo a `fala`. O contorno tracejado mostra a área da câmera.
-4. A vitrine deste tema fica em `themes/chalkboard/`, com a apresentação de exemplo e os prints reais de cada layout em `preview/`.
+2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. O contorno tracejado mostra a área da câmera.
+4. A vitrine deste tema fica em `themes/chalkboard/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.
