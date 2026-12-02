@@ -1,16 +1,43 @@
 /**
- * Slides tools: diagnose a slides directory and read the theme catalog.
- * All of them are read-only. They give an agent what it needs to write the slidesfy.json
- * of a project in the structure of a theme, validate it and check the result.
+ * Slides tools: diagnose a project, export its slides and read the theme catalog.
  */
 import { z } from "zod";
 import { describeTheme, listThemes } from "../../cli/commands/themes.ts";
+import { AppError } from "../../app/errors.ts";
 import { diagnoseSlides } from "../../slides/doctor.ts";
+import { exportFormats, exportSlides } from "../../slides/export.ts";
 import { construirSchema } from "../../slides/schema.ts";
 import type { Registrar } from "../server.ts";
 
-/** Registers slides_doctor, slides_schema, themes_list and theme_show. */
+/** Registers the slides and themes tools in the MCP SDK and the local catalog. */
 export function registerSlidesTools({ server, catalog }: Registrar): void {
+  const exportDescription = "Write PNG files and/or one PDF per presentation from a project or library. Returns absolute output paths grouped by presentation.";
+  catalog.tools.push({ name: "slides_export", description: exportDescription });
+  server.registerTool("slides_export", {
+    title: "Export slides", description: exportDescription,
+    inputSchema: {
+      dir: z.string().min(1).optional().describe("Project directory or library. Defaults to the current directory."),
+      format: z.enum(exportFormats).optional().describe("Output format. Defaults to all."),
+      out: z.string().min(1).optional().describe("Output directory. Defaults to export/ inside the input directory."),
+      notes: z.boolean().optional().describe("Include the speaker notes on each PDF page. Defaults to false."),
+    },
+    outputSchema: {
+      dir: z.string(),
+      out: z.string(),
+      format: z.enum(exportFormats),
+      presentations: z.array(z.object({ id: z.string(), title: z.string(), files: z.array(z.string()) })),
+    },
+    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  }, async ({ dir, format, out, notes }, { signal }) => {
+    try {
+      const data = await exportSlides({ dir: dir ?? process.cwd(), format, out, notes, signal });
+      return { content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: { ...data } };
+    } catch (cause) {
+      const message = cause instanceof AppError ? cause.message : "Could not export slides.";
+      return { content: [{ type: "text", text: message }], isError: true };
+    }
+  });
+
   const doctorDescription = "Diagnose every slide of a slides directory: unknown theme or layout, missing required field, invalid slidesfy.json, missing media, unknown field and missing speaker note. Returns presentations, issues per slide and ok.";
   catalog.tools.push({ name: "slides_doctor", description: doctorDescription });
   server.registerTool("slides_doctor", {

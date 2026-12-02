@@ -284,3 +284,34 @@ body.modo-impressao #raiz { height: auto; }
   .paleta-grupo { flex-wrap: wrap; }
   .titulo-do-bloco { flex-wrap: wrap; }
 }
+
+/* Static slide export. Named pages retain the dimensions declared by each theme. */
+.exportacao *, .exportacao *::before, .exportacao *::after { animation: none !important; transition: none !important; }
+.exportacao .pagina:last-child { break-after: auto; }
+.exportacao .pagina-slide { position: relative; overflow: hidden; }
+.exportacao img[hidden] { display: none !important; }
+.exportacao .fala-exportada, .video-exportado { display: none; }
+.exportacao.com-notas .pagina-slide { zoom: .8; }
+.exportacao.com-notas .fala-exportada { display: block; width: 100%; height: 20%; padding: var(--space-lg) var(--space-2xl); overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 26px; }
+.exportacao .pagina-slide:has(.video-tela[hidden]) .video-exportado { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-md); pointer-events: none; color: var(--color-light); font-size: 32px; }
+.video-exportado strong { font-size: 64px; }
+
+/* Export controls use the presenter toolbar's tokens and keep long download lists scrollable. */
+.exportar { position: relative; }
+.exportar-opcoes { position: absolute; z-index: var(--z-sticky); top: calc(100% + var(--space-xs)); right: 0; width: min(19rem, calc(100vw - 2 * var(--space-lg))); padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.exportar-formatos { display: grid; gap: var(--space-2xs); }
+.exportar-formatos .botao { justify-content: flex-start; border-color: transparent; }
+.exportar-formatos .botao:hover { background: var(--color-paper-3); }
+.exportar-formatos .botao[aria-disabled="true"] { opacity: .55; cursor: wait; transform: none; }
+.exportar-status:empty { display: none; }
+.exportar-status, .exportar-erro { margin-top: var(--space-sm); padding-inline: var(--space-xs); font-size: var(--text-sm); }
+.exportar-status { color: var(--color-ink-2); }
+.exportar-erro { color: var(--color-late); }
+.exportar-arquivos { max-height: min(18rem, 45dvh); overflow-y: auto; padding: var(--space-2xs); margin: var(--space-xs) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.exportar-arquivos a { display: block; padding: var(--space-xs); border-radius: var(--radius-card); color: var(--color-focus); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.exportar-arquivos a:hover { background: var(--color-paper-3); }
+@media (max-width: 60rem) {
+  .exportar { position: static; }
+  .barra { position: relative; }
+  .exportar-opcoes { top: 100%; right: var(--space-lg); }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Como uma equipe pequena publica toda sexta",
+  "descricao": "Uma palestra com o calendário de publicação de um boletim fictício, da pauta de segunda ao envio de sexta.",
+  "etiqueta": "Palestra",
+  "tema": "dark",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Como uma equipe pequena publica toda sexta",
+      "apoio": "Uma semana na produção de um boletim de bairro.",
+      "fala": "Apresente o Boletim da Praça como exemplo fictício. Mostre na agenda a hora de envio, sexta às 16h."
+    },
+    {
+      "layout": "parte",
+      "parte": "Segunda-feira",
+      "titulo": "O assunto cabe em uma edição",
+      "apoio": "O boletim desta semana cobre a feira de sábado.",
+      "fala": "Mostre a edição anterior como referência verbal. Explique que a edição nova terá horário, endereço e duas atividades."
+    },
+    {
+      "layout": "caminho",
+      "titulo": "Quatro dias preparam o envio de sexta",
+      "inicio": 1,
+      "itens": [
+        "Segunda: escolha o assunto",
+        "Terça: confirme as informações",
+        "Quarta: escreva a edição",
+        "Quinta: revise o envio"
+      ],
+      "fala": "Aponte o dia que termina com um arquivo ou uma mensagem. Na sexta, a turma precisa conseguir encontrar o texto validado sem abrir a conversa inteira."
+    },
+    {
+      "layout": "comparacao",
+      "titulo": "A pauta define o tamanho da edição",
+      "esquerda": [
+        "Assunto amplo",
+        "Tudo sobre a feira do bairro"
+      ],
+      "direita": [
+        "Assunto da semana",
+        "Horário da feira e duas oficinas de sábado"
+      ],
+      "fala": "Mostre como o segundo recorte vira um texto de quatro parágrafos. Reserve sugestões de outros dias para a próxima edição."
+    },
+    {
+      "layout": "parte",
+      "parte": "Preparo e revisão",
+      "titulo": "A quinta termina com um envio de teste",
+      "apoio": "Você pode ler a edição no aparelho que usa na rua.",
+      "fala": "Passe da pauta para a versão pronta no editor de e-mail. Abra a prévia no celular."
+    },
+    {
+      "layout": "lista",
+      "titulo": "A revisão começa pelo serviço ao público",
+      "itens": [
+        "Confira o endereço com a organização da feira",
+        "Abra o link de inscrição",
+        "Confira a hora no texto e no calendário"
+      ],
+      "fala": "Na simulação, o link abre a edição anterior da feira. Mostre como registrar o endereço correto no próprio rascunho."
+    },
+    {
+      "layout": "numero",
+      "numero": "15 min",
+      "legenda": "Tempo reservado para a leitura de teste neste exemplo.",
+      "fala": "Use o relógio para simular a leitura. Inclua um teste de toque no link e uma comparação entre o assunto e a abertura."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Uma semana na agenda",
+      "fundo": "preto",
+      "fala": "Desenhe cinco colunas. Coloque o envio na sexta e convide a turma a escolher o horário da revisão de quinta."
+    },
+    {
+      "layout": "parte",
+      "parte": "Envio",
+      "titulo": "A sexta começa com a edição pronta",
+      "apoio": "A confirmação do envio encerra a semana do boletim.",
+      "fala": "Mostre a tela de agendamento em uma conta de demonstração. Confira o fuso antes de salvar o horário."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Separe um horário para sua próxima edição",
+      "itens": [
+        "Marque a hora de envio",
+        "Reserve uma leitura de teste no dia anterior",
+        "Anote o assunto em uma frase"
+      ],
+      "fala": "Dê dois minutos para cada pessoa abrir a agenda. Convide uma pessoa da turma a ler a frase que usaria como pauta."
+    },
+    {
+      "layout": "proximo",
+      "titulo": "Na segunda você abre outra pauta",
+      "apoio": "Deixe no arquivo da semana o assunto enviado e a data.",
+      "fala": "Mostre o registro do envio no painel. Use o histórico para recuperar a edição na segunda seguinte."
+    }
+  ]
+}

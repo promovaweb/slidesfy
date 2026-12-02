@@ -21,6 +21,7 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 | Tool | Entrada | Saída |
 | --- | --- | --- |
 | `slides_doctor` | `dir` | diagnóstico do projeto, com achados por slide; `isError: true` se algum slide falha |
+| `slides_export` | `dir?`, `format?`, `out?`, `notes?` | grava os arquivos e devolve `{ dir, out, format, presentations }` |
 | `slides_schema` | nenhum | JSON Schema do `slidesfy.json`, com todos os layouts e campos de todos os temas |
 | `themes_list` | nenhuma | temas com proporção, tamanho e nomes dos layouts |
 | `theme_show` | `theme` | aparência, uso, cuidados, roteiro e campos de cada layout; `isError` quando o tema não existe |
@@ -32,8 +33,10 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 | `config_get` | `key` | valor da key; `isError` quando não existe |
 | `credentials_status` | nenhuma | file, master key source, count e names |
 
-Nenhuma tool devolve o valor de uma credencial, e nenhuma tool grava. Escrita
-continua no CLI, onde há confirmação humana.
+A tool `slides_export` grava arquivos e pode substituir saídas de mesmo nome.
+Aceita os mesmos valores e padrões de `slidesfy export`. Em caso de falha,
+retorna `isError: true` com a mensagem. O servidor protege os valores das
+credenciais em todas as tools.
 
 ## Resources
 

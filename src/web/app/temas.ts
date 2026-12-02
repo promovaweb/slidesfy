@@ -12,7 +12,7 @@ import type { TemaDef } from "../../slides/themes/tipos.ts";
 import type { Layout } from "./pecas.tsx";
 
 const componentes: Record<string, Record<string, Layout>> = {
-  default: defaultLayouts, dark: defaultLayouts, chalkboard: defaultLayouts, editorial, technical, pitch, minimal, classic, poster, changelog,
+  default: defaultLayouts, dark: defaultLayouts, chalkboard: defaultLayouts, editorial, technical, pitch, minimal, classic, poster, changelog, "changelog-4x3": changelog,
 };
 
 export const registro: Record<string, { def: TemaDef; layouts: Record<string, Layout> }> = Object.fromEntries(

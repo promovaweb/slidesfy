@@ -32,6 +32,8 @@ export const ExitCode = {
   MCP: 9,
   /** The slides diagnosis found at least one slide that cannot be drawn. */
   SLIDES: 10,
+  /** Chrome or Chromium is unavailable for rendering an export. */
+  BROWSER_UNAVAILABLE: 11,
   /** User input cancelled or process interrupted (Ctrl+C). */
   INTERRUPTED: 130,
 } as const;
@@ -52,6 +54,7 @@ export const exitCodeDescriptions: ReadonlyArray<{ code: ExitCode; name: string;
     { code: ExitCode.NO_TTY, name: "NO_TTY", description: "The TUI requires an interactive terminal (TTY)." },
     { code: ExitCode.MCP, name: "MCP", description: "The MCP server failed to start or lost the stdio transport." },
     { code: ExitCode.SLIDES, name: "SLIDES", description: "The slides diagnosis found at least one slide that cannot be drawn." },
+    { code: ExitCode.BROWSER_UNAVAILABLE, name: "BROWSER_UNAVAILABLE", description: "Chrome or Chromium is unavailable for rendering an export." },
     { code: ExitCode.INTERRUPTED, name: "INTERRUPTED", description: "Input cancelled or process interrupted." },
   ]);
 

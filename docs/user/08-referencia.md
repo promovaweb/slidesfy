@@ -6,6 +6,7 @@
 | --- | --- |
 | `slidesfy` | Abre a TUI na aba Slides, com o diagnóstico da pasta atual. |
 | `slidesfy serve [pasta] [--port <porta>]` | Sobe o servidor de apresentação. |
+| `slidesfy export [pasta]` | Exporta PNG e PDF de uma apresentação ou biblioteca. |
 | `slidesfy doctor [pasta]` | Diagnostica cada slide da pasta e o ambiente. |
 | `slidesfy doctor --env` | Diagnostica só o ambiente. |
 | `slidesfy themes [tema]` | Lista os temas ou mostra os layouts e campos de um tema. |
@@ -13,6 +14,15 @@
 | `slidesfy --skill [tópico]` | Imprime a documentação embutida. Os tópicos `slides` e `themes` cobrem o formato e os temas. |
 
 Todo command aceita `--json`.
+
+### Options de exportação
+
+| Option | Efeito |
+| --- | --- |
+| `--format <formato>` | `png` por slide, `pdf` por apresentação ou `all` para ambos. O padrão é `all`. |
+| `--out <pasta>` | Troca o destino. O padrão é `export/` na pasta informada. |
+| `--notes` | Inclui a fala nas páginas do PDF. |
+| `--json` | Lista os caminhos absolutos dos arquivos por apresentação. |
 
 ## Chaves do `slidesfy.json`
 
@@ -63,4 +73,5 @@ O layout `lousa` vale em todos os temas, com os campos `lousa` (arquivo SVG), `f
 | 6 | Pasta sem apresentação ou tema desconhecido. |
 | 8 | A TUI precisa de um terminal interativo. |
 | 10 | Algum slide não pode ser desenhado. |
+| 11 | Chrome ou Chromium indisponível para exportação. |
 | 130 | Interrompido. |

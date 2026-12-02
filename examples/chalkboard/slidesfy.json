@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Sua primeira planilha de orçamento mensal",
+  "descricao": "Oficina com valores fictícios para calcular o saldo do mês, reservar uma quantia e conferir a fórmula.",
+  "etiqueta": "Oficina de planilha",
+  "tema": "chalkboard",
+  "duracao_minutos": 30,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Sua primeira planilha de orçamento mensal",
+      "apoio": "Um mês de exemplo com cinco lançamentos.",
+      "fala": "Abra uma planilha em branco. Explique que os valores da oficina são fictícios."
+    },
+    {
+      "layout": "parte",
+      "parte": "Lançamentos",
+      "titulo": "Cada lançamento ganha uma linha",
+      "apoio": "Separe os valores que entram dos valores que saem.",
+      "fala": "Crie as colunas Data, Descrição, Entrada e Saída. Mostre a diferença entre a data de pagamento e o vencimento."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Quatro colunas para o mês",
+      "fundo": "preto",
+      "fala": "Desenhe os cabeçalhos da tabela. Preencha a primeira linha com a entrada fictícia de R$ 3.000."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Preencha as quatro saídas do exemplo",
+      "itens": [
+        "Lance R$ 1.200 de aluguel",
+        "Lance R$ 600 de mercado",
+        "Lance R$ 250 de transporte",
+        "Lance R$ 150 de serviços"
+      ],
+      "fala": "Use as linhas 3 a 6 para as saídas. Deixe a célula de entrada em branco nessas linhas."
+    },
+    {
+      "layout": "parte",
+      "parte": "Somas do mês",
+      "titulo": "A planilha calcula o valor disponível",
+      "apoio": "Você vai somar cada coluna e subtrair as saídas.",
+      "fala": "Mantenha os lançamentos nas linhas 2 a 6. Deixe a linha 7 para os totais."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Os totais ficam na linha 7",
+      "corpo": "Em C7, escreva `=SOMA(C2:C6)`. Em D7, escreva `=SOMA(D2:D6)`. Para calcular o saldo em E7, use `=C7-D7`.",
+      "fala": "Digite as fórmulas em uma planilha configurada em português. Confirme que o aluguel está em D3 antes de calcular."
+    },
+    {
+      "layout": "numero",
+      "numero": "R$ 800",
+      "legenda": "Saldo do mês fictício antes da reserva.",
+      "fala": "Leia os totais em voz alta. A entrada é de R$ 3.000 e as saídas somam R$ 2.200."
+    },
+    {
+      "layout": "perguntas",
+      "titulo": "Confira se a fórmula acompanha a tabela",
+      "itens": [
+        "Qual célula contém o total das saídas?",
+        "Quanto sobra se o transporte subir R$ 50?"
+      ],
+      "fala": "Mude o transporte de R$ 250 para R$ 300. Confira se o saldo cai para R$ 750 e restaure o valor original."
+    },
+    {
+      "layout": "parte",
+      "parte": "Planejamento",
+      "titulo": "Separe a quantia que você quer guardar",
+      "apoio": "A reserva pode aparecer ao lado do saldo.",
+      "fala": "Crie as colunas Reserva e Disponível. Mantenha a sequência para ler o saldo antes e depois da reserva."
+    },
+    {
+      "layout": "comparacao",
+      "titulo": "A reserva muda o valor disponível",
+      "esquerda": [
+        "Saldo do mês",
+        "R$ 800 após as despesas"
+      ],
+      "direita": [
+        "Valor para uso",
+        "R$ 600 após reservar R$ 200"
+      ],
+      "fala": "Digite 200 em F7 e calcule =E7-F7 em G7. Explique que o resultado indica o valor disponível no exemplo."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Monte a aba do próximo mês",
+      "itens": [
+        "Duplique a aba do exercício",
+        "Apague os valores das linhas 2 a 6",
+        "Confira as fórmulas da linha 7"
+      ],
+      "fala": "Demonstre a exclusão sem apagar os cabeçalhos. Deixe os exemplos na primeira aba para a turma consultar depois."
+    },
+    {
+      "layout": "proximo",
+      "titulo": "Revise a planilha na próxima semana",
+      "apoio": "Atualize o mercado e o transporte com os valores pagos.",
+      "fala": "Convide a turma a reservar dez minutos para registrar os lançamentos e conferir o saldo."
+    }
+  ]
+}

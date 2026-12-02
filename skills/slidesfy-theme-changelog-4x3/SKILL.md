@@ -1,0 +1,488 @@
+---
+name: slidesfy-theme-changelog-4x3
+description: Escreve slides no tema Changelog 4:3 do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. O tema changelog em 4:3: os mesmos layouts e campos, com a versão, o canal, as breaking changes e a linha do tempo desenhados em 1440 × 1080. Use quando o slidesfy.json trouxer tema changelog-4x3, quando a pessoa pedir slides no tema Changelog 4:3, ou quando pedir para converter um texto para a estrutura deste tema. Proporção 4:3. Layouts release, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+---
+
+# Slidesfy: tema Changelog 4:3
+
+Esta skill traz a estrutura do tema `changelog-4x3` no `slidesfy.json`, o arquivo único do projeto. Cada tema tem os seus layouts e os seus campos. Um slide escrito para outro tema precisa ser convertido para os layouts daqui.
+
+O arquivo [modelo.json](modelo.json) é um projeto completo neste tema, com todos os layouts, todos os campos e os layouts universais. Comece por ele: copie para `slidesfy.json`, troque o conteúdo e apague os slides que não servem.
+
+Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `src/slides/themes/`. Para mudar a estrutura, altere a definição do tema e gere de novo.
+
+## O tema
+
+| Item | Valor |
+| --- | --- |
+| Identificador | `changelog-4x3` |
+| Proporção | 4:3, desenhado em 1440 × 1080 |
+| Layouts | 8, mais os universais `lousa`, `video`, `tweet` e `audio` |
+
+A mesma cara do tema changelog, em 4:3: fundo grafite com brilho lento, capa com o logo do sistema e a versão em destaque, faixa da release nos slides internos. Tipos e grades menores para caber na largura de 1440, e a linha do tempo da capa mostra até três versões anteriores.
+
+## Quando usar
+
+- Vídeo de changelog para projetor 4:3 ou para quadro 4:3 na edição.
+- Mesmo uso do tema changelog quando a apresentação inteira é 4:3.
+
+## Estrutura do arquivo
+
+O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `images/`, `videos/`). O JSON traz as configurações no topo e os slides em `slides`, na ordem da apresentação:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Título da apresentação",
+  "etiqueta": "Encontro 01",
+  "tema": "changelog-4x3",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "slides": [
+    {
+      "layout": "release",
+      "sistema": "Orbit CLI",
+      "versao": "2.4.0",
+      "data": "2026-12-01",
+      "canal": "estavel",
+      "breaking": 2,
+      "logo": "assets/images/logo.svg",
+      "resumo": "Plugins assinados, modo offline e uma nova forma de configurar perfis.",
+      "linha": [
+        {
+          "versao": "2.2.0",
+          "data": "2026-10-02",
+          "canal": "estavel"
+        },
+        {
+          "versao": "2.3.0",
+          "data": "2026-11-04",
+          "canal": "estavel"
+        },
+        {
+          "versao": "2.4.0-beta.1",
+          "data": "2026-11-20",
+          "canal": "beta"
+        }
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    }
+  ]
+}
+```
+
+O tema de um slide vem do campo `tema` do próprio slide e, sem ele, do `tema` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com `slidesfy schema` (JSON Schema) e `slidesfy doctor`.
+
+## Campos gerais
+
+Valem em todo slide, de qualquer tema.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `tema` | texto | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
+| `layout` | texto | sim | Layout do tema que desenha o slide. |
+| `fala` | texto | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
+| `parte` | texto | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
+| `rotulo` | texto | não | Troca a etiqueta do layout neste slide. |
+| `som` | texto | não | Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo. |
+| `audio` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não | Áudio do slide (.mp3, .wav, .ogg, .m4a), tocado na janela do público quando o slide entra. Aceita arquivo do projeto, URL ou objeto com src. |
+| `corpo` | texto em Markdown | não | Texto livre, para os layouts que leem o corpo. |
+| `anotacoes` | lista de traços | não | Escrito pelo Slidesfy quando o apresentador desenha no painel. Preserve como está. |
+
+## Mídia
+
+Campos de imagem, vídeo e áudio aceitam o nome de um arquivo do projeto (procurado na raiz, em `assets/images` e em `assets/videos`), uma URL, ou um objeto com metadados:
+
+```json
+{ "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
+```
+
+Arquivos `.mp4`, `.webm` e `.mov` num campo de imagem tocam como vídeo, mudos e em repetição; `"som": true` liga o som. O campo geral `audio` toca um áudio quando o slide entra.
+
+## Layouts
+
+| Layout | Use para |
+| --- | --- |
+| `release` | Primeiro slide de cada release. |
+| `resumo` | Logo depois da capa, para dizer o tamanho da versão. |
+| `mudancas` | Um slide por tipo de mudança: novidades, melhorias, correções, segurança, desempenho ou remoções. |
+| `breaking` | Quando a versão quebra compatibilidade. Logo depois do resumo. |
+| `atencao` | Antes do comando de atualização, quando há algo para testar. |
+| `linha-do-tempo` | Para mostrar o caminho até a versão, ou fechar um resumo de várias releases. |
+| `atualizar` | Para mostrar como instalar ou atualizar a versão. |
+| `encerramento` | Último slide. |
+
+### `release`
+
+Capa da release: logo do sistema, nome, versão enorme, data, selos de canal e de breaking changes e a linha do tempo das versões. Use para: primeiro slide de cada release.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `sistema` | texto | sim | Nome do sistema, como aparece na release. |
+| `versao` | texto | sim | Versão, sem o v na frente (ex.: 2.4.0). |
+| `data` | texto | sim | Data da release em AAAA-MM-DD. O slide escreve por extenso. |
+| `canal` | texto | sim | Canal da versão: estavel, beta, pre-release, rc, alpha, lts ou nightly. |
+| `breaking` | número | não | Quantidade de breaking changes. 0 mostra o selo de versão sem breaking changes. |
+| `logo` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não | Logo do sistema: arquivo do projeto, URL ou objeto com src. |
+| `resumo` | texto | não | O que a versão traz, em uma frase. |
+| `linha` | lista de objetos com as chaves `versao` e `data` e `canal` | não | Versões anteriores na linha do tempo, da mais antiga para a mais nova. A versão do slide entra no fim, marcada. |
+
+```json
+{
+  "layout": "release",
+  "sistema": "Orbit CLI",
+  "versao": "2.4.0",
+  "data": "2026-12-01",
+  "canal": "estavel",
+  "breaking": 2,
+  "logo": "assets/images/logo.svg",
+  "resumo": "Plugins assinados, modo offline e uma nova forma de configurar perfis.",
+  "linha": [
+    {
+      "versao": "2.2.0",
+      "data": "2026-10-02",
+      "canal": "estavel"
+    },
+    {
+      "versao": "2.3.0",
+      "data": "2026-11-04",
+      "canal": "estavel"
+    },
+    {
+      "versao": "2.4.0-beta.1",
+      "data": "2026-11-20",
+      "canal": "beta"
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `resumo`
+
+Texto do resumo da versão e números de mudanças por tipo em cartões. Use para: logo depois da capa, para dizer o tamanho da versão. Etiqueta padrão: Resumo.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | não | Título do slide. |
+| `texto` | texto | sim | Resumo da versão em até três frases. |
+| `numeros` | lista de objetos com as chaves `valor` e `rotulo` | não | Números da versão, cada um com valor e rotulo (ex.: 4 novidades). |
+
+```json
+{
+  "layout": "resumo",
+  "titulo": "O que mudou na 2.4.0",
+  "texto": "A versão traz plugins assinados e um modo offline para trabalhar sem rede. Perfis passam a ficar num arquivo próprio.",
+  "numeros": [
+    {
+      "valor": "4",
+      "rotulo": "novidades"
+    },
+    {
+      "valor": "6",
+      "rotulo": "melhorias"
+    },
+    {
+      "valor": "9",
+      "rotulo": "correções"
+    },
+    {
+      "valor": "2",
+      "rotulo": "breaking changes"
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `mudancas`
+
+Mudanças de um tipo numa linha do tempo vertical, com a cor e o ícone do tipo. Os itens entram um por vez. Use para: um slide por tipo de mudança: novidades, melhorias, correções, segurança, desempenho ou remoções.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `tipo` | texto | sim | Tipo das mudanças: novidades, melhorias, correcoes, seguranca, desempenho ou remocoes. |
+| `titulo` | texto | não | Título do slide. Sem ele, vale o nome do tipo. |
+| `itens` | lista de objetos com as chaves `titulo` e `texto` | sim | Até cinco mudanças, cada uma com titulo curto e texto de uma frase. Os itens entram um por vez a cada avanço. |
+
+```json
+{
+  "layout": "mudancas",
+  "tipo": "novidades",
+  "itens": [
+    {
+      "titulo": "Plugins assinados",
+      "texto": "O CLI confere a assinatura de cada plugin antes de carregar."
+    },
+    {
+      "titulo": "Modo offline",
+      "texto": "orbit --offline usa o cache local e não chama a rede."
+    },
+    {
+      "titulo": "Perfis em arquivo",
+      "texto": "Cada perfil fica em profiles.toml, separado da configuração."
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `breaking`
+
+Faixa de aviso e, para cada breaking change, o que era e como fica, lado a lado. Use para: quando a versão quebra compatibilidade. Logo depois do resumo. Etiqueta padrão: Breaking changes.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | não | Título do slide. Sem ele, vale Breaking changes. |
+| `itens` | lista de objetos com as chaves `titulo` e `antes` e `depois` | sim | Até três breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento). Os itens entram um por vez a cada avanço. |
+
+```json
+{
+  "layout": "breaking",
+  "titulo": "Duas mudanças pedem ajuste",
+  "itens": [
+    {
+      "titulo": "Perfis saem do config.toml",
+      "antes": "[profiles.dev] em config.toml",
+      "depois": "profiles.toml na mesma pasta"
+    },
+    {
+      "titulo": "Flag renomeada",
+      "antes": "orbit sync --force",
+      "depois": "orbit sync --overwrite"
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `atencao`
+
+Cartões com o que conferir depois de atualizar e o teste sugerido de cada um. Use para: antes do comando de atualização, quando há algo para testar. Etiqueta padrão: Ponto de atenção.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | não | Título do slide. |
+| `itens` | lista de objetos com as chaves `titulo` e `texto` e `teste` | sim | Até três pontos, cada um com titulo, texto e teste sugerido. Os itens entram um por vez a cada avanço. |
+
+```json
+{
+  "layout": "atencao",
+  "titulo": "Confira depois de atualizar",
+  "itens": [
+    {
+      "titulo": "Automações com --force",
+      "texto": "Scripts antigos param com a flag removida.",
+      "teste": "Rode o script de deploy em modo de ensaio."
+    },
+    {
+      "titulo": "Plugins sem assinatura",
+      "texto": "Plugins locais deixam de carregar por padrão.",
+      "teste": "orbit plugins list --verify"
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `linha-do-tempo`
+
+Linha do tempo horizontal das versões, com data, canal e destaque de cada uma. A versão atual fica marcada. Use para: para mostrar o caminho até a versão, ou fechar um resumo de várias releases. Etiqueta padrão: Linha do tempo.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | não | Título do slide. |
+| `versoes` | lista de objetos com as chaves `versao` e `data` e `canal` e `destaque` e `atual` | sim | Até seis versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo. Os itens entram um por vez a cada avanço. |
+
+```json
+{
+  "layout": "linha-do-tempo",
+  "titulo": "Do 2.2 ao 2.4",
+  "versoes": [
+    {
+      "versao": "2.2.0",
+      "data": "2026-10-02",
+      "canal": "estavel",
+      "destaque": "Sincronização em lote"
+    },
+    {
+      "versao": "2.3.0",
+      "data": "2026-11-04",
+      "canal": "estavel",
+      "destaque": "Login por navegador"
+    },
+    {
+      "versao": "2.4.0-beta.1",
+      "data": "2026-11-20",
+      "canal": "beta",
+      "destaque": "Plugins assinados"
+    },
+    {
+      "versao": "2.4.0",
+      "data": "2026-12-01",
+      "canal": "estavel",
+      "destaque": "Modo offline",
+      "atual": "sim"
+    }
+  ],
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `atualizar`
+
+Janela de terminal com o comando de atualização e uma observação. Use para: para mostrar como instalar ou atualizar a versão. Etiqueta padrão: Como atualizar.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | não | Título do slide. |
+| `comando` | texto com quebras de linha (\n) | sim | Comando de instalação ou atualização, uma linha por comando. |
+| `observacao` | texto | não | Requisito ou cuidado, em uma frase. |
+
+```json
+{
+  "layout": "atualizar",
+  "titulo": "Atualize pelo gerenciador",
+  "comando": "npm install -g orbit-cli@2.4.0\norbit --version",
+  "observacao": "Requer Node.js 20 ou mais novo.",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `encerramento`
+
+Fechamento com o link do changelog completo em destaque. Use para: último slide.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | sim | Título do slide. |
+| `apoio` | texto | não | O que a pessoa encontra no link. |
+| `link` | texto | sim | Endereço do changelog completo ou da release. |
+
+```json
+{
+  "layout": "encerramento",
+  "titulo": "O changelog completo está no site",
+  "apoio": "Todas as versões, com notas e links das releases.",
+  "link": "promovaweb.com/changelogs",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+## Layouts universais
+
+Valem em qualquer tema e desenham o próprio palco escuro.
+
+### `lousa`
+
+Quadro para desenhar ao vivo com a paleta do painel. Os traços ficam salvos no próprio slide, em anotacoes. Use para: explicar algo desenhando durante a apresentação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `fundo` | texto | não | preto (padrão, com brilho discreto em movimento), branco, quadro (verde de giz) ou escuro. |
+| `titulo` | texto | não | Título opcional no alto da lousa. |
+
+```json
+{
+  "layout": "lousa",
+  "fundo": "preto",
+  "titulo": "Esboço da arquitetura",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `video`
+
+Vídeo em tela cheia, sobre fundo preto. Arquivo do projeto, link do YouTube ou link de um arquivo de vídeo. Use para: mostrar uma demonstração, um depoimento ou um trecho de vídeo inteiro na tela.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `video` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Arquivo (.mp4, .webm, .mov) em assets/videos, link do YouTube (youtube.com/watch, youtu.be, shorts) ou objeto com src, alt, legenda e credito. |
+| `inicio` | número | não | Segundo em que o vídeo começa. |
+| `legenda` | texto | não | Linha discreta no rodapé, sobre o vídeo. |
+
+```json
+{
+  "layout": "video",
+  "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "legenda": "Demonstração do painel",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `tweet`
+
+Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto. Use para: trazer uma frase, um anúncio ou uma discussão pública para a apresentação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `tweet` | texto | sim | Link do post, como https://x.com/usuario/status/123. |
+| `legenda` | texto | não | Linha discreta abaixo do post. |
+
+```json
+{
+  "layout": "tweet",
+  "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+  "legenda": "O anúncio da semana",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `audio`
+
+Áudio tocado na janela do público, com título e apoio sobre fundo escuro com movimento discreto. Use para: tocar um depoimento, um trecho de podcast ou uma gravação.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `audio` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Arquivo (.mp3, .wav, .ogg, .m4a) do projeto, link do áudio ou objeto com src e credito. |
+| `titulo` | texto | sim | O que o público está ouvindo. |
+| `apoio` | texto | não | Quem fala ou de onde vem o áudio. |
+
+```json
+{
+  "layout": "audio",
+  "audio": "depoimento.mp3",
+  "titulo": "O primeiro cliente",
+  "apoio": "Depoimento gravado em março",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+## Roteiro neste tema
+
+- Comece por release, com sistema, versao, data, canal, breaking e a linha do tempo das versões anteriores.
+- Siga com resumo e depois um slide mudancas por tipo (novidades, melhorias, correcoes, seguranca, desempenho, remocoes), com até cinco itens cada.
+- Quando breaking for maior que zero, use breaking logo depois do resumo, com o antes e o depois de cada mudança.
+- Use atencao para os testes sugeridos e atualizar para o comando de atualização.
+- Num resumo com vários sistemas, repita a sequência a partir de um novo slide release; a faixa do topo acompanha a release mais recente.
+- Termine em encerramento, com o link do changelog completo.
+- Num changelog com seções, cada seção vira um layout: Resumo vira resumo; Novidades, Melhorias e Correções viram um mudancas de cada tipo; Breaking changes vira breaking; Ponto de atenção vira atencao, com o teste sugerido em teste; o link da release vai para o encerramento.
+- O canal sai da release: tag com -beta, -alpha ou -rc, ou release marcada como pre-release no GitHub, define o canal; sem marca, estavel.
+- Para trocar de proporção, basta trocar o tema entre changelog e changelog-4x3: os campos são os mesmos.
+
+## Converter um texto para este tema
+
+1. Leia o texto de origem inteiro e separe as ideias, uma por slide.
+2. Para cada ideia, escolha o layout pela tabela "Layouts". Quando a ideia não couber em um layout, divida em dois slides.
+3. Escreva o objeto do slide com `layout` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
+4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
+5. Escreva o campo `fala` de cada slide com o que o apresentador conta além da tela.
+6. Marque o começo de cada parte com o campo geral `parte`.
+7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais `video`, `tweet` e `audio`.
+
+## Cuidados
+
+- Versão, data, canal e breaking changes vêm da release oficial ou do changelog do site, nunca de memória.
+- Sem breaking change descrita na origem, use breaking 0 e não crie o slide breaking.
+- O logo do sistema fica em assets/brand ou assets/images do projeto; não desenhe um logo de imitação.
+- Cada item de mudança diz o que muda no uso do sistema, em uma frase curta.
+- Texto longo é reduzido automaticamente para caber no slide. Prefira dividir o slide a depender da redução.
+- O `slidesfy.json` precisa continuar um JSON válido: aspas duplas, vírgulas entre os itens e nenhuma vírgula depois do último.
+
+## Conferência
+
+1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
+2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. O contorno tracejado mostra a área da câmera.
+4. A vitrine deste tema fica em `themes/changelog-4x3/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.

@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Do primeiro commit ao primeiro pull request",
+  "descricao": "Você registra uma mudança no Git e abre um pull request para revisão em um repositório de treino.",
+  "etiqueta": "Aula 1 de Git",
+  "tema": "default",
+  "duracao_minutos": 25,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Do primeiro commit ao primeiro pull request",
+      "apoio": "Aula 1 de Git com uma alteração no README.",
+      "fala": "Abra o repositório de treino. Mostre a pasta da aula antes de abrir o terminal."
+    },
+    {
+      "layout": "parte",
+      "parte": "Preparação",
+      "titulo": "Prepare sua branch",
+      "apoio": "Você vai alterar somente o README do exercício.",
+      "fala": "Confirme que a turma tem acesso a um repositório de treino já clonado, com a branch main e o remoto origin."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Abra uma branch para a aula",
+      "itens": [
+        "Rode git status para conferir a pasta",
+        "Volte à main com git switch main",
+        "Crie a branch com git switch -c docs-instalar"
+      ],
+      "fala": "Mostre o nome da branch no terminal. Use um clone limpo para que a turma veja somente as mudanças do exercício."
+    },
+    {
+      "layout": "parte",
+      "parte": "Primeiro commit",
+      "titulo": "Revise antes de gravar",
+      "apoio": "O Git permite examinar o texto que vai entrar no commit.",
+      "fala": "Abra o README no editor e acrescente o comando local de instalação fornecido no exercício."
+    },
+    {
+      "layout": "comparacao",
+      "titulo": "O arquivo tem duas versões para comparar",
+      "esquerda": [
+        "git diff",
+        "Alterações do arquivo fora da área de preparação"
+      ],
+      "direita": [
+        "git diff --staged",
+        "Alterações preparadas para o próximo commit"
+      ],
+      "fala": "Rode git add README.md entre as duas consultas. Mostre como a mesma linha muda de lugar no resultado."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Registre a alteração no histórico",
+      "itens": [
+        "Rode git add README.md",
+        "Confira a linha com git diff --staged",
+        "Rode git commit -m \"Documenta a instalação\""
+      ],
+      "fala": "Explique que uma alteração feita depois de git add precisa ser preparada outra vez. Rode git log -1 --oneline ao final para mostrar o commit."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Da edição ao commit",
+      "fundo": "branco",
+      "fala": "Desenhe três caixas para o arquivo, a área de preparação e o histórico. Pergunte para qual caixa vai a linha depois de git add."
+    },
+    {
+      "layout": "parte",
+      "parte": "Primeiro pull request",
+      "titulo": "Envie a branch para revisão",
+      "apoio": "O pull request compara a sua branch com a main.",
+      "fala": "Volte às caixas da lousa. Acrescente o remoto para indicar o destino do próximo comando."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Publique a branch de treino",
+      "itens": [
+        "Rode git push -u origin docs-instalar",
+        "Abra o repositório remoto",
+        "Compare docs-instalar com main"
+      ],
+      "fala": "Abra a página do repositório de treino. Mostre a branch de destino e a branch que contém o commit."
+    },
+    {
+      "layout": "perguntas",
+      "titulo": "Confira o que aparece na revisão",
+      "itens": [
+        "A comparação mostra só o README?",
+        "O título explica o que mudou?",
+        "O comando funciona em um clone limpo?"
+      ],
+      "fala": "Dê dois minutos para a turma responder com o arquivo aberto. Abra o pull request no repositório de treino."
+    },
+    {
+      "layout": "proximo",
+      "titulo": "Na próxima aula você responde à revisão",
+      "apoio": "Deixe o pull request aberto com o comando no README.",
+      "fala": "Combine uma revisão em dupla. Uma pessoa segue a instrução de instalação e deixa um comentário com o resultado."
+    }
+  ]
+}

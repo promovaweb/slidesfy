@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Quanto custa uma reunião de meia hora?",
+  "descricao": "Uma simulação explica como calcular o custo de uma reunião semanal e escolher um formato para cada assunto.",
+  "etiqueta": "Palestra de ideias",
+  "tema": "editorial",
+  "duracao_minutos": 20,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Quanto custa uma reunião de meia hora?",
+      "apoio": "Uma simulação com seis pessoas e quatro encontros no mês.",
+      "edicao": "Estudo de exemplo",
+      "fala": "Abra uma agenda fictícia com uma reunião de 30 minutos. Pergunte quanto tempo a equipe inteira ocupa."
+    },
+    {
+      "layout": "abertura",
+      "parte": "Tempo",
+      "titulo": "A agenda mostra só a sua meia hora",
+      "apoio": "Cada pessoa presente ocupa um horário próprio.",
+      "fala": "Some os horários de todos os participantes em voz alta. Mantenha as premissas visíveis para a turma acompanhar."
+    },
+    {
+      "layout": "dados",
+      "titulo": "Uma reunião ocupa três horas de trabalho",
+      "dados": [
+        {
+          "valor": "6",
+          "legenda": "pessoas na reunião de exemplo"
+        },
+        {
+          "valor": "30 min",
+          "legenda": "por pessoa"
+        },
+        {
+          "valor": "3 h",
+          "legenda": "da equipe por encontro"
+        }
+      ],
+      "fala": "Multiplique seis por meia hora. Explique que o grupo consome três horas de trabalho durante os mesmos 30 minutos do relógio."
+    },
+    {
+      "layout": "manchete",
+      "titulo": "Quatro reuniões somam 12 horas",
+      "apoio": "O cálculo supõe a mesma duração e a mesma presença nos quatro encontros.",
+      "fala": "Mostre o calendário fictício de quatro semanas. Se uma pessoa faltar em uma semana, subtraia meia hora do total."
+    },
+    {
+      "layout": "abertura",
+      "parte": "Custo",
+      "titulo": "O custo depende de cada hora ocupada",
+      "apoio": "A simulação usa o mesmo valor por hora para as seis pessoas.",
+      "fala": "Informe que R$ 100 por hora é uma premissa didática. Para estimar o custo da sua reunião, some os gastos por pessoa."
+    },
+    {
+      "layout": "dados",
+      "titulo": "A simulação chega a R$ 1.200 no mês",
+      "dados": [
+        {
+          "valor": "12 h",
+          "legenda": "ocupadas no mês de exemplo"
+        },
+        {
+          "valor": "R$ 100",
+          "legenda": "de custo de trabalho por hora"
+        },
+        {
+          "valor": "R$ 1.200",
+          "legenda": "de custo mensal na simulação"
+        }
+      ],
+      "fala": "Faça a multiplicação na tela. Explique que o resultado estima o uso do tempo pago e depende das premissas exibidas."
+    },
+    {
+      "layout": "texto",
+      "titulo": "O cálculo usa as presenças de cada encontro",
+      "corpo": "Se duas pessoas saírem após 15 minutos, conte meia hora para as quatro que ficaram. Some mais 15 minutos para cada pessoa que saiu cedo.",
+      "fala": "Recalcule o total com a turma. Esse encontro soma duas horas e meia de trabalho."
+    },
+    {
+      "layout": "abertura",
+      "parte": "Formato",
+      "titulo": "Cada assunto pode seguir por um canal",
+      "apoio": "Uma escolha coletiva merece tempo para discussão.",
+      "fala": "Traga dois itens da pauta fictícia. O primeiro informa uma data. O segundo exige conciliar agendas."
+    },
+    {
+      "layout": "lista",
+      "titulo": "Separe informes e assuntos para discutir",
+      "itens": [
+        "Envie a nova data por escrito",
+        "Reúna as pessoas com agendas conflitantes",
+        "Registre a data combinada no calendário"
+      ],
+      "fala": "Convide a turma a classificar os itens da própria pauta. Dê um minuto para cada pessoa escolher um informe que pode virar mensagem."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "A pauta de 30 minutos",
+      "fundo": "branco",
+      "fala": "Escreva um informe e um assunto para discussão. Convide a turma a propor uma mensagem para o informe."
+    },
+    {
+      "layout": "encerramento",
+      "titulo": "Teste um formato na próxima semana",
+      "apoio": "Compare o tempo ocupado e confira se a conversa terminou com uma data registrada.",
+      "fala": "Combine uma revisão após quatro semanas. Compare as horas de trabalho e os assuntos que ficaram sem resposta."
+    }
+  ]
+}

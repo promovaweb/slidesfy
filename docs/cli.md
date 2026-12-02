@@ -55,6 +55,7 @@ os dois: o envelope para a mensagem, o code para a classe da falha.
 | `init [dir] [--theme <theme>] [--title <title>]` | Cria um projeto: `slidesfy.json` com os primeiros slides no tema escolhido e as pastas de `assets/`. |
 | `schema` | Imprime o JSON Schema do `slidesfy.json`, com todos os layouts e campos. |
 | `serve [dir] [--port <port>] [--dev]` | Serve as apresentações da pasta: biblioteca, janela do público, painel do apresentador e impressão. |
+| `export [dir]` | Gera um PNG por slide, um PDF por apresentação ou os dois. |
 | `doctor [dir] [--env]` | Diagnostica cada slide da pasta e o ambiente local. |
 | `themes [theme]` | Lista os temas ou mostra os layouts e campos de um tema. |
 | `about` | Version, executable, runtime, platform e credits. |
@@ -91,6 +92,26 @@ por `readSecret()`; grave com `setCredential()`; recupere com
 `{{bin}} serve [dir]` sobe o servidor do projeto, a pasta atual por padrão. A pasta guarda o `slidesfy.json`. Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. O Slidesfy serve um projeto por vez, na porta 4321 por padrão; `--port` troca a porta quando ela estiver ocupada. Num projeto, os endereços são `/` para a janela do público, `/painel` para o painel e `/imprimir` para a impressão. Numa biblioteca, `/` mostra a lista e cada apresentação fica em `/<apresentacao>`, `/<apresentacao>/painel` e `/<apresentacao>/imprimir`. Os avisos de início vão para stderr. O processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
 
 A opção `--dev` liga a recarga de código do Bun, que só aceita `localhost`. Ela serve ao desenvolvimento do próprio Slidesfy. Uma pasta sem apresentação produz exit code 6.
+
+## Exportar slides
+
+`{{bin}} export [dir]` lê um projeto ou uma biblioteca. Se você omitir a pasta,
+o comando usa o diretório atual.
+
+| Option | Efeito |
+| --- | --- |
+| `--format <format>` | Aceita `png`, `pdf` ou `all`. O padrão é `all`. |
+| `--out <folder>` | Define a pasta de destino. O padrão é `export/` dentro da pasta informada em `dir`. |
+| `--notes` | Inclui a fala em uma faixa na própria página do slide no PDF. |
+| `--json` | Retorna `{ dir, out, format, presentations }` em `data`. Cada apresentação traz `id`, `title` e `files` com os caminhos absolutos. |
+
+Os PNGs vão para `png/NN-<layout>.png`. O PDF usa o título da apresentação no
+nome do arquivo. Para uma biblioteca, cada projeto ganha sua própria subpasta.
+Arquivos de mesmo nome são substituídos. O progresso sai em stderr e a lista de
+arquivos em stdout.
+
+O comando usa Chrome ou Chromium. Se nenhum navegador puder iniciar, o exit
+code é 11. Instale o Chromium com `npx playwright install chromium`.
 
 ## Temas
 

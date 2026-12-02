@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Responda a solicitações por e-mail",
+  "descricao": "Treinamento em 4:3 com um exercício sobre inscrição, prazo de retorno e revisão da mensagem.",
+  "etiqueta": "Treinamento presencial",
+  "tema": "classic",
+  "duracao_minutos": 25,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Responda a solicitações por e-mail",
+      "apoio": "Treinamento da secretaria com uma inscrição fictícia.",
+      "autor": "Escola Linha Clara",
+      "fala": "Apresente a situação inicial. Uma estudante escreveu para saber se a inscrição foi recebida."
+    },
+    {
+      "layout": "texto",
+      "parte": "Leitura",
+      "titulo": "A primeira leitura encontra a pergunta",
+      "corpo": "Joana escreveu para confirmar se a inscrição na oficina chegou. Na mensagem de exemplo, ela informou o nome da oficina e o dia do envio.",
+      "fala": "Projete o texto e dê 30 segundos para a leitura. Convide a turma a resumir a pergunta em uma frase."
+    },
+    {
+      "layout": "lista",
+      "titulo": "Confira a inscrição antes de responder",
+      "itens": [
+        "Localize o nome na planilha de teste",
+        "Compare a oficina com o assunto do e-mail",
+        "Confira a data de recebimento"
+      ],
+      "fala": "Mostre uma linha fictícia da planilha. A inscrição de Joana consta como recebida e aguarda a conferência da documentação."
+    },
+    {
+      "layout": "duas-colunas",
+      "titulo": "Recebimento e inscrição têm estados próprios",
+      "esquerda": [
+        "Recebimento",
+        "A ficha aparece na planilha",
+        "A secretaria pode confirmar a chegada"
+      ],
+      "direita": [
+        "Inscrição",
+        "A secretaria confere a documentação",
+        "A confirmação vem após a conferência"
+      ],
+      "fala": "Mostre as duas colunas ao lado da linha da planilha. Use os nomes dos estados para escrever a resposta."
+    },
+    {
+      "layout": "texto",
+      "parte": "Resposta",
+      "titulo": "A primeira frase responde à Joana",
+      "corpo": "Olá, Joana. Sua ficha para a oficina chegou em 8 de junho. A secretaria vai conferir a documentação até sexta, 12 de junho.",
+      "fala": "Leia a resposta em voz alta. Aponte a frase que confirma o recebimento e a frase que informa o prazo."
+    },
+    {
+      "layout": "lista",
+      "titulo": "O assunto ajuda na busca pelo e-mail",
+      "itens": [
+        "Mantenha o nome da oficina",
+        "Responda na conversa original",
+        "Confira o endereço antes do envio"
+      ],
+      "fala": "Abra a conversa de exemplo na caixa de teste. Mostre como localizar a resposta pelo assunto já usado."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Monte uma resposta em três linhas",
+      "fundo": "branco",
+      "fala": "Escreva na lousa a saudação, a confirmação de recebimento e a data de retorno. Convide a turma a sugerir a segunda linha."
+    },
+    {
+      "layout": "texto",
+      "parte": "Prática",
+      "titulo": "Um prazo vencido exige uma nova mensagem",
+      "corpo": "Se a conferência atrasar, informe a nova data de retorno no mesmo e-mail. A estudante consegue consultar a atualização junto da resposta anterior.",
+      "fala": "Simule um atraso de um dia na conferência. Convide a turma a escrever uma atualização que tenha uma data completa."
+    },
+    {
+      "layout": "lista",
+      "titulo": "Revise sua resposta em dupla",
+      "itens": [
+        "Leia a pergunta da estudante",
+        "Circule a frase que responde à pergunta",
+        "Sublinhe a data de retorno"
+      ],
+      "fala": "Dê cinco minutos para a prática. Mostre um rascunho da caixa de teste e aplique a mesma revisão."
+    },
+    {
+      "layout": "encerramento",
+      "titulo": "Use a sequência no próximo atendimento",
+      "apoio": "Confirme a informação na planilha e informe o próximo contato.",
+      "fala": "Convide cada pessoa a ler a própria resposta, do assunto à assinatura, antes de salvar a mensagem na caixa de teste."
+    }
+  ]
+}

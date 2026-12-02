@@ -94,9 +94,10 @@ function Faixa({ ctx }: { ctx: Ctx }) {
 }
 
 const palco = (ctx: Ctx, conteudo: ReactNode, extra = "") => (
-  <section className={`sf sf-cl escuro cl-${ctx.slide.layout} ${extra}`}>
+  <section className={`sf sf-cl escuro cl-${ctx.slide.layout} ${ctx.slide.tema === "changelog-4x3" ? "cl-43" : ""} ${ctx.ativo ? "cl-vivo" : ""} ${extra}`}>
     <div className="cl-brilho" aria-hidden="true" />
     <div className="cl-grade" aria-hidden="true" />
+    <div className="cl-varredura" aria-hidden="true" />
     {ctx.slide.layout !== "release" && ctx.slide.layout !== "encerramento" && <Faixa ctx={ctx} />}
     {conteudo}
     <Rodape ctx={ctx} />
@@ -110,7 +111,7 @@ const tamanhoDaVersao = (v: string) => (v.length <= 6 ? "v-g" : v.length <= 9 ? 
 export const layouts: Record<string, Layout> = {
   release: ({ c, ctx }) => {
     const versao = t(c.versao).replace(/^v/i, "");
-    const anteriores = o(c.linha).filter((v) => v.versao && v.versao.replace(/^v/i, "") !== versao).slice(-4);
+    const anteriores = o(c.linha).filter((v) => v.versao && v.versao.replace(/^v/i, "") !== versao).slice(ctx.slide.tema === "changelog-4x3" ? -3 : -4);
     const linha = [...anteriores.map((v) => ({ versao: v.versao ?? "", data: v.data ?? "", canal: v.canal ?? "", atual: "" })), { versao, data: t(c.data), canal: t(c.canal), atual: "sim" }];
     return palco(ctx, <>
       <div className="corpo">

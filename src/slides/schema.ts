@@ -58,10 +58,11 @@ function campo(c: CampoDef): Esquema {
 
 /** Builds the JSON Schema of the project file. */
 export function construirSchema(): Esquema {
-  const layouts = new Map<string, { temas: string[]; campos: Map<string, CampoDef> }>();
+  const layouts = new Map<string, { temas: string[]; campos: Map<string, CampoDef>; obrigatorios: string[][] }>();
   const registrar = (nome: string, tema: string, campos: CampoDef[]) => {
-    const atual = layouts.get(nome) ?? { temas: [] as string[], campos: new Map<string, CampoDef>() };
+    const atual = layouts.get(nome) ?? { temas: [] as string[], campos: new Map<string, CampoDef>(), obrigatorios: [] as string[][] };
     atual.temas.push(tema);
+    atual.obrigatorios.push(campos.filter((c) => c.obrigatorio).map((c) => c.nome));
     for (const c of campos) if (!atual.campos.has(c.nome)) atual.campos.set(c.nome, c);
     layouts.set(nome, atual);
   };
@@ -74,12 +75,14 @@ export function construirSchema(): Esquema {
   gerais.corpo = { type: "string", description: "Markdown text, for layouts that read a free text body." };
   gerais.anotacoes = { type: "array", items: traco, description: "Written by Slidesfy when the presenter draws. Keep it as it is." };
 
-  const porLayout = [...layouts].map(([nome, { temas: deTemas, campos }]) => ({
+  // A layout name used by several themes (resumo in technical and changelog) only requires the
+  // fields every one of those themes requires; the doctor checks each theme in full.
+  const porLayout = [...layouts].map(([nome, { temas: deTemas, campos, obrigatorios }]) => ({
     if: { properties: { layout: { const: nome } }, required: ["layout"] },
     then: {
       description: `Layout ${nome} (${deTemas.includes("*") ? "every theme" : deTemas.join(", ")}).`,
       properties: Object.fromEntries([...campos.values()].map((c) => [c.nome, campo(c)])),
-      required: [...campos.values()].filter((c) => c.obrigatorio).map((c) => c.nome),
+      required: (obrigatorios[0] ?? []).filter((nomeDoCampo) => obrigatorios.every((lista) => lista.includes(nomeDoCampo))),
     },
   }));
 

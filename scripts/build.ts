@@ -39,7 +39,8 @@ mkdirSync("dist", { recursive: true });
 const externals = missingNativePackages();
 
 async function compile(outfile: string, target?: string): Promise<void> {
-  const args = ["build", "src/main.ts", "--compile", "--minify", `--outfile=${outfile}`, ...externals.map((name) => `--external=${name}`)];
+  // Playwright references the optional BiDi adapter; slide export uses Chromium's CDP.
+  const args = ["build", "src/main.ts", "--compile", "--minify", `--outfile=${outfile}`, "--external", "chromium-bidi/*", ...externals.map((name) => `--external=${name}`)];
   if (target) args.push(`--target=${target}`);
   const proc = Bun.spawn(["bun", ...args], { stdout: "inherit", stderr: "inherit" });
   const code = await proc.exited;

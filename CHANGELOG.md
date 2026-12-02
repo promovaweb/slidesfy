@@ -2,6 +2,23 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.7.0] - 2026-12-01
+
+### Adicionado
+
+- Exportação dos slides: um PNG por slide e um PDF único por apresentação, pelo botão **Exportar** do painel, pelo command `slidesfy export` (`--format png|pdf|all`, `--out`, `--notes`, `--json`) e pela tool MCP `slides_export`. Sem Chrome ou Chromium na máquina, a CLI sai com o código 11 e mostra como instalar.
+- Tema `changelog-4x3`: os mesmos layouts e campos do changelog, desenhados em 1440 × 1080, com a skill `slidesfy-theme-changelog-4x3`.
+- Pasta `examples/` com uma apresentação completa em cada um dos onze temas.
+
+### Alterado
+
+- O fundo do tema changelog ganha mais movimento (brilho, grade e uma faixa de luz) e passa a se mexer também no slide ativo do painel. Com `prefers-reduced-motion`, fica parado.
+- Os cartões de ponto de atenção do changelog perdem a borda grossa no topo.
+
+### Corrigido
+
+- O JSON Schema exige, num layout com o mesmo nome em temas diferentes, só os campos obrigatórios em todos eles. O `resumo` do technical e o do changelog deixam de ser rejeitados.
+
 ## [0.6.0] - 2026-12-01
 
 ### Adicionado

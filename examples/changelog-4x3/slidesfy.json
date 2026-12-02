@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Orbit CLI 2.4.0",
+  "descricao": "Vídeo de exemplo em 4:3 sobre a versão 2.4.0 de uma ferramenta fictícia de sincronização.",
+  "etiqueta": "Changelog fictício",
+  "tema": "changelog-4x3",
+  "duracao_minutos": 8,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "release",
+      "parte": "A versão",
+      "sistema": "Orbit CLI",
+      "versao": "2.4.0",
+      "data": "2026-12-01",
+      "canal": "estavel",
+      "breaking": 2,
+      "logo": "assets/brand/logo.svg",
+      "resumo": "Modo offline, prévia de sincronização e dois ajustes de compatibilidade.",
+      "linha": [
+        {
+          "versao": "2.2.0",
+          "data": "2026-10-02",
+          "canal": "estavel"
+        },
+        {
+          "versao": "2.3.0",
+          "data": "2026-11-04",
+          "canal": "estavel"
+        },
+        {
+          "versao": "2.4.0-beta.1",
+          "data": "2026-11-20",
+          "canal": "beta"
+        }
+      ],
+      "fala": "Apresente o Orbit CLI como ferramenta fictícia de sincronização de pastas. Na capa, destaque a faixa da versão estável e os dois ajustes para scripts."
+    },
+    {
+      "layout": "resumo",
+      "titulo": "O Orbit CLI 2.4.0 muda a sincronização",
+      "texto": "A versão de exemplo consulta a última lista salva quando você está sem rede. Antes de sincronizar, você pode conferir os arquivos que seriam enviados.",
+      "numeros": [
+        {
+          "valor": "2",
+          "rotulo": "novidades"
+        },
+        {
+          "valor": "1",
+          "rotulo": "melhoria"
+        },
+        {
+          "valor": "1",
+          "rotulo": "correção"
+        },
+        {
+          "valor": "2",
+          "rotulo": "mudanças incompatíveis"
+        }
+      ],
+      "fala": "Mostre onde o modo offline aparece no roteiro. Avise que o arquivo de perfis e a opção de sobrescrita afetam automações antigas."
+    },
+    {
+      "layout": "breaking",
+      "parte": "Compatibilidade",
+      "titulo": "Dois ajustes mantêm seus scripts funcionando",
+      "itens": [
+        {
+          "titulo": "Perfis em arquivo próprio",
+          "antes": "[profiles.dev] em config.toml",
+          "depois": "[dev] em profiles.toml"
+        },
+        {
+          "titulo": "Opção de sobrescrita",
+          "antes": "orbit sync --force",
+          "depois": "orbit sync --overwrite"
+        }
+      ],
+      "fala": "Abra uma configuração fictícia com o perfil dev. Mostre como mover a seção e atualizar o comando de sincronização antes de seguir."
+    },
+    {
+      "layout": "mudancas",
+      "parte": "Mudanças",
+      "tipo": "novidades",
+      "titulo": "Você pode consultar a lista e prever o envio",
+      "itens": [
+        {
+          "titulo": "Consulta offline",
+          "texto": "orbit list --offline lê a última lista salva."
+        },
+        {
+          "titulo": "Prévia de sincronização",
+          "texto": "orbit sync --dry-run lista os arquivos sem enviar."
+        }
+      ],
+      "fala": "Mostre uma lista fictícia com dois arquivos pendentes. Leia o primeiro comando para consulta e o segundo para conferir o envio previsto."
+    },
+    {
+      "layout": "mudancas",
+      "tipo": "melhorias",
+      "titulo": "O resumo informa quantos arquivos chegaram",
+      "itens": [
+        {
+          "titulo": "Total no terminal",
+          "texto": "O terminal informa o total de arquivos enviados por pasta."
+        }
+      ],
+      "fala": "Simule um resumo com dois arquivos enviados da pasta docs. Use uma segunda pasta vazia para mostrar uma pasta com zero envios."
+    },
+    {
+      "layout": "mudancas",
+      "tipo": "correcoes",
+      "titulo": "Arquivos com espaço aparecem na lista",
+      "itens": [
+        {
+          "titulo": "Nomes de arquivos",
+          "texto": "A prévia exibe nomes como ata final.md por inteiro."
+        }
+      ],
+      "fala": "Mostre o nome do arquivo na linha de exemplo. Confirme o resultado antes de falar do teste de migração."
+    },
+    {
+      "layout": "linha-do-tempo",
+      "titulo": "Os perfis já estavam na última beta",
+      "versoes": [
+        {
+          "versao": "2.2.0",
+          "data": "2026-10-02",
+          "canal": "estavel",
+          "destaque": "Sincronização em lote"
+        },
+        {
+          "versao": "2.3.0",
+          "data": "2026-11-04",
+          "canal": "estavel",
+          "destaque": "Login pelo navegador"
+        },
+        {
+          "versao": "2.4.0-beta.1",
+          "data": "2026-11-20",
+          "canal": "beta",
+          "destaque": "Perfis em arquivo próprio"
+        },
+        {
+          "versao": "2.4.0",
+          "data": "2026-12-01",
+          "canal": "estavel",
+          "destaque": "Modo offline e prévia",
+          "atual": "sim"
+        }
+      ],
+      "fala": "Indique a sequência da beta para a versão estável. Relacione o arquivo de perfis com o exemplo da migração."
+    },
+    {
+      "layout": "atencao",
+      "parte": "Atualização",
+      "titulo": "Confira o perfil e a nova opção",
+      "itens": [
+        {
+          "titulo": "Perfil dev",
+          "texto": "Mova a configuração para profiles.toml.",
+          "teste": "Confira o perfil na prévia de sincronização."
+        },
+        {
+          "titulo": "Script de envio",
+          "texto": "Atualize a opção usada pelo script.",
+          "teste": "Execute a prévia com --overwrite em uma pasta de teste."
+        }
+      ],
+      "fala": "Mostre a pasta de teste usada na simulação. Explique que a prévia permite conferir o comportamento antes de enviar arquivos."
+    },
+    {
+      "layout": "atualizar",
+      "titulo": "Confira a versão no terminal",
+      "comando": "orbit self update --version 2.4.0\norbit --version\norbit sync --dry-run",
+      "observacao": "Comandos ilustrativos do sistema fictício.",
+      "fala": "Mostre a saída simulada de orbit --version com o número 2.4.0. Volte ao perfil dev para repetir a prévia."
+    },
+    {
+      "layout": "encerramento",
+      "titulo": "Consulte o resumo da migração",
+      "apoio": "O README deste exemplo reúne os dois ajustes de compatibilidade.",
+      "link": "README.md#notas-da-versao",
+      "fala": "Encerre com a prévia de sincronização na pasta de teste. Aponte a seção Notas da versão no README para rever os dois ajustes."
+    }
+  ]
+}

@@ -293,7 +293,7 @@ for (const tema of Object.values(temas)) {
   mkdirSync(join(pastaDoExemplo, "assets", "images"), { recursive: true });
   writeFileSync(join(pastaDoExemplo, "slidesfy.json"), `${json(exemplo(tema))}\n`);
   writeFileSync(join(pastaDoExemplo, "assets", "images", "exemplo.svg"), imagemDeExemplo);
-  if (tema.id === "changelog") writeFileSync(join(pastaDoExemplo, "assets", "images", "logo.svg"), logoDeExemplo);
+  if (tema.id.startsWith("changelog")) writeFileSync(join(pastaDoExemplo, "assets", "images", "logo.svg"), logoDeExemplo);
   writeFileSync(join(pastaDoExemplo, "README.md"), leiaMe(tema));
 }
 writeFileSync(join(raiz, "themes", "README.md"), vitrine());

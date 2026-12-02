@@ -165,3 +165,13 @@ export const changelog: TemaDef = {
     },
   ],
 };
+
+/** The same layouts and fields as the changelog theme, drawn in 4:3 (1440 × 1080) for 4:3 projectors and square-ish video frames. */
+export const changelog4x3: TemaDef = {
+  ...changelog,
+  id: "changelog-4x3", nome: "Changelog 4:3", proporcao: "4:3", largura: 1440, altura: 1080,
+  descricao: "O tema changelog em 4:3: os mesmos layouts e campos, com a versão, o canal, as breaking changes e a linha do tempo desenhados em 1440 × 1080.",
+  aparencia: "A mesma cara do tema changelog, em 4:3: fundo grafite com brilho lento, capa com o logo do sistema e a versão em destaque, faixa da release nos slides internos. Tipos e grades menores para caber na largura de 1440, e a linha do tempo da capa mostra até três versões anteriores.",
+  quandoUsar: ["Vídeo de changelog para projetor 4:3 ou para quadro 4:3 na edição.", "Mesmo uso do tema changelog quando a apresentação inteira é 4:3."],
+  roteiro: [...changelog.roteiro, "Para trocar de proporção, basta trocar o tema entre changelog e changelog-4x3: os campos são os mesmos."],
+};

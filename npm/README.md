@@ -158,8 +158,28 @@ slidesfy themes technical   # layouts e campos de um tema
 | [`classic`](https://github.com/promovaweb/slidesfy/blob/main/themes/classic/) | 4:3 | Título e conteúdo, para projetor 4:3. |
 | [`poster`](https://github.com/promovaweb/slidesfy/blob/main/themes/poster/) | 4:3 | Uma frase por slide, em blocos de cor. |
 | [`changelog`](https://github.com/promovaweb/slidesfy/blob/main/themes/changelog/) | 16:9 | Vídeo de changelog: versão, data, canal, breaking changes e linha do tempo. |
+| [`changelog-4x3`](https://github.com/promovaweb/slidesfy/blob/main/themes/changelog-4x3/) | 4:3 | O tema changelog em 4:3, com os mesmos campos. |
 
 A pasta [`themes/`](https://github.com/promovaweb/slidesfy/blob/main/themes/) mostra cada tema com uma apresentação de exemplo e os prints de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
+
+### Exportar os slides
+
+No painel, abra **Exportar** e escolha **Slides em PNG** ou **PDF único**. Os links para baixar aparecem quando a exportação termina. Pela CLI, você gera os dois formatos de uma vez:
+
+```bash
+slidesfy export minha-apresentacao --format all --out ./export
+slidesfy export minha-apresentacao --format pdf --notes
+```
+
+Cada slide vira um PNG no tamanho do tema, com as anotações salvas. O PDF reúne todos os slides num documento só, e `--notes` põe a fala embaixo de cada slide. A exportação precisa do Chrome ou do Chromium na máquina. Para instalar o Chromium, rode `npx playwright install chromium`.
+
+### Exemplos
+
+A pasta [`examples/`](https://github.com/promovaweb/slidesfy/blob/main/examples/) tem uma apresentação completa em cada tema, pronta para abrir:
+
+```bash
+slidesfy serve examples/technical
+```
 
 ### Diagnóstico
 

@@ -75,6 +75,26 @@ A janela do público mostra um slide por vez, com a transição na direção do 
 
 Cada tema deixa sem texto um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. Na edição da aula gravada, a imagem da câmera entra nesse canto sem cobrir nada importante. No painel, o slide no ar mostra o contorno tracejado dessa área. Para usar o canto esquerdo, defina `camera = "esquerda"` no `slidesfy.toml`; para desligar a reserva, `camera = false`.
 
+## Exportar
+
+Na barra do painel, clique em **Exportar**. Escolha **Slides em PNG** para
+baixar cada slide ou **PDF único** para baixar a apresentação inteira. Os
+links aparecem no menu assim que os arquivos ficam prontos. O servidor
+também guarda os arquivos na pasta `export/` do projeto.
+
+A exportação preserva as anotações salvas e a proporção de cada slide. Vídeos
+do YouTube aparecem como miniaturas ou cartões. Posts do X e áudios aparecem
+como cartões.
+
+Para gerar o PDF com a fala, use a CLI:
+
+```bash
+slidesfy export minha-aula --format pdf --notes
+```
+
+A exportação precisa de Chrome ou Chromium na máquina que executa o Slidesfy.
+Para instalar o Chromium nessa máquina, rode `npx playwright install chromium`.
+
 ## Imprimir
 
 A tela de impressão mostra todos os slides em sequência, sem animação. Use a impressão do navegador e escolha salvar em PDF. Com `?notas` no endereço, cada página traz a fala embaixo do slide.

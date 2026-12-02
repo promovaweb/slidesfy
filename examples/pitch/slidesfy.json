@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Um curso de automação para a secretaria",
+  "descricao": "Proposta de uma turma piloto que pratica automação com inscrições fictícias de uma escola.",
+  "etiqueta": "Proposta de turma piloto",
+  "tema": "pitch",
+  "duracao_minutos": 15,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Um curso de automação para a secretaria",
+      "apoio": "Proposta de quatro encontros para uma turma piloto.",
+      "fala": "Apresente a Escola Linha Clara como instituição fictícia. Abra a proposta com uma inscrição que chegou por formulário."
+    },
+    {
+      "layout": "problema",
+      "parte": "Rotina da secretaria",
+      "titulo": "Uma inscrição ocupa três telas",
+      "itens": [
+        "O formulário recebe a inscrição",
+        "Uma pessoa copia a inscrição na planilha",
+        "A confirmação sai por e-mail"
+      ],
+      "fala": "Simule uma inscrição completa e outra com o e-mail vazio. Mostre o trabalho manual entre as telas."
+    },
+    {
+      "layout": "solucao",
+      "parte": "Proposta de curso",
+      "titulo": "O curso acompanha uma inscrição inteira",
+      "apoio": "A turma monta o fluxo com fichas fictícias.",
+      "fala": "Mostre o caminho do formulário até a confirmação. A turma trabalha em uma planilha de treinamento."
+    },
+    {
+      "layout": "beneficios",
+      "titulo": "Cada etapa aparece na planilha",
+      "cartoes": [
+        {
+          "titulo": "Recebimento",
+          "texto": "A ficha completa ganha uma linha."
+        },
+        {
+          "titulo": "Conferência",
+          "texto": "A ficha sem e-mail fica marcada para revisão."
+        },
+        {
+          "titulo": "Confirmação",
+          "texto": "A mensagem sai depois da conferência."
+        }
+      ],
+      "fala": "Abra uma ficha de exemplo e percorra os três cartões. Mostre onde a marca de revisão aparece."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Uma inscrição percorre o fluxo",
+      "fundo": "branco",
+      "fala": "Desenhe formulário, planilha e caixa de teste. Trace o caminho da ficha completa e marque onde fica a ficha sem e-mail."
+    },
+    {
+      "layout": "beneficios",
+      "titulo": "A turma testa as exceções antes do envio",
+      "cartoes": [
+        {
+          "titulo": "E-mail vazio",
+          "texto": "A linha fica sem confirmação."
+        },
+        {
+          "titulo": "Ficha repetida",
+          "texto": "A turma confere o identificador antes de gravar."
+        }
+      ],
+      "fala": "Mostre no quadro o resultado esperado para cada ficha. Explique que são exercícios do piloto."
+    },
+    {
+      "layout": "plano",
+      "parte": "Turma piloto",
+      "titulo": "Quatro encontros montam o fluxo",
+      "itens": [
+        "Mapeie a inscrição em uma planilha",
+        "Valide os campos do formulário",
+        "Envie na caixa de teste",
+        "Revise o fluxo em dupla"
+      ],
+      "observacao": "Proposta de quatro encontros de 90 minutos.",
+      "fala": "Mostre que cada encontro termina com uma parte que a turma pode rodar. Reserve a revisão em dupla para o quarto."
+    },
+    {
+      "layout": "plano",
+      "titulo": "A escola prepara a primeira turma",
+      "itens": [
+        "Indique até oito pessoas da secretaria",
+        "Reserve uma sala com acesso à internet",
+        "Separe uma caixa de teste para a turma"
+      ],
+      "observacao": "Os formulários da aula usam nomes fictícios.",
+      "fala": "Confirme se a equipe pode se reunir no mesmo horário. Explique a estrutura proposta para a sala."
+    },
+    {
+      "layout": "plano",
+      "titulo": "O piloto termina com três testes",
+      "itens": [
+        "Inscreva uma ficha completa",
+        "Valide uma ficha sem e-mail",
+        "Repita uma inscrição com o mesmo identificador"
+      ],
+      "fala": "Combine como registrar o retorno de cada teste na planilha. A coordenação pode acompanhar os testes no quarto encontro."
+    },
+    {
+      "layout": "chamada",
+      "titulo": "Reserve uma conversa para marcar o piloto",
+      "apoio": "Leve duas opções de horário para a coordenação.",
+      "link": "README.md#primeira-turma",
+      "fala": "Proponha uma conversa de 20 minutos para escolher o horário e confirmar a sala."
+    }
+  ]
+}

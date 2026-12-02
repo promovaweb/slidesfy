@@ -20,7 +20,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 - Editor visual de slides: quem escreve o projeto é o agente.
 - Projetos em Markdown com frontmatter, o formato anterior à 0.5.0: não abrem mais.
 - Vários projetos servidos ao mesmo tempo: um projeto por vez, na porta 4321.
-- Exportação para PowerPoint ou Keynote: a impressão do navegador gera o PDF.
+- Exportação para PowerPoint ou Keynote: o Slidesfy exporta PNG e PDF.
 
 ## Surface
 
@@ -32,6 +32,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | `serve [dir]` | Serve the presentations of a slides directory: library, audience window, presenter panel and print view. | `--port <port>`, `--dev` | `{ dir, port, url, title, presentations }` | 6 | nenhuma |
 | `doctor [dir]` | Diagnose every slide of a slides directory and the local environment, without changing files. | `--env` | `{ slides, environment, ok }` | 7, 10 | nenhuma |
 | `themes [theme]` | List the slide themes, or show the layouts and fields of one theme. | nenhuma | lista de temas ou o tema | 6 | nenhuma |
+| `export [dir]` | Export the slides of a project or library: one PNG per slide and one PDF per presentation. | `--format <png|pdf|all>`, `--out <dir>`, `--notes` | `{ dir, out, format, presentations }` | 11 | nenhuma |
 | `schema` | Print the JSON Schema of slidesfy.json, with every layout and field of every theme. | nenhuma | o JSON Schema | nenhum | nenhuma |
 | `tui`, `about`, `config`, `credentials`, `mcp`, `skill`, `completion` | Commands do Termfy Starter Kit. | as do kit | as do kit | as do kit | as do kit |
 
@@ -49,6 +50,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | --- | --- | --- | --- |
 | tool | `slides_doctor` | diagnóstico de um projeto, com achados por slide | `read` |
 | tool | `slides_schema` | JSON Schema do `slidesfy.json` | `read` |
+| tool | `slides_export` | exporta PNG por slide e PDF único | `write` |
 | tool | `themes_list` | temas com proporção e layouts | `read` |
 | tool | `theme_show` | layouts e campos de um tema | `read` |
 
@@ -79,10 +81,12 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | 0005 | Projeto em slidesfy.json | done |
 | 0006 | Layouts universais de vídeo, post e áudio | done |
 | 0007 | Tema changelog | done |
+| 0008 | Exportação em PNG e PDF | done |
 
 ## Notes
 
 - 2026-12-01: visão macro registrada depois das entregas 0.1.0 a 0.5.0, a pedido de Luiz; as specs 0001 a 0006 descrevem o que já foi entregue.
 - 2026-12-01: o projeto em JSON segue o pedido de Luiz, que prefere um arquivo escrito por agentes; a regra do Hub de configuração em TOML não se aplica ao `slidesfy.json`.
 - 2026-12-01: tema `changelog` para os vídeos de changelog (spec 0007).
+- 2026-12-01: tema `changelog-4x3`, pasta `examples/` e exportação em PNG e PDF (spec 0008), na 0.7.0.
 - 2026-12-01: trabalho registrado na lista `slidesfy` do ClickUp (1400510000005894).

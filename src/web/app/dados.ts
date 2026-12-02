@@ -24,7 +24,7 @@ export function useColecao(): Colecao | null {
  * guardados por slide e chegam a todas as janelas: `riscar` envia um traço, `apagar` tira um
  * traço, `limpar` apaga o desenho de um slide. `apontar` mostra o laser ou a lupa nas outras janelas.
  */
-export function useApresentacao(id: string) {
+export function useApresentacao(id: string, sincronizar = true) {
   const [apresentacao, setApresentacao] = useState<Apresentacao | null>(null);
   const [erro, setErro] = useState("");
   const [estado, setEstado] = useState<Estado>({ i: 0, p: 0 });
@@ -42,6 +42,7 @@ export function useApresentacao(id: string) {
   useEffect(() => { carregar(); }, [carregar]);
 
   useEffect(() => {
+    if (!sincronizar) return;
     let encerrado = false;
     let espera: ReturnType<typeof setTimeout>;
     const conectar = () => {
@@ -69,7 +70,7 @@ export function useApresentacao(id: string) {
       clearTimeout(espera);
       soquete.current?.close();
     };
-  }, [id, carregar]);
+  }, [id, carregar, sincronizar]);
 
   const ir = useCallback(
     (novo: Estado) => {

@@ -4,7 +4,10 @@
  * presentation folders and the WebSocket channel that keeps every window in sync.
  */
 import { existsSync, watch } from "node:fs";
-import { resolve } from "node:path";
+import { basename, relative, resolve, sep } from "node:path";
+import { AppError } from "../app/errors.ts";
+import { ExitCode } from "../app/exit-codes.ts";
+import { browserInstallCommand, exportSlides, findExportDownload } from "../slides/export.ts";
 import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
@@ -37,6 +40,8 @@ export interface ServerOptions {
   port?: number;
   /** Enables Bun hot reload. Only accepts the `localhost` host name. */
   dev?: boolean;
+  /** Loopback server for static rendering, without write routes or file watchers. */
+  renderOnly?: boolean;
 }
 
 /** A running presentation server. */
@@ -61,9 +66,11 @@ export class NoPresentationsError extends Error {}
  */
 export function startServer(options: ServerOptions): RunningServer {
   const pasta = resolve(options.dir);
-  if (!existsSync(pasta) || listarPastas(pasta).length === 0) {
+  if (!existsSync(pasta)) {
     throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   }
+  const colecao = carregarColecao(pasta);
+  if (!colecao.apresentacoes.length) throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   /** Posição de cada apresentação, guardada para a janela que abre depois já entrar no slide certo. */
   const estados = new Map<string, Estado>();
   /** Desenhos de cada apresentação, por slide, guardados enquanto o servidor roda. */
@@ -75,6 +82,7 @@ export function startServer(options: ServerOptions): RunningServer {
   const ultimaGravacao = new Map<string, number>();
   /** Pending writes of slidesfy.json, one per project: a moving pen writes the file once. */
   const gravacoes = new Map<string, ReturnType<typeof setTimeout>>();
+  const exportacoes = new Set<string>();
 
   /** Loads the drawings saved in slidesfy.json: annotations and whiteboard strokes, by slide. */
   function carregarDoProjeto(id: string, base: string) {
@@ -137,7 +145,7 @@ export function startServer(options: ServerOptions): RunningServer {
 
   const servidor = Bun.serve<{ id: string }, never>({
     port: options.port ?? DEFAULT_PORT,
-    hostname: "0.0.0.0",
+    hostname: options.renderOnly ? "127.0.0.1" : "0.0.0.0",
     development: options.dev ?? false,
     routes: {
       "/": pagina,
@@ -146,14 +154,69 @@ export function startServer(options: ServerOptions): RunningServer {
       "/:id": pagina,
       "/:id/painel": pagina,
       "/:id/imprimir": pagina,
+      "/api/apresentacoes/:id/imprimir": pagina,
       "/api/colecao": () => Response.json(carregarColecao(pasta)),
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
         const apresentacao = carregarApresentacao(pasta, pedido.params.id);
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
       },
+      "/api/apresentacoes/:id/exportar": {
+        POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/exportar">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
+          if (pedido.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+            return Response.json({ erro: "Envie o formato em JSON." }, { status: 415 });
+          }
+          const id = pedido.params.id;
+          const base = pastaDaApresentacao(pasta, id);
+          if (!base) return Response.json({ erro: "Apresentação não encontrada." }, { status: 404 });
+          const corpo = (await pedido.json().catch(() => null)) as { formato?: unknown } | null;
+          const formato = corpo?.formato;
+          if (formato !== "png" && formato !== "pdf" && formato !== "all") {
+            return Response.json({ erro: "Escolha PNG, PDF ou ambos." }, { status: 400 });
+          }
+          if (exportacoes.has(id)) return Response.json({ erro: "Já há uma exportação em andamento." }, { status: 409 });
+          exportacoes.add(id);
+          servidor.timeout(pedido, 0);
+          try {
+            if (gravacoes.has(id)) gravarDesenhosAgora(id);
+            const resultado = await exportSlides({
+              dir: pasta, format: formato, source: { id, url: `http://127.0.0.1:${servidor.port}/` }, signal: pedido.signal,
+            });
+            const arquivos = resultado.presentations[0]!.files.map((arquivo) => ({
+              nome: basename(arquivo),
+              url: `/api/apresentacoes/${encodeURIComponent(id)}/exportar/arquivos/${relative(resultado.out, arquivo).split(sep).map(encodeURIComponent).join("/")}`,
+            }));
+            return Response.json({ arquivos });
+          } catch (cause) {
+            if (cause instanceof AppError && cause.code === ExitCode.BROWSER_UNAVAILABLE) {
+              return Response.json({ erro: `Não foi possível iniciar o Chrome ou o Chromium. Execute ${browserInstallCommand} no servidor.` }, { status: 503 });
+            }
+            return Response.json({ erro: "Não foi possível exportar os slides." }, { status: 500 });
+          } finally {
+            exportacoes.delete(id);
+          }
+        },
+      },
+      "/api/apresentacoes/:id/exportar/arquivos/*": {
+        GET: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/exportar/arquivos/*">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
+          const base = pastaDaApresentacao(pasta, pedido.params.id);
+          const caminho = new URL(pedido.url).pathname.split("/").slice(6).join("/");
+          const arquivo = base ? await findExportDownload(base, caminho) : null;
+          if (!arquivo) return new Response("Não encontrado", { status: 404 });
+          return new Response(Bun.file(arquivo), {
+            headers: {
+              "content-disposition": `attachment; filename="${basename(caminho)}"`,
+              "cache-control": "no-store",
+              "x-content-type-options": "nosniff",
+            },
+          });
+        },
+      },
       "/api/apresentacoes/:id/lousas": {
         // Inserts a whiteboard after the slide `depois`, keeping the drawings of the other slides in place.
         POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/lousas">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
           const id = pedido.params.id;
           const base = pastaDaApresentacao(pasta, id);
           const projeto = base ? lerProjetoJson(base) : null;
@@ -172,6 +235,7 @@ export function startServer(options: ServerOptions): RunningServer {
       "/api/apresentacoes/:id/lousas/:indice": {
         // Removes a whiteboard slide and its drawing, moving the drawings of the next slides one place back.
         DELETE: (pedido: Bun.BunRequest<"/api/apresentacoes/:id/lousas/:indice">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
           const id = pedido.params.id;
           const indice = Number(pedido.params.indice);
           const base = pastaDaApresentacao(pasta, id);
@@ -205,7 +269,7 @@ export function startServer(options: ServerOptions): RunningServer {
     },
     fetch(pedido, srv) {
       const url = new URL(pedido.url);
-      if (url.pathname === "/ws") {
+      if (!options.renderOnly && url.pathname === "/ws") {
         const id = url.searchParams.get("a") ?? "";
         if (srv.upgrade(pedido, { data: { id } })) return undefined;
         return new Response("Conexão recusada", { status: 400 });
@@ -269,7 +333,7 @@ export function startServer(options: ServerOptions): RunningServer {
 
   /** Tells the open windows when a slidesfy.json changes, so they read the project again. */
   let aviso: ReturnType<typeof setTimeout> | undefined;
-  const observador = watch(pasta, { recursive: true }, (_evento, arquivo) => {
+  const observador = options.renderOnly ? undefined : watch(pasta, { recursive: true }, (_evento, arquivo) => {
     // Only the project file matters: slides, settings and saved drawings live in it.
     if (!arquivo || !String(arquivo).endsWith(ARQUIVO_DO_PROJETO)) return;
     const nome = String(arquivo);
@@ -290,11 +354,10 @@ export function startServer(options: ServerOptions): RunningServer {
     }, 120);
   });
 
-  const colecao = carregarColecao(pasta);
   return {
     dir: pasta,
     port: servidor.port ?? 0,
-    url: `http://localhost:${servidor.port}/`,
+    url: `http://${options.renderOnly ? "127.0.0.1" : "localhost"}:${servidor.port}/`,
     title: colecao.titulo,
     presentations: colecao.apresentacoes.length,
     stop: () => {
@@ -303,7 +366,7 @@ export function startServer(options: ServerOptions): RunningServer {
       for (const id of [...gravacoes.keys()]) {
         try { gravarDesenhosAgora(id); } catch { /* folder gone */ }
       }
-      observador.close();
+      observador?.close();
       servidor.stop(true);
     },
   };

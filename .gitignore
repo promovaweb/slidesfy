@@ -3,6 +3,7 @@ node_modules/
 
 # Build artifacts
 dist/
+export/
 *.tsbuildinfo
 
 # Logs and temporary files

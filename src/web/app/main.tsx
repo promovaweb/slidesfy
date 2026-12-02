@@ -14,6 +14,8 @@ function App() {
   const colecao = useColecao();
   if (!colecao) return <p className="aviso">Carregando o Slidesfy.</p>;
   const caminho = location.pathname.replace(/\/+$/, "") || "/";
+  const exportacao = caminho.match(/^\/api\/apresentacoes\/([^/]+)\/imprimir$/);
+  if (exportacao) return <Imprimir id={decodeURIComponent(exportacao[1]!)} exportacao />;
   const unica = colecao.apresentacoes.length === 1 ? colecao.apresentacoes[0]!.id : null;
   let id: string | null = null;
   let tela = "";

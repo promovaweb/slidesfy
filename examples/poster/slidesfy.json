@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "A praça cabe numa manhã",
+  "descricao": "Abertura de um encontro fictício de desenho ao ar livre, com o percurso da turma em cartazes 4:3.",
+  "etiqueta": "Encontro de desenho",
+  "tema": "poster",
+  "duracao_minutos": 6,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "A praça cabe numa manhã",
+      "apoio": "Encontro de desenho da Escola Linha Clara.",
+      "fala": "Dê boas-vindas ao grupo no centro da praça. Apresente os bancos e a fonte como pontos de partida."
+    },
+    {
+      "layout": "frase",
+      "parte": "Primeiro olhar",
+      "frase": "Escolha um canto da praça.",
+      "fundo": "turquesa",
+      "fala": "Mostre onde o grupo pode sentar. Dê alguns segundos para cada pessoa olhar ao redor."
+    },
+    {
+      "layout": "pergunta",
+      "pergunta": "O que você vê do seu lugar?",
+      "apoio": "Escolha algo que ainda estará ali daqui a dez minutos.",
+      "fundo": "claro",
+      "fala": "Indique um banco à sombra como exemplo. Sugira que a turma procure um objeto que permaneça no mesmo lugar."
+    },
+    {
+      "layout": "frase",
+      "frase": "Veja a sombra antes de rabiscar.",
+      "fundo": "petroleo",
+      "fala": "Mostre a sombra do banco e pergunte onde ela termina no chão. Use o gesto da mão para apontar a linha."
+    },
+    {
+      "layout": "numero",
+      "parte": "Desenho",
+      "numero": "10 min",
+      "legenda": "Para o primeiro desenho do encontro de exemplo.",
+      "fundo": "claro",
+      "fala": "Mostre o temporizador da oficina. Avise que o tempo inclui uma pausa curta para olhar de novo."
+    },
+    {
+      "layout": "frase",
+      "frase": "Comece pela linha mais longa.",
+      "fundo": "turquesa",
+      "fala": "Trace no ar a borda do banco. Convide o grupo a procurar uma linha que ajude a posicionar o objeto no papel."
+    },
+    {
+      "layout": "pergunta",
+      "pergunta": "O que ficou fora do papel?",
+      "apoio": "Faça a pergunta com o desenho na mão.",
+      "fundo": "claro",
+      "fala": "Convide cada pessoa a olhar novamente para o objeto. Mostre que o espaço em volta também ajuda a reconhecer a cena."
+    },
+    {
+      "layout": "frase",
+      "parte": "Roda final",
+      "frase": "Leve seu desenho à fonte.",
+      "fundo": "petroleo",
+      "fala": "Aponte o lugar da roda. Avise que a conversa começa com o desenho que acabou de sair."
+    },
+    {
+      "layout": "frase",
+      "frase": "Conte de onde você olhou.",
+      "fundo": "turquesa",
+      "fala": "Convide duas pessoas a mostrar os desenhos de lugares diferentes. Deixe o grupo identificar os detalhes em comum."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Nos vemos junto à fonte.",
+      "fala": "Inicie o temporizador de dez minutos. Oriente a turma a voltar com o papel ao fim desse período."
+    }
+  ]
+}

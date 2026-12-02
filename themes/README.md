@@ -63,3 +63,9 @@ Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4
 [![Capa do tema Changelog](changelog/preview/01-release.png)](changelog/)
 
 Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Proporção 16:9, 8 layouts: `release`, `resumo`, `mudancas`, `breaking`, `atencao`, `linha-do-tempo`, `atualizar`, `encerramento`.
+
+## [Changelog 4:3](changelog-4x3/)
+
+[![Capa do tema Changelog 4:3](changelog-4x3/preview/01-release.png)](changelog-4x3/)
+
+O tema changelog em 4:3: os mesmos layouts e campos, com a versão, o canal, as breaking changes e a linha do tempo desenhados em 1440 × 1080. Proporção 4:3, 8 layouts: `release`, `resumo`, `mudancas`, `breaking`, `atencao`, `linha-do-tempo`, `atualizar`, `encerramento`.

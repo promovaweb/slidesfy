@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Seu primeiro deploy com Docker Compose",
+  "descricao": "Você publica uma página de teste na própria máquina e verifica o serviço pelo terminal.",
+  "etiqueta": "Laboratório local",
+  "tema": "technical",
+  "duracao_minutos": 25,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Seu primeiro deploy com Docker Compose",
+      "apoio": "Um servidor web acessível na própria máquina.",
+      "modulo": "Laboratório 1",
+      "fala": "Abra um terminal com o Docker ativo. Confirme a instalação com docker compose version antes de começar."
+    },
+    {
+      "layout": "topico",
+      "parte": "Configuração",
+      "titulo": "Um arquivo descreve o serviço web",
+      "apoio": "O Compose lê os serviços da aplicação em compose.yaml.",
+      "fala": "Mostre a pasta vazia do laboratório. Crie o arquivo com a turma e reserve a porta 8088 para o teste."
+    },
+    {
+      "layout": "codigo",
+      "titulo": "O serviço publica a porta 8088 localmente",
+      "linguagem": "yaml",
+      "codigo": "services:\n  web:\n    image: nginx:1.28-alpine\n    ports:\n      - \"127.0.0.1:8088:80\"",
+      "notas": [
+        "O serviço se chama web",
+        "O Nginx escuta na porta 80 do container"
+      ],
+      "fala": "Digite o arquivo sem tabs. Leia o mapeamento da esquerda para a direita e indique a porta do container."
+    },
+    {
+      "layout": "lousa",
+      "titulo": "Da porta local ao container",
+      "fundo": "preto",
+      "fala": "Desenhe um navegador ligado à porta 8088. Puxe uma seta até a porta 80 dentro do container web."
+    },
+    {
+      "layout": "topico",
+      "parte": "Primeira execução",
+      "titulo": "Confira o arquivo antes de subir o serviço",
+      "apoio": "O Compose exibe a configuração que vai aplicar.",
+      "fala": "Oriente a turma a executar os comandos na pasta que contém compose.yaml."
+    },
+    {
+      "layout": "terminal",
+      "titulo": "O terminal mostra o estado do serviço",
+      "linhas": [
+        "$ docker compose config -q",
+        "$ docker compose up -d",
+        "$ docker compose ps"
+      ],
+      "fala": "Mostre que config -q fica silencioso quando a configuração é válida. Encontre a porta publicada na saída de ps."
+    },
+    {
+      "layout": "passos",
+      "titulo": "A página responde na porta publicada",
+      "itens": [
+        "Abra http://127.0.0.1:8088 no navegador",
+        "Confira a página padrão do Nginx",
+        "Rode docker compose logs --tail=5 web"
+      ],
+      "fala": "Faça a requisição no navegador antes de ler o log. Localize a linha de acesso com o código 200."
+    },
+    {
+      "layout": "topico",
+      "parte": "Conferência e limpeza",
+      "titulo": "Outra porta resolve um conflito local",
+      "apoio": "Você pode trocar a porta da máquina no arquivo.",
+      "fala": "Simule a porta 8088 ocupada com uma mensagem de exemplo. Identifique na mensagem o número que coincide com o mapeamento."
+    },
+    {
+      "layout": "antes-depois",
+      "titulo": "O Nginx continua na porta 80",
+      "antes": "ports:\n  - \"127.0.0.1:8088:80\"",
+      "depois": "ports:\n  - \"127.0.0.1:8089:80\"",
+      "fala": "Troque apenas a porta da máquina para 8089. Rode docker compose up -d e abra o novo endereço."
+    },
+    {
+      "layout": "resumo",
+      "titulo": "Você pode repetir o deploy pelo arquivo",
+      "itens": [
+        "Confira o YAML com docker compose config -q",
+        "Inicie o serviço com docker compose up -d",
+        "Valide a página e leia os logs"
+      ],
+      "fala": "Convide a turma a indicar qual comando mostra o estado do container. Mostre novamente docker compose ps."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Encerre o laboratório no terminal",
+      "apoio": "Rode docker compose down na pasta do exercício.",
+      "fala": "Confirme que a página parou de responder após o comando. Mostre que o compose.yaml continua na pasta."
+    }
+  ]
+}

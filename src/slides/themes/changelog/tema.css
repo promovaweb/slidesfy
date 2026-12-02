@@ -1,10 +1,16 @@
 /* Changelog theme: dark stage, release band on inner slides, channel and change type colors. */
 .sf.sf-cl{--margem:120px;--palco:#0A1116;--palco2:#111C23;--linha-cl:rgb(242 248 249 / .12);--estavel:var(--turquesa);--beta:#FFB547;--pre:#B69CFF;--alpha:#FF8A5B;--lts:#7CC4FF;--nightly:#9AA7B0;--perigo:#FF5A47;
   background:var(--palco);color:var(--sobre)}
-.sf-cl .cl-brilho{position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(34% 38% at 78% 22%,color-mix(in srgb,var(--turquesa) 16%,transparent),transparent 70%),radial-gradient(30% 34% at 18% 84%,rgb(120 140 255 / .08),transparent 70%)}
+.sf-cl .cl-brilho{position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(34% 38% at 78% 22%,color-mix(in srgb,var(--turquesa) 22%,transparent),transparent 70%),radial-gradient(30% 34% at 18% 84%,rgb(120 140 255 / .08),transparent 70%)}
 .sf-cl .cl-grade{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--linha-cl) 1px,transparent 1px),linear-gradient(90deg,var(--linha-cl) 1px,transparent 1px);background-size:120px 120px;opacity:.35;mask-image:radial-gradient(80% 70% at 60% 40%,#000,transparent)}
-.animado .sf-cl .cl-brilho{animation:cl-deriva 40s ease-in-out infinite alternate}
-@keyframes cl-deriva{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-4%,3%,0) rotate(2deg)}100%{transform:translate3d(3%,-3%,0) rotate(-2deg)}}
+/* motion runs on the live slide (audience window and the presenter current slide) */
+.sf-cl.cl-vivo .cl-brilho,.animado .sf-cl .cl-brilho{animation:cl-deriva 22s ease-in-out infinite alternate}
+.sf-cl.cl-vivo .cl-grade,.animado .sf-cl .cl-grade{animation:cl-grade 48s linear infinite}
+.sf-cl .cl-varredura{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--turquesa) 9%,transparent) 50%,transparent 60%);background-size:250% 100%}
+.sf-cl.cl-vivo .cl-varredura,.animado .sf-cl .cl-varredura{opacity:1;animation:cl-varre 11s ease-in-out infinite}
+@keyframes cl-grade{from{background-position:0 0,0 0}to{background-position:120px 120px,120px 120px}}
+@keyframes cl-varre{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+@keyframes cl-deriva{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-9%,6%,0) rotate(4deg) scale(1.08)}100%{transform:translate3d(7%,-6%,0) rotate(-3deg) scale(.96)}}
 @keyframes cl-pulso{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--turquesa) 55%,transparent)}50%{box-shadow:0 0 0 18px transparent}}
 .sf-cl h2{font-size:84px;color:var(--sobre)}
 .sf-cl .cl-rotulo{margin-bottom:24px;font:700 26px/1 var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:var(--turquesa)}
@@ -91,7 +97,7 @@
 
 /* pontos de atenção */
 .sf-cl .cl-cartoes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:30px;margin-top:52px}
-.sf-cl .cl-cartao{display:flex;flex-direction:column;gap:18px;padding:40px 38px;border-radius:26px;background:var(--palco2);border:2px solid var(--linha-cl);border-top:6px solid var(--beta)}
+.sf-cl .cl-cartao{display:flex;flex-direction:column;gap:18px;padding:40px 38px;border-radius:26px;background:var(--palco2);border:2px solid var(--linha-cl)}
 .sf-cl .cl-cartao-n{font:800 30px/1 var(--f-titulo);color:var(--beta)}
 .sf-cl .cl-cartao strong{font:800 42px/1.1 var(--f-titulo)}
 .sf-cl .cl-cartao p{font:400 30px/1.35 var(--f-texto);color:var(--sobre2)}
@@ -122,4 +128,34 @@
 .cl-encerramento h2{font-size:120px;max-width:1400px}
 .sf-cl .cl-link{align-self:flex-start;margin-top:52px;padding:26px 46px;border-radius:999px;background:var(--turquesa);color:var(--palco);font:800 44px/1 var(--f-titulo)}
 
-@media (prefers-reduced-motion:reduce){.animado .sf-cl .cl-brilho,.animado .sf-cl .cl-linha .atual i,.animado .sf-cl .cl-trilho .atual i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sf-cl .cl-brilho,.sf-cl .cl-grade,.sf-cl .cl-varredura,.animado .sf-cl .cl-brilho,.animado .sf-cl .cl-linha .atual i,.animado .sf-cl .cl-trilho .atual i{animation:none}}
+
+/* 4:3 version (theme changelog-4x3): same layouts in 1440 × 1080, with smaller type and tighter grids. */
+.sf-cl.cl-43{--margem:96px}
+.cl-43 h2{font-size:68px}
+.cl-43 .cl-logo{width:140px;height:140px;padding:22px;border-radius:34px}
+.cl-43 .cl-sistema{font-size:54px}
+.cl-43 .cl-selo{font-size:26px;padding:10px 22px}
+.cl-43 .cl-versao{font-size:190px}.cl-43 .cl-versao.v-m{font-size:146px}.cl-43 .cl-versao.v-p{font-size:108px}
+.cl-43 .cl-data{font-size:38px}
+.cl-43 .cl-resumo{font-size:32px;max-width:1000px}
+.cl-43 .cl-linha strong{font-size:26px}.cl-43 .cl-linha .atual strong{font-size:30px}
+.cl-43 .cl-faixa{font-size:22px;gap:16px}.cl-43 .cl-faixa strong,.cl-43 .cl-faixa-versao{font-size:26px}
+.cl-43 .cl-texto{font-size:38px}
+.cl-43 .cl-numeros{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:22px;margin-top:40px}
+.cl-43 .cl-numero{padding:24px 30px;flex-direction:row;align-items:baseline;gap:20px}
+.cl-43 .cl-numero strong{font-size:72px}
+.cl-43 .cl-tipo-icone{width:84px;height:84px;font-size:48px}
+.cl-43 .cl-tipo h2{font-size:66px}
+.cl-43 .cl-itens strong{font-size:40px}.cl-43 .cl-itens span{font-size:28px}
+.cl-43 .cl-quebra>strong{font-size:34px}
+.cl-43 .cl-antes-depois{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px}
+.cl-43 .cl-antes-depois code{font-size:23px;padding:14px 16px}
+.cl-43 .cl-cartoes{gap:20px}
+.cl-43 .cl-cartao{padding:30px 26px}
+.cl-43 .cl-cartao strong{font-size:34px}.cl-43 .cl-cartao p{font-size:26px}
+.cl-43 .cl-teste{font-size:22px!important}
+.cl-43 .cl-trilho strong{font-size:36px}.cl-43 .cl-trilho p{font-size:24px}.cl-43 .cl-trilho-data{font-size:22px}
+.cl-43 .cl-terminal pre{font-size:32px}
+.cl-encerramento.cl-43 h2{font-size:96px}
+.cl-43 .cl-link{font-size:38px}

@@ -68,7 +68,7 @@ test("CLI doctor exits with SLIDES when a slide fails", () => {
   expect(JSON.parse(run.stdout.toString()).data.slides.summary.fail).toBe(4);
 });
 
-test("MCP exposes slides_doctor, themes_list and theme_show", async () => {
+test("MCP exposes the slides and themes tools", async () => {
   const server = new McpServer({ name: "test", version: "1" });
   const catalog = { name: "test", version: "1", tools: [], resources: [], prompts: [] };
   registerSlidesTools({ server, catalog });
@@ -76,7 +76,7 @@ test("MCP exposes slides_doctor, themes_list and theme_show", async () => {
   const [left, right] = InMemoryTransport.createLinkedPair();
   await server.connect(left); await client.connect(right);
   try {
-    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["slides_doctor", "slides_schema", "themes_list", "theme_show"]);
+    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["slides_export", "slides_doctor", "slides_schema", "themes_list", "theme_show"]);
     const doctor = await client.callTool({ name: "slides_doctor", arguments: { dir } });
     expect(doctor.isError).toBe(true);
     const list = await client.callTool({ name: "themes_list", arguments: {} });

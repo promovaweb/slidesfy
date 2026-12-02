@@ -56,6 +56,7 @@ Levante pelo material e pelo pedido: o assunto, o público, a duração, onde se
 | Projetor ou tela em 4:3, treinamento presencial | `classic` |
 | Abertura de evento, vinheta, peça para rede social em 4:3 | `poster` |
 | Vídeo de changelog de uma versão: logo, versão, data, canal e breaking changes | `changelog` |
+| O mesmo vídeo de changelog em 4:3 | `changelog-4x3` |
 
 Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `"tema": "technical"` e segue a estrutura do technical. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
 

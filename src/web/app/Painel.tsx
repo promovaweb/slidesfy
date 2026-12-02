@@ -10,6 +10,7 @@ import { COR_PADRAO, Desenho, Lupa, type Ferramenta } from "./Desenho.tsx";
 import { ferramentaDaTecla, Paleta } from "./Paleta.tsx";
 import { Palco } from "./Palco.tsx";
 import { Icone } from "./Icone.tsx";
+import { Exportar } from "./Exportar.tsx";
 import { Marcadores } from "./Marcadores.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 import { registro } from "./temas.ts";
@@ -87,7 +88,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
     document.title = "Slidesfy";
     const tecla = (e: KeyboardEvent) => {
       // Typing in a text box never triggers the presenter keys.
-      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable]")) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable], .exportar")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
@@ -164,6 +165,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           <h1>{apresentacao.titulo}</h1>
         </div>
         <p className={`ligacao ${conectado ? "" : "fora"}`} role="status"><Icone nome={conectado ? "sincronizado" : "desconectado"} tamanho={16} />{conectado ? "Janelas sincronizadas" : "Reconectando ao servidor"}</p>
+        <Exportar key={id} id={id} />
         <button type="button" className="botao" onClick={telaCheia} title="Tecla F, ou dois cliques no slide"><Icone nome="tela-cheia" />Tela cheia</button>
         <button type="button" className="botao" onClick={abrirPublico}><Icone nome="janela" />Abrir janela do público</button>
       </header>

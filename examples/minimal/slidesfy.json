@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "A manhã começa com uma conversa",
+  "descricao": "Fala de abertura de um encontro de troca entre pessoas que trazem uma dúvida sobre seus projetos.",
+  "etiqueta": "Encontro de projetos",
+  "tema": "minimal",
+  "duracao_minutos": 8,
+  "camera": "direita",
+  "marca": {
+    "nome": "Escola Linha Clara",
+    "logo": "assets/brand/logo.svg",
+    "logo_escuro": "assets/brand/logo-escuro.svg",
+    "cores": {
+      "primaria": "#44286B",
+      "profunda": "#211532",
+      "destaque": "#B8EEA6",
+      "destaque_escuro": "#335E39",
+      "fundo": "#F7F4FC"
+    }
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "A manhã começa com uma conversa",
+      "apoio": "Encontro de projetos da Escola Linha Clara.",
+      "fala": "Dê boas-vindas. Diga que cada pessoa pode trazer uma pergunta sobre algo que está montando."
+    },
+    {
+      "layout": "frase",
+      "parte": "Chegada",
+      "frase": "Traga uma dúvida do seu projeto.",
+      "fala": "Dê um exemplo de pergunta sobre uma tela ainda em construção. Reserve alguns segundos para cada pessoa lembrar da sua."
+    },
+    {
+      "layout": "palavra",
+      "palavra": "Pergunta",
+      "apoio": "Escreva uma frase no seu caderno.",
+      "fala": "Sugira que a frase nomeie uma tela, um arquivo ou uma tarefa do grupo. Dê 30 segundos para escrever."
+    },
+    {
+      "layout": "frase",
+      "frase": "Abra a tela que gerou a dúvida.",
+      "fala": "Convide cada pessoa a localizar o trecho que quer mostrar. Vale usar um desenho no papel se o projeto estiver no começo."
+    },
+    {
+      "layout": "palavra",
+      "parte": "Troca",
+      "palavra": "Duplas",
+      "apoio": "Comece com a pessoa ao lado.",
+      "fala": "Divida o grupo em duplas. Uma pessoa abre a conversa com a pergunta que escreveu."
+    },
+    {
+      "layout": "lista",
+      "titulo": "A conversa começa com o seu projeto",
+      "itens": [
+        "Diga o que você está montando",
+        "Mostre a tela ou o desenho",
+        "Leia sua pergunta"
+      ],
+      "fala": "Dê um minuto para cada pessoa. Avise quando chegar a hora de trocar."
+    },
+    {
+      "layout": "frase",
+      "frase": "Você tem um minuto para ouvir.",
+      "fala": "Combine que a primeira resposta pode ser uma pergunta curta sobre a tela. Circule para ajudar a turma a começar."
+    },
+    {
+      "layout": "palavra",
+      "parte": "Oficina",
+      "palavra": "Teste",
+      "apoio": "Anote uma ação para experimentar hoje.",
+      "fala": "Sugira que a ação caiba no tempo da oficina. Dê como exemplo ler a primeira tela com uma colega."
+    },
+    {
+      "layout": "frase",
+      "frase": "Guarde a pergunta para a conversa final.",
+      "fala": "Mostre a hora da conversa final. A turma poderá descrever o que mudou depois do teste."
+    },
+    {
+      "layout": "fim",
+      "titulo": "Abra seu projeto. Vamos à primeira dupla.",
+      "fala": "Aponte o relógio e inicie a conversa. Deixe o slide na tela enquanto as duplas se acomodam."
+    }
+  ]
+}

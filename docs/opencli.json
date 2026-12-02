@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "summary": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
     "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -162,7 +162,8 @@
                   "minimal",
                   "classic",
                   "poster",
-                  "changelog"
+                  "changelog",
+                  "changelog-4x3"
                 ]
               }
             ],
@@ -268,6 +269,100 @@
         ]
       },
       {
+        "name": "export",
+        "description": "Export each slide to PNG, each presentation to PDF, or both.",
+        "arguments": [
+          {
+            "name": "dir",
+            "description": "Project directory or library of projects. Defaults to the current directory.",
+            "required": false
+          }
+        ],
+        "options": [
+          {
+            "name": "--format",
+            "description": "Output format: png, pdf or all. Defaults to all.",
+            "arguments": [
+              {
+                "name": "format",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "png",
+                  "pdf",
+                  "all"
+                ]
+              }
+            ],
+            "metadata": [
+              {
+                "name": "x-default",
+                "value": "all"
+              }
+            ]
+          },
+          {
+            "name": "--out",
+            "description": "Output directory. Defaults to export/ inside the input directory.",
+            "arguments": [
+              {
+                "name": "folder",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--notes",
+            "description": "Include the speaker notes on each PDF page."
+          }
+        ],
+        "examples": [
+          "slidesfy export",
+          "slidesfy export my-project --format pdf --notes --json"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 6,
+            "description": "NOT_FOUND: Requested resource does not exist."
+          },
+          {
+            "code": 7,
+            "description": "PERMISSION: Permission denied on the file system."
+          },
+          {
+            "code": 10,
+            "description": "SLIDES: The slides diagnosis found at least one slide that cannot be drawn."
+          },
+          {
+            "code": 11,
+            "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for rendering an export."
+          },
+          {
+            "code": 130,
+            "description": "INTERRUPTED: Input cancelled or process interrupted."
+          }
+        ]
+      },
+      {
         "name": "doctor",
         "description": "Diagnose every slide of a slides directory (theme, layout, required fields, images, speaker notes) and the local environment, without changing files.",
         "arguments": [
@@ -329,7 +424,8 @@
               "minimal",
               "classic",
               "poster",
-              "changelog"
+              "changelog",
+              "changelog-4x3"
             ]
           }
         ],
@@ -1057,6 +1153,7 @@
       "slidesfy",
       "slidesfy init meu-curso",
       "slidesfy serve meu-curso",
+      "slidesfy export meu-curso --format pdf",
       "slidesfy doctor",
       "slidesfy themes technical",
       "slidesfy about --json",
@@ -1109,6 +1206,10 @@
       {
         "code": 10,
         "description": "SLIDES: The slides diagnosis found at least one slide that cannot be drawn."
+      },
+      {
+        "code": 11,
+        "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for rendering an export."
       },
       {
         "code": 130,
