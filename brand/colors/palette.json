@@ -1,10 +1,10 @@
 {
   "projectColor": {
-    "name": "Verde-folha",
-    "hex": "#65A30D",
-    "meaning": "Um tom mais fechado do verde do Termfy identifica o template que dá origem a uma nova aplicação de terminal."
+    "name": "Amarelo marca-texto",
+    "hex": "#FACC15",
+    "meaning": "O amarelo do marca-texto que o apresentador passa sobre o slide durante a aula ao vivo. No fundo claro, o símbolo usa o tom #B88A00."
   },
-  "name": "Termfy Starter Kit",
+  "name": "Slidesfy",
   "families": {
     "primary": {
       "50": "#ECFDFB",

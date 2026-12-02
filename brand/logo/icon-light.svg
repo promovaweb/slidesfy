@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Slidesfy">
   <title>Slidesfy</title>
-  <desc>Um slide sobre um suporte, com o canto da câmera destacado.</desc>
-  <rect width="64" height="64" rx="13" fill="#00161E"/>
+  <desc>Tela de projeção num tripé, com a linha de título e uma faixa de marca-texto amarela sobre o slide.</desc>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="9" y="12" width="46" height="31" rx="4" stroke="#01E3C4" stroke-width="4"/>
-    <path d="M16 21h20M16 28h13" stroke="#C6F4ED" stroke-width="3.5"/>
-    <path d="M32 43v8M23 52h18" stroke="#01E3C4" stroke-width="4"/>
+    <rect x="7" y="8" width="50" height="34" rx="4" stroke="#116F70" stroke-width="3.4"/>
+    <path d="M14 17.5h22" stroke="#116F70" stroke-width="3.1"/>
+    <path d="M32 42v8m-9 7 9-7 9 7" stroke="#116F70" stroke-width="3.4"/>
   </g>
-  <rect x="38" y="30" width="11" height="8" rx="2" fill="#01E3C4"/>
+  <rect x="13" y="24.5" width="31" height="9.5" rx="2.5" fill="#B88A00"/>
 </svg>

@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://promovaweb.com">
+  <a href="https://promovaweb.com/slidesfy/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://promovaweb.com/promovaweb-logo-dark-586.png">
-      <img alt="Promovaweb" src="https://promovaweb.com/promovaweb-logo-light-586.png" width="240">
+      <source type="image/svg+xml" srcset="https://raw.githubusercontent.com/promovaweb/slidesfy/main/brand/logo/icon.svg">
+      <img alt="Slidesfy" src="https://raw.githubusercontent.com/promovaweb/slidesfy/main/brand/logo/icon.png" width="112" height="112">
     </picture>
   </a>
 </p>
@@ -12,6 +12,8 @@
 <p align="center">
   Slides de aula num arquivo JSON escrito por agentes, com temas prontos, painel do apresentador, lousa e área livre para a câmera da gravação.
 </p>
+
+<p align="center">Um projeto da <a href="https://promovaweb.com">Promovaweb</a></p>
 
 <p align="center">
   <a href="https://github.com/promovaweb/slidesfy/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/promovaweb/slidesfy"></a>

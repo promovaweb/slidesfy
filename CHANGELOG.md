@@ -2,6 +2,18 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.9.1] - 2026-12-02
+
+### Alterado
+
+- Logo novo no padrão dos projetos da Promovaweb: uma tela de projeção num tripé, com a linha de título e uma faixa de marca-texto amarela (`#FACC15`) sobre o slide, em ícone, versões para fundo claro e escuro e logo horizontal. O `bun run brand:logo` gera todos os arquivos.
+- O README abre com o símbolo do Slidesfy, e a paleta da marca registra o amarelo marca-texto como cor do projeto.
+- A capa e os metadados do ebook descrevem o projeto atual: o arquivo escrito pelo agente, os onze temas, as cores e fontes configuráveis e a exportação.
+
+### Corrigido
+
+- O build do ebook conferia a cor do ícone antigo e falhava com o logo novo.
+
 ## [0.9.0] - 2026-12-02
 
 ### Adicionado
