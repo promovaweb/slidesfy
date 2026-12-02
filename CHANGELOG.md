@@ -2,6 +2,12 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.8.2] - 2026-12-02
+
+### Corrigido
+
+- O exemplo do encerramento do tema changelog aponta para `promovaweb.com/changelog/`. O endereço anterior, `promovaweb.com/changelogs`, não existe, e o QR code levava a uma página 404.
+
 ## [0.8.1] - 2026-12-02
 
 ### Documentação

@@ -163,7 +163,7 @@ export const changelog: TemaDef = {
         { nome: "link", tipo: "texto", obrigatorio: true, descricao: "Endereço do changelog completo ou da release." },
         { nome: "qr", tipo: "texto", descricao: "Endereço do QR code. Sem ele, o QR code usa o link." },
       ],
-      exemplo: { titulo: "O changelog completo está no site", apoio: "Todas as versões, com notas e links das releases.", link: "promovaweb.com/changelogs" },
+      exemplo: { titulo: "O changelog completo está no site", apoio: "Todas as versões, com notas e links das releases.", link: "promovaweb.com/changelog/" },
     },
   ],
 };

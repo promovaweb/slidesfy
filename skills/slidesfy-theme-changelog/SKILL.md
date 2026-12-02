@@ -367,7 +367,7 @@ Fechamento com o link do changelog completo e o QR code desse endereço, gerado 
   "layout": "encerramento",
   "titulo": "O changelog completo está no site",
   "apoio": "Todas as versões, com notas e links das releases.",
-  "link": "promovaweb.com/changelogs",
+  "link": "promovaweb.com/changelog/",
   "fala": "O que o apresentador faz neste slide."
 }
 ```
