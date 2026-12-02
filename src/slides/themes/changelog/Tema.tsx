@@ -5,7 +5,9 @@
  */
 import type { ReactNode } from "react";
 import type { Ctx, Layout } from "../../../web/app/pecas.tsx";
-import { dd, Imagem, o, Rodape, t } from "../../../web/app/pecas.tsx";
+import { renderSVG } from "uqr";
+import { dd, Imagem, o, t } from "../../../web/app/pecas.tsx";
+import logoPromovawebEscuro from "../../../../brand/logo/promovaweb-logo-dark.png";
 import "../base.css";
 import "./tema.css";
 
@@ -32,7 +34,7 @@ export function idDoCanal(valor: string): string {
 }
 const Canal = ({ valor, compacto }: { valor: string; compacto?: boolean }) => {
   const id = idDoCanal(valor);
-  return <span className={`cg-selo canal-${id} ${compacto ? "compacto" : ""}`}><i aria-hidden="true" />{CANAIS[id]}</span>;
+  return <span className={`cg-selo canal-${id} ${compacto ? "compacto" : ""}`}>{CANAIS[id]}</span>;
 };
 const Breaking = ({ n }: { n: number }) =>
   n > 0
@@ -78,6 +80,22 @@ function releaseDe(ctx: Ctx): Record<string, unknown> | null {
   return null;
 }
 
+/** Footer logo: the project brand (marca in slidesfy.json) or, by default, the Promovaweb logo. */
+function RodapeChangelog({ ctx }: { ctx: Ctx }) {
+  const { logo, logoEscuro, nome } = ctx.apresentacao.marca;
+  const src = logoEscuro || logo || logoPromovawebEscuro;
+  return <footer className="cg-rodape"><img src={src} alt={logo || logoEscuro ? nome : "Promovaweb"} /></footer>;
+}
+
+/** Address with a scheme, ready for the QR code. */
+const comProtocolo = (endereco: string) => (/^[a-z]+:\/\//i.test(endereco) ? endereco : `https://${endereco}`);
+
+/** QR code of an address, drawn live as SVG in the current text colour. */
+function QrCode({ endereco }: { endereco: string }) {
+  const svg = renderSVG(comProtocolo(endereco), { border: 0, blackColor: "currentColor", whiteColor: "transparent" });
+  return <div className="cg-qr" role="img" aria-label={`QR code de ${endereco}`}><div dangerouslySetInnerHTML={{ __html: svg }} /><p>{endereco.replace(/^https?:\/\//i, "")}</p></div>;
+}
+
 /** Band on top of inner slides: logo, system, version, channel and date of the release. */
 function Faixa({ ctx }: { ctx: Ctx }) {
   const r = releaseDe(ctx);
@@ -100,7 +118,7 @@ const palco = (ctx: Ctx, conteudo: ReactNode, extra = "") => (
     <div className="cg-varredura" aria-hidden="true" />
     {ctx.slide.layout !== "release" && ctx.slide.layout !== "encerramento" && <Faixa ctx={ctx} />}
     {conteudo}
-    <Rodape ctx={ctx} />
+    <RodapeChangelog ctx={ctx} />
   </section>
 );
 const Rotulo = ({ ctx }: { ctx: Ctx }) => (ctx.slide.rotulo ? <p className="cg-rotulo">{ctx.slide.rotulo}</p> : null);
@@ -111,7 +129,7 @@ const tamanhoDaVersao = (v: string) => (v.length <= 6 ? "v-g" : v.length <= 9 ? 
 export const layouts: Record<string, Layout> = {
   release: ({ c, ctx }) => {
     const versao = t(c.versao).replace(/^v/i, "");
-    const anteriores = o(c.linha).filter((v) => v.versao && v.versao.replace(/^v/i, "") !== versao).slice(ctx.slide.tema === "changelog-4x3" ? -3 : -4);
+    const anteriores = o(c.linha).filter((v) => v.versao && v.versao.replace(/^v/i, "") !== versao).slice(-4);
     const linha = [...anteriores.map((v) => ({ versao: v.versao ?? "", data: v.data ?? "", canal: v.canal ?? "", atual: "" })), { versao, data: t(c.data), canal: t(c.canal), atual: "sim" }];
     return palco(ctx, <>
       <div className="corpo">
@@ -131,7 +149,8 @@ export const layouts: Record<string, Layout> = {
           <li key={i} className={v.atual ? "atual" : ""}>
             <i aria-hidden="true" />
             <strong>v{v.versao.replace(/^v/i, "")}</strong>
-            <span>{dataCurta(v.data)}{idDoCanal(v.canal) !== "estavel" ? ` · ${CANAIS[idDoCanal(v.canal)]}` : ""}</span>
+            <span>{dataCurta(v.data)}</span>
+            {idDoCanal(v.canal) !== "estavel" && <em>{CANAIS[idDoCanal(v.canal)]}</em>}
           </li>
         ))}
       </ol>
@@ -224,16 +243,18 @@ export const layouts: Record<string, Layout> = {
   atualizar: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <Rotulo ctx={ctx} />
     {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
-    <div className="cg-terminal">
-      <div className="cg-terminal-barra" aria-hidden="true"><i /><i /><i /></div>
+    <div className="cg-comando">
       <pre>{t(c.comando).split("\n").filter(Boolean).map((linha, i) => <code key={i}><span aria-hidden="true">$ </span>{linha}{"\n"}</code>)}</pre>
     </div>
     {t(c.observacao) && <p className="cg-obs">{t(c.observacao)}</p>}
   </div>),
 
   encerramento: ({ c, ctx }) => palco(ctx, <div className="corpo">
-    <h2>{t(c.titulo)}</h2>
-    {t(c.apoio) && <p className="cg-texto">{t(c.apoio)}</p>}
-    <p className="cg-link">{t(c.link)}</p>
+    <div className="cg-fecho">
+      <h2>{t(c.titulo)}</h2>
+      {t(c.apoio) && <p className="cg-texto">{t(c.apoio)}</p>}
+      <p className="cg-link">{t(c.link)}</p>
+    </div>
+    {(t(c.qr) || t(c.link)) && <QrCode endereco={t(c.qr) || t(c.link)} />}
   </div>),
 };

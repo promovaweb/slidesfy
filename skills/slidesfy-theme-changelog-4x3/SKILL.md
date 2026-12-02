@@ -352,13 +352,14 @@ Janela de terminal com o comando de atualização e uma observação. Use para: 
 
 ### `encerramento`
 
-Fechamento com o link do changelog completo em destaque. Use para: último slide.
+Fechamento com o link do changelog completo e o QR code desse endereço, gerado na hora. Use para: último slide.
 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | sim | Título do slide. |
 | `apoio` | texto | não | O que a pessoa encontra no link. |
 | `link` | texto | sim | Endereço do changelog completo ou da release. |
+| `qr` | texto | não | Endereço do QR code. Sem ele, o QR code usa o link. |
 
 ```json
 {
@@ -476,6 +477,7 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 - Versão, data, canal e breaking changes vêm da release oficial ou do changelog do site, nunca de memória.
 - Sem breaking change descrita na origem, use breaking 0 e não crie o slide breaking.
 - O logo do sistema fica em assets/brand ou assets/images do projeto; não desenhe um logo de imitação.
+- O rodapé mostra o logo da marca do projeto (marca.logo e marca.logo_escuro). Sem marca, mostra o logo da Promovaweb.
 - Cada item de mudança diz o que muda no uso do sistema, em uma frase curta.
 - Texto longo é reduzido automaticamente para caber no slide. Prefira dividir o slide a depender da redução.
 - O `slidesfy.json` precisa continuar um JSON válido: aspas duplas, vírgulas entre os itens e nenhuma vírgula depois do último.

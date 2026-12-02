@@ -20,6 +20,7 @@ export const changelog: TemaDef = {
     "Versão, data, canal e breaking changes vêm da release oficial ou do changelog do site, nunca de memória.",
     "Sem breaking change descrita na origem, use breaking 0 e não crie o slide breaking.",
     "O logo do sistema fica em assets/brand ou assets/images do projeto; não desenhe um logo de imitação.",
+    "O rodapé mostra o logo da marca do projeto (marca.logo e marca.logo_escuro). Sem marca, mostra o logo da Promovaweb.",
     "Cada item de mudança diz o que muda no uso do sistema, em uma frase curta.",
   ],
   roteiro: [
@@ -154,12 +155,13 @@ export const changelog: TemaDef = {
     },
     {
       nome: "encerramento",
-      descricao: "Fechamento com o link do changelog completo em destaque.",
+      descricao: "Fechamento com o link do changelog completo e o QR code desse endereço, gerado na hora.",
       quandoUsar: "Último slide.",
       campos: [
         titulo(true),
         { nome: "apoio", tipo: "texto", descricao: "O que a pessoa encontra no link." },
         { nome: "link", tipo: "texto", obrigatorio: true, descricao: "Endereço do changelog completo ou da release." },
+        { nome: "qr", tipo: "texto", descricao: "Endereço do QR code. Sem ele, o QR code usa o link." },
       ],
       exemplo: { titulo: "O changelog completo está no site", apoio: "Todas as versões, com notas e links das releases.", link: "promovaweb.com/changelogs" },
     },

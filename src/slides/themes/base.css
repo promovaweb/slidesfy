@@ -1,8 +1,9 @@
 /* Base dos temas novos do Slidesfy: tokens da marca Promovaweb e peças compartilhadas. Tudo fica sob a classe .sf. */
 @font-face{font-family:Manrope;font-weight:200 800;font-display:block;src:url(../../../brand/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:block;src:url(../../../brand/fonts/jetbrains-mono-latin.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:100 900;font-display:block;src:url(../../../brand/fonts/inter-latin.woff2) format("woff2")}
 .sf{--petroleo:#003E51;--profundo:#00161E;--turquesa:#01E3C4;--turquesa-escuro:#15626A;--claro:#F2F8F9;--cartao:#FCFEFE;--borda:#B9EEE8;--menta:#B9EEE8;--texto:#003E51;--texto2:#3D5A66;--sobre:#F2F8F9;--sobre2:#B7D3D9;
-  --f-titulo:Manrope,system-ui,sans-serif;--f-texto:Inter,system-ui,sans-serif;--f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--margem:120px;
+  --f-titulo:Manrope,system-ui,sans-serif;--f-texto:Inter,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--margem:120px;
   position:relative;width:100%;height:100%;overflow:hidden;background:var(--claro);color:var(--texto);font-family:var(--f-texto);line-height:1.3;text-align:left}
 .sf,.sf *{box-sizing:border-box}
 .sf p,.sf h2,.sf h3,.sf ol,.sf ul,.sf blockquote,.sf pre,.sf figure{margin:0;padding:0}

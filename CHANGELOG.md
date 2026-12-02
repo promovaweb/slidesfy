@@ -2,6 +2,19 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.8.0] - 2026-12-02
+
+### Adicionado
+
+- O encerramento do tema changelog mostra o QR code do endereço, gerado na hora. O campo `qr` troca o endereço; sem ele, o QR code usa o `link`.
+- O rodapé do tema changelog mostra o logo da marca do projeto e, sem marca, o logo da Promovaweb.
+- Fonte JetBrains Mono embutida, usada nas versões e nos selos de canal do tema changelog.
+
+### Alterado
+
+- Diagramação do tema changelog refeita em 16:9 e 4:3: espaçamento numa escala só, mais respiro na capa e nos slides internos, rótulos em caixa normal, números e pontos de atenção sobre fios em vez de cartões, breaking changes em linhas, comando sem a janela de terminal desenhada e selos sem bolinha.
+- No changelog 4:3, a linha do tempo da capa ocupa a largura toda e volta a mostrar até quatro versões anteriores.
+
 ## [0.7.1] - 2026-12-02
 
 ### Alterado

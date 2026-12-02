@@ -1066,6 +1066,10 @@
                 "link": {
                   "description": "Endereço.",
                   "type": "string"
+                },
+                "qr": {
+                  "description": "Endereço do QR code. Sem ele, o QR code usa o link.",
+                  "type": "string"
                 }
               },
               "required": [

@@ -107,17 +107,19 @@ Janela de terminal com o comando de atualização e uma observação. Use para: 
 
 ![Layout encerramento do tema Changelog 4:3](preview/08-encerramento.png)
 
-Fechamento com o link do changelog completo em destaque. Use para: último slide.
+Fechamento com o link do changelog completo e o QR code desse endereço, gerado na hora. Use para: último slide.
 
 | Campo | Forma | Obrigatório |
 | --- | --- | --- |
 | `titulo` | texto | sim |
 | `apoio` | texto | não |
 | `link` | texto | sim |
+| `qr` | texto | não |
 
 ## Cuidados
 
 - Versão, data, canal e breaking changes vêm da release oficial ou do changelog do site, nunca de memória.
 - Sem breaking change descrita na origem, use breaking 0 e não crie o slide breaking.
 - O logo do sistema fica em assets/brand ou assets/images do projeto; não desenhe um logo de imitação.
+- O rodapé mostra o logo da marca do projeto (marca.logo e marca.logo_escuro). Sem marca, mostra o logo da Promovaweb.
 - Cada item de mudança diz o que muda no uso do sistema, em uma frase curta.
