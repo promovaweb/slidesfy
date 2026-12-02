@@ -2,6 +2,13 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.8.1] - 2026-12-02
+
+### Documentação
+
+- O README ganha uma galeria em três colunas com a capa de cada tema e o link para a vitrine dos layouts.
+- O README do npm usa o endereço bruto do GitHub nas imagens, que antes apareciam quebradas na página do pacote.
+
 ## [0.8.0] - 2026-12-02
 
 ### Adicionado

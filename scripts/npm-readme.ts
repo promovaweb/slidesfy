@@ -12,10 +12,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const REPO = "https://github.com/promovaweb/slidesfy/blob/main/";
+/** Raw file address: images need it, the blob page is HTML. */
+const RAW = "https://raw.githubusercontent.com/promovaweb/slidesfy/main/";
+const IMAGEM = /\.(png|jpe?g|gif|svg|webp)$/i;
 
 /** Builds the npm README text from the repository README text. */
 export function buildNpmReadme(source: string): string {
-  return source.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_m, path: string) => `](${REPO}${path})`);
+  return source.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_m, path: string) => `](${IMAGEM.test(path) ? RAW : REPO}${path})`);
 }
 
 if (import.meta.main) {

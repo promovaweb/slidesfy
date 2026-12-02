@@ -146,6 +146,14 @@ slidesfy themes             # lista os temas
 slidesfy themes technical   # layouts e campos de um tema
 ```
 
+A capa de cada tema, com o link para a vitrine dos layouts:
+
+| [![Capa do tema default](themes/default/preview/01-capa.png)](themes/default/)<br>[`default`](themes/default/), 16:9 | [![Capa do tema dark](themes/dark/preview/01-capa.png)](themes/dark/)<br>[`dark`](themes/dark/), 16:9 | [![Capa do tema chalkboard](themes/chalkboard/preview/01-capa.png)](themes/chalkboard/)<br>[`chalkboard`](themes/chalkboard/), 16:9 |
+| --- | --- | --- |
+| [![Capa do tema editorial](themes/editorial/preview/01-capa.png)](themes/editorial/)<br>[`editorial`](themes/editorial/), 16:9 | [![Capa do tema technical](themes/technical/preview/01-capa.png)](themes/technical/)<br>[`technical`](themes/technical/), 16:9 | [![Capa do tema pitch](themes/pitch/preview/01-capa.png)](themes/pitch/)<br>[`pitch`](themes/pitch/), 16:9 |
+| [![Capa do tema minimal](themes/minimal/preview/01-capa.png)](themes/minimal/)<br>[`minimal`](themes/minimal/), 16:9 | [![Capa do tema classic](themes/classic/preview/01-capa.png)](themes/classic/)<br>[`classic`](themes/classic/), 4:3 | [![Capa do tema poster](themes/poster/preview/01-capa.png)](themes/poster/)<br>[`poster`](themes/poster/), 4:3 |
+| [![Capa do tema changelog](themes/changelog/preview/01-release.png)](themes/changelog/)<br>[`changelog`](themes/changelog/), 16:9 | [![Capa do tema changelog-4x3](themes/changelog-4x3/preview/01-release.png)](themes/changelog-4x3/)<br>[`changelog-4x3`](themes/changelog-4x3/), 4:3 | |
+
 | Tema | Proporção | Para que serve |
 | --- | --- | --- |
 | [`default`](themes/default/) | 16:9 | Aula em fundo claro, com capa e aberturas escuras. |
