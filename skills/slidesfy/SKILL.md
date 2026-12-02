@@ -32,7 +32,7 @@ Com o servidor MCP do Slidesfy configurado, as tools `themes_list`, `theme_show`
 4. **Um slide, uma ideia.** Não há limite de texto, mas o texto longo é reduzido até caber e perde leitura. Divida o slide em vez de apertar.
 5. **Toda apresentação tem partes.** Marque o começo de cada parte com o campo `parte`. A trilha e a linha do tempo do painel dependem disso.
 6. **Todo slide tem `fala`.** A nota diz ao apresentador o que fazer naquele slide, em uma a três frases.
-7. **A área da câmera fica livre.** Os temas já reservam o canto inferior (direito por padrão). Não tente posicionar texto ali.
+7. **A área da câmera fica livre.** Os temas 16:9 já reservam o canto inferior (direito por padrão). Não tente posicionar texto ali. Os temas 4:3 (`classic`, `poster` e `changelog-4x3`) usam a tela inteira.
 8. **O doctor aprova a estrutura.** A apresentação só está pronta com `slidesfy doctor` sem falhas e a conferência na tela feita.
 9. **Regras do projeto valem junto.** Em um repositório com regras editoriais próprias, como o Hub da Promovaweb, aplique também essas regras ao texto dos slides.
 

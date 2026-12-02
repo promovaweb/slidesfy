@@ -73,7 +73,7 @@ A janela do público mostra um slide por vez, com a transição na direção do 
 
 ## A câmera
 
-Cada tema deixa sem texto um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. Na edição da aula gravada, a imagem da câmera entra nesse canto sem cobrir nada importante. No painel, o slide no ar mostra o contorno tracejado dessa área. Para usar o canto esquerdo, defina `camera = "esquerda"` no `slidesfy.toml`; para desligar a reserva, `camera = false`.
+Cada tema 16:9 deixa sem texto um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. Os temas 4:3 (`classic`, `poster` e `changelog-4x3`) usam a tela inteira, sem essa área. Na edição da aula gravada, a imagem da câmera entra nesse canto sem cobrir nada importante. No painel, o slide no ar mostra o contorno tracejado dessa área. Para usar o canto esquerdo, defina `camera = "esquerda"` no `slidesfy.toml`; para desligar a reserva, `camera = false`.
 
 ## Exportar
 

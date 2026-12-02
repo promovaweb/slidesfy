@@ -576,5 +576,5 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 
 1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
 2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
-3. Abra `/painel` e passe pelos slides lendo a `fala`. O contorno tracejado mostra a área da câmera.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. Nos temas 16:9, o contorno tracejado mostra a área da câmera; os temas 4:3 usam a tela inteira.
 4. A vitrine deste tema fica em `themes/default/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.

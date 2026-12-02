@@ -62,6 +62,8 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   const tema = registro[slide.tema];
   const layout = tema?.layouts[slide.layout];
   const { largura, altura } = dimensoes(slide);
+  // 4:3 themes use the whole screen: the camera corner is reserved only in 16:9.
+  const camera = tema?.def?.proporcao === "4:3" ? "" : apresentacao.camera;
   const ctx: Ctx = { apresentacao, slide, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo };
   const marca = estiloDaMarca(apresentacao.marca?.cores ?? {});
 
@@ -99,7 +101,7 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   }, [slide]);
 
   return (
-    <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${apresentacao.camera ? `com-camera camera-${apresentacao.camera}` : ""} ${apresentacao.camera && marcarCamera ? "marca-camera" : ""} ${marca ? "com-marca" : ""}`} style={{ width: largura, height: altura }}>
+    <div ref={caixa} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${camera ? `com-camera camera-${camera}` : ""} ${camera && marcarCamera ? "marca-camera" : ""} ${marca ? "com-marca" : ""}`} style={{ width: largura, height: altura }}>
       {marca && <style>{marca}</style>}
       {/* Audio of the slide plays only where the slide is live: the audience window and the presenter current slide. */}
       {ativo && campoDeMidia(slide.campos["audio"]) ? <audio key={campoDeMidia(slide.campos["audio"])!.src} src={enderecoDaMidia(ctx, campoDeMidia(slide.campos["audio"])!.src)} autoPlay muted={!animado} /> : null}

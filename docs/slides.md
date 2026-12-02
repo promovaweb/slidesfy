@@ -29,7 +29,7 @@ Todas as chaves são opcionais, menos `slides`.
 | `tema` | id de tema | `default` | Tema dos slides que não informam outro. |
 | `acento` | cor em hexadecimal | `#15626A` | Cor de destaque nos temas que usam a cor. |
 | `duracao_minutos` | número | `0` | Duração prevista. Liga a régua de ritmo e o marcador previsto do painel. |
-| `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo. Nenhum texto entra nele. |
+| `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo, nos temas 16:9. Nenhum texto entra nele. Os temas 4:3 usam a tela inteira. |
 | `marca` | objeto | vazio | Nome, logos e cores do projeto. Veja "Marca do projeto". |
 | `rotulos` | objeto de layout para texto | vazio | Etiqueta mostrada acima do título de cada layout. |
 | `partes_por_layout` | objeto de layout para texto | vazio | Parte de cada layout quando nenhum slide declara `parte`. |

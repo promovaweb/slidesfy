@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refazendo o visual a cada aula. Com o Slidesfy, um agente escreve o projeto inteiro num arquivo, o `slidesfy.json`, a partir de um roteiro ou de um texto, no tema escolhido. O binário serve a apresentação no navegador, com um painel para o apresentador anotar e desenhar ao vivo, e guarda as anotações e as lousas no mesmo arquivo. Todo tema deixa um canto livre para a câmera da aula gravada. O binário não fala com serviços externos; o YouTube e os posts do X carregam no navegador, na hora da apresentação.
+Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refazendo o visual a cada aula. Com o Slidesfy, um agente escreve o projeto inteiro num arquivo, o `slidesfy.json`, a partir de um roteiro ou de um texto, no tema escolhido. O binário serve a apresentação no navegador, com um painel para o apresentador anotar e desenhar ao vivo, e guarda as anotações e as lousas no mesmo arquivo. Os temas 16:9 deixam um canto livre para a câmera da aula gravada; os temas 4:3 usam a tela inteira. O binário não fala com serviços externos; o YouTube e os posts do X carregam no navegador, na hora da apresentação.
 
 ## Audiences
 

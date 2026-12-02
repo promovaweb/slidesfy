@@ -39,7 +39,7 @@
 
 ## O que é
 
-Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações, a marca e os slides. Um agente escreve o arquivo a partir do seu pedido, no tema que você escolher. Você roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Todo tema deixa um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição.
+Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações, a marca e os slides. Um agente escreve o arquivo a partir do seu pedido, no tema que você escolher. Você roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Os temas 16:9 deixam um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição. Os temas 4:3 usam a tela inteira.
 
 | Modo | Como entrar | Para quê |
 | --- | --- | --- |

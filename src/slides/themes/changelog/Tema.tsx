@@ -32,12 +32,12 @@ export function idDoCanal(valor: string): string {
 }
 const Canal = ({ valor, compacto }: { valor: string; compacto?: boolean }) => {
   const id = idDoCanal(valor);
-  return <span className={`cl-selo canal-${id} ${compacto ? "compacto" : ""}`}><i aria-hidden="true" />{CANAIS[id]}</span>;
+  return <span className={`cg-selo canal-${id} ${compacto ? "compacto" : ""}`}><i aria-hidden="true" />{CANAIS[id]}</span>;
 };
 const Breaking = ({ n }: { n: number }) =>
   n > 0
-    ? <span className="cl-selo cl-selo-breaking"><Icone nome="alerta" />{n === 1 ? "1 breaking change" : `${n} breaking changes`}</span>
-    : <span className="cl-selo cl-sem-breaking"><Icone nome="escudo" />Sem breaking changes</span>;
+    ? <span className="cg-selo cg-selo-breaking"><Icone nome="alerta" />{n === 1 ? "1 breaking change" : `${n} breaking changes`}</span>
+    : <span className="cg-selo cg-sem-breaking"><Icone nome="escudo" />Sem breaking changes</span>;
 
 const ICONES: Record<string, ReactNode> = {
   novidades: <path d="M12 5v14M5 12h14" />,
@@ -49,7 +49,7 @@ const ICONES: Record<string, ReactNode> = {
   alerta: <path d="M12 4l9 16H3l9-16zM12 10v4M12 17.5v.5" />,
   escudo: <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4" />,
 };
-const Icone = ({ nome }: { nome: string }) => <svg className="cl-icone" viewBox="0 0 24 24" aria-hidden="true">{ICONES[nome] ?? ICONES.novidades}</svg>;
+const Icone = ({ nome }: { nome: string }) => <svg className="cg-icone" viewBox="0 0 24 24" aria-hidden="true">{ICONES[nome] ?? ICONES.novidades}</svg>;
 
 const TIPOS: Record<string, string> = { novidades: "Novidades", melhorias: "Melhorias", correcoes: "Correções", seguranca: "Segurança", desempenho: "Desempenho", remocoes: "Remoções" };
 /** Normalizes the change type: accents and singular forms are accepted. */
@@ -63,7 +63,7 @@ export function idDoTipo(valor: string): string {
 function LogoDoSistema({ c, ctx, className = "" }: { c: Record<string, unknown>; ctx: Ctx; className?: string }) {
   const sistema = t(c.sistema);
   return (
-    <div className={`cl-logo ${className}`}>
+    <div className={`cg-logo ${className}`}>
       {c.logo ? <Imagem arquivo={c.logo} ctx={ctx} alt={sistema} /> : <span>{sistema.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase()}</span>}
     </div>
   );
@@ -83,27 +83,27 @@ function Faixa({ ctx }: { ctx: Ctx }) {
   const r = releaseDe(ctx);
   if (!r) return null;
   return (
-    <header className="cl-faixa">
+    <header className="cg-faixa">
       <LogoDoSistema c={r} ctx={ctx} className="mini" />
       <strong>{t(r.sistema)}</strong>
-      <span className="cl-faixa-versao">v{t(r.versao).replace(/^v/i, "")}</span>
+      <span className="cg-faixa-versao">v{t(r.versao).replace(/^v/i, "")}</span>
       <Canal valor={t(r.canal)} compacto />
-      <span className="cl-faixa-data">{dataCurta(t(r.data))}</span>
+      <span className="cg-faixa-data">{dataCurta(t(r.data))}</span>
     </header>
   );
 }
 
 const palco = (ctx: Ctx, conteudo: ReactNode, extra = "") => (
-  <section className={`sf sf-cl escuro cl-${ctx.slide.layout} ${ctx.slide.tema === "changelog-4x3" ? "cl-43" : ""} ${ctx.ativo ? "cl-vivo" : ""} ${extra}`}>
-    <div className="cl-brilho" aria-hidden="true" />
-    <div className="cl-grade" aria-hidden="true" />
-    <div className="cl-varredura" aria-hidden="true" />
+  <section className={`sf sf-cg escuro cg-${ctx.slide.layout} ${ctx.slide.tema === "changelog-4x3" ? "cg-43" : ""} ${ctx.ativo ? "cg-vivo" : ""} ${extra}`}>
+    <div className="cg-brilho" aria-hidden="true" />
+    <div className="cg-grade" aria-hidden="true" />
+    <div className="cg-varredura" aria-hidden="true" />
     {ctx.slide.layout !== "release" && ctx.slide.layout !== "encerramento" && <Faixa ctx={ctx} />}
     {conteudo}
     <Rodape ctx={ctx} />
   </section>
 );
-const Rotulo = ({ ctx }: { ctx: Ctx }) => (ctx.slide.rotulo ? <p className="cl-rotulo">{ctx.slide.rotulo}</p> : null);
+const Rotulo = ({ ctx }: { ctx: Ctx }) => (ctx.slide.rotulo ? <p className="cg-rotulo">{ctx.slide.rotulo}</p> : null);
 
 /** Size class of the version on the cover, so long versions (2.4.0-beta.1) still fit. */
 const tamanhoDaVersao = (v: string) => (v.length <= 6 ? "v-g" : v.length <= 9 ? "v-m" : "v-p");
@@ -115,18 +115,18 @@ export const layouts: Record<string, Layout> = {
     const linha = [...anteriores.map((v) => ({ versao: v.versao ?? "", data: v.data ?? "", canal: v.canal ?? "", atual: "" })), { versao, data: t(c.data), canal: t(c.canal), atual: "sim" }];
     return palco(ctx, <>
       <div className="corpo">
-        <div className="cl-topo">
+        <div className="cg-topo">
           <LogoDoSistema c={c} ctx={ctx} className="cresce" />
           <div>
-            <p className="cl-sistema">{t(c.sistema)}</p>
-            <div className="cl-selos"><Canal valor={t(c.canal)} /><Breaking n={Number(c.breaking) || 0} /></div>
+            <p className="cg-sistema">{t(c.sistema)}</p>
+            <div className="cg-selos"><Canal valor={t(c.canal)} /><Breaking n={Number(c.breaking) || 0} /></div>
           </div>
         </div>
-        <p className={`cl-versao ${tamanhoDaVersao(versao)}`}><span>v</span>{versao}</p>
-        <p className="cl-data">{dataLonga(t(c.data))}</p>
-        {t(c.resumo) && <p className="cl-resumo">{t(c.resumo)}</p>}
+        <p className={`cg-versao ${tamanhoDaVersao(versao)}`}><span>v</span>{versao}</p>
+        <p className="cg-data">{dataLonga(t(c.data))}</p>
+        {t(c.resumo) && <p className="cg-resumo">{t(c.resumo)}</p>}
       </div>
-      <ol className="cl-linha" aria-label="Linha do tempo das versões">
+      <ol className="cg-linha" aria-label="Linha do tempo das versões">
         {linha.map((v, i) => (
           <li key={i} className={v.atual ? "atual" : ""}>
             <i aria-hidden="true" />
@@ -141,11 +141,11 @@ export const layouts: Record<string, Layout> = {
   resumo: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <Rotulo ctx={ctx} />
     {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
-    <p className="cl-texto">{t(c.texto)}</p>
+    <p className="cg-texto">{t(c.texto)}</p>
     {o(c.numeros).length > 0 && (
-      <div className="cl-numeros">
+      <div className="cg-numeros">
         {o(c.numeros).map((n, i) => (
-          <div key={i} className={`cl-numero ${/breaking/i.test(n.rotulo ?? "") && Number(n.valor) > 0 ? "perigo" : ""}`}><strong>{n.valor}</strong><span>{n.rotulo}</span></div>
+          <div key={i} className={`cg-numero ${/breaking/i.test(n.rotulo ?? "") && Number(n.valor) > 0 ? "perigo" : ""}`}><strong>{n.valor}</strong><span>{n.rotulo}</span></div>
         ))}
       </div>
     )}
@@ -154,8 +154,8 @@ export const layouts: Record<string, Layout> = {
   mudancas: ({ c, ctx }) => {
     const tipo = idDoTipo(t(c.tipo));
     return palco(ctx, <div className="corpo">
-      <div className="cl-tipo"><span className="cl-tipo-icone"><Icone nome={tipo} /></span><h2>{t(c.titulo) || TIPOS[tipo]}</h2></div>
-      <ol className="cl-itens">
+      <div className="cg-tipo"><span className="cg-tipo-icone"><Icone nome={tipo} /></span><h2>{t(c.titulo) || TIPOS[tipo]}</h2></div>
+      <ol className="cg-itens">
         {o(c.itens).slice(0, 5).map((item, i) => (
           <li key={i} className={`passo ${ctx.visivel(i) ? "" : "oculto"}`}>
             <i aria-hidden="true" />
@@ -167,16 +167,16 @@ export const layouts: Record<string, Layout> = {
   },
 
   breaking: ({ c, ctx }) => palco(ctx, <>
-    <div className="cl-listras" aria-hidden="true" />
+    <div className="cg-listras" aria-hidden="true" />
     <div className="corpo">
-      <div className="cl-tipo"><span className="cl-tipo-icone"><Icone nome="alerta" /></span><h2>{t(c.titulo) || ctx.slide.rotulo || "Breaking changes"}</h2></div>
-      <div className="cl-quebras">
+      <div className="cg-tipo"><span className="cg-tipo-icone"><Icone nome="alerta" /></span><h2>{t(c.titulo) || ctx.slide.rotulo || "Breaking changes"}</h2></div>
+      <div className="cg-quebras">
         {o(c.itens).slice(0, 3).map((item, i) => (
-          <div key={i} className={`cl-quebra passo ${ctx.visivel(i) ? "" : "oculto"}`}>
+          <div key={i} className={`cg-quebra passo ${ctx.visivel(i) ? "" : "oculto"}`}>
             <strong>{item.titulo}</strong>
-            <div className="cl-antes-depois">
+            <div className="cg-antes-depois">
               <div className="antes"><small>Antes</small><code>{item.antes}</code></div>
-              <span className="cl-seta" aria-hidden="true">→</span>
+              <span className="cg-seta" aria-hidden="true">→</span>
               <div className="depois"><small>Depois</small><code>{item.depois}</code></div>
             </div>
           </div>
@@ -188,13 +188,13 @@ export const layouts: Record<string, Layout> = {
   atencao: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <Rotulo ctx={ctx} />
     {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
-    <div className="cl-cartoes">
+    <div className="cg-cartoes">
       {o(c.itens).slice(0, 3).map((item, i) => (
-        <div key={i} className={`cl-cartao passo ${ctx.visivel(i) ? "" : "oculto"}`}>
-          <span className="cl-cartao-n">{dd(i + 1)}</span>
+        <div key={i} className={`cg-cartao passo ${ctx.visivel(i) ? "" : "oculto"}`}>
+          <span className="cg-cartao-n">{dd(i + 1)}</span>
           <strong>{item.titulo}</strong>
           {item.texto && <p>{item.texto}</p>}
-          {item.teste && <p className="cl-teste"><small>Teste</small>{item.teste}</p>}
+          {item.teste && <p className="cg-teste"><small>Teste</small>{item.teste}</p>}
         </div>
       ))}
     </div>
@@ -207,10 +207,10 @@ export const layouts: Record<string, Layout> = {
     return palco(ctx, <div className="corpo">
       <Rotulo ctx={ctx} />
       {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
-      <ol className="cl-trilho" style={{ gridTemplateColumns: `repeat(${Math.max(versoes.length, 1)}, minmax(0, 1fr))` }}>
+      <ol className="cg-trilho" style={{ gridTemplateColumns: `repeat(${Math.max(versoes.length, 1)}, minmax(0, 1fr))` }}>
         {versoes.map((v, i) => (
           <li key={i} className={`passo ${ctx.visivel(i) ? "" : "oculto"} ${i === marcada ? "atual" : ""}`}>
-            <span className="cl-trilho-data">{dataCurta(v.data ?? "")}</span>
+            <span className="cg-trilho-data">{dataCurta(v.data ?? "")}</span>
             <i aria-hidden="true" />
             <strong>v{(v.versao ?? "").replace(/^v/i, "")}</strong>
             <Canal valor={v.canal ?? ""} compacto />
@@ -224,16 +224,16 @@ export const layouts: Record<string, Layout> = {
   atualizar: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <Rotulo ctx={ctx} />
     {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
-    <div className="cl-terminal">
-      <div className="cl-terminal-barra" aria-hidden="true"><i /><i /><i /></div>
+    <div className="cg-terminal">
+      <div className="cg-terminal-barra" aria-hidden="true"><i /><i /><i /></div>
       <pre>{t(c.comando).split("\n").filter(Boolean).map((linha, i) => <code key={i}><span aria-hidden="true">$ </span>{linha}{"\n"}</code>)}</pre>
     </div>
-    {t(c.observacao) && <p className="cl-obs">{t(c.observacao)}</p>}
+    {t(c.observacao) && <p className="cg-obs">{t(c.observacao)}</p>}
   </div>),
 
   encerramento: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <h2>{t(c.titulo)}</h2>
-    {t(c.apoio) && <p className="cl-texto">{t(c.apoio)}</p>}
-    <p className="cl-link">{t(c.link)}</p>
+    {t(c.apoio) && <p className="cg-texto">{t(c.apoio)}</p>}
+    <p className="cg-link">{t(c.link)}</p>
   </div>),
 };

@@ -2,6 +2,16 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.7.1] - 2026-12-02
+
+### Alterado
+
+- Os temas 4:3 (`classic`, `poster` e `changelog-4x3`) usam a tela inteira e deixam de reservar o canto da câmera. A reserva continua nos temas 16:9.
+
+### Corrigido
+
+- O tema changelog usava o mesmo prefixo de classes do classic (`sf-cl`). Desde a 0.6.0, o classic aparecia com fundo escuro e o changelog herdava regras do classic. O changelog passa a usar o prefixo `sf-cg`.
+
 ## [0.7.0] - 2026-12-01
 
 ### Adicionado
