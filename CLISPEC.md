@@ -78,9 +78,11 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | 0004 | Lousa entre os slides | done |
 | 0005 | Projeto em slidesfy.json | done |
 | 0006 | Layouts universais de vídeo, post e áudio | done |
+| 0007 | Tema changelog | done |
 
 ## Notes
 
 - 2026-12-01: visão macro registrada depois das entregas 0.1.0 a 0.5.0, a pedido de Luiz; as specs 0001 a 0006 descrevem o que já foi entregue.
 - 2026-12-01: o projeto em JSON segue o pedido de Luiz, que prefere um arquivo escrito por agentes; a regra do Hub de configuração em TOML não se aplica ao `slidesfy.json`.
+- 2026-12-01: tema `changelog` para os vídeos de changelog (spec 0007).
 - 2026-12-01: trabalho registrado na lista `slidesfy` do ClickUp (1400510000005894).

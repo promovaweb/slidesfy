@@ -15,6 +15,7 @@ Um tema do `{{bin}}` é um pacote completo: proporção, layouts, os campos de c
 | `minimal` | 16:9 | 6 | Uma ideia por slide, com muito espaço vazio. |
 | `classic` | 4:3 | 7 | Título e conteúdo no formato tradicional, para projetor 4:3. |
 | `poster` | 4:3 | 6 | Tipografia enorme e blocos de cor, uma frase por slide. |
+| `changelog` | 16:9 | 8 | Vídeo de changelog: capa da release com logo, versão, data, canal e breaking changes, mudanças por tipo e linha do tempo das versões. |
 
 `{{bin}} themes` lista os temas e `{{bin}} themes <tema>` mostra os layouts e campos de um deles. A tool MCP `theme_show` devolve a mesma definição a um agente. A pasta `themes/` do repositório é a vitrine. Cada tema tem ali uma apresentação de exemplo, com um slide por layout. Os prints reais ficam em `themes/<tema>/preview/`.
 

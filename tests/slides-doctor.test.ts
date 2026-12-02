@@ -54,7 +54,7 @@ test("a directory without a project fails and an unknown project theme is report
 });
 
 test("every theme showcase project passes the doctor", () => {
-  for (const id of ["default", "dark", "chalkboard", "editorial", "technical", "pitch", "minimal", "classic", "poster"]) {
+  for (const id of ["default", "dark", "chalkboard", "editorial", "technical", "pitch", "minimal", "classic", "poster", "changelog"]) {
     const report = diagnoseSlides(resolve(import.meta.dir, "../themes", id));
     expect(report.summary.fail).toBe(0);
     expect(report.summary.warn).toBe(0);

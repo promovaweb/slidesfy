@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.5.4",
+    "version": "0.6.0",
     "summary": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
     "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -161,7 +161,8 @@
                   "pitch",
                   "minimal",
                   "classic",
-                  "poster"
+                  "poster",
+                  "changelog"
                 ]
               }
             ],
@@ -327,7 +328,8 @@
               "pitch",
               "minimal",
               "classic",
-              "poster"
+              "poster",
+              "changelog"
             ]
           }
         ],

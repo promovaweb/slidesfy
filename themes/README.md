@@ -57,3 +57,9 @@ Tema claro em 4:3, no formato tradicional de título e conteúdo. Proporção 4:
 [![Capa do tema Poster](poster/preview/01-capa.png)](poster/)
 
 Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4:3, 7 layouts: `capa`, `frase`, `numero`, `lista`, `pergunta`, `imagem`, `fim`.
+
+## [Changelog](changelog/)
+
+[![Capa do tema Changelog](changelog/preview/01-release.png)](changelog/)
+
+Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Proporção 16:9, 8 layouts: `release`, `resumo`, `mudancas`, `breaking`, `atencao`, `linha-do-tempo`, `atualizar`, `encerramento`.

@@ -111,12 +111,13 @@ O Slidesfy serve um projeto por vez, no endereço `http://localhost:4321/`. A op
 
 | Tela | Endereço |
 | --- | --- |
-| Biblioteca | `/` |
-| Painel do apresentador | `/<aula>/painel` |
-| Janela do público | `/<aula>` |
-| Impressão em PDF | `/<aula>/imprimir`, com `?notas` para incluir a fala |
+| Painel do apresentador | `/painel` |
+| Janela do público | `/` |
+| Impressão em PDF | `/imprimir`, com `?notas` para incluir a fala |
 
-O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma aula ficam no mesmo slide. Quando o `slidesfy.json` muda, as janelas abertas mostram a mudança.
+Uma pasta com vários projetos, um por subpasta, abre a biblioteca em `/`, e cada apresentação usa o nome da pasta: `/<pasta>/painel`.
+
+O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. Todas as janelas da mesma apresentação ficam no mesmo slide. Quando o `slidesfy.json` muda, as janelas abertas mostram a mudança.
 
 No painel, as setas avançam e voltam, `T` liga o cronômetro e `F` alterna a tela cheia. Na janela do público, um clique avança e dois cliques alternam a tela cheia.
 
@@ -156,6 +157,7 @@ slidesfy themes technical   # layouts e campos de um tema
 | [`minimal`](https://github.com/promovaweb/slidesfy/blob/main/themes/minimal/) | 16:9 | Uma ideia por slide. |
 | [`classic`](https://github.com/promovaweb/slidesfy/blob/main/themes/classic/) | 4:3 | Título e conteúdo, para projetor 4:3. |
 | [`poster`](https://github.com/promovaweb/slidesfy/blob/main/themes/poster/) | 4:3 | Uma frase por slide, em blocos de cor. |
+| [`changelog`](https://github.com/promovaweb/slidesfy/blob/main/themes/changelog/) | 16:9 | Vídeo de changelog: versão, data, canal, breaking changes e linha do tempo. |
 
 A pasta [`themes/`](https://github.com/promovaweb/slidesfy/blob/main/themes/) mostra cada tema com uma apresentação de exemplo e os prints de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
 

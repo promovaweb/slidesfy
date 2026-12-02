@@ -23,6 +23,8 @@ export function firstSlides(title: string, theme: TemaDef): SlideJson[] {
     const slide: SlideJson = { layout: layout.nome };
     if (index === 1) slide.parte = "Primeira parte";
     Object.assign(slide, layout.exemplo);
+    // A new project has no media yet: example images point to files that do not exist there.
+    for (const campo of layout.campos) if (campo.tipo === "imagem") delete slide[campo.nome];
     if (index === 0 && "titulo" in slide) slide.titulo = title;
     if (layout.corpo && layout.exemploDeCorpo) slide.corpo = layout.exemploDeCorpo;
     slide.fala = `Replace this note with what you say on this slide (layout ${layout.nome}).`;

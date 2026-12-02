@@ -35,7 +35,8 @@
         "pitch",
         "minimal",
         "classic",
-        "poster"
+        "poster",
+        "changelog"
       ],
       "default": "default"
     },
@@ -167,6 +168,12 @@
               "imagem-cheia",
               "duas-colunas",
               "pergunta",
+              "release",
+              "mudancas",
+              "breaking",
+              "atencao",
+              "linha-do-tempo",
+              "atualizar",
               "lousa",
               "video",
               "tweet",
@@ -184,7 +191,8 @@
               "pitch",
               "minimal",
               "classic",
-              "poster"
+              "poster",
+              "changelog"
             ],
             "description": "Theme of this slide. Without it, the project theme."
           },
@@ -1046,7 +1054,7 @@
               ]
             },
             "then": {
-              "description": "Layout encerramento (editorial, classic).",
+              "description": "Layout encerramento (editorial, classic, changelog).",
               "properties": {
                 "titulo": {
                   "description": "Manchete do slide.",
@@ -1306,7 +1314,7 @@
               ]
             },
             "then": {
-              "description": "Layout resumo (technical).",
+              "description": "Layout resumo (technical, changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide.",
@@ -1318,11 +1326,31 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "texto": {
+                  "description": "Resumo da versão em até três frases.",
+                  "type": "string"
+                },
+                "numeros": {
+                  "description": "Números da versão, cada um com valor e rotulo (ex.: 4 novidades).",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "valor": {
+                        "type": "string"
+                      },
+                      "rotulo": {
+                        "type": "string"
+                      }
+                    }
+                  }
                 }
               },
               "required": [
                 "titulo",
-                "itens"
+                "itens",
+                "texto"
               ]
             }
           },
@@ -1740,6 +1768,315 @@
               },
               "required": [
                 "pergunta"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "release"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout release (changelog).",
+              "properties": {
+                "sistema": {
+                  "description": "Nome do sistema, como aparece na release.",
+                  "type": "string"
+                },
+                "versao": {
+                  "description": "Versão, sem o v na frente (ex.: 2.4.0).",
+                  "type": "string"
+                },
+                "data": {
+                  "description": "Data da release em AAAA-MM-DD. O slide escreve por extenso.",
+                  "type": "string"
+                },
+                "canal": {
+                  "description": "Canal da versão: estavel, beta, pre-release, rc, alpha, lts ou nightly.",
+                  "type": "string"
+                },
+                "breaking": {
+                  "description": "Quantidade de breaking changes. 0 mostra o selo de versão sem breaking changes.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "logo": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "resumo": {
+                  "description": "O que a versão traz, em uma frase.",
+                  "type": "string"
+                },
+                "linha": {
+                  "description": "Versões anteriores na linha do tempo, da mais antiga para a mais nova. A versão do slide entra no fim, marcada.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "versao": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "string"
+                      },
+                      "canal": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "sistema",
+                "versao",
+                "data",
+                "canal"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "mudancas"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout mudancas (changelog).",
+              "properties": {
+                "tipo": {
+                  "description": "Tipo das mudanças: novidades, melhorias, correcoes, seguranca, desempenho ou remocoes.",
+                  "type": "string"
+                },
+                "titulo": {
+                  "description": "Título do slide. Sem ele, vale o nome do tipo.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Até cinco mudanças, cada uma com titulo curto e texto de uma frase.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "titulo": {
+                        "type": "string"
+                      },
+                      "texto": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "tipo",
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "breaking"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout breaking (changelog).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide. Sem ele, vale Breaking changes.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Até três breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento).",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "titulo": {
+                        "type": "string"
+                      },
+                      "antes": {
+                        "type": "string"
+                      },
+                      "depois": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "atencao"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout atencao (changelog).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "itens": {
+                  "description": "Até três pontos, cada um com titulo, texto e teste sugerido.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "titulo": {
+                        "type": "string"
+                      },
+                      "texto": {
+                        "type": "string"
+                      },
+                      "teste": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "itens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "linha-do-tempo"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout linha-do-tempo (changelog).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "versoes": {
+                  "description": "Até seis versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "versao": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "string"
+                      },
+                      "canal": {
+                        "type": "string"
+                      },
+                      "destaque": {
+                        "type": "string"
+                      },
+                      "atual": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "versoes"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "atualizar"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout atualizar (changelog).",
+              "properties": {
+                "titulo": {
+                  "description": "Título do slide.",
+                  "type": "string"
+                },
+                "comando": {
+                  "description": "Comando de instalação ou atualização, uma linha por comando.",
+                  "type": "string"
+                },
+                "observacao": {
+                  "description": "Requisito ou cuidado, em uma frase.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "comando"
               ]
             }
           },

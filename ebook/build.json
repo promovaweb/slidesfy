@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.5.4",
-  "edition": "v0.5.4",
-  "generated_at": "2026-12-01T23:13:55Z",
-  "source_sha256": "318e1967659a03b875bab19a318d288d9ce4e73875c9b4ba8714fc09d4593b40",
+  "version": "0.6.0",
+  "edition": "v0.6.0",
+  "generated_at": "2026-12-02T02:01:45Z",
+  "source_sha256": "54d1b5851894991e8c8ad5bde140b3a0af5d8249e0195df19a41fc8ee0a656c6",
   "sources": [
     ".ebook/build-ebook.mjs",
     ".ebook/epub.css",
@@ -42,12 +42,12 @@
   "document_metadata": {},
   "artifacts": {
     "pdf": {
-      "file": "Slidesfy-Guia-do-Usuario-v0.5.4.pdf",
-      "sha256": "4da4bd8e861c41a4dc619a144cc2591570bd54277f668ed968b2b18f4562c586"
+      "file": "Slidesfy-Guia-do-Usuario-v0.6.0.pdf",
+      "sha256": "da085b78e25ad33d492f1552b5ffe4701c4ebbf53c963be516e51dda3624f667"
     },
     "epub": {
-      "file": "Slidesfy-Guia-do-Usuario-v0.5.4.epub",
-      "sha256": "6ed46ffb856e19aa08ce4a59df0deeb0f4735a6d82ffcdb831cae6489db71755"
+      "file": "Slidesfy-Guia-do-Usuario-v0.6.0.epub",
+      "sha256": "c67d0bf188afc551f33faec0fd372761e9af19e2b8e497c3331a00bf11f60146"
     }
   }
 }

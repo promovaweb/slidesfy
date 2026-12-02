@@ -4,10 +4,11 @@
 
 | Tela | Endereço | Uso |
 | --- | --- | --- |
-| Biblioteca | `/` | Você, para escolher a apresentação. |
-| Painel do apresentador | `/<aula>/painel` | Você, durante a aula. |
-| Janela do público | `/<aula>` | A turma, no projetor ou na chamada. |
-| Impressão | `/<aula>/imprimir` | O PDF da aula. |
+| Painel do apresentador | `/painel` | Você, durante a aula. |
+| Janela do público | `/` | A turma, no projetor ou na chamada. |
+| Impressão | `/imprimir` | O PDF da aula. |
+
+Quando a pasta servida reúne vários projetos, um por subpasta, `/` mostra a biblioteca e cada apresentação ganha o nome da pasta no endereço: `/<pasta>/painel`, `/<pasta>` e `/<pasta>/imprimir`.
 
 O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, em outro computador ou no celular. Todas as janelas da mesma apresentação ficam no mesmo slide.
 

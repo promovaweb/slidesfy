@@ -47,10 +47,10 @@ O layout `lousa` vale em todos os temas, com os campos `lousa` (arquivo SVG), `f
 
 | Tela | Endereço |
 | --- | --- |
-| Biblioteca | `/` |
-| Painel do apresentador | `/<aula>/painel` |
-| Janela do público | `/<aula>` |
-| Impressão | `/<aula>/imprimir` e `/<aula>/imprimir?notas` |
+| Biblioteca | `/`, quando a pasta reúne vários projetos |
+| Painel do apresentador | `/painel`, ou `/<pasta>/painel` na biblioteca |
+| Janela do público | `/`, ou `/<pasta>` na biblioteca |
+| Impressão | `/imprimir` e `/imprimir?notas`, ou `/<pasta>/imprimir` na biblioteca |
 
 ## Exit codes
 

@@ -214,6 +214,9 @@ function exemplo(tema: TemaDef): ProjetoJson {
 /** Image used by the image layouts of the showcase projects. */
 const imagemDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#003E51"/><circle cx="1280" cy="180" r="420" fill="#01E3C4"/><circle cx="380" cy="900" r="300" fill="none" stroke="#01E3C4" stroke-width="6"/><rect x="160" y="300" width="760" height="400" rx="32" fill="#F2F8F9"/><rect x="220" y="370" width="420" height="36" rx="18" fill="#003E51"/><rect x="220" y="450" width="620" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="500" width="540" height="24" rx="12" fill="#B9EEE8"/><rect x="220" y="590" width="220" height="56" rx="28" fill="#01E3C4"/></svg>`;
 
+/** Generic product mark used as the system logo in the changelog showcase. Not a real brand. */
+const logoDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="62" fill="none" stroke="#003E51" stroke-width="16"/><ellipse cx="100" cy="100" rx="92" ry="34" fill="none" stroke="#01E3C4" stroke-width="12" transform="rotate(-24 100 100)"/><circle cx="100" cy="100" r="22" fill="#003E51"/></svg>`;
+
 /** Name of the print of a layout, the same that scripts/previews.ts writes. */
 const print = (i: number, layout: string) => `preview/${String(i + 1).padStart(2, "0")}-${layout}.png`;
 const tick = "`";
@@ -290,6 +293,7 @@ for (const tema of Object.values(temas)) {
   mkdirSync(join(pastaDoExemplo, "assets", "images"), { recursive: true });
   writeFileSync(join(pastaDoExemplo, "slidesfy.json"), `${json(exemplo(tema))}\n`);
   writeFileSync(join(pastaDoExemplo, "assets", "images", "exemplo.svg"), imagemDeExemplo);
+  if (tema.id === "changelog") writeFileSync(join(pastaDoExemplo, "assets", "images", "logo.svg"), logoDeExemplo);
   writeFileSync(join(pastaDoExemplo, "README.md"), leiaMe(tema));
 }
 writeFileSync(join(raiz, "themes", "README.md"), vitrine());

@@ -2,7 +2,7 @@
 
 O tema decide a aparência e a estrutura dos slides. Cada tema tem layouts próprios, com campos próprios. Por isso a escolha vem antes da escrita: os slides seguem os layouts do tema escolhido.
 
-## Os nove temas
+## Os dez temas
 
 | Tema | Proporção | Quando usar |
 | --- | --- | --- |
@@ -15,8 +15,9 @@ O tema decide a aparência e a estrutura dos slides. Cada tema tem layouts próp
 | `minimal` | 16:9 | Fala curta, com a voz carregando o conteúdo. |
 | `classic` | 4:3 | Projetor 4:3 e treinamento presencial. |
 | `poster` | 4:3 | Abertura de evento, vinheta, peça em 4:3. |
+| `changelog` | 16:9 | Vídeo de changelog de uma versão de sistema. |
 
-O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a aparência. Os outros seis têm layouts pensados para o próprio uso.
+O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a aparência. Os outros sete têm layouts pensados para o próprio uso.
 
 ![Slide de código do tema Technical](imagens/tecnico-03-codigo.png)
 

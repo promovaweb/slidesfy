@@ -2,6 +2,18 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.6.0] - 2026-12-01
+
+### Adicionado
+
+- Tema `changelog`, para vídeos de changelog. A capa da release destaca o logo do sistema, a versão, a data, o canal (estável, beta, pré-release, RC, alpha, LTS, nightly) e as breaking changes, com a linha do tempo das versões. Os slides internos levam uma faixa com a release. Layouts: `release`, `resumo`, `mudancas`, `breaking`, `atencao`, `linha-do-tempo`, `atualizar` e `encerramento`.
+- Skill `slidesfy-theme-changelog`, com o modelo completo do tema, e a vitrine em `themes/changelog/`.
+
+### Corrigido
+
+- O README e o guia do usuário mostram as rotas curtas de um projeto (`/painel`, `/` e `/imprimir`). As rotas com o nome da pasta ficam só para a biblioteca de vários projetos.
+- `slidesfy init` não copia mais as imagens de exemplo do tema para o projeto novo, que acusava arquivo ausente no diagnóstico.
+
 ## [0.5.4] - 2026-12-01
 
 ### Alterado
