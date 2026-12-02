@@ -58,7 +58,7 @@ Levante pelo material e pelo pedido: o assunto, o público, a duração, onde se
 | Vídeo de changelog de uma versão: logo, versão, data, canal e breaking changes | `changelog` |
 | O mesmo vídeo de changelog em 4:3 | `changelog-4x3` |
 
-Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula: o slide recebe `"tema": "technical"` e segue a estrutura do technical. Registre o tema principal no `slidesfy.toml` ou no cabeçalho da apresentação e diga o motivo na entrega.
+Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula. O slide recebe `"tema": "technical"` e segue a estrutura do technical. Registre o tema principal no topo do `slidesfy.json` e diga o motivo na entrega.
 
 ### 3. Carregar a skill do tema
 
@@ -73,6 +73,14 @@ Siga [references/roteiro.md](references/roteiro.md) e o roteiro da skill do tema
 Sem projeto, rode `slidesfy init <pasta> --theme <tema>`. Comece pelo `modelo.json` da skill do tema, que traz todos os layouts e opções, e escreva o `slidesfy.json` no formato de [references/esquema.md](references/esquema.md), com os layouts da skill do tema e a escrita de [references/escrita.md](references/escrita.md). Preencha título, etiqueta, tema, duração, câmera e, quando houver, a marca.
 
 Para transformar um texto pronto em slides, siga a seção "Converter um texto para este tema" da skill do tema, ou use a skill `slidesfy-apply-theme` quando a pessoa só entregou um trecho.
+
+#### Customizar cores e fontes no projeto
+
+Declare logos e cores de marca em `marca`. Para a paleta, use `estilo.cores` com os nomes semânticos do tema, como `fundo`, `superficie`, `titulo`, `texto`, `acento`, `sucesso`, `aviso` e `perigo`. O vocabulário é igual em todos os temas. Consulte a tabela na seção "Como customizar este tema" da skill correspondente.
+
+Em `estilo.fontes`, use os papéis `titulo`, `texto` e `mono`. Registre arquivos locais ou URLs em `estilo.fontes.arquivos` com `familia`, `src` e `peso`. Para uma mudança em um tema específico, use `estilo.temas.<tema>`.
+
+A prioridade começa nos padrões do tema, passa por `marca.cores` e `acento`, depois por `estilo.cores` e `estilo.fontes`. `estilo.temas.<tema>` tem prioridade para os papéis que declara. Preserve o estilo existente sempre que o pedido tratar apenas do conteúdo.
 
 ### 6. Diagnosticar e conferir
 

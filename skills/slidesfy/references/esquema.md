@@ -32,7 +32,9 @@ meu-curso/
 }
 ```
 
-O pedido de "usar a marca da empresa" vira `marca`: copie os logos para `assets/brand/`, escreva as cores em hexadecimal (papéis `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`) e rode o doctor, que confere arquivos e cores.
+Para usar a marca da empresa, copie os logos para `assets/brand/` e declare `marca`. Escreva os papéis de `marca.cores` em hexadecimal. O doctor confere arquivos e cores.
+
+Use `estilo.cores` para sobrescrever papéis do vocabulário compartilhado. Em `estilo.fontes`, indique `titulo`, `texto` e `mono`. Use `estilo.temas.<tema>` para aplicar uma configuração somente em um tema. Consulte o tópico `slidesfy --skill slides` e a tabela de cores da skill do tema.
 
 ## Slides
 

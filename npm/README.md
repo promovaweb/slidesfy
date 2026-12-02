@@ -170,6 +170,23 @@ A capa de cada tema, com o link para a vitrine dos layouts:
 
 A pasta [`themes/`](https://github.com/promovaweb/slidesfy/blob/main/themes/) mostra cada tema com uma apresentação de exemplo e os prints de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
 
+### Cores e fontes
+
+Defina cores e fontes na seção `estilo` do `slidesfy.json`. Os nomes das cores são os mesmos em todos os temas (`fundo`, `titulo`, `texto`, `acento`, `sucesso`, `aviso`, `perigo` e os demais), e cada tema mostra o valor padrão de cada um no README da vitrine e na skill dele.
+
+```json
+"estilo": {
+  "cores": { "fundo": "#F6E4C3", "titulo": "#481B43" },
+  "fontes": {
+    "titulo": "Poppins",
+    "arquivos": [{ "familia": "Poppins", "src": "assets/fonts/poppins.woff2", "peso": "400 800" }]
+  },
+  "temas": { "changelog": { "cores": { "aviso": "#FFBE63" } } }
+}
+```
+
+`estilo.cores` e `estilo.fontes` valem na apresentação inteira. `estilo.temas.<tema>` troca só naquele tema. As fontes vêm do sistema, de um arquivo do projeto ou de uma URL. O estilo aparece no painel, na janela do público, na impressão e na exportação. O passo a passo está no [guia de customização](https://github.com/promovaweb/slidesfy/blob/main/docs/user/09-customizando.md).
+
 ### Exportar os slides
 
 No painel, abra **Exportar** e escolha **Slides em PNG** ou **PDF único**. Os links para baixar aparecem quando a exportação termina. Pela CLI, você gera os dois formatos de uma vez:

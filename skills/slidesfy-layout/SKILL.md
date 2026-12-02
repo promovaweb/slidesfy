@@ -29,7 +29,7 @@ Um layout é a composição de um tipo de slide dentro de um tema, com um conjun
 1. **Descrever o layout.** Nome, função, quando usar, campos obrigatórios e opcionais, e um exemplo do objeto do slide em JSON. Mostre à pessoa antes de programar quando o layout for novo.
 2. **Definição.** Acrescente o `LayoutDef` à lista de layouts do tema, com `exemplo` completo.
 3. **Componente.** Acrescente a entrada ao objeto `layouts` de `Tema.tsx`.
-4. **Estilo.** Acrescente as regras a `tema.css`, sob a classe do tema e do layout.
+4. **Estilo.** Acrescente as regras a `tema.css`, sob a classe do tema e do layout. Use os papéis de cor do vocabulário compartilhado e as fontes `--f-titulo`, `--f-texto` e `--f-mono`. Declare valores padrão no bloco de tokens do tema e use `var()` nas regras do layout. Preserve os overrides de `estilo` no JSON.
 5. **Leitor.** Só quando surgir uma forma de campo nova: ajuste `content.ts` e o doctor em `src/slides/doctor.ts`, com teste em `tests/`.
 6. **Gerar e conferir.** `bun run themes:generate`, `bun run themes:previews` e `bun run src/main.ts doctor themes`. Olhe o print do layout novo, com o texto no tamanho mais longo previsto.
 7. **Validar.** `bun run validate`.

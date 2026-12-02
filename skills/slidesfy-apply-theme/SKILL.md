@@ -19,7 +19,7 @@ A pessoa entrega um texto e quer ver esse texto nos slides de um tema. O trabalh
 
 1. **Só o texto enviado.** Cada frase dos slides sai do texto recebido. Pode encurtar, dividir e reordenar dentro do mesmo trecho; não pode acrescentar exemplo, número, história ou conclusão que o texto não traz.
 2. **O tema manda na forma.** Use apenas os layouts e campos da skill do tema. Quando uma ideia não cabe em nenhum layout, use o layout mais próximo e diga isso na entrega; layout novo é outro pedido.
-3. **O resto do projeto fica como está.** Não altere as configurações, a marca, os outros slides nem os assets. A única mudança é a entrada dos slides novos no `slidesfy.json` da apresentação que recebe os slides.
+3. **Preserve a configuração.** Acrescente os slides em `slides`. Preserve `marca`, `acento`, `estilo`, os outros slides e os assets. Cores e fontes pertencem à configuração no topo do projeto. Use os campos de cada layout para conteúdo.
 4. **O que não vai para a tela vai para a fala.** Explicações longas, ressalvas e transições do texto viram a `fala` do slide, com as palavras da pessoa.
 5. **Mídia citada no texto.** Se o texto cita uma imagem ou vídeo, use o nome do arquivo num campo de imagem e confira se ele existe na pasta da apresentação ou em `assets/images` e `assets/videos`. Arquivo ausente vai para a lista de pendências da entrega; não invente nome.
 

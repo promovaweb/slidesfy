@@ -3,7 +3,7 @@ export const minimal: TemaDef = {
   id: "minimal", nome: "Minimal", proporcao: "16:9", largura: 1920, altura: 1080,
   descricao: "Tema de uma ideia por slide, com muito espaço vazio.",
   aparencia: "Fundo claro, um único elemento por slide alinhado ao centro vertical, tipografia grande em Manrope e um ponto turquesa como única marca. Sem trilha e sem etiquetas.",
-  quandoUsar: ["Palestra em que a fala carrega o conteúdo.", "Abertura e fechamento de evento.", "Apresentação curta, de cinco a dez minutos."],
+  quandoUsar: ["Palestra com o conteúdo principal na fala.", "Abertura e fechamento de evento.", "Apresentação curta, de cinco a dez minutos."],
   cuidados: ["A tela mostra pouco: a nota de fala precisa trazer o conteúdo.", "No layout palavra, use uma ou duas palavras.", "Imagem cheia pede arquivo em alta resolução."],
   roteiro: ["Abra com capa.", "Use frase como base e palavra para os pontos de virada.", "Feche com fim."],
   layouts: [

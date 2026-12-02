@@ -20,6 +20,22 @@
       "fundo": "#F2F8F9"
     }
   },
+  "estilo": {
+    "temas": {
+      "poster": {
+        "cores": {
+          "fundo": "#F4EBFC",
+          "titulo": "#32174D",
+          "texto": "#32174D",
+          "fundo-inverso": "#32174D",
+          "titulo-inverso": "#F4EBFC"
+        },
+        "fontes": {
+          "titulo": "serif"
+        }
+      }
+    }
+  },
   "rotulos": {
     "capa": "Etiqueta do layout"
   },

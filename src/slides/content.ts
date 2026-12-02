@@ -9,6 +9,7 @@ import { basename, join } from "node:path";
 import { legacyThemeIds, temas } from "./themes/definicoes.ts";
 import { universais } from "./universais.ts";
 import { lerProjetoJson, temProjetoJson } from "./projeto.ts";
+import { isHexColor, resolveProjectStyle, type ProjectStyle } from "./style.ts";
 import type { Apresentacao, Colecao, Marca, Slide } from "./types.ts";
 
 /** Resolves a theme id, translating the ids of version 0.1.0. */
@@ -31,6 +32,7 @@ export interface Configuracao {
   partes_por_layout?: Record<string, string>;
   /** Brand of the project: logos in assets/brand and the colors applied to every theme. */
   marca?: { nome?: string; logo?: string; logo_escuro?: string; cores?: Record<string, string> };
+  estilo?: ProjectStyle;
 }
 
 /**
@@ -120,7 +122,12 @@ export function montarDoProjeto(id: string, pasta: string): Apresentacao {
   });
   const pedido = config.camera ?? true;
   const camera = pedido === false || pedido === "false" ? "" : pedido === "esquerda" ? "esquerda" : "direita";
-  return { id, camera, marca: marcaDoProjeto(config, id), etiqueta: texto(config.etiqueta), titulo: texto(config.titulo) || id, partes, slides };
+  return {
+    id, camera, marca: marcaDoProjeto(config, id), etiqueta: texto(config.etiqueta),
+    titulo: texto(config.titulo) || id, partes, slides,
+    acento: isHexColor(config.acento) ? config.acento : undefined,
+    estilo: resolveProjectStyle(config.estilo, pasta, id),
+  };
 }
 
 /** Loads a presentation of the folder by id. Returns `null` when it does not exist. */

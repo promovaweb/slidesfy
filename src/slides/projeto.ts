@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { ProjectStyle } from "./style.ts";
 import type { Traco } from "./types.ts";
 
 /** Name of the project file. */
@@ -41,6 +42,7 @@ export interface ProjetoJson {
   duracao_minutos?: number;
   camera?: boolean | string;
   marca?: { nome?: string; logo?: string; logo_escuro?: string; cores?: Record<string, string> };
+  estilo?: ProjectStyle;
   rotulos?: Record<string, string>;
   partes_por_layout?: Record<string, string>;
   slides: SlideJson[];

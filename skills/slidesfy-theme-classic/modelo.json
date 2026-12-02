@@ -20,6 +20,22 @@
       "fundo": "#F2F8F9"
     }
   },
+  "estilo": {
+    "temas": {
+      "classic": {
+        "cores": {
+          "fundo": "#F4EBFC",
+          "titulo": "#32174D",
+          "texto": "#32174D",
+          "fundo-inverso": "#32174D",
+          "titulo-inverso": "#F4EBFC"
+        },
+        "fontes": {
+          "titulo": "serif"
+        }
+      }
+    }
+  },
   "rotulos": {
     "capa": "Etiqueta do layout"
   },
@@ -35,7 +51,7 @@
       "layout": "texto",
       "parte": "Primeira parte",
       "titulo": "O que é um fluxo",
-      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os nós executam\n- O resultado é gravado",
+      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os Nodes executam\n- O resultado é gravado",
       "fala": "O que o apresentador faz neste slide."
     },
     {
@@ -67,7 +83,7 @@
       "layout": "imagem",
       "titulo": "A tela do editor",
       "imagem": "exemplo.svg",
-      "legenda": "Nós ligados da esquerda para a direita.",
+      "legenda": "Nodes ligados da esquerda para a direita.",
       "fala": "O que o apresentador faz neste slide."
     },
     {

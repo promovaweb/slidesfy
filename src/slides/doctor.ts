@@ -15,6 +15,7 @@ import { ARQUIVO_DO_PROJETO, lerProjetoJson, temProjetoJson } from "./projeto.ts
 import { campoDeMidia } from "./midia.ts";
 import { BRAND_COLOR_ROLES, isRemote, projectFile, resolveMedia } from "./media.ts";
 import { camposGerais } from "./themes/tipos.ts";
+import { resolveProjectStyle } from "./style.ts";
 
 /** Severity of a finding. `fail` breaks the slide; `warn` is worth a look. */
 export type Level = "fail" | "warn";
@@ -101,6 +102,7 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
       if (!(BRAND_COLOR_ROLES as readonly string[]).includes(role)) issues.push({ level: "warn", message: `Unknown brand color role ${role}: use ${BRAND_COLOR_ROLES.join(", ")}.` });
       else if (!/^#[0-9a-f]{3,8}$/i.test(String(value))) issues.push({ level: "fail", message: `Brand color ${role} should be hexadecimal, like #15626A; got ${JSON.stringify(value)}` });
     }
+    resolveProjectStyle(settings.estilo, folder, id, (message) => issues.push({ level: "warn", message }));
     presentation.slides.forEach((slide, index) => {
       const at = { slide: index + 1, theme: slide.tema, layout: slide.layout };
       for (const aviso of slide.avisos) issues.push({ level: "fail", ...at, message: aviso });

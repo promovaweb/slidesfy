@@ -55,6 +55,6 @@ export const camposGerais: CampoDef[] = [
   { nome: "fala", tipo: "texto", descricao: "Nota do apresentador. Aparece só no painel e na impressão com notas." },
   { nome: "parte", tipo: "texto", descricao: "Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela." },
   { nome: "rotulo", tipo: "texto", descricao: "Troca a etiqueta do layout neste slide." },
-  { nome: "som", tipo: "texto", descricao: "Com true, o vídeo do slide toca com som na janela do público. Sem ele, o vídeo toca mudo." },
-  { nome: "audio", tipo: "imagem", descricao: "Áudio do slide (.mp3, .wav, .ogg, .m4a), tocado na janela do público quando o slide entra. Aceita arquivo do projeto, URL ou objeto com src." },
+  { nome: "som", tipo: "texto", descricao: "Com true, o público ouve o som do vídeo. Sem essa opção, o vídeo fica mudo." },
+  { nome: "audio", tipo: "imagem", descricao: "Áudio (.mp3, .wav, .ogg, .m4a) reproduzido na janela do público quando o slide entra. Aceita arquivo do projeto, URL ou objeto com src." },
 ];

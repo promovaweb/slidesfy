@@ -1,12 +1,18 @@
 /* Universal layouts (video, tweet, audio): their own black stage, the same in every theme. */
-.universal { position: absolute; inset: 0; overflow: hidden; background: #000; color: #f2f8f9; font-family: Inter, system-ui, sans-serif; }
-.universal-escuro { background: #0a0d10; }
+.universal { position: absolute; inset: 0; overflow: hidden; background: var(--cor-midia-fundo); color: var(--cor-midia-texto); font-family: var(--f-texto-base); }
+.universal-escuro { background: var(--cor-midia-fundo-alternativo); }
+
+[data-theme-layout="media"]{
+  --f-titulo:var(--estilo-f-titulo, Manrope, Inter, sans-serif);
+  --f-texto:var(--estilo-f-texto, Inter, sans-serif);
+}
+[data-theme-layout="media"]{--f-texto-base:var(--estilo-f-texto, Inter, system-ui, sans-serif)}
 
 /* Faint motion on dark stages: two soft glows drift in a slow loop, still when the system asks for less motion. */
 .universal-brilho { position: absolute; inset: -20%; pointer-events: none;
   background:
-    radial-gradient(38% 42% at 30% 35%, rgb(1 227 196 / 0.06), transparent 70%),
-    radial-gradient(34% 40% at 72% 68%, rgb(120 140 255 / 0.05), transparent 70%); }
+    radial-gradient(38% 42% at 30% 35%, color-mix(in srgb,var(--cor-midia-realce) 6%,var(--cor-transparente)), var(--cor-transparente) 70%),
+    radial-gradient(34% 40% at 72% 68%, var(--cor-midia-luz), var(--cor-transparente) 70%); }
 .animado .universal-brilho { animation: universal-deriva 48s ease-in-out infinite alternate; }
 @keyframes universal-deriva {
   0% { transform: translate3d(0, 0, 0) rotate(0deg); }
@@ -14,30 +20,33 @@
   100% { transform: translate3d(-3%, 4%, 0) rotate(-2deg); }
 }
 
-.universal-numero { position: absolute; left: 120px; bottom: 48px; font: 700 22px/1 Inter, sans-serif; color: #8fb0bc; }
+.universal-numero { position: absolute; left: 120px; bottom: 48px; font: 700 22px/1 var(--f-texto); color: var(--cor-midia-texto-suave); }
 .camera-esquerda .universal-numero { left: auto; right: 120px; }
-.universal-legenda { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); max-width: 1100px; margin: 0; padding: 10px 22px; border-radius: 999px; background: rgb(0 0 0 / 0.55); font: 500 26px/1.3 Inter, sans-serif; text-align: center; }
+.universal-legenda { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); max-width: 1100px; margin: 0; padding: 10px 22px; border-radius: 999px; background: var(--cor-midia-legenda-fundo); font: 500 26px/1.3 var(--f-texto); text-align: center; }
 .universal-legenda small { display: block; font-size: 18px; opacity: .7; }
-.universal-vazio { display: grid; place-items: center; height: 100%; font: 600 40px/1 Inter, sans-serif; color: #5a7783; }
+.universal-vazio { display: grid; place-items: center; height: 100%; font: 600 40px/1 var(--f-texto); color: var(--cor-midia-sem-conteudo); }
 
 /* Video: fills the slide, letterboxed on black. */
-.universal-video .video-tela { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+.universal-video .video-tela { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: var(--cor-midia-fundo); }
+.video-exportado { display: none; }
+.exportacao .universal-video:has(.video-tela[hidden]) .video-exportado { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-md); pointer-events: none; color: var(--cor-midia-texto); font-size: 32px; }
+.video-exportado strong { color: var(--cor-midia-titulo); font-family: var(--f-titulo); font-size: 64px; }
 
 /* Post: centered and enlarged, so it reads from the back of the room. */
 .universal-tweet .tweet-lugar { position: absolute; left: 50%; top: 50%; width: 560px; transform: translate(-50%, -50%) scale(1.55); transform-origin: center; }
 .universal-tweet .tweet-lugar iframe { color-scheme: dark; }
-.tweet-cartao { position: absolute; left: 50%; top: 50%; width: 860px; padding: 56px 64px; transform: translate(-50%, -50%); border: 2px solid #1f2a30; border-radius: 28px; background: #0f1418; text-align: center; }
-.tweet-cartao .tweet-marca { display: block; font: 800 96px/1 Inter, sans-serif; color: #f2f8f9; }
-.tweet-cartao p { margin: 28px 0 0; font: 700 40px/1.25 Manrope, Inter, sans-serif; }
-.tweet-cartao small { display: block; margin-top: 16px; font-size: 22px; color: #8fb0bc; word-break: break-all; }
+.tweet-cartao { position: absolute; left: 50%; top: 50%; width: 860px; padding: 56px 64px; transform: translate(-50%, -50%); border: 2px solid var(--cor-midia-borda); border-radius: 28px; background: var(--cor-midia-superficie); text-align: center; }
+.tweet-cartao .tweet-marca { display: block; font: 800 96px/1 var(--f-texto); color: var(--cor-midia-texto); }
+.tweet-cartao p { margin: 28px 0 0; font: 700 40px/1.25 var(--f-titulo); }
+.tweet-cartao small { display: block; margin-top: 16px; font-size: 22px; color: var(--cor-midia-texto-suave); word-break: break-all; }
 
 /* Audio: title in the middle, bars that move quietly while the slide is live. */
 .audio-conteudo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 0 200px; text-align: center; }
-.audio-conteudo h2 { margin: 0; font: 800 88px/1.08 Manrope, Inter, sans-serif; letter-spacing: -0.02em; }
-.audio-conteudo p { margin: 0; font: 500 38px/1.3 Inter, sans-serif; color: #b7d3d9; }
-.audio-conteudo small { font-size: 22px; color: #8fb0bc; }
+.audio-conteudo h2 { color: var(--cor-midia-titulo); margin: 0; font: 800 88px/1.08 var(--f-titulo); letter-spacing: -0.02em; }
+.audio-conteudo p { margin: 0; font: 500 38px/1.3 var(--f-texto); color: var(--cor-midia-apoio); }
+.audio-conteudo small { font-size: 22px; color: var(--cor-midia-texto-suave); }
 .audio-barras { display: flex; align-items: center; gap: 12px; height: 120px; }
-.audio-barras span { display: block; width: 14px; height: 30%; border-radius: 7px; background: #01e3c4; opacity: .85; }
+.audio-barras span { display: block; width: 14px; height: 30%; border-radius: 7px; background: var(--cor-midia-realce); opacity: .85; }
 .audio-barras.tocando span { animation: audio-onda 1.4s ease-in-out infinite; }
 @keyframes audio-onda { 0%, 100% { height: 25%; } 50% { height: 95%; } }
 

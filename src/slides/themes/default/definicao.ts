@@ -8,7 +8,7 @@ const itens = { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, d
 export const layoutsPadrao: LayoutDef[] = [
   { nome: "capa", descricao: "Abertura em fundo petróleo, com a etiqueta da apresentação acima do título.", quandoUsar: "Primeiro slide da apresentação.", campos: [titulo, apoio],
     exemplo: { titulo: "Comece o seu sistema com o que você tem hoje", apoio: "Aula 1 do curso." } },
-  { nome: "parte", descricao: "Abertura de parte em fundo profundo, com a contagem Parte N de total.", quandoUsar: "Começo de cada bloco. Use junto com o campo geral parte.", campos: [titulo, apoio],
+  { nome: "parte", descricao: "Abertura de parte em fundo profundo, com o número da parte e o total.", quandoUsar: "Começo de cada bloco. Use junto com o campo geral parte.", campos: [titulo, apoio],
     exemplo: { parte: "Comecei com pouco", titulo: "Comecei com pouco", apoio: "Duas histórias e uma mudança a seu favor." } },
   { nome: "ideia", descricao: "Linha turquesa, título grande e uma frase de apoio.", quandoUsar: "Uma afirmação que pede atenção.", campos: [titulo, apoio],
     exemplo: { titulo: "O livro é de 2006 e ficou mais útil com a IA", apoio: "O trabalho difícil passou a ser escolher o problema." } },

@@ -7,6 +7,339 @@
   "required": [
     "slides"
   ],
+  "$defs": {
+    "styleColors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo principal do slide."
+        },
+        "fundo-inverso": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo das variações de alto contraste, como capas escuras."
+        },
+        "fundo-profundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo mais escuro, como em citações e aberturas de parte."
+        },
+        "fundo-alternativo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo secundário, como no slide de perguntas."
+        },
+        "superficie": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Cartões, blocos e superfícies elevadas."
+        },
+        "superficie-forte": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Superfície de alto contraste, como blocos em destaque."
+        },
+        "titulo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Títulos e manchetes."
+        },
+        "texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto principal e itens de lista."
+        },
+        "texto-suave": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto complementar, apoios e legendas."
+        },
+        "titulo-inverso": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Títulos sobre fundo de alto contraste."
+        },
+        "texto-inverso": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto sobre fundo de alto contraste."
+        },
+        "texto-inverso-suave": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Apoios e legendas em fundo de alto contraste."
+        },
+        "acento": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Etiquetas, marcadores e outros destaques de leitura."
+        },
+        "acento-forte": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Realce principal em links, números, formas e indicadores."
+        },
+        "acento-contraste": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Realce ajustado ao contraste do fundo."
+        },
+        "acento-suave": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto e detalhes com realce mais suave."
+        },
+        "sobre-acento": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto e ícones sobre uma faixa, selo ou botão colorido."
+        },
+        "borda": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Contorno de cartões e quadros."
+        },
+        "linha": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Divisórias, fios e grades."
+        },
+        "sombra": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Sombra de cartões e elementos elevados."
+        },
+        "brilho": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Brilho suave de fundos e grafismos."
+        },
+        "brilho-secundario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Anéis e segunda camada de brilho."
+        },
+        "brilho-terciario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Textura sutil sobre o fundo."
+        },
+        "sombra-texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Sombra ou halo ao redor de letras."
+        },
+        "grafismo-primario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Forma decorativa principal."
+        },
+        "grafismo-secundario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Forma decorativa secundária."
+        },
+        "grafismo-contorno": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Contorno externo de uma moldura decorativa."
+        },
+        "grafismo-contorno-interno": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Contorno interno da moldura decorativa."
+        },
+        "trilha-texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Etapas inativas da trilha."
+        },
+        "trilha-inversa": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Etapas inativas da trilha sobre fundo escuro."
+        },
+        "link-fundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo de links apresentados como botão."
+        },
+        "link-texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto de links apresentados como botão."
+        },
+        "sucesso": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Confirmações e canal estável."
+        },
+        "aviso": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Alertas, pontos de atenção e canal beta."
+        },
+        "perigo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Quebras de compatibilidade e ações destrutivas."
+        },
+        "info": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Informações, melhorias e suporte prolongado."
+        },
+        "neutro": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Estados neutros, canal nightly e remoções."
+        },
+        "destaque": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Destaques alternativos, pré-release e segurança."
+        },
+        "destaque-secundario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Destaques secundários, desempenho e canal alpha."
+        },
+        "codigo-fundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo de código, comandos e terminal."
+        },
+        "codigo-texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto dos blocos de código e comandos."
+        },
+        "codigo-borda": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Bordas de código e mídia técnica."
+        },
+        "codigo-comentario": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Comentários, rótulos e detalhes técnicos de menor ênfase."
+        },
+        "codigo-saida": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Saída do terminal."
+        },
+        "imagem-sombra": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Sombra sob texto sobreposto a imagens."
+        },
+        "imagem-sombra-final": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Extremidade translúcida da sombra da imagem."
+        },
+        "midia-fundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo do vídeo e do palco de mídia."
+        },
+        "midia-fundo-alternativo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo alternativo da mídia e da lousa preta."
+        },
+        "midia-titulo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Título no áudio, no post e na lousa escura."
+        },
+        "midia-texto": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Texto principal nos layouts universais."
+        },
+        "midia-texto-suave": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Contadores, créditos e informações secundárias da mídia."
+        },
+        "midia-sem-conteudo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Mensagem de mídia ausente e detalhes da lousa clara."
+        },
+        "midia-legenda-fundo": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo da legenda do vídeo."
+        },
+        "midia-borda": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Borda do cartão que representa um post."
+        },
+        "midia-superficie": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo do cartão que representa um post."
+        },
+        "midia-apoio": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Linha de apoio do slide de áudio."
+        },
+        "midia-realce": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Barras do áudio e luz principal do palco de mídia."
+        },
+        "midia-luz": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Luz secundária sobre o fundo de mídia."
+        },
+        "quadro-claro": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo da lousa branca."
+        },
+        "quadro-colorido": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo da lousa verde."
+        },
+        "quadro-escuro": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Fundo da lousa na opção escura."
+        },
+        "quadro-titulo-claro": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Título na lousa branca."
+        },
+        "transparente": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Extremidades de degradês e elementos sem preenchimento."
+        },
+        "contorno": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Bordas e ícones que acompanham a cor atual do texto."
+        },
+        "mascara-opaca": {
+          "type": "string",
+          "pattern": "^(?:#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]+(?:\\([a-zA-Z0-9#.,%()+/ -]+\\))?)$",
+          "description": "Trecho opaco da máscara usada em grafismos."
+        }
+      }
+    }
+  },
   "properties": {
     "$schema": {
       "type": "string"
@@ -104,6 +437,116 @@
           "additionalProperties": false
         }
       }
+    },
+    "estilo": {
+      "type": "object",
+      "description": "Optional project palette and fonts. Overrides under temas have priority over project-wide overrides.",
+      "properties": {
+        "cores": {
+          "$ref": "#/$defs/styleColors"
+        },
+        "fontes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "titulo": {
+              "type": "string",
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+              "description": "One font family name, such as Inter or JetBrains Mono."
+            },
+            "texto": {
+              "type": "string",
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+              "description": "One font family name, such as Inter or JetBrains Mono."
+            },
+            "mono": {
+              "type": "string",
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+              "description": "One font family name, such as Inter or JetBrains Mono."
+            },
+            "arquivos": {
+              "type": "array",
+              "description": "Fonts to load from the project or an HTTP(S) address.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "familia",
+                  "src"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "familia": {
+                    "type": "string",
+                    "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                    "description": "One font family name, such as Inter or JetBrains Mono."
+                  },
+                  "src": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Project-relative file path or HTTP(S) URL."
+                  },
+                  "peso": {
+                    "type": "string",
+                    "pattern": "^(?:[1-9][0-9]{0,2}|1000)(?: (?:[1-9][0-9]{0,2}|1000))?$",
+                    "default": "400",
+                    "description": "CSS weight or ascending range for a variable font, such as 400 800."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "temas": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "default",
+              "dark",
+              "chalkboard",
+              "editorial",
+              "technical",
+              "pitch",
+              "minimal",
+              "classic",
+              "poster",
+              "changelog",
+              "changelog-4x3"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "cores": {
+                "$ref": "#/$defs/styleColors"
+              },
+              "fontes": {
+                "type": "object",
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                    "description": "One font family name, such as Inter or JetBrains Mono."
+                  },
+                  "texto": {
+                    "type": "string",
+                    "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                    "description": "One font family name, such as Inter or JetBrains Mono."
+                  },
+                  "mono": {
+                    "type": "string",
+                    "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                    "description": "One font family name, such as Inter or JetBrains Mono."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Color and font overrides by theme id. The same roles work in every theme."
+        }
+      },
+      "additionalProperties": false
     },
     "rotulos": {
       "type": "object",
@@ -2157,7 +2600,7 @@
                   ]
                 },
                 "inicio": {
-                  "description": "Segundo em que o vídeo começa.",
+                  "description": "Ponto inicial do vídeo, em segundos.",
                   "type": [
                     "number",
                     "string"
@@ -2188,7 +2631,7 @@
               "description": "Layout tweet (every theme).",
               "properties": {
                 "tweet": {
-                  "description": "Link do post, como https://x.com/usuario/status/123.",
+                  "description": "Link do post, como `https://x.com/usuario/status/123`.",
                   "type": "string"
                 },
                 "legenda": {
@@ -2253,7 +2696,7 @@
                   "type": "string"
                 },
                 "apoio": {
-                  "description": "Quem fala ou de onde vem o áudio.",
+                  "description": "Nome da pessoa ou fonte do áudio.",
                   "type": "string"
                 }
               },

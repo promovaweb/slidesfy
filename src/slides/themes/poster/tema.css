@@ -1,26 +1,27 @@
+/* Poster theme layouts and palette defaults. */
 .sf-cz{--margem:88px}
-.sf-cz.cz-turquesa{background:var(--turquesa);color:var(--profundo)}
-.sf-cz.cz-claro{background:var(--claro);color:var(--petroleo)}
+.sf-cz.cz-turquesa{--cor-titulo:var(--estilo-titulo,var(--cor-fundo-profundo));background:var(--cor-acento-forte);color:var(--cor-fundo-profundo)}
+.sf-cz.cz-claro{background:var(--cor-fundo);color:var(--cor-fundo-inverso)}
 .sf-cz .corpo{top:96px;bottom:max(130px,var(--reserva-camera,0px))}
 .sf-cz h2{font-size:150px;line-height:.96;letter-spacing:-.035em}
 .sf-cz .cz-apoio{margin-top:40px;font:500 46px/1.3 var(--f-texto);max-width:1000px}
-.sf-cz.escuro .cz-apoio{color:var(--menta)}
-.sf-cz .cz-circulo{position:absolute;width:640px;height:640px;right:-200px;top:-220px;border-radius:50%;background:var(--turquesa)}
+.sf-cz.escuro .cz-apoio{color:var(--cor-acento-suave)}
+.sf-cz .cz-circulo{position:absolute;width:640px;height:640px;right:-200px;top:-220px;border-radius:50%;background:var(--cor-acento-forte)}
 .cz-capa .corpo,.cz-fim .corpo{justify-content:flex-end}
 .cz-capa h2{font-size:190px}
 .cz-numero .cz-num{font:800 520px/.82 var(--f-titulo);letter-spacing:-.06em;transform-origin:left bottom}
-.cz-claro .cz-num{color:var(--turquesa-escuro)}
+.cz-claro .cz-num{color:var(--cor-acento-contraste)}
 .cz-lista h2{font-size:104px}
 .cz-lista .itens{margin-top:56px;gap:0}
-.cz-lista .itens li{padding:28px 0;border-top:4px solid currentColor;font:700 60px/1.1 var(--f-titulo);letter-spacing:-.01em}
+.cz-lista .itens li{padding:28px 0;border-top:4px solid var(--cor-contorno);font:700 60px/1.1 var(--f-titulo);letter-spacing:-.01em}
 .cz-lista .itens .marca{flex:0 0 110px;font:800 60px/1 var(--f-titulo);opacity:.55}
 .cz-pergunta .cz-interrogacao{position:absolute;right:-40px;top:-260px;font:800 1100px/.8 var(--f-titulo);opacity:.14;transform-origin:right top}
 .cz-pergunta h2{font-size:136px}
-.sf-cz .cz-link{margin-top:44px;font:700 48px/1 var(--f-titulo);color:var(--turquesa)}
-.sf-cz.cz-turquesa .contador{color:var(--profundo)}
+.sf-cz .cz-link{margin-top:44px;font:700 48px/1 var(--f-titulo);color:var(--cor-acento-forte)}
+.sf-cz.cz-turquesa .contador{color:var(--cor-fundo-profundo)}
 
 /* Imagem ou vídeo em tela cheia, com a frase sobre um degradê no pé do slide. */
 .sf-cz .cz-foto{position:absolute;inset:0}
 .sf-cz .cz-foto .imagem{width:100%;height:100%;object-fit:cover;display:block}
-.sf-cz .cz-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,22,30,.85),rgba(0,22,30,0) 60%)}
+.sf-cz .cz-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--cor-imagem-sombra),var(--cor-imagem-sombra-final) 60%)}
 .sf-cz.cz-imagem .corpo{justify-content:flex-end}

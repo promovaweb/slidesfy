@@ -21,7 +21,7 @@
       "parte": "Layouts",
       "fala": "Layout texto. Explicação em parágrafos ou tópicos livres.",
       "titulo": "O que é um fluxo",
-      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os nós executam\n- O resultado é gravado"
+      "corpo": "Um fluxo liga um **gatilho** a uma sequência de ações.\n\n- O gatilho inicia\n- Os Nodes executam\n- O resultado é gravado"
     },
     {
       "layout": "lista",
@@ -53,7 +53,7 @@
       "fala": "Layout imagem. Captura de tela ou diagrama.",
       "titulo": "A tela do editor",
       "imagem": "exemplo.svg",
-      "legenda": "Nós ligados da esquerda para a direita."
+      "legenda": "Nodes ligados da esquerda para a direita."
     },
     {
       "layout": "citacao",

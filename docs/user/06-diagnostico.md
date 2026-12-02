@@ -33,7 +33,7 @@ Uma falha impede o slide de ser desenhado direito:
 
 ## O que gera aviso
 
-Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um projeto sem `titulo` também gera aviso.
+Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um projeto sem `titulo` também gera aviso. O doctor também indica tokens desconhecidos, cores de `estilo` inválidas, fontes sem nome, pesos inválidos e arquivos locais de fonte ausentes.
 
 ## Na TUI
 

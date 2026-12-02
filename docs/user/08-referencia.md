@@ -38,6 +38,7 @@ Todo command aceita `--json`.
 | `rotulos` | vazio | Etiqueta de cada layout. |
 | `partes_por_layout` | vazio | Parte de cada layout. |
 | `marca` | vazio | `nome`, `logo`, `logo_escuro` e `cores` por papel: `primaria`, `profunda`, `destaque`, `destaque_escuro`, `fundo`. |
+| `estilo` | vazio | Cores e fontes. Veja o [guia de customização](09-customizando.md). |
 | `slides` | | Os slides, na ordem da apresentação. |
 
 ## Campos gerais do slide

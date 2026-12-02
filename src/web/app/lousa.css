@@ -1,16 +1,22 @@
 /* Whiteboard slide: a plain board, black by default, with the slide number in the corner opposite the camera. */
-.sf.slide-lousa { position: absolute; inset: 0; overflow: hidden; background: #0a0d10; }
-.sf.slide-lousa.lousa-branco { background: #fff; }
-.sf.slide-lousa.lousa-quadro { background: #22342d; }
-.sf.slide-lousa.lousa-escuro { background: #00161e; }
+.sf.slide-lousa { position: absolute; inset: 0; overflow: hidden; background: var(--cor-midia-fundo-alternativo); }
+.sf.slide-lousa.lousa-branco { background: var(--cor-quadro-claro); }
+.sf.slide-lousa.lousa-quadro { background: var(--cor-quadro-colorido); }
+.sf.slide-lousa.lousa-escuro { background: var(--cor-quadro-escuro); }
+
+[data-theme-layout="lousa"]{
+  --cor-midia-luz:var(--estilo-midia-luz, rgb(120 140 255 / 0.045));
+  --f-titulo:var(--estilo-f-titulo, Manrope,system-ui,sans-serif);
+  --f-texto:var(--estilo-f-texto, Inter,system-ui,sans-serif);
+}
 
 /* Very faint motion on dark boards: two soft glows drift across the board in a slow loop. */
 .slide-lousa .lousa-brilho { position: absolute; inset: -20%; pointer-events: none; opacity: 0; }
 .slide-lousa:is(.lousa-preto, .lousa-escuro, .lousa-quadro) .lousa-brilho {
   opacity: 1;
   background:
-    radial-gradient(38% 42% at 30% 35%, rgb(1 227 196 / 0.055), transparent 70%),
-    radial-gradient(34% 40% at 72% 68%, rgb(120 140 255 / 0.045), transparent 70%);
+    radial-gradient(38% 42% at 30% 35%, color-mix(in srgb,var(--cor-midia-realce) 5.5%,var(--cor-transparente)), var(--cor-transparente) 70%),
+    radial-gradient(34% 40% at 72% 68%, var(--cor-midia-luz), var(--cor-transparente) 70%);
 }
 .animado .slide-lousa .lousa-brilho { animation: lousa-deriva 48s ease-in-out infinite alternate; }
 @keyframes lousa-deriva {
@@ -21,8 +27,8 @@
 @media (prefers-reduced-motion: reduce) { .animado .slide-lousa .lousa-brilho { animation: none; } }
 
 .slide-lousa .lousa-desenho { position: absolute; inset: 0; width: 100%; height: 100%; }
-.slide-lousa .lousa-titulo { position: absolute; left: 120px; top: 70px; margin: 0; font: 800 56px/1.1 var(--f-titulo, Manrope, sans-serif); color: #f2f8f9; }
-.slide-lousa.lousa-branco .lousa-titulo { color: #003e51; }
-.slide-lousa .lousa-rodape .contador { font: 700 22px/1 var(--f-texto, Inter, sans-serif); color: #8fb0bc; }
-.slide-lousa.lousa-branco .lousa-rodape .contador { color: #5a7783; }
+.slide-lousa .lousa-titulo { position: absolute; left: 120px; top: 70px; margin: 0; font: 800 56px/1.1 var(--f-titulo); color: var(--cor-midia-titulo); }
+.slide-lousa.lousa-branco .lousa-titulo { color: var(--cor-quadro-titulo-claro); }
+.slide-lousa .lousa-rodape .contador { font: 700 22px/1 var(--f-texto); color: var(--cor-midia-texto-suave); }
+.slide-lousa.lousa-branco .lousa-rodape .contador { color: var(--cor-midia-sem-conteudo); }
 .slide-lousa .logo { height: 34px; width: auto; }

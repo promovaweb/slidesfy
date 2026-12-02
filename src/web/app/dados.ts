@@ -1,7 +1,8 @@
 /** Busca de dados e sincronia entre janelas pelo WebSocket do servidor. */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
 import type { Apresentacao, Colecao, Desenhos, Estado, Ponteiro, Traco } from "../../slides/types.ts";
 import { limitar } from "./navegacao.ts";
+import { projectFontRules } from "./project-style.ts";
 
 /** Carrega a coleção e aplica a cor de destaque dela ao tema. */
 export function useColecao(): Colecao | null {
@@ -40,6 +41,16 @@ export function useApresentacao(id: string, sincronizar = true) {
       .catch((e: Error) => setErro(e.message)), [id]);
 
   useEffect(() => { carregar(); }, [carregar]);
+
+  const fontRules = projectFontRules(apresentacao?.estilo);
+  useInsertionEffect(() => {
+    if (!fontRules) return;
+    // Register the faces before Quadro's layout effect measures the slide.
+    const sheet = document.createElement("style");
+    sheet.textContent = fontRules;
+    document.head.append(sheet);
+    return () => sheet.remove();
+  }, [fontRules]);
 
   useEffect(() => {
     if (!sincronizar) return;

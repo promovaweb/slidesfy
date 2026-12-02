@@ -30,10 +30,11 @@ O topo do `slidesfy.json` guarda as configurações do projeto. Todas são opcio
 | `rotulos` | Etiqueta de cada layout, acima do título. |
 | `partes_por_layout` | Parte de cada layout, quando nenhum slide declara `parte`. |
 | `marca` | Nome, logos e cores do projeto. |
+| `estilo` | Paleta e fontes da apresentação ou de um tema específico. |
 
 ## A marca
 
-O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam em `marca`, com os arquivos em `assets/brand/`:
+O logo e as cores do projeto ficam em `marca`, com os arquivos em `assets/brand/`:
 
 ```json
 "marca": {
@@ -43,6 +44,10 @@ O Slidesfy não traz logo de nenhuma empresa. O logo e as cores do projeto ficam
   "cores": { "primaria": "#3B1F6B", "destaque": "#FF7A59" }
 }
 ```
+
+## O estilo
+
+Use `estilo.cores` para trocar papéis como `fundo` e `titulo` na apresentação inteira. Em `estilo.fontes`, indique as famílias de `titulo`, `texto` e `mono`. Para mudar somente os slides de um tema, use `estilo.temas.<tema>`. A lista de cores e os exemplos de fontes locais e por URL ficam no [guia de customização](09-customizando.md).
 
 ## Os slides
 

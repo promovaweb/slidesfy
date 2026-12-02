@@ -2,6 +2,25 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.9.0] - 2026-12-02
+
+### Adicionado
+
+- Seção `estilo` no `slidesfy.json` para trocar cores e fontes na apresentação inteira (`estilo.cores`, `estilo.fontes`) ou em um tema (`estilo.temas.<tema>`). Os nomes das cores são os mesmos nos onze temas. As fontes vêm do sistema, de arquivos do projeto ou de uma URL, com peso fixo ou intervalo.
+- O estilo vale no painel, na janela do público, nas miniaturas, na impressão e na exportação em PNG e PDF.
+- Guia de customização no guia do usuário (capítulo 9) e na referência, com a ordem de prioridade e exemplos completos.
+- Cada tema traz uma seção "Como customizar este tema" no README da vitrine e na skill, com o valor padrão de cada cor e onde ela aparece.
+- O doctor aponta cor desconhecida, valor inválido, família sem nome e arquivo de fonte ausente. O JSON Schema descreve a seção.
+
+### Alterado
+
+- Todas as cores e famílias de fonte dos temas e dos layouts universais passaram a tokens com nomes padrão. A aparência padrão dos temas não muda.
+- As skills `slidesfy`, `slidesfy-apply-theme`, `slidesfy-theme` e `slidesfy-layout` ensinam o `estilo` e exigem tokens padrão em temas e layouts novos.
+
+### Corrigido
+
+- A exportação em PNG dos slides depois do primeiro deixava uma faixa clara no alto, por causa de uma margem de rolagem da página.
+
 ## [0.8.2] - 2026-12-02
 
 ### Corrigido

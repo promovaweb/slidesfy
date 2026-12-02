@@ -68,6 +68,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | `titulo`, `descricao`, `etiqueta` | identidade da apresentação |
 | `tema`, `acento`, `duracao_minutos`, `camera`, `rotulos`, `partes_por_layout` | configurações |
 | `marca` | nome, logos e cores por papel |
+| `estilo` | cores e fontes por nome padrão, gerais ou por tema, e arquivos de fonte |
 | `slides[]` | `layout`, campos do layout, `tema`, `fala`, `parte`, `rotulo`, `corpo`, `som`, `audio`, `anotacoes` |
 
 ## Specs
@@ -82,6 +83,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | 0006 | Layouts universais de vídeo, post e áudio | done |
 | 0007 | Tema changelog | done |
 | 0008 | Exportação em PNG e PDF | done |
+| 0009 | Cores e fontes configuráveis (estilo) | done |
 
 ## Notes
 

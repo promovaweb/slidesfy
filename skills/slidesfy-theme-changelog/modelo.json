@@ -20,6 +20,22 @@
       "fundo": "#F2F8F9"
     }
   },
+  "estilo": {
+    "temas": {
+      "changelog": {
+        "cores": {
+          "fundo": "#231635",
+          "titulo": "#F5EAFB",
+          "texto": "#F5EAFB",
+          "texto-suave": "#E4CEE9",
+          "acento-forte": "#EEA8FF"
+        },
+        "fontes": {
+          "titulo": "serif"
+        }
+      }
+    }
+  },
   "rotulos": {
     "release": "Etiqueta do layout"
   },

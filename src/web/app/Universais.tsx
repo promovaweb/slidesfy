@@ -28,8 +28,11 @@ export function Video({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
   }
   const legenda = t(c.legenda) || midia?.legenda || "";
   return (
-    <section className="universal universal-video" aria-label={legenda || "Vídeo"}>
+    <section data-theme-layout="media" className="universal universal-video" aria-label={legenda || "Vídeo"}>
       {conteudo}
+      {youtube && !ctx.ativo && (
+        <div className="video-exportado"><strong>Vídeo do YouTube</strong><span>{midia?.alt || `youtu.be/${youtube}`}</span></div>
+      )}
       {(legenda || midia?.credito) && <p className="universal-legenda">{legenda}{midia?.credito && <small>{midia.credito}</small>}</p>}
     </section>
   );
@@ -69,7 +72,7 @@ export function Tweet({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
   }, [ctx.ativo, id]);
   const usuario = endereco.match(/(?:x|twitter)\.com\/([^/]+)\//)?.[1];
   return (
-    <section className="universal universal-escuro universal-tweet" aria-label="Post">
+    <section data-theme-layout="media" className="universal universal-escuro universal-tweet" aria-label="Post">
       <div className="universal-brilho" aria-hidden="true" />
       {ctx.ativo && id ? <div className="tweet-lugar" ref={lugar} /> : null}
       {(!ctx.ativo || !id || estado !== "pronto") && (
@@ -88,7 +91,7 @@ export function Tweet({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
 export function Audio({ c, ctx }: { c: Record<string, unknown>; ctx: Ctx }) {
   const midia = campoDeMidia(c.audio);
   return (
-    <section className="universal universal-escuro universal-audio" aria-label={t(c.titulo) || "Áudio"}>
+    <section data-theme-layout="media" className="universal universal-escuro universal-audio" aria-label={t(c.titulo) || "Áudio"}>
       <div className="universal-brilho" aria-hidden="true" />
       <div className="audio-conteudo">
         <div className={`audio-barras ${ctx.ativo ? "tocando" : ""}`} aria-hidden="true">

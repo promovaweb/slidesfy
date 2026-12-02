@@ -1,4 +1,5 @@
 /** Tipos compartilhados entre o servidor e a interface do Slidesfy. */
+import type { PresentationStyle } from "./style.ts";
 
 /** Um slide lido do Markdown e já resolvido pelo servidor. */
 export interface Slide {
@@ -39,6 +40,8 @@ export interface Marca {
 export interface Apresentacao {
   id: string;
   marca: Marca;
+  acento?: string;
+  estilo?: PresentationStyle;
   /** Canto da área reservada para a câmera: `direita`, `esquerda` ou vazio, sem reserva. */
   camera: "direita" | "esquerda" | "";
   etiqueta: string;

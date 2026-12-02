@@ -2,14 +2,85 @@
 @font-face{font-family:Manrope;font-weight:200 800;font-display:block;src:url(../../../brand/fonts/manrope-latin.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:block;src:url(../../../brand/fonts/jetbrains-mono-latin.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:100 900;font-display:block;src:url(../../../brand/fonts/inter-latin.woff2) format("woff2")}
-.sf{--petroleo:#003E51;--profundo:#00161E;--turquesa:#01E3C4;--turquesa-escuro:#15626A;--claro:#F2F8F9;--cartao:#FCFEFE;--borda:#B9EEE8;--menta:#B9EEE8;--texto:#003E51;--texto2:#3D5A66;--sobre:#F2F8F9;--sobre2:#B7D3D9;
-  --f-titulo:Manrope,system-ui,sans-serif;--f-texto:Inter,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--margem:120px;
-  position:relative;width:100%;height:100%;overflow:hidden;background:var(--claro);color:var(--texto);font-family:var(--f-texto);line-height:1.3;text-align:left}
+/* Shared palette. Theme and layout blocks override defaults while keeping the same public keys. */
+[data-theme-slide]{
+  --cor-fundo:var(--estilo-fundo, var(--marca-fundo, #F2F8F9)); /* Fundo principal do slide. */
+  --cor-fundo-inverso:var(--estilo-fundo-inverso, var(--marca-primaria, #003E51)); /* Fundo das variações de alto contraste, como capas escuras. */
+  --cor-fundo-profundo:var(--estilo-fundo-profundo, var(--marca-profunda, #00161E)); /* Fundo mais escuro, como em citações e aberturas de parte. */
+  --cor-fundo-alternativo:var(--estilo-fundo-alternativo, #FFFFFF); /* Fundo secundário, como no slide de perguntas. */
+  --cor-superficie:var(--estilo-superficie, #FCFEFE); /* Cartões, blocos e superfícies elevadas. */
+  --cor-superficie-forte:var(--estilo-superficie-forte, #00161E); /* Superfície de alto contraste, como blocos em destaque. */
+  --cor-titulo:var(--estilo-titulo, var(--marca-primaria, #003E51)); /* Títulos e manchetes. */
+  --cor-texto:var(--estilo-texto, var(--marca-primaria, #003E51)); /* Texto principal e itens de lista. */
+  --cor-texto-suave:var(--estilo-texto-suave, #3D5A66); /* Texto complementar, apoios e legendas. */
+  --cor-titulo-inverso:var(--estilo-titulo-inverso, #F2F8F9); /* Títulos sobre fundo de alto contraste. */
+  --cor-texto-inverso:var(--estilo-texto-inverso, #F2F8F9); /* Texto sobre fundo de alto contraste. */
+  --cor-texto-inverso-suave:var(--estilo-texto-inverso-suave, #B7D3D9); /* Apoios e legendas em fundo de alto contraste. */
+  --cor-acento:var(--estilo-acento, var(--ac-legado, #15626A)); /* Etiquetas, marcadores e outros destaques de leitura. */
+  --cor-acento-forte:var(--estilo-acento-forte, var(--estilo-acento, var(--marca-destaque, #01E3C4))); /* Realce principal em links, números, formas e indicadores. */
+  --cor-acento-contraste:var(--estilo-acento-contraste, var(--marca-destaque-escuro, #15626A)); /* Realce ajustado ao contraste do fundo. */
+  --cor-acento-suave:var(--estilo-acento-suave, var(--marca-destaque, #B9EEE8)); /* Texto e detalhes com realce mais suave. */
+  --cor-sobre-acento:var(--estilo-sobre-acento, #00161E); /* Texto e ícones sobre uma faixa, selo ou botão colorido. */
+  --cor-borda:var(--estilo-borda, var(--marca-destaque, #B9EEE8)); /* Contorno de cartões e quadros. */
+  --cor-linha:var(--estilo-linha, #B9EEE8); /* Divisórias, fios e grades. */
+  --cor-sombra:var(--estilo-sombra, rgb(0 0 0 / .45)); /* Sombra de cartões e elementos elevados. */
+  --cor-brilho:var(--estilo-brilho, rgb(120 140 255 / .08)); /* Brilho suave de fundos e grafismos. */
+  --cor-brilho-secundario:var(--estilo-brilho-secundario, rgba(1,227,196,.45)); /* Anéis e segunda camada de brilho. */
+  --cor-brilho-terciario:var(--estilo-brilho-terciario, rgba(255,255,255,.018)); /* Textura sutil sobre o fundo. */
+  --cor-sombra-texto:var(--estilo-sombra-texto, rgba(244,241,228,.35)); /* Sombra ou halo ao redor de letras. */
+  --cor-grafismo-primario:var(--estilo-grafismo-primario, var(--marca-destaque, #01E3C4)); /* Forma decorativa principal. */
+  --cor-grafismo-secundario:var(--estilo-grafismo-secundario, var(--marca-primaria, #003E51)); /* Forma decorativa secundária. */
+  --cor-grafismo-contorno:var(--estilo-grafismo-contorno, #7A5433); /* Contorno externo de uma moldura decorativa. */
+  --cor-grafismo-contorno-interno:var(--estilo-grafismo-contorno-interno, #4E3420); /* Contorno interno da moldura decorativa. */
+  --cor-trilha-texto:var(--estilo-trilha-texto, #5A7783); /* Etapas inativas da trilha. */
+  --cor-trilha-inversa:var(--estilo-trilha-inversa, #8FB0BC); /* Etapas inativas da trilha sobre fundo escuro. */
+  --cor-link-fundo:var(--estilo-link-fundo, var(--marca-destaque, #01E3C4)); /* Fundo de links apresentados como botão. */
+  --cor-link-texto:var(--estilo-link-texto, #00161E); /* Texto de links apresentados como botão. */
+  --cor-sucesso:var(--estilo-sucesso, var(--cor-acento-forte)); /* Confirmações e canal estável. */
+  --cor-aviso:var(--estilo-aviso, #FFB547); /* Alertas, pontos de atenção e canal beta. */
+  --cor-perigo:var(--estilo-perigo, #FF5A47); /* Quebras de compatibilidade e ações destrutivas. */
+  --cor-info:var(--estilo-info, #7CC4FF); /* Informações, melhorias e suporte prolongado. */
+  --cor-neutro:var(--estilo-neutro, #9AA7B0); /* Estados neutros, canal nightly e remoções. */
+  --cor-destaque:var(--estilo-destaque, #B69CFF); /* Destaques alternativos, pré-release e segurança. */
+  --cor-destaque-secundario:var(--estilo-destaque-secundario, #FF8A5B); /* Destaques secundários, desempenho e canal alpha. */
+  --cor-codigo-fundo:var(--estilo-codigo-fundo, var(--marca-profunda, #00161E)); /* Fundo de código, comandos e terminal. */
+  --cor-codigo-texto:var(--estilo-codigo-texto, #F2F8F9); /* Texto dos blocos de código e comandos. */
+  --cor-codigo-borda:var(--estilo-codigo-borda, #14505F); /* Bordas de código e mídia técnica. */
+  --cor-codigo-comentario:var(--estilo-codigo-comentario, #7FA3AE); /* Comentários, rótulos e detalhes técnicos de menor ênfase. */
+  --cor-codigo-saida:var(--estilo-codigo-saida, #9FC2CB); /* Saída do terminal. */
+  --cor-imagem-sombra:var(--estilo-imagem-sombra, rgba(0,22,30,.85)); /* Sombra sob texto sobreposto a imagens. */
+  --cor-imagem-sombra-final:var(--estilo-imagem-sombra-final, rgba(0,22,30,0)); /* Extremidade translúcida da sombra da imagem. */
+  --cor-midia-fundo:var(--estilo-midia-fundo, #000); /* Fundo do vídeo e do palco de mídia. */
+  --cor-midia-fundo-alternativo:var(--estilo-midia-fundo-alternativo, #0a0d10); /* Fundo alternativo da mídia e da lousa preta. */
+  --cor-midia-titulo:var(--estilo-midia-titulo, #f2f8f9); /* Título no áudio, no post e na lousa escura. */
+  --cor-midia-texto:var(--estilo-midia-texto, #f2f8f9); /* Texto principal nos layouts universais. */
+  --cor-midia-texto-suave:var(--estilo-midia-texto-suave, #8fb0bc); /* Contadores, créditos e informações secundárias da mídia. */
+  --cor-midia-sem-conteudo:var(--estilo-midia-sem-conteudo, #5a7783); /* Mensagem de mídia ausente e detalhes da lousa clara. */
+  --cor-midia-legenda-fundo:var(--estilo-midia-legenda-fundo, rgb(0 0 0 / 0.55)); /* Fundo da legenda do vídeo. */
+  --cor-midia-borda:var(--estilo-midia-borda, #1f2a30); /* Borda do cartão que representa um post. */
+  --cor-midia-superficie:var(--estilo-midia-superficie, #0f1418); /* Fundo do cartão que representa um post. */
+  --cor-midia-apoio:var(--estilo-midia-apoio, #b7d3d9); /* Linha de apoio do slide de áudio. */
+  --cor-midia-realce:var(--estilo-midia-realce, #01e3c4); /* Barras do áudio e luz principal do palco de mídia. */
+  --cor-midia-luz:var(--estilo-midia-luz, rgb(120 140 255 / 0.05)); /* Luz secundária sobre o fundo de mídia. */
+  --cor-quadro-claro:var(--estilo-quadro-claro, #fff); /* Fundo da lousa branca. */
+  --cor-quadro-colorido:var(--estilo-quadro-colorido, #22342d); /* Fundo da lousa verde. */
+  --cor-quadro-escuro:var(--estilo-quadro-escuro, #00161e); /* Fundo da lousa na opção escura. */
+  --cor-quadro-titulo-claro:var(--estilo-quadro-titulo-claro, #003e51); /* Título na lousa branca. */
+  --cor-transparente:var(--estilo-transparente, transparent); /* Extremidades de degradês e elementos sem preenchimento. */
+  --cor-contorno:var(--estilo-contorno, currentColor); /* Bordas e ícones que acompanham a cor atual do texto. */
+  --cor-mascara-opaca:var(--estilo-mascara-opaca, #000); /* Trecho opaco da máscara usada em grafismos. */
+  --f-titulo:var(--estilo-f-titulo, Manrope,system-ui,sans-serif);
+  --f-texto:var(--estilo-f-texto, Inter,system-ui,sans-serif);
+  --f-mono:var(--estilo-f-mono, "JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace);
+}
+.sf{--margem:120px}
+.sf{  position:relative;width:100%;height:100%;overflow:hidden;background:var(--cor-fundo);color:var(--cor-texto);font-family:var(--f-texto);line-height:1.3;text-align:left}
 .sf,.sf *{box-sizing:border-box}
 .sf p,.sf h2,.sf h3,.sf ol,.sf ul,.sf blockquote,.sf pre,.sf figure{margin:0;padding:0}
 .sf li{list-style:none}
-.sf h2{font-family:var(--f-titulo);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:none;text-wrap:balance}
-.sf.escuro{background:var(--petroleo);color:var(--sobre)}
+.sf h2{font-family:var(--f-titulo);color:var(--cor-titulo);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:none;text-wrap:balance}
+.sf.escuro{background:var(--cor-fundo-inverso);color:var(--cor-texto-inverso)}
+.sf:where(.escuro) h2{color:var(--cor-titulo-inverso)}
 .sf .corpo{position:absolute;left:var(--margem);right:var(--margem);top:130px;bottom:max(120px,var(--reserva-camera,0px));display:flex;flex-direction:column;justify-content:center}
 .sf .rodape{position:absolute;left:var(--margem);bottom:48px;display:flex;flex-direction:row-reverse;gap:28px;align-items:center}
 .camera-esquerda .sf .rodape{left:auto;right:var(--margem);flex-direction:row}
@@ -18,12 +89,12 @@
 .sf .logo{height:26px;width:auto;display:block}
 .sf .logo.p-escuro,.sf.escuro .logo.p-claro{display:none}
 .sf.escuro .logo.p-escuro{display:block}
-.sf .contador{font:700 22px/1 var(--f-titulo);color:var(--ac,var(--turquesa-escuro));font-variant-numeric:tabular-nums}
-.sf .trilha{display:flex;gap:32px;font:500 20px/1 var(--f-texto);color:var(--texto2);white-space:nowrap}
-.sf .trilha li{padding-bottom:10px;border-bottom:4px solid transparent}
-.sf .trilha .atual{font-weight:700;color:var(--texto);border-color:var(--turquesa)}
-.sf.escuro .trilha{color:var(--sobre2)}
-.sf.escuro .trilha .atual{color:var(--sobre)}
+.sf .contador{font:700 22px/1 var(--f-titulo);color:var(--cor-acento);font-variant-numeric:tabular-nums}
+.sf .trilha{display:flex;gap:32px;font:500 20px/1 var(--f-texto);color:var(--cor-texto-suave);white-space:nowrap}
+.sf .trilha li{padding-bottom:10px;border-bottom:4px solid var(--cor-transparente)}
+.sf .trilha .atual{font-weight:700;color:var(--cor-texto);border-color:var(--cor-acento-forte)}
+.sf.escuro .trilha{color:var(--cor-texto-inverso-suave)}
+.sf.escuro .trilha .atual{color:var(--cor-texto-inverso)}
 .sf .itens{display:flex;flex-direction:column;gap:26px}
 .sf .itens li{display:flex;gap:24px;align-items:baseline}
 .sf .passo{transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -34,12 +105,12 @@
 .sf .md ol li{list-style:decimal}
 .sf .md strong{font-weight:700}
 .sf .md code{font-family:var(--f-mono);font-size:.88em}
-.sf .md pre{padding:.8em 1em;border-radius:16px;background:var(--profundo);color:var(--sobre);overflow:hidden}
+.sf .md pre{padding:.8em 1em;border-radius:16px;background:var(--cor-codigo-fundo);color:var(--cor-codigo-texto);overflow:hidden}
 .sf .md h3{font-family:var(--f-titulo);font-weight:700;font-size:1.2em}
-.sf .md blockquote{padding-left:.8em;border-left:6px solid var(--turquesa)}
+.sf .md blockquote{padding-left:.8em;border-left:6px solid var(--cor-acento-forte)}
 .sf .md-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
 .sf .imagem{display:block;width:100%;height:100%;object-fit:cover}
-.sf .imagem.vazia{display:flex;align-items:center;justify-content:center;min-height:300px;border:3px dashed var(--borda);color:var(--texto2);font:500 30px/1 var(--f-texto);object-fit:none}
+.sf .imagem.vazia{display:flex;align-items:center;justify-content:center;min-height:300px;border:3px dashed var(--cor-borda);color:var(--cor-texto-suave);font:500 30px/1 var(--f-texto);object-fit:none}
 /* movimento de entrada, só na janela do público */
 @keyframes sf-sobe{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @keyframes sf-risca{from{transform:scaleX(0)}to{transform:scaleX(1)}}

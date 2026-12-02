@@ -14,3 +14,4 @@ O percurso segue a ordem do trabalho real:
 6. [Diagnóstico](06-diagnostico.md): o `slidesfy doctor` e a aba Slides da TUI.
 7. [Slides com agentes](07-slides-com-agentes.md): as skills e o servidor MCP.
 8. [Referência](08-referencia.md): keys, campos, telas, teclas e exit codes.
+9. [Customizando cores, fontes e marca](09-customizando.md).

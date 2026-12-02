@@ -13,6 +13,7 @@ import { camposGerais, type CampoDef, type LayoutDef, type TemaDef } from "../sr
 import { layoutsUniversais } from "../src/slides/universais.ts";
 import { ENDERECO_DO_SCHEMA, type ProjetoJson, type SlideJson } from "../src/slides/projeto.ts";
 import { construirSchema } from "../src/slides/schema.ts";
+import { themePalette } from "../src/slides/themes/palette.ts";
 
 const raiz = resolve(import.meta.dir, "..");
 const formas: Record<string, string> = {
@@ -26,6 +27,65 @@ const formas: Record<string, string> = {
 };
 const linhaDeCampo = (c: CampoDef) => `| \`${c.nome}\` | ${formas[c.tipo]}${c.chaves ? ` com as chaves ${c.chaves.map((k) => `\`${k}\``).join(" e ")}` : ""} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${c.passos ? " Os itens entram um por vez a cada avanço." : ""} |`;
 const json = (valor: unknown) => JSON.stringify(valor, null, 2);
+
+const traditionalExample = "Em `capa` e `convite`, troque `fundo-inverso`, `titulo-inverso` e `grafismo-primario`. Em `citacao` e `parte`, use `fundo-profundo`. O `fundo` aparece nas páginas claras, como `ideia`, ou nas páginas corridas de um tema escuro.";
+const articleExample = "Na capa `release`, `fundo` muda a base, `linha` muda a grade e `titulo` muda o sistema e a versão. `sucesso` colore o canal estável. `aviso` colore o beta e os cards de `atencao`. `destaque` acompanha pre-release, `destaque-secundario` acompanha alpha, `info` acompanha LTS e `neutro` acompanha nightly. `perigo` colore os avisos em `breaking`. `codigo-fundo` e `codigo-texto` valem em `atualizar`.";
+const layoutExamples: Record<string, string> = {
+  default: traditionalExample,
+  dark: traditionalExample + " Em `comparacao`, `superficie-forte` colore o cartão de destaque.",
+  chalkboard: traditionalExample + " `aviso`, `info` e `destaque-secundario` são os realces de giz. `grafismo-contorno` e `grafismo-contorno-interno` mudam a moldura.",
+  changelog: articleExample,
+  "changelog-4x3": articleExample,
+  classic: "Na capa, `fundo-inverso` colore a página e `acento-forte` colore a faixa lateral. Em `imagem`, `superficie` e `borda` definem a área da figura.",
+  editorial: "Em `abertura`, `acento-forte` colore o contorno do numeral. Em `texto`, `linha` define a divisória. Em `dados`, `acento-contraste` realça os números.",
+  minimal: "Em `palavra`, `fundo` colore a página e `titulo` colore a palavra. Em `imagem-cheia`, `fundo-profundo` colore a base da legenda.",
+  pitch: "Em `problema`, `fundo-inverso` colore o painel lateral. Em `beneficios`, `superficie`, `borda` e `acento` mudam os cartões e seus marcadores.",
+  poster: "Em `numero`, `acento-contraste` realça o número. Em `imagem`, `imagem-sombra` e `imagem-sombra-final` controlam o degradê atrás do texto.",
+  technical: "Em `codigo` e `antes-depois`, use `codigo-fundo`, `codigo-borda` e `codigo-texto`. Em `terminal`, `codigo-saida` colore a saída. `codigo-comentario` colore comentários e rótulos de comparação.",
+};
+
+/** Ready-to-copy project override shown in the theme model and its customization guide. */
+function exampleStyle(theme: TemaDef): ProjetoJson["estilo"] {
+  const dark = ["dark", "chalkboard", "technical", "changelog", "changelog-4x3"].includes(theme.id);
+  return {
+    temas: {
+      [theme.id]: {
+        cores: dark
+          ? { fundo: "#231635", titulo: "#F5EAFB", texto: "#F5EAFB", "texto-suave": "#E4CEE9", "acento-forte": "#EEA8FF" }
+          : { fundo: "#F4EBFC", titulo: "#32174D", texto: "#32174D", "fundo-inverso": "#32174D", "titulo-inverso": "#F4EBFC" },
+        fontes: { titulo: "serif" },
+      },
+    },
+  };
+}
+
+/** Project customization instructions generated from the same palette used by the slides. */
+function customization(theme: TemaDef): string {
+  const { colors, fonts } = themePalette(theme.id);
+  return [
+    "## Como customizar este tema",
+    "",
+    "No `slidesfy.json`, use `estilo.cores` e `estilo.fontes` para a apresentação inteira. Use `estilo.temas` para trocar valores em um tema específico.",
+    "",
+    layoutExamples[theme.id] ?? "Use a tabela para escolher os papéis de cor dos layouts da apresentação.",
+    "",
+    "| Cor | Padrão do tema | Onde aparece |",
+    "| --- | --- | --- |",
+    ...colors.map(({ name, value, usage }) => `| \`${name}\` | \`${value}\` | ${usage} |`),
+    "",
+    "| Fonte | Família padrão |",
+    "| --- | --- |",
+    ...fonts.map(({ name, value }) => `| \`${name}\` | \`${value}\` |`),
+    "",
+    "Copie `estilo` para o seu projeto. Use os nomes da tabela como chaves e preserve as outras configurações do arquivo.",
+    "",
+    "```json",
+    json({ estilo: exampleStyle(theme) }),
+    "```",
+    "",
+    "Use `estilo.fontes.arquivos` para carregar uma família de um arquivo ou URL. Rode `slidesfy doctor` e abra `/imprimir` para conferir contraste e quebras de linha.",
+  ].join("\n");
+}
 
 /** A value for a field the layout example leaves out, so the template shows every option. */
 function valorDeModelo(c: CampoDef): unknown {
@@ -61,6 +121,7 @@ function modelo(tema: TemaDef): ProjetoJson {
     duracao_minutos: 40,
     camera: "direita",
     marca: { nome: "Minha marca", logo: "assets/brand/logo.png", logo_escuro: "assets/brand/logo-dark.png", cores: { primaria: "#003E51", profunda: "#00161E", destaque: "#01E3C4", destaque_escuro: "#15626A", fundo: "#F2F8F9" } },
+    estilo: exampleStyle(tema),
     rotulos: Object.fromEntries(tema.layouts.slice(0, 1).map((l) => [l.nome, "Etiqueta do layout"])),
     slides: [
       ...tema.layouts.map((l, i) => slideDe(l, true, i === 1 ? { parte: "Primeira parte" } : {})),
@@ -132,6 +193,8 @@ ${json({ $schema: ENDERECO_DO_SCHEMA, versao: 1, titulo: "Título da apresentaç
 
 O tema de um slide vem do campo \`tema\` do próprio slide e, sem ele, do \`tema\` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com \`slidesfy schema\` (JSON Schema) e \`slidesfy doctor\`.
 
+${customization(tema)}
+
 ## Campos gerais
 
 Valem em todo slide, de qualquer tema.
@@ -150,7 +213,7 @@ Campos de imagem, vídeo e áudio aceitam o nome de um arquivo do projeto (procu
 { "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
 \`\`\`
 
-Arquivos \`.mp4\`, \`.webm\` e \`.mov\` num campo de imagem tocam como vídeo, mudos e em repetição; \`"som": true\` liga o som. O campo geral \`audio\` toca um áudio quando o slide entra.
+Arquivos \`.mp4\`, \`.webm\` e \`.mov\` num campo de imagem são reproduzidos em repetição e sem som. Use \`"som": true\` para ligar o som. O campo geral \`audio\` reproduz o arquivo quando o slide entra.
 
 ## Layouts
 
@@ -176,7 +239,7 @@ ${tema.roteiro.map((r) => `- ${r}`).join("\n")}
 2. Para cada ideia, escolha o layout pela tabela "Layouts". Quando a ideia não couber em um layout, divida em dois slides.
 3. Escreva o objeto do slide com \`layout\` e os campos da tabela do layout. Use só os nomes de campo desta skill, em minúsculas e sem acento.
 4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
-5. Escreva o campo \`fala\` de cada slide com o que o apresentador conta além da tela.
+5. Use o campo \`fala\` para escrever o que o apresentador acrescenta em voz alta.
 6. Marque o começo de cada parte com o campo geral \`parte\`.
 7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais \`video\`, \`tweet\` e \`audio\`.
 
@@ -251,6 +314,8 @@ function leiaMe(tema: TemaDef): string {
     "## Como usar",
     "",
     `No ${codigo("slidesfy.json")} do projeto, ${codigo(`"tema": "${tema.id}"`)}. Em um slide só, ${codigo(`"tema": "${tema.id}"`)} no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill ${codigo(`slidesfy-theme-${tema.id}`)} traz o modelo completo para um agente escrever os slides.`,
+    "",
+    customization(tema),
     "",
     "## Layouts",
     "",

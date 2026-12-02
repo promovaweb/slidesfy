@@ -23,7 +23,7 @@ export const layoutsUniversais: LayoutDef[] = [
     quandoUsar: "Mostrar uma demonstração, um depoimento ou um trecho de vídeo inteiro na tela.",
     campos: [
       { nome: "video", tipo: "imagem", obrigatorio: true, descricao: "Arquivo (.mp4, .webm, .mov) em assets/videos, link do YouTube (youtube.com/watch, youtu.be, shorts) ou objeto com src, alt, legenda e credito." },
-      { nome: "inicio", tipo: "numero", descricao: "Segundo em que o vídeo começa." },
+      { nome: "inicio", tipo: "numero", descricao: "Ponto inicial do vídeo, em segundos." },
       { nome: "legenda", tipo: "texto", descricao: "Linha discreta no rodapé, sobre o vídeo." },
     ],
     exemplo: { video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", legenda: "Demonstração do painel" },
@@ -33,19 +33,19 @@ export const layoutsUniversais: LayoutDef[] = [
     descricao: "Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.",
     quandoUsar: "Trazer uma frase, um anúncio ou uma discussão pública para a apresentação.",
     campos: [
-      { nome: "tweet", tipo: "texto", obrigatorio: true, descricao: "Link do post, como https://x.com/usuario/status/123." },
+      { nome: "tweet", tipo: "texto", obrigatorio: true, descricao: "Link do post, como `https://x.com/usuario/status/123`." },
       { nome: "legenda", tipo: "texto", descricao: "Linha discreta abaixo do post." },
     ],
     exemplo: { tweet: "https://x.com/promovaweb/status/1800000000000000000", legenda: "O anúncio da semana" },
   },
   {
     nome: "audio",
-    descricao: "Áudio tocado na janela do público, com título e apoio sobre fundo escuro com movimento discreto.",
-    quandoUsar: "Tocar um depoimento, um trecho de podcast ou uma gravação.",
+    descricao: "Áudio reproduzido na janela do público, com título e apoio sobre fundo escuro com movimento discreto.",
+    quandoUsar: "Reproduzir um depoimento, um trecho de podcast ou uma gravação.",
     campos: [
       { nome: "audio", tipo: "imagem", obrigatorio: true, descricao: "Arquivo (.mp3, .wav, .ogg, .m4a) do projeto, link do áudio ou objeto com src e credito." },
       { nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "O que o público está ouvindo." },
-      { nome: "apoio", tipo: "texto", descricao: "Quem fala ou de onde vem o áudio." },
+      { nome: "apoio", tipo: "texto", descricao: "Nome da pessoa ou fonte do áudio." },
     ],
     exemplo: { audio: "depoimento.mp3", titulo: "O primeiro cliente", apoio: "Depoimento gravado em março" },
   },

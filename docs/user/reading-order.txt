@@ -9,3 +9,4 @@ docs/user/05-apresentando.md
 docs/user/06-diagnostico.md
 docs/user/07-slides-com-agentes.md
 docs/user/08-referencia.md
+docs/user/09-customizando.md

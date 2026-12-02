@@ -9,8 +9,57 @@ import { camposGerais, type CampoDef } from "./themes/tipos.ts";
 import { temas } from "./themes/definicoes.ts";
 import { layoutsUniversais } from "./universais.ts";
 import { BRAND_COLOR_ROLES } from "./media.ts";
+import { colorRoles, fontRoles } from "./themes/palette.ts";
+import { colorPattern, familyPattern, weightPattern } from "./style.ts";
 
 type Esquema = Record<string, unknown>;
+
+const family = { type: "string", pattern: familyPattern, description: "One font family name, such as Inter or JetBrains Mono." };
+const families = Object.fromEntries(fontRoles.map((role) => [role, family]));
+const colors = { $ref: "#/$defs/styleColors" };
+const themeStyle = {
+  type: "object",
+  properties: {
+    cores: colors,
+    fontes: { type: "object", properties: families, additionalProperties: false },
+  },
+  additionalProperties: false,
+};
+const projectStyle = {
+  type: "object",
+  description: "Optional project palette and fonts. Overrides under temas have priority over project-wide overrides.",
+  properties: {
+    cores: colors,
+    fontes: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        ...families,
+        arquivos: {
+          type: "array",
+          description: "Fonts to load from the project or an HTTP(S) address.",
+          items: {
+            type: "object",
+            required: ["familia", "src"],
+            additionalProperties: false,
+            properties: {
+              familia: family,
+              src: { type: "string", minLength: 1, description: "Project-relative file path or HTTP(S) URL." },
+              peso: { type: "string", pattern: weightPattern, default: "400", description: "CSS weight or ascending range for a variable font, such as 400 800." },
+            },
+          },
+        },
+      },
+    },
+    temas: {
+      type: "object",
+      propertyNames: { enum: Object.keys(temas) },
+      additionalProperties: themeStyle,
+      description: "Color and font overrides by theme id. The same roles work in every theme.",
+    },
+  },
+  additionalProperties: false,
+};
 
 const midia: Esquema = {
   description: "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
@@ -93,6 +142,15 @@ export function construirSchema(): Esquema {
     description: "A whole Slidesfy project in one file: settings, brand, slides, notes and saved drawings. Media files stay next to it, in assets/.",
     type: "object",
     required: ["slides"],
+    $defs: {
+      styleColors: {
+        type: "object",
+        additionalProperties: false,
+        properties: Object.fromEntries(colorRoles.map(({ name, usage }) => [name, {
+          type: "string", pattern: colorPattern, description: usage,
+        }])),
+      },
+    },
     properties: {
       $schema: { type: "string" },
       versao: { const: 1 },
@@ -112,6 +170,7 @@ export function construirSchema(): Esquema {
           cores: { type: "object", properties: Object.fromEntries(BRAND_COLOR_ROLES.map((p) => [p, { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" }])), additionalProperties: false },
         },
       },
+      estilo: projectStyle,
       rotulos: { type: "object", additionalProperties: { type: "string" }, description: "Label of each layout, shown above the title." },
       partes_por_layout: { type: "object", additionalProperties: { type: "string" } },
       slides: {
