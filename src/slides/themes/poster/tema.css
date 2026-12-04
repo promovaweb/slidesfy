@@ -9,7 +9,7 @@
 .sf-cz .cz-circulo{position:absolute;width:640px;height:640px;right:-200px;top:-220px;border-radius:50%;background:var(--cor-acento-forte)}
 .cz-capa .corpo,.cz-fim .corpo{justify-content:flex-end}
 .cz-capa h2{font-size:190px}
-.cz-numero .cz-num{font:800 520px/.82 var(--f-titulo);letter-spacing:-.06em;transform-origin:left bottom}
+.cz-numero .cz-num{font:800 440px/.82 var(--f-titulo);letter-spacing:-.06em;transform-origin:left bottom}
 .cz-claro .cz-num{color:var(--cor-acento-contraste)}
 .cz-lista h2{font-size:104px}
 .cz-lista .itens{margin-top:56px;gap:0}
@@ -25,3 +25,5 @@
 .sf-cz .cz-foto .imagem{width:100%;height:100%;object-fit:cover;display:block}
 .sf-cz .cz-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--cor-imagem-sombra),var(--cor-imagem-sombra-final) 60%)}
 .sf-cz.cz-imagem .corpo{justify-content:flex-end}
+/* 6:5: the narrower stage sets the big number a step smaller so long values stay on one line */
+[data-proporcao="6:5"] .cz-numero .cz-num{font-size:360px}

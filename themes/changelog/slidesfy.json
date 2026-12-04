@@ -10,7 +10,12 @@
   "camera": "direita",
   "slides": [
     {
+      "layout": "espera",
+      "fala": "Layout espera. Primeiro slide de todo vídeo ou apresentação, no ar enquanto a gravação ou a transmissão começa."
+    },
+    {
       "layout": "release",
+      "parte": "Layouts",
       "fala": "Layout release. Primeiro slide de cada release.",
       "sistema": "Orbit CLI",
       "versao": "2.4.0",
@@ -38,8 +43,13 @@
       ]
     },
     {
+      "layout": "secao",
+      "fala": "Layout secao. No começo de cada parte do vídeo, para o público saber onde está. Sem o campo parte, o título do slide abre a parte.",
+      "titulo": "O que mudou",
+      "apoio": "As novidades, as melhorias e as correções da 2.4.0."
+    },
+    {
       "layout": "resumo",
-      "parte": "Layouts",
       "fala": "Layout resumo. Logo depois da capa, para dizer o tamanho da versão.",
       "titulo": "O que mudou na 2.4.0",
       "texto": "A versão traz plugins assinados e um modo offline para trabalhar sem rede. Perfis passam a ficar num arquivo próprio.",

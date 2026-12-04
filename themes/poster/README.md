@@ -1,20 +1,22 @@
 # Tema Poster
 
-Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Proporção 4:3, desenhado em 1440 × 1080.
+Tema em 6:5 com tipografia enorme e blocos de cor, como um cartaz. Proporções 6:5 (1296 × 1080) e 16:9 (1920 × 1080). Padrão 6:5.
 
 ![Capa do tema Poster](preview/01-capa.png)
 
-Proporção 4:3, fundos inteiros em petróleo, turquesa ou claro, alternados pelo layout. Uma frase ou um número ocupa quase o slide inteiro, em Manrope 800.
+fundos inteiros em petróleo, turquesa ou claro, alternados pelo layout. Uma frase ou um número ocupa quase o slide inteiro, em Manrope 800.
 
 ## Quando usar
 
 - Abertura de evento e palestra curta.
 - Vinheta entre blocos de uma aula.
-- Slides para rede social em 4:3.
+- Slides para rede social em 6:5.
 
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "poster"`. Em um slide só, `"tema": "poster"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-poster` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 

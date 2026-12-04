@@ -10,7 +10,17 @@
 
 Quando a pasta servida reúne vários projetos, um por subpasta, `/` mostra a biblioteca e cada apresentação ganha o nome da pasta no endereço: `/<pasta>/painel`, `/<pasta>` e `/<pasta>/imprimir`.
 
-O servidor aceita qualquer nome de host. O painel abre pelo IP, pelo nome da máquina ou pelo Tailscale, em outro computador ou no celular. Todas as janelas da mesma apresentação ficam no mesmo slide.
+Ao iniciar, o terminal lista `Presenter` para o painel e `Audience` para a
+janela do público. Use `localhost` no computador que executa o comando.
+Em outro computador ou no celular, copie o link da interface que o
+dispositivo consegue alcançar pela rede. Se o dispositivo estiver na sua
+rede Tailscale, use o link `Tailscale`, que mostra o nome MagicDNS quando
+disponível. Em uma biblioteca, os dois links abrem o catálogo para você
+escolher a apresentação.
+
+Execute `slidesfy serve` sem `--dev` para acessar os slides de outro
+dispositivo. Com `--dev`, o Bun aceita apenas `localhost`. Todas as janelas
+da mesma apresentação ficam no mesmo slide.
 
 ## O painel
 
@@ -73,7 +83,9 @@ A janela do público mostra um slide por vez, com a transição na direção do 
 
 ## A câmera
 
-Cada tema 16:9 deixa sem texto um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. Os temas 4:3 (`classic`, `poster` e `changelog-4x3`) usam a tela inteira, sem essa área. Na edição da aula gravada, a imagem da câmera entra nesse canto sem cobrir nada importante. No painel, o slide no ar mostra o contorno tracejado dessa área. Para usar o canto esquerdo, defina `camera = "esquerda"` no `slidesfy.toml`; para desligar a reserva, `camera = false`.
+Use o seletor ao lado de **Exportar** para trocar a proporção da apresentação. O Slidesfy grava a escolha no `slidesfy.json` e atualiza a janela do público no mesmo slide.
+
+Em 16:9, o slide reserva um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. O painel marca essa área com um contorno tracejado. Em 6:5, o slide usa a tela inteira. Para reservar o canto esquerdo, use `"camera": "esquerda"` no `slidesfy.json`. Para liberar o canto em 16:9, use `"camera": false`.
 
 ## Exportar
 
@@ -89,7 +101,7 @@ como cartões.
 Para gerar o PDF com a fala, use a CLI:
 
 ```bash
-slidesfy export minha-aula --format pdf --notes
+slidesfy export minha-aula --format pdf --notes --ratio 6:5
 ```
 
 A exportação precisa de Chrome ou Chromium na máquina que executa o Slidesfy.

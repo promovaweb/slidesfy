@@ -6,6 +6,10 @@ O `slidesfy doctor` lê cada apresentação da pasta e confere cada slide contra
 slidesfy doctor caminho/do/curso
 ```
 
+Para conferir se cada página cabe em 6:5, rode
+`slidesfy doctor caminho/do/curso --fit --ratio 6:5`. Use `--ratio 16:9`
+para testar o outro formato. A escolha vale para aquela execução.
+
 ```text
 Meu curso
 /home/voce/meu-curso

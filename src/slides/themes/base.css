@@ -121,3 +121,28 @@
 .animado .sf .risca{transform-origin:left center;animation:sf-risca .6s cubic-bezier(.2,.8,.2,1) both}
 .animado .sf .cresce{animation:sf-cresce .8s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.animado .sf *{animation:none!important}.sf .passo{transition:none}}
+
+/* The slide root anchors absolutely placed slide furniture such as the continuation indicator. */
+.tema[data-theme-slide]{position:relative}
+
+/* Continuation indicator (spec 0010): a pill with "Continua" and a falling chevron, or "Continuação", and one dot per page.
+   Shared by every theme; a theme restyles it through .sf-continua. It sits on the bottom edge, between the margins,
+   clear of the camera corner, and never carries the slide content. */
+.sf-continua{position:absolute;z-index:3;bottom:44px;left:var(--margem,120px);right:calc(var(--margem,120px) + var(--camera-largura,0px) + var(--camera-margem,0px));display:flex;justify-content:center;pointer-events:none}
+.camera-esquerda .sf-continua{left:calc(var(--margem,120px) + var(--camera-largura,0px) + var(--camera-margem,0px));right:var(--margem,120px)}
+.sf-continua{--continua-cor:var(--cor-acento-contraste)}
+/* Dark stages without a contrast accent of their own keep the strong accent. */
+[data-theme-slide="technical"] .sf-continua,[data-theme-slide="changelog"] .sf-continua .sf-continua{--continua-cor:var(--cor-acento-forte)}
+.sf-continua>*{flex:none}
+.sf-continua{gap:20px;align-items:center}
+.sf-continua-rotulo{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:999px;border:2px solid color-mix(in srgb,var(--continua-cor) 55%,var(--cor-transparente));background:color-mix(in srgb,var(--continua-cor) 12%,var(--cor-fundo));color:var(--continua-cor);font:600 26px/1 var(--f-texto);white-space:nowrap;box-shadow:0 12px 36px var(--cor-sombra)}
+.sf-continua[data-segue="sim"] .sf-continua-rotulo::after{content:"";width:14px;height:14px;margin-top:-6px;border-right:3px solid var(--continua-cor);border-bottom:3px solid var(--continua-cor);transform:rotate(45deg)}
+.sf-continua[data-segue="nao"] .sf-continua-rotulo::before{content:"";width:14px;height:14px;margin-top:6px;border-left:3px solid var(--continua-cor);border-top:3px solid var(--continua-cor);transform:rotate(45deg)}
+.sf-continua-pontos{display:flex;gap:10px;align-items:center;margin:0;padding:0;list-style:none}
+.sf-continua-pontos li{width:12px;height:12px;border-radius:999px;background:color-mix(in srgb,var(--continua-cor) 30%,var(--cor-transparente))}
+.sf-continua-pontos li.atual{width:36px;background:var(--continua-cor)}
+.animado .sf-continua{animation:sf-continua-entra .7s cubic-bezier(.2,.8,.2,1) .35s both}
+.animado .sf-continua[data-segue="sim"] .sf-continua-rotulo::after{animation:sf-continua-cai 1.8s ease-in-out 1s infinite}
+@keyframes sf-continua-entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sf-continua-cai{0%,100%{transform:translateY(0) rotate(45deg);opacity:1}50%{transform:translateY(7px) rotate(45deg);opacity:.45}}
+@media (prefers-reduced-motion:reduce){.animado .sf-continua,.animado .sf-continua .sf-continua-rotulo::after{animation:none!important}}

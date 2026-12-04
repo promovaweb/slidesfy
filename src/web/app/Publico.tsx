@@ -13,6 +13,7 @@ import { dimensoes, Quadro } from "./Quadro.tsx";
 export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: string; base?: string }) {
   const { apresentacao, erro, estado, ir, desenhos, riscar, limpar, ponteiro } = useApresentacao(id);
   const anterior = useRef(estado.i);
+  const proporcaoAnterior = useRef(apresentacao?.proporcao);
   const [saida, setSaida] = useState<{ i: number; sentido: "frente" | "tras" } | null>(null);
   const [sentido, setSentido] = useState<"inicio" | "frente" | "tras">("inicio");
   const clique = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -25,6 +26,12 @@ export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: strin
 
   // Guarda o slide que está saindo pelo tempo da transição.
   useEffect(() => {
+    if (proporcaoAnterior.current !== apresentacao?.proporcao) {
+      proporcaoAnterior.current = apresentacao?.proporcao;
+      anterior.current = estado.i;
+      setSaida(null);
+      return;
+    }
     if (anterior.current === estado.i) return;
     const novoSentido = estado.i > anterior.current ? "frente" : "tras";
     setSaida({ i: anterior.current, sentido: novoSentido });
@@ -32,7 +39,7 @@ export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: strin
     anterior.current = estado.i;
     const fim = setTimeout(() => setSaida(null), 620);
     return () => clearTimeout(fim);
-  }, [estado.i]);
+  }, [apresentacao?.proporcao, estado.i]);
 
   useEffect(() => {
     if (!apresentacao) return;

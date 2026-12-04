@@ -1,6 +1,6 @@
-import type { TemaDef } from "../tipos.ts";
+import { tamanhos, type TemaDef } from "../tipos.ts";
 export const minimal: TemaDef = {
-  id: "minimal", nome: "Minimal", proporcao: "16:9", largura: 1920, altura: 1080,
+  id: "minimal", nome: "Minimal", proporcoes: ["16:9", "6:5"], tamanhos,
   descricao: "Tema de uma ideia por slide, com muito espaço vazio.",
   aparencia: "Fundo claro, um único elemento por slide alinhado ao centro vertical, tipografia grande em Manrope e um ponto turquesa como única marca. Sem trilha e sem etiquetas.",
   quandoUsar: ["Palestra com o conteúdo principal na fala.", "Abertura e fechamento de evento.", "Apresentação curta, de cinco a dez minutos."],
@@ -13,7 +13,7 @@ export const minimal: TemaDef = {
       exemplo: { frase: "Para lançar, bastou cortar um item da lista." } },
     { nome: "palavra", descricao: "Uma palavra gigante e uma linha pequena.", quandoUsar: "Ponto de virada.", campos: [{ nome: "palavra", tipo: "texto", obrigatorio: true, descricao: "Uma ou duas palavras." }, { nome: "apoio", tipo: "texto", descricao: "Linha pequena abaixo." }],
       exemplo: { palavra: "Corte", apoio: "A metade que importa fica." } },
-    { nome: "lista", descricao: "Título pequeno e itens grandes, sem marcador.", quandoUsar: "Poucos pontos.", campos: [{ nome: "titulo", tipo: "texto", descricao: "Título pequeno." }, { nome: "itens", tipo: "lista", obrigatorio: true, passos: true, descricao: "Itens. Entram um por vez." }],
+    { nome: "lista", descricao: "Título pequeno e itens grandes, sem marcador.", quandoUsar: "Poucos pontos.", campos: [{ nome: "titulo", tipo: "texto", descricao: "Título pequeno." }, { nome: "itens", tipo: "lista", porPagina: 4, obrigatorio: true, passos: true, descricao: "Itens. Entram um por vez." }],
       exemplo: { titulo: "Nesta semana", itens: ["Escreva o problema", "Reserve duas horas", "Mostre a dois clientes"] } },
     { nome: "imagem-cheia", descricao: "Imagem ocupando o slide inteiro, com legenda em faixa.", quandoUsar: "Foto ou captura que fala sozinha.", campos: [{ nome: "imagem", tipo: "imagem", obrigatorio: true, descricao: "Imagem ou vídeo: na pasta da apresentação, em assets/images ou em assets/videos." }, { nome: "legenda", tipo: "texto", descricao: "Legenda." }],
       exemplo: { imagem: "exemplo.svg", legenda: "A primeira versão, no dia do lançamento." } },

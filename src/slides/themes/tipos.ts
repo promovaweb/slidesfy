@@ -4,6 +4,25 @@
  * A skill de cada tema é gerada a partir desta definição.
  */
 
+/** Native canvases shared by the theme definitions and the rendering surfaces. */
+export const proporcoes = ["16:9", "6:5"] as const;
+export type Proporcao = (typeof proporcoes)[number];
+
+export const tamanhos = {
+  "16:9": { largura: 1920, altura: 1080 },
+  "6:5": { largura: 1296, altura: 1080 },
+} as const;
+
+/** Checks whether a value is a current slide ratio. */
+export function isRatio(value: unknown): value is Proporcao {
+  return proporcoes.some((ratio) => ratio === value);
+}
+
+/** Returns a supported ratio or undefined for an invalid or missing value. */
+export function normalizeRatio(value: unknown): Proporcao | undefined {
+  return isRatio(value) ? value : undefined;
+}
+
 /** Forma de um campo de slide. */
 export type TipoDeCampo = "texto" | "lista" | "objetos" | "markdown" | "codigo" | "imagem" | "numero";
 
@@ -14,6 +33,10 @@ export interface CampoDef {
   descricao: string;
   /** Em campo de lista: os itens entram um por vez a cada avanço. */
   passos?: boolean;
+  /** Maximum number of items in a list or object list on one page. */
+  porPagina?: number | Record<Proporcao, number>;
+  /** Repeat the first list item as a heading on every page, within the page limit. */
+  repetirPrimeiro?: boolean;
   /** Em campo de objetos: as chaves de cada item. */
   chaves?: string[];
 }
@@ -36,9 +59,9 @@ export interface LayoutDef {
 export interface TemaDef {
   id: string;
   nome: string;
-  proporcao: "16:9" | "4:3";
-  largura: number;
-  altura: number;
+  /** The first supported ratio is the default. */
+  proporcoes: readonly [Proporcao, ...Proporcao[]];
+  tamanhos: Record<Proporcao, { largura: number; altura: number }>;
   descricao: string;
   aparencia: string;
   quandoUsar: string[];
@@ -51,6 +74,7 @@ export interface TemaDef {
 /** Campos aceitos em todo slide, de qualquer tema. */
 export const camposGerais: CampoDef[] = [
   { nome: "tema", tipo: "texto", descricao: "Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção." },
+  { nome: "proporcao", tipo: "texto", descricao: "Fixa a proporção do slide em 16:9 ou 6:5. Sem ela, vale a escolha do projeto ou o padrão do tema." },
   { nome: "layout", tipo: "texto", obrigatorio: true, descricao: "Layout do tema que desenha o slide." },
   { nome: "fala", tipo: "texto", descricao: "Nota do apresentador. Aparece só no painel e na impressão com notas." },
   { nome: "parte", tipo: "texto", descricao: "Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela." },

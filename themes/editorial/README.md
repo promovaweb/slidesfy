@@ -1,6 +1,6 @@
 # Tema Editorial
 
-Tema de revista, com manchetes enormes, fios e colunas de texto. Proporção 16:9, desenhado em 1920 × 1080.
+Tema de revista, com manchetes enormes, fios e colunas de texto. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9.
 
 ![Capa do tema Editorial](preview/01-capa.png)
 
@@ -15,6 +15,8 @@ Papel claro, fio petróleo no alto com a etiqueta e o número da página, manche
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "editorial"`. Em um slide só, `"tema": "editorial"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-editorial` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 

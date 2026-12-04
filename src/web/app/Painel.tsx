@@ -14,6 +14,8 @@ import { Exportar } from "./Exportar.tsx";
 import { Marcadores } from "./Marcadores.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 import { registro } from "./temas.ts";
+import { speakerNote } from "./pecas.tsx";
+import { SeletorProporcao, type Proporcao } from "./SeletorProporcao.tsx";
 
 /** Tempo decorrido guardado no navegador, para sobreviver a uma recarga da página. */
 interface Tempo {
@@ -61,7 +63,7 @@ function agrupar(a: Apresentacao) {
   const grupos: { nome: string; indices: number[] }[] = [];
   a.slides.forEach((slide, i) => {
     const ultimo = grupos[grupos.length - 1];
-    const nome = slide.parte >= 0 ? a.partes[slide.parte]! : i === 0 ? "Abertura" : "Fecho";
+    const nome = slide.parte >= 0 ? a.partes[slide.parte]! : (slide.continuacao?.origem ?? i) === 0 ? "Abertura" : "Fecho";
     if (ultimo && ultimo.nome === nome) ultimo.indices.push(i);
     else grupos.push({ nome, indices: [i] });
   });
@@ -69,7 +71,15 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { id: string; colecao: Colecao; base?: string }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao } = useApresentacao(id);
+  const trocandoProporcao = useRef(false);
+  const selecionarProporcao = async (proporcao: Proporcao) => {
+    if (trocandoProporcao.current) return;
+    trocandoProporcao.current = true;
+    try { await trocarProporcao(proporcao); }
+    catch (e) { alert((e as Error).message); }
+    finally { trocandoProporcao.current = false; }
+  };
   const [criandoLousa, setCriandoLousa] = useState(false);
   const novaLousa = (depois: number) => {
     if (criandoLousa) return;
@@ -88,7 +98,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
     document.title = "Slidesfy";
     const tecla = (e: KeyboardEvent) => {
       // Typing in a text box never triggers the presenter keys.
-      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable], .exportar")) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable], .exportar, .seletor-proporcao")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
@@ -131,7 +141,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
   if (!slide) return <p className="aviso">Esta apresentação ainda não tem slides.</p>;
   const temaDoSlide = registro[slide.tema]?.def;
   const proximo = apresentacao.slides[estado.i + 1];
-  const fala = slide.fala;
+  const fala = speakerNote(slide);
   const grupoAtual = grupos.findIndex((g) => g.indices.includes(estado.i));
 
   // Ritmo: o plano distribui a duração prevista igualmente entre os slides.
@@ -165,6 +175,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           <h1>{apresentacao.titulo}</h1>
         </div>
         <p className={`ligacao ${conectado ? "" : "fora"}`} role="status"><Icone nome={conectado ? "sincronizado" : "desconectado"} tamanho={16} />{conectado ? "Janelas sincronizadas" : "Reconectando ao servidor"}</p>
+        <SeletorProporcao valor={apresentacao.proporcao} opcoes={[...(registro[apresentacao.tema]?.def.proporcoes ?? [])]} aoTrocar={selecionarProporcao} />
         <Exportar key={id} id={id} />
         <button type="button" className="botao" onClick={telaCheia} title="Tecla F, ou dois cliques no slide"><Icone nome="tela-cheia" />Tela cheia</button>
         <button type="button" className="botao" onClick={abrirPublico}><Icone nome="janela" />Abrir janela do público</button>
@@ -178,7 +189,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           </div>
           <div className="quadro" onDoubleClick={telaCheia} title="Anote com as ferramentas da paleta: as marcas aparecem também na janela do público. O botão direito apaga as anotações do slide. Dois cliques alternam a tela cheia.">
             <Palco {...dimensoes(slide)}>
-              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera ativo />
+              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera marcarEstouro ativo />
               <Lupa ponteiro={ponteiro}>
                 <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} />
               </Lupa>
@@ -198,7 +209,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           </div>
           <p className="origem-do-slide">
             <Icone nome="slides" tamanho={14} />
-            Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {temaDoSlide?.proporcao ?? "16:9"}
+            Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {slide.proporcao}
           </p>
           <Paleta
             ferramenta={ferramenta}
@@ -286,7 +297,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
                   <figure key={i}>
                     <div className="quadro">
                       <Palco {...dimensoes(apresentacao.slides[i])}>
-                        <Quadro apresentacao={apresentacao} slide={apresentacao.slides[i]!} posicao={i + 1} />
+                        <Quadro apresentacao={apresentacao} slide={apresentacao.slides[i]!} posicao={i + 1} marcarEstouro />
                       </Palco>
                     </div>
                     <figcaption className="num">Slide {i + 1}</figcaption>
@@ -328,7 +339,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
                         aria-current={i === estado.i ? "step" : undefined}
                       >
                         <Palco {...dimensoes(apresentacao.slides[i])}>
-                          <Quadro apresentacao={apresentacao} slide={apresentacao.slides[i]!} posicao={i + 1} />
+                          <Quadro apresentacao={apresentacao} slide={apresentacao.slides[i]!} posicao={i + 1} marcarEstouro />
                         </Palco>
                         <span className="num">{i + 1}</span>
                       </button>

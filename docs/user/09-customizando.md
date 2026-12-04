@@ -8,7 +8,7 @@ Use `marca.nome` para o nome da marca. `marca.logo` recebe o logo para fundos cl
 
 `marca.cores` aceita cinco papéis em hexadecimal. Use `primaria` para títulos e formas de marca, `profunda` para fundos escuros, `destaque` para links e realces, `destaque_escuro` para realces de contraste e `fundo` para o fundo claro. O tema decide quais papéis de marca usa. Use `acento` para trocar o destaque dos layouts que leem essa chave, como a etiqueta de um encontro no tema default.
 
-`camera` aceita `"esquerda"`, `"direita"` ou `false`. Em temas 16:9, essa chave define o canto reservado à câmera. Em 4:3, o slide usa a tela inteira. Para trocar uma etiqueta em todos os slides do mesmo layout, use `rotulos`. Para fazê-lo só em um slide, use `rotulo` naquele slide.
+`camera` aceita `"esquerda"`, `"direita"` ou `false`. Em slides 16:9, essa chave define o canto reservado à câmera. Em 6:5, o slide usa a tela inteira. Para trocar uma etiqueta em todos os slides do mesmo layout, use `rotulos`. Para fazê-lo só em um slide, use `rotulo` naquele slide.
 
 ## Cores e fontes da apresentação
 

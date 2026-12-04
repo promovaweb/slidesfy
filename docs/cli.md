@@ -56,7 +56,7 @@ os dois: o envelope para a mensagem, o code para a classe da falha.
 | `schema` | Imprime o JSON Schema do `slidesfy.json`, com todos os layouts e campos. |
 | `serve [dir] [--port <port>] [--dev]` | Serve as apresentações da pasta: biblioteca, janela do público, painel do apresentador e impressão. |
 | `export [dir]` | Gera um PNG por slide, um PDF por apresentação ou os dois. |
-| `doctor [dir] [--env]` | Diagnostica cada slide da pasta e o ambiente local. |
+| `doctor [dir] [--env] [--fit] [--ratio <ratio>]` | Diagnostica cada slide da pasta e o ambiente local. |
 | `themes [theme]` | Lista os temas ou mostra os layouts e campos de um tema. |
 | `about` | Version, executable, runtime, platform e credits. |
 | `config list\|get\|set\|unset\|path\|schema` | Preferências em settings.json. |
@@ -89,9 +89,30 @@ por `readSecret()`; grave com `setCredential()`; recupere com
 
 ## Servidor de apresentação
 
-`{{bin}} serve [dir]` sobe o servidor do projeto, a pasta atual por padrão. A pasta guarda o `slidesfy.json`. Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta. O servidor escuta em todas as interfaces e aceita qualquer nome de host: o painel abre pelo IP, pelo nome da máquina ou pelo Tailscale. O Slidesfy serve um projeto por vez, na porta 4321 por padrão; `--port` troca a porta quando ela estiver ocupada. Num projeto, os endereços são `/` para a janela do público, `/painel` para o painel e `/imprimir` para a impressão. Numa biblioteca, `/` mostra a lista e cada apresentação fica em `/<apresentacao>`, `/<apresentacao>/painel` e `/<apresentacao>/imprimir`. Os avisos de início vão para stderr. O processo segue até Ctrl+C. Com `--json`, `data` traz `{ dir, port, url, title, presentations }` ao encerrar.
+`{{bin}} serve [dir]` sobe o servidor do projeto. A pasta atual é o padrão e
+o projeto fica em `slidesfy.json`. Uma pasta que reúne projetos em subpastas
+abre como biblioteca. O servidor usa a porta 4321 por padrão. Use `--port`
+para escolher outra porta.
 
-A opção `--dev` liga a recarga de código do Bun, que só aceita `localhost`. Ela serve ao desenvolvimento do próprio Slidesfy. Uma pasta sem apresentação produz exit code 6.
+O comando imprime em stderr os links do painel e do público para `localhost`
+e para um IPv4 por interface externa, com as pontes e interfaces do Docker
+fora da lista. O link marcado `Tailscale` usa o nome MagicDNS quando
+disponível e o IPv4 da interface nos demais casos.
+
+Num projeto, `/` abre a janela do público, `/painel` abre o painel e
+`/imprimir` abre a versão para impressão. Numa biblioteca, os dois links
+impressos levam a `/`, onde você escolhe a apresentação. Cada projeto tem
+os seus próprios caminhos `/<apresentacao>`, `/<apresentacao>/painel` e
+`/<apresentacao>/imprimir`.
+
+A opção `--dev` liga a recarga de código do Bun durante o desenvolvimento
+do Slidesfy. Ela aceita apenas `localhost` e emite um aviso ao iniciar. Para
+abrir os slides em outro dispositivo, rode `{{bin}} serve` sem `--dev`.
+
+Ctrl+C encerra o servidor com código 130. Com `--json`, stdout devolve
+`{ dir, port, url, title, presentations, urls }` em `data` ao encerrar.
+Cada item de `urls` contém `label`, `presenter` e `audience`. Uma pasta sem
+apresentação produz exit code 6.
 
 ## Exportar slides
 
@@ -103,23 +124,47 @@ o comando usa o diretório atual.
 | `--format <format>` | Aceita `png`, `pdf` ou `all`. O padrão é `all`. |
 | `--out <folder>` | Define a pasta de destino. O padrão é `export/` dentro da pasta informada em `dir`. |
 | `--notes` | Inclui a fala em uma faixa na própria página do slide no PDF. |
-| `--json` | Retorna `{ dir, out, format, presentations }` em `data`. Cada apresentação traz `id`, `title` e `files` com os caminhos absolutos. |
+| `--ratio <ratio>` | Usa `16:9` ou `6:5` como proporção do projeto durante a exportação. |
+| `--json` | Retorna `{ dir, out, format, presentations }` em `data`. Cada apresentação traz `id`, `title`, `files` com os caminhos absolutos e `overflows` com os achados de encaixe. |
 
 Os PNGs vão para `png/NN-<layout>.png`. O PDF usa o título da apresentação no
 nome do arquivo. Para uma biblioteca, cada projeto ganha sua própria subpasta.
 Arquivos de mesmo nome são substituídos. O progresso sai em stderr e a lista de
 arquivos em stdout.
+Com `--ratio`, a escolha vale só para a execução. Um slide com proporção
+fixa conserva seu tamanho.
+Se o conteúdo exceder a área do layout, o export avisa em stderr e conclui a
+exportação. Cada achado em `overflows` traz `slide`, a posição de origem no
+JSON a partir de 1, `page`, a página dentro desse slide, e `layout`.
 
 O comando usa Chrome ou Chromium. Se nenhum navegador puder iniciar, o exit
 code é 11. Instale o Chromium com `npx playwright install chromium`.
 
 ## Temas
 
-`{{bin}} themes` lista os temas com proporção e número de layouts. `{{bin}} themes <theme>` mostra a aparência do tema e cada layout com os campos, marcando os obrigatórios. Um tema desconhecido produz exit code 6. Com `--json`, `data` traz a lista de temas ou a definição completa do tema.
+`{{bin}} themes` lista os temas com suas proporções e número de layouts. `{{bin}} themes <theme>` mostra o formato padrão, as dimensões em cada formato e os campos dos layouts. Com `--json`, `ratio`, `width` e `height` descrevem o padrão e `ratios` lista todos os formatos do tema.
 
 ## Diagnóstico e completion
 
 `{{bin}} doctor [dir]` lê cada apresentação da pasta, a atual por padrão. Ele confere cada slide: tema e layout conhecidos, campos obrigatórios, `slidesfy.json` válido e mídia presente falham; campo fora do layout, slide sem `fala`, layout de texto sem texto e apresentação longa sem partes geram aviso. Também confere as configurações do projeto: pasta sem `slidesfy.json` ou JSON inválido falham, tema do projeto desconhecido falha, logo ausente e cor fora do hexadecimal falham. Um slide que falha produz exit code 10. Em JSON, `data` contém `{ slides, environment, ok }`; `slides` traz o resumo, os achados da coleção e cada apresentação com `status` e `issues`.
+
+| Option | Efeito |
+| --- | --- |
+| `--fit` | Renderiza cada página na proporção ativa em Chrome ou Chromium, em modo headless, e falha com exit code 10 se o conteúdo exceder a área do layout. |
+| `--ratio <ratio>` | Usa `16:9` ou `6:5` como proporção do projeto durante o diagnóstico estático ou com `--fit`. |
+| `--env` | Confere apenas o ambiente local. |
+
+A checagem estática informa quantas páginas cada slide de origem gera em
+`presentations[].slidePages`. Com `--fit`, os achados em `issues` incluem
+`slide` e `page`, ambos a partir de 1, e `layout`. Use
+`{{bin}} doctor <pasta> --fit --json` para ler esses campos por script. Se o
+navegador compatível estiver indisponível, o comando retorna exit code 11.
+Use `{{bin}} doctor <pasta> --fit --ratio 6:5` para conferir o encaixe em
+6:5 sem gravar a preferência no projeto.
+
+`doctor` e `export` retornam exit code 2 se `--ratio` receber um valor
+fora das opções aceitas. Uma proporção inválida no `slidesfy.json` gera
+uma falha no diagnóstico.
 
 Com `--env`, o doctor confere só o ambiente: Bun 1.4.4 ou superior, TTY de stdin/stdout,
 pasta de dados com 0700, leitura de settings.json, origem da master key,

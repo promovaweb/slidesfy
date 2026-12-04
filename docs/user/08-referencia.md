@@ -7,7 +7,7 @@
 | `slidesfy` | Abre a TUI na aba Slides, com o diagnóstico da pasta atual. |
 | `slidesfy serve [pasta] [--port <porta>]` | Sobe o servidor de apresentação. |
 | `slidesfy export [pasta]` | Exporta PNG e PDF de uma apresentação ou biblioteca. |
-| `slidesfy doctor [pasta]` | Diagnostica cada slide da pasta e o ambiente. |
+| `slidesfy doctor [pasta] [--fit] [--ratio <ratio>]` | Diagnostica cada slide da pasta e o ambiente. `--fit` verifica o encaixe em Chromium. |
 | `slidesfy doctor --env` | Diagnostica só o ambiente. |
 | `slidesfy themes [tema]` | Lista os temas ou mostra os layouts e campos de um tema. |
 | `slidesfy mcp` | Sobe o servidor MCP por stdio. |
@@ -22,6 +22,7 @@ Todo command aceita `--json`.
 | `--format <formato>` | `png` por slide, `pdf` por apresentação ou `all` para ambos. O padrão é `all`. |
 | `--out <pasta>` | Troca o destino. O padrão é `export/` na pasta informada. |
 | `--notes` | Inclui a fala nas páginas do PDF. |
+| `--ratio <ratio>` | Escolhe `16:9` ou `6:5` como proporção do projeto nesta exportação. |
 | `--json` | Lista os caminhos absolutos dos arquivos por apresentação. |
 
 ## Chaves do `slidesfy.json`
@@ -33,6 +34,7 @@ Todo command aceita `--json`.
 | `etiqueta` | vazio | Etiqueta acima do título. |
 | `acento` | `#15626A` | Cor de destaque. |
 | `tema` | `default` | Tema dos slides sem outro tema. |
+| `proporcao` | padrão do tema | Formato do projeto, `"16:9"` ou `"6:5"`. |
 | `duracao_minutos` | `0` | Duração prevista. |
 | `camera` | `"direita"` | Canto da câmera: `"direita"`, `"esquerda"` ou `false`. |
 | `rotulos` | vazio | Etiqueta de cada layout. |
@@ -47,6 +49,7 @@ Todo command aceita `--json`.
 | --- | --- |
 | `layout` | Layout do tema. Obrigatório. |
 | `tema` | Tema do slide. |
+| `proporcao` | Formato fixo do slide, `"16:9"` ou `"6:5"`. |
 | `fala` | Nota do apresentador. |
 | `parte` | Abre uma parte. |
 | `rotulo` | Troca a etiqueta do layout. |

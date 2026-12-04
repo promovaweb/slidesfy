@@ -27,9 +27,10 @@ Todas as chaves são opcionais, menos `slides`.
 | `descricao` | texto | vazio | Frase sobre a apresentação. |
 | `etiqueta` | texto | vazio | Etiqueta curta acima do título, como `Encontro 01`. |
 | `tema` | id de tema | `default` | Tema dos slides que não informam outro. |
+| `proporcao` | `"16:9"` ou `"6:5"` | padrão do tema | Formato dos slides sem proporção fixa. O seletor do painel grava esta chave. |
 | `acento` | cor em hexadecimal | `#15626A` | Cor de destaque nos temas que usam a cor. |
 | `duracao_minutos` | número | `0` | Duração prevista. Liga a régua de ritmo e o marcador previsto do painel. |
-| `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera da edição do vídeo, nos temas 16:9. Nenhum texto entra nele. Os temas 4:3 usam a tela inteira. |
+| `camera` | `"direita"`, `"esquerda"` ou `false` | `"direita"` | Canto inferior reservado para a câmera nos slides em 16:9. Em 6:5, o slide usa a tela inteira. |
 | `marca` | objeto | vazio | Nome, logos e cores do projeto. Veja "Marca do projeto". |
 | `estilo` | objeto | vazio | Cores e fontes da apresentação e de cada tema. |
 | `rotulos` | objeto de layout para texto | vazio | Etiqueta mostrada acima do título de cada layout. |
@@ -61,6 +62,7 @@ Cada slide é um objeto com `layout`, os campos desse layout no tema do slide e 
 | --- | --- | --- |
 | `layout` | sim | Layout do tema que desenha o slide, ou um layout universal. |
 | `tema` | não | Tema do slide. Sem ele, vale o do projeto. Um projeto pode misturar temas. |
+| `proporcao` | não | Fixa este slide em `"16:9"` ou `"6:5"`. |
 | `fala` | não | Nota do apresentador. Aparece no painel e na impressão com `?notas`, nunca na janela do público. |
 | `parte` | não | Abre uma parte com este nome. Os slides seguintes pertencem a ela até a próxima. |
 | `rotulo` | não | Troca a etiqueta do layout neste slide. |
@@ -70,6 +72,19 @@ Cada slide é um objeto com `layout`, os campos desse layout no tema do slide e 
 | `anotacoes` | não | Escrita pelo `{{bin}}` quando o apresentador desenha. O agente preserva como está. |
 
 Nos itens de lista e no `corpo`, o `{{bin}}` entende negrito, itálico, código e link em Markdown. Os demais campos aparecem como foram escritos.
+
+## Proporção
+
+Todos os temas oferecem 16:9 (1920 × 1080) e 6:5 (1296 × 1080).
+Sem `proporcao` no projeto ou no slide, cada slide usa a proporção padrão
+do seu tema. Classic e Poster começam em 6:5. Os outros temas começam em 16:9.
+
+A troca pelo seletor do painel é salva no projeto e chega à janela do
+público. Quando a paginação muda, a apresentação continua no slide de
+origem e preserva o avanço na lista. Um slide com `proporcao` própria
+conserva seu formato durante a troca.
+
+O schema e o `doctor` apontam proporções inválidas no projeto e nos slides.
 
 ## Mídia
 
@@ -98,7 +113,7 @@ O YouTube e o post do X carregam só na janela do público e no slide atual do p
 
 ## Anotações e lousas
 
-O que o apresentador desenha com a paleta do painel fica salvo no próprio slide, na chave `anotacoes`, um momento depois de cada traço. Ao abrir o projeto de novo, as anotações voltam. A lousa é um slide `lousa` cujo desenho são as anotações dele. O painel insere uma lousa depois de qualquer slide, pelo botão **+** da linha do tempo ou pelo botão **Nova lousa**, e remove uma lousa pelo botão de lixeira da miniatura dela.
+O que o apresentador desenha com a paleta do painel fica salvo no slide de origem, na chave `anotacoes`, um momento depois de cada traço. Traços da primeira página usam o formato original. A partir da segunda, cada traço inclui a chave `pagina`. Ao reabrir o projeto, cada traço volta para a sua página. A lousa é um slide `lousa` cujo desenho são as anotações dele. O painel insere uma lousa depois da última página do slide selecionado, pelo botão **+** da linha do tempo ou pelo botão **Nova lousa**, e remove a lousa pelo botão de lixeira da miniatura dela.
 
 ## Marca do projeto
 
@@ -295,12 +310,31 @@ O campo `parte` abre uma parte. A trilha no alto dos slides mostra todas as part
 
 O campo de lista que o layout marca como passo entra item por item: cada avanço mostra o próximo item antes de passar ao slide seguinte.
 
+Quando uma lista passa do limite `porPagina` do layout, a apresentação reparte
+os itens em ordem pelo menor número de páginas que comporta todas as listas.
+As páginas de cada lista têm quantidades iguais ou diferem por um item. Com
+limite de quatro, cinco itens ficam em duas páginas, com três na primeira e
+dois na segunda. Se o slide tem várias listas paginadas, todas usam o mesmo
+total de páginas. Quando o layout repete o primeiro item como cabeçalho, ele
+ocupa uma vaga em cada página.
+
+As páginas ficam na mesma parte e têm seus próprios passos. A numeração dos
+itens segue de uma página para a outra. A fala fica na primeira página. O painel
+e a impressão com notas identificam a origem nas páginas seguintes.
+
+No tema `changelog`, o layout `secao` abre uma parte com o próprio título
+quando você omite `parte`. Os layouts `mudancas`, `breaking` e `atencao`
+usam limites diferentes conforme a proporção do slide.
+
 ## Tamanho do texto
 
-Não há limite de slides nem de texto. Quando o conteúdo não cabe, o `{{bin}}` diminui o tamanho do corpo do slide até caber, sem invadir a área da câmera. Texto muito reduzido fica difícil de ler no fundo da sala: divida o slide.
+O painel e a impressão marcam com **Não cabe** uma página que excede a área do
+layout. Se um item longo causar o aviso mesmo após a paginação, encurte o texto
+ou distribua o conteúdo entre slides no `slidesfy.json`.
 
 ## Diagnóstico e schema
 
 `{{bin}} doctor` confere cada slide contra a estrutura do tema dele: tema e layout conhecidos, campos obrigatórios, JSON válido, mídia presente, logos, cores da marca e overrides de `estilo`. A aba Slides da TUI mostra o mesmo diagnóstico. A tool MCP `slides_doctor` o devolve a um agente.
+Use `{{bin}} doctor --fit` para conferir o encaixe de cada página no navegador.
 
 `{{bin}} schema` imprime o JSON Schema do `slidesfy.json`, com todos os layouts de todos os temas e os campos de cada um. O mesmo schema fica em `schema/slidesfy.schema.json` no repositório e sai pela tool MCP `slides_schema`.

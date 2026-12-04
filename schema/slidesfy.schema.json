@@ -369,10 +369,16 @@
         "minimal",
         "classic",
         "poster",
-        "changelog",
-        "changelog-4x3"
+        "changelog"
       ],
       "default": "default"
+    },
+    "proporcao": {
+      "enum": [
+        "16:9",
+        "6:5"
+      ],
+      "description": "Project aspect ratio. Defaults to the first ratio of its theme."
     },
     "acento": {
       "type": "string",
@@ -383,7 +389,7 @@
       "description": "Planned duration. Enables the pace ruler of the panel."
     },
     "camera": {
-      "description": "Corner kept free for the camera.",
+      "description": "Corner kept free for the camera in 16:9.",
       "oneOf": [
         {
           "enum": [
@@ -509,8 +515,7 @@
               "minimal",
               "classic",
               "poster",
-              "changelog",
-              "changelog-4x3"
+              "changelog"
             ]
           },
           "additionalProperties": {
@@ -612,7 +617,9 @@
               "imagem-cheia",
               "duas-colunas",
               "pergunta",
+              "espera",
               "release",
+              "secao",
               "mudancas",
               "breaking",
               "atencao",
@@ -636,10 +643,16 @@
               "minimal",
               "classic",
               "poster",
-              "changelog",
-              "changelog-4x3"
+              "changelog"
             ],
             "description": "Theme of this slide. Without it, the project theme."
+          },
+          "proporcao": {
+            "enum": [
+              "16:9",
+              "6:5"
+            ],
+            "description": "Fixed aspect ratio of this slide."
           },
           "fala": {
             "description": "Nota do apresentador. Aparece só no painel e na impressão com notas.",
@@ -706,6 +719,11 @@
               "properties": {
                 "id": {
                   "type": "string"
+                },
+                "pagina": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "description": "Page of a split slide. Omitted on the first page."
                 },
                 "pontos": {
                   "type": "array",
@@ -1496,7 +1514,7 @@
               ]
             },
             "then": {
-              "description": "Layout encerramento (editorial, classic, changelog, changelog-4x3).",
+              "description": "Layout encerramento (editorial, classic, changelog).",
               "properties": {
                 "titulo": {
                   "description": "Manchete do slide.",
@@ -1760,7 +1778,7 @@
               ]
             },
             "then": {
-              "description": "Layout resumo (technical, changelog, changelog-4x3).",
+              "description": "Layout resumo (technical, changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide.",
@@ -1778,7 +1796,7 @@
                   "type": "string"
                 },
                 "numeros": {
-                  "description": "Números da versão, cada um com valor e rotulo (ex.: 4 novidades).",
+                  "description": "Até quatro números da versão, cada um com valor e rotulo (ex.: 4 novidades).",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2217,6 +2235,61 @@
             "if": {
               "properties": {
                 "layout": {
+                  "const": "espera"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout espera (changelog).",
+              "properties": {
+                "logo": {
+                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "texto": {
+                  "description": "Frase curta embaixo do logo, como Já vamos começar. Opcional.",
+                  "type": "string"
+                }
+              },
+              "required": []
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
                   "const": "release"
                 }
               },
@@ -2225,7 +2298,7 @@
               ]
             },
             "then": {
-              "description": "Layout release (changelog, changelog-4x3).",
+              "description": "Layout release (changelog).",
               "properties": {
                 "sistema": {
                   "description": "Nome do sistema, como aparece na release.",
@@ -2318,6 +2391,38 @@
             "if": {
               "properties": {
                 "layout": {
+                  "const": "secao"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout secao (changelog).",
+              "properties": {
+                "titulo": {
+                  "description": "Título da seção. Sem o campo parte, também vira o nome da parte na trilha.",
+                  "type": "string"
+                },
+                "numero": {
+                  "description": "Número mostrado em destaque. Sem ele, vale a posição da parte (01, 02...).",
+                  "type": "string"
+                },
+                "apoio": {
+                  "description": "O que a seção cobre, em uma frase.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
                   "const": "mudancas"
                 }
               },
@@ -2326,7 +2431,7 @@
               ]
             },
             "then": {
-              "description": "Layout mudancas (changelog, changelog-4x3).",
+              "description": "Layout mudancas (changelog).",
               "properties": {
                 "tipo": {
                   "description": "Tipo das mudanças: novidades, melhorias, correcoes, seguranca, desempenho ou remocoes.",
@@ -2337,7 +2442,7 @@
                   "type": "string"
                 },
                 "itens": {
-                  "description": "Até cinco mudanças, cada uma com titulo curto e texto de uma frase.",
+                  "description": "Mudanças, cada uma com titulo curto e texto de uma frase.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2370,14 +2475,14 @@
               ]
             },
             "then": {
-              "description": "Layout breaking (changelog, changelog-4x3).",
+              "description": "Layout breaking (changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide. Sem ele, vale Breaking changes.",
                   "type": "string"
                 },
                 "itens": {
-                  "description": "Até três breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento).",
+                  "description": "Breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento).",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2412,14 +2517,14 @@
               ]
             },
             "then": {
-              "description": "Layout atencao (changelog, changelog-4x3).",
+              "description": "Layout atencao (changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide.",
                   "type": "string"
                 },
                 "itens": {
-                  "description": "Até três pontos, cada um com titulo, texto e teste sugerido.",
+                  "description": "Pontos, cada um com titulo, texto e teste sugerido.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2454,14 +2559,14 @@
               ]
             },
             "then": {
-              "description": "Layout linha-do-tempo (changelog, changelog-4x3).",
+              "description": "Layout linha-do-tempo (changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide.",
                   "type": "string"
                 },
                 "versoes": {
-                  "description": "Até seis versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo.",
+                  "description": "Versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2502,7 +2607,7 @@
               ]
             },
             "then": {
-              "description": "Layout atualizar (changelog, changelog-4x3).",
+              "description": "Layout atualizar (changelog).",
               "properties": {
                 "titulo": {
                   "description": "Título do slide.",

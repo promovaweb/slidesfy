@@ -1,6 +1,7 @@
 # Orbit CLI 2.4.0
 
-Vídeo de exemplo em 16:9 sobre a versão 2.4.0 de uma ferramenta fictícia de sincronização. O tema Changelog organiza a apresentação em 10 slides com notas de fala.
+Exemplo sobre a versão 2.4.0 de uma ferramenta fictícia de sincronização.
+O tema Changelog organiza a apresentação em slides com notas de fala.
 
 Na raiz do repositório, execute:
 
@@ -9,6 +10,9 @@ slidesfy serve examples/changelog
 ```
 
 Abra `/painel` no endereço exibido no terminal para acompanhar as notas de fala.
+O exemplo começa em 16:9. Para mudar para 6:5, use o seletor ao lado de
+**Exportar**. Para conferir o encaixe em 6:5 sem gravar a escolha, rode
+`slidesfy doctor examples/changelog --fit --ratio 6:5`.
 
 ## Notas da versão
 

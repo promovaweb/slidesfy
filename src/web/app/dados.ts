@@ -1,8 +1,15 @@
 /** Busca de dados e sincronia entre janelas pelo WebSocket do servidor. */
 import { useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
 import type { Apresentacao, Colecao, Desenhos, Estado, Ponteiro, Traco } from "../../slides/types.ts";
+import type { Proporcao } from "../../slides/themes/tipos.ts";
 import { limitar } from "./navegacao.ts";
 import { projectFontRules } from "./project-style.ts";
+
+interface RatioUpdate {
+  apresentacao: Apresentacao;
+  estado: Estado;
+  desenhos: Desenhos;
+}
 
 /** Carrega a coleção e aplica a cor de destaque dela ao tema. */
 export function useColecao(): Colecao | null {
@@ -33,12 +40,31 @@ export function useApresentacao(id: string, sincronizar = true) {
   const [desenhos, setDesenhos] = useState<Desenhos>({});
   const [ponteiro, setPonteiro] = useState<Ponteiro | null>(null);
   const soquete = useRef<WebSocket | null>(null);
+  const requisicao = useRef(0);
 
-  const carregar = useCallback(() =>
-    fetch(`/api/apresentacoes/${encodeURIComponent(id)}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Apresentação não encontrada"))))
-      .then(setApresentacao)
-      .catch((e: Error) => setErro(e.message)), [id]);
+  const carregar = useCallback(async () => {
+    const atual = ++requisicao.current;
+    try {
+      const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}`);
+      if (!resposta.ok) throw new Error("Apresentação não encontrada");
+      const dados = await resposta.json() as Apresentacao;
+      if (atual === requisicao.current) {
+        setApresentacao(dados);
+        setErro("");
+      }
+    } catch (e) {
+      if (atual === requisicao.current) setErro((e as Error).message);
+    }
+  }, [id]);
+
+  const aplicarProporcao = useCallback((update: RatioUpdate) => {
+    requisicao.current++;
+    setApresentacao(update.apresentacao);
+    setEstado(update.estado);
+    setDesenhos(update.desenhos);
+    setPonteiro(null);
+    setErro("");
+  }, []);
 
   useEffect(() => { carregar(); }, [carregar]);
 
@@ -59,10 +85,14 @@ export function useApresentacao(id: string, sincronizar = true) {
     const conectar = () => {
       const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?a=${encodeURIComponent(id)}`);
       soquete.current = ws;
-      ws.onopen = () => setConectado(true);
+      ws.onopen = () => {
+        setConectado(true);
+        if (espera !== undefined) void carregar();
+      };
       ws.onmessage = (evento) => {
         const dados = JSON.parse(evento.data);
         if (dados.tipo === "vai") setEstado({ i: dados.i, p: dados.p });
+        else if (dados.tipo === "proporcao") aplicarProporcao(dados);
         else if (dados.tipo === "conteudo") carregar();
         else if (dados.tipo === "desenhos") setDesenhos(dados.desenhos ?? {});
         else if (dados.tipo === "traco") setDesenhos((d) => comTraco(d, dados.s, dados.traco));
@@ -81,7 +111,7 @@ export function useApresentacao(id: string, sincronizar = true) {
       clearTimeout(espera);
       soquete.current?.close();
     };
-  }, [id, carregar, sincronizar]);
+  }, [id, aplicarProporcao, carregar, sincronizar]);
 
   const ir = useCallback(
     (novo: Estado) => {
@@ -119,6 +149,17 @@ export function useApresentacao(id: string, sincronizar = true) {
     enviar({ tipo: "ponteiro", ponteiro: novo });
   }, [enviar]);
 
+  /** Saves the project's ratio. Live windows apply the same server snapshot. */
+  const trocarProporcao = useCallback(async (proporcao: Proporcao) => {
+    const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/proporcao`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ proporcao }),
+    });
+    if (!resposta.ok) throw new Error((await resposta.json().catch(() => ({}))).erro ?? "Não foi possível trocar a proporção");
+    if (soquete.current?.readyState !== WebSocket.OPEN) aplicarProporcao(await resposta.json() as RatioUpdate);
+  }, [id, aplicarProporcao]);
+
   /** Inserts a whiteboard after slide `depois`, reloads the presentation and goes to the new slide. */
   const inserirLousa = useCallback(async (depois: number) => {
     const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/lousas`, {
@@ -140,7 +181,7 @@ export function useApresentacao(id: string, sincronizar = true) {
     if (posicao.i >= indice) ir({ i: Math.max(0, posicao.i - (posicao.i > indice || posicao.i > 0 ? 1 : 0)), p: 0 });
   }, [id, carregar, ir, posicao.i]);
 
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa };
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao };
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */

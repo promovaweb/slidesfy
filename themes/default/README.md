@@ -1,6 +1,6 @@
 # Tema Default
 
-Tema de aula da Promovaweb, claro, com capa e aberturas escuras. Proporção 16:9, desenhado em 1920 × 1080.
+Tema de aula da Promovaweb, claro, com capa e aberturas escuras. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9.
 
 ![Capa do tema Default](preview/01-capa.png)
 
@@ -16,6 +16,8 @@ Fundo quase branco, títulos em petróleo e destaques em turquesa. Capa, fecho, 
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "default"`. Em um slide só, `"tema": "default"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-default` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 

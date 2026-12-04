@@ -1,7 +1,7 @@
 /**
  * Media and brand files of a Slidesfy project. A slide names a file; the file is looked up
- * in the presentation folder first, then in the project root and in the standard asset
- * folders. Every path stays inside the project directory.
+ * in the presentation folder, the project root and their standard asset folders.
+ * Every path stays inside the project directory.
  */
 import { existsSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
@@ -31,12 +31,15 @@ export function projectFile(projectDir: string, relative: string): string | null
 }
 
 /**
- * Finds the media file named by a slide: the presentation folder, the project root,
- * `assets/images` and `assets/videos`, in this order.
+ * Finds media in the presentation folder, followed by the project root and its asset
+ * folders. A project inside a library can also store media in its own asset folders.
  */
 export function resolveMedia(projectDir: string, presentationDir: string, file: string): string | null {
   const root = resolve(projectDir);
-  for (const base of [resolve(presentationDir), root, join(root, ASSET_DIRS.images), join(root, ASSET_DIRS.videos)]) {
+  const presentation = resolve(presentationDir);
+  const folders = [presentation, root, join(root, ASSET_DIRS.images), join(root, ASSET_DIRS.videos)];
+  if (presentation !== root) folders.push(join(presentation, ASSET_DIRS.images), join(presentation, ASSET_DIRS.videos));
+  for (const base of folders) {
     const path = resolve(base, file);
     if (inside(root, path) && existsSync(path) && statSync(path).isFile()) return path;
   }

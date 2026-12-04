@@ -1,8 +1,8 @@
 # Tema Changelog
 
-Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Proporção 16:9, desenhado em 1920 × 1080.
+Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9.
 
-![Capa do tema Changelog](preview/01-release.png)
+![Capa do tema Changelog](preview/01-espera.png)
 
 Fundo grafite quase preto com um brilho turquesa que se move devagar. A capa traz o logo do sistema num bloco claro, a versão em letras enormes, a data e os selos de canal e de breaking changes, com a linha do tempo das versões embaixo. Os slides internos mantêm uma faixa no topo com o logo, o sistema, a versão e o canal da release.
 
@@ -15,6 +15,8 @@ Fundo grafite quase preto com um brilho turquesa que se move devagar. A capa tra
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "changelog"`. Em um slide só, `"tema": "changelog"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-changelog` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 
@@ -123,9 +125,20 @@ Use `estilo.fontes.arquivos` para carregar uma família de um arquivo ou URL. Ro
 
 ## Layouts
 
+### `espera`
+
+![Layout espera do tema Changelog](preview/01-espera.png)
+
+Tela de espera: fundo preto com um gradiente de luz em movimento lento e o logo no centro. Use para: primeiro slide de todo vídeo ou apresentação, no ar enquanto a gravação ou a transmissão começa.
+
+| Campo | Forma | Obrigatório |
+| --- | --- | --- |
+| `logo` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não |
+| `texto` | texto | não |
+
 ### `release`
 
-![Layout release do tema Changelog](preview/01-release.png)
+![Layout release do tema Changelog](preview/02-release.png)
 
 Capa da release: logo do sistema, nome, versão enorme, data, selos de canal e de breaking changes e a linha do tempo das versões. Use para: primeiro slide de cada release.
 
@@ -140,9 +153,21 @@ Capa da release: logo do sistema, nome, versão enorme, data, selos de canal e d
 | `resumo` | texto | não |
 | `linha` | lista de objetos | não |
 
+### `secao`
+
+![Layout secao do tema Changelog](preview/03-secao.png)
+
+Abertura de uma parte da apresentação: o número da parte em letras enormes, o título da seção, uma frase de apoio e a trilha com todas as partes, a atual em destaque. Use para: no começo de cada parte do vídeo, para o público saber onde está. Sem o campo parte, o título do slide abre a parte.
+
+| Campo | Forma | Obrigatório |
+| --- | --- | --- |
+| `titulo` | texto | sim |
+| `numero` | texto | não |
+| `apoio` | texto | não |
+
 ### `resumo`
 
-![Layout resumo do tema Changelog](preview/02-resumo.png)
+![Layout resumo do tema Changelog](preview/04-resumo.png)
 
 Texto do resumo da versão e números de mudanças por tipo em cartões. Use para: logo depois da capa, para dizer o tamanho da versão.
 
@@ -154,7 +179,7 @@ Texto do resumo da versão e números de mudanças por tipo em cartões. Use par
 
 ### `mudancas`
 
-![Layout mudancas do tema Changelog](preview/03-mudancas.png)
+![Layout mudancas do tema Changelog](preview/05-mudancas.png)
 
 Mudanças de um tipo numa linha do tempo vertical, com a cor e o ícone do tipo. Os itens entram um por vez. Use para: um slide por tipo de mudança: novidades, melhorias, correções, segurança, desempenho ou remoções.
 
@@ -166,7 +191,7 @@ Mudanças de um tipo numa linha do tempo vertical, com a cor e o ícone do tipo.
 
 ### `breaking`
 
-![Layout breaking do tema Changelog](preview/04-breaking.png)
+![Layout breaking do tema Changelog](preview/06-breaking.png)
 
 Faixa de aviso e, para cada breaking change, o que era e como fica, lado a lado. Use para: quando a versão quebra compatibilidade. Logo depois do resumo.
 
@@ -177,7 +202,7 @@ Faixa de aviso e, para cada breaking change, o que era e como fica, lado a lado.
 
 ### `atencao`
 
-![Layout atencao do tema Changelog](preview/05-atencao.png)
+![Layout atencao do tema Changelog](preview/07-atencao.png)
 
 Cartões com o que conferir depois de atualizar e o teste sugerido de cada um. Use para: antes do comando de atualização, quando há algo para testar.
 
@@ -188,7 +213,7 @@ Cartões com o que conferir depois de atualizar e o teste sugerido de cada um. U
 
 ### `linha-do-tempo`
 
-![Layout linha-do-tempo do tema Changelog](preview/06-linha-do-tempo.png)
+![Layout linha-do-tempo do tema Changelog](preview/08-linha-do-tempo.png)
 
 Linha do tempo horizontal das versões, com data, canal e destaque de cada uma. A versão atual fica marcada. Use para: para mostrar o caminho até a versão, ou fechar um resumo de várias releases.
 
@@ -199,7 +224,7 @@ Linha do tempo horizontal das versões, com data, canal e destaque de cada uma. 
 
 ### `atualizar`
 
-![Layout atualizar do tema Changelog](preview/07-atualizar.png)
+![Layout atualizar do tema Changelog](preview/09-atualizar.png)
 
 Janela de terminal com o comando de atualização e uma observação. Use para: para mostrar como instalar ou atualizar a versão.
 
@@ -211,7 +236,7 @@ Janela de terminal com o comando de atualização e uma observação. Use para: 
 
 ### `encerramento`
 
-![Layout encerramento do tema Changelog](preview/08-encerramento.png)
+![Layout encerramento do tema Changelog](preview/10-encerramento.png)
 
 Fechamento com o link do changelog completo e o QR code desse endereço, gerado na hora. Use para: último slide.
 

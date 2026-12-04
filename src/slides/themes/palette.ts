@@ -5,6 +5,7 @@ import defaults from "./default/tema.css" with { type: "text" };
 import editorial from "./editorial/tema.css" with { type: "text" };
 import minimal from "./minimal/tema.css" with { type: "text" };
 import technical from "./technical/tema.css" with { type: "text" };
+import { resolveThemeId } from "./definicoes.ts";
 
 const themeBlocks: Record<string, [string, string]> = {
   default: [defaults, '[data-theme-slide="default"]'],
@@ -14,7 +15,6 @@ const themeBlocks: Record<string, [string, string]> = {
   minimal: [minimal, '[data-theme-slide="minimal"]'],
   technical: [technical, '[data-theme-slide="technical"]'],
   changelog: [changelog, '[data-theme-slide="changelog"]'],
-  "changelog-4x3": [changelog, '[data-theme-slide="changelog-4x3"]'],
 };
 
 /** Each theme has the same color keys; this list also carries their documentation. */
@@ -51,6 +51,7 @@ const globalDefaults = tokenDefaults(shared, "[data-theme-slide]");
 
 /** Returns the effective CSS defaults without any project or brand configuration. */
 export function themePalette(theme: string) {
+  theme = resolveThemeId(theme);
   const block = Object.hasOwn(themeBlocks, theme) ? themeBlocks[theme] : undefined;
   const values = { ...globalDefaults, ...(block ? tokenDefaults(...block) : {}) };
   const resolve = (key: string, seen: string[] = []): string => {

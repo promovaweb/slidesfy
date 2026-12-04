@@ -1,12 +1,15 @@
 /** Peças compartilhadas pelos temas: leitura de campos, texto em Markdown, listas com avanço, imagem, trilha e rodapé. */
 import { campoDeMidia } from "../../slides/midia.ts";
 import type { ReactNode } from "react";
-import type { Apresentacao, Slide } from "../../slides/types.ts";
+import type { Apresentacao, Continuacao, Slide } from "../../slides/types.ts";
+import type { Proporcao } from "../../slides/themes/tipos.ts";
 
 /** Contexto que todo layout recebe além dos campos do slide. */
 export interface Ctx {
   apresentacao: Apresentacao;
   slide: Slide;
+  proporcao: Proporcao;
+  continuacao?: Continuacao;
   /** Posição do slide na apresentação, começando em 1. */
   posicao: number;
   total: number;
@@ -28,6 +31,12 @@ export const o = (v: unknown): Record<string, string>[] =>
   Array.isArray(v) ? v.map((i) => (typeof i === "object" && i ? Object.fromEntries(Object.entries(i).map(([k, x]) => [k, t(x)])) : { texto: String(i) })) : [];
 /** Dois dígitos, para numerar itens e slides. */
 export const dd = (n: number) => String(n).padStart(2, "0");
+
+/** Notes show the source slide reference on continuation pages. */
+export function speakerNote(slide: Slide): string {
+  const page = slide.continuacao;
+  return page && page.pagina > 1 ? `Continuação do slide ${page.origem + 1}` : slide.fala;
+}
 
 /** Formata negrito, itálico, código e link dentro de uma linha. */
 function emLinha(texto: string): ReactNode[] {
@@ -82,7 +91,7 @@ export function Itens({ itens, ctx, ordenada, className = "", inicio = 1 }: { it
     <Lista className={`itens ${className}`}>
       {itens.map((item, i) => (
         <li key={i} className={`passo ${ctx.visivel(i) ? "" : "oculto"}`}>
-          <span className="marca">{ordenada ? dd(inicio + i) : ""}</span>
+          <span className="marca">{ordenada ? dd(inicio + (ctx.slide.itemOffsets?.itens ?? 0) + i) : ""}</span>
           <span>{emLinha(item)}</span>
         </li>
       ))}

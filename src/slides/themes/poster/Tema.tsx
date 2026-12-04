@@ -1,4 +1,4 @@
-/** Tema cartaz: uma frase por slide, em 1440 × 1080 (4:3). */
+/** Tema cartaz: uma frase por slide, em 1296 × 1080 (6:5) e 1920 × 1080 (16:9). */
 import type { ReactNode } from "react";
 import { Imagem, Itens, l, Rodape, t, type Ctx, type Layout } from "../../../web/app/pecas.tsx";
 import "../base.css";

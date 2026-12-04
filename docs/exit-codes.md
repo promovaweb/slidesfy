@@ -15,8 +15,8 @@ devem tratar o code antes de interpretar a mensagem.
 | 7 | `PERMISSION` | permissão negada no sistema de arquivos |
 | 8 | `NO_TTY` | a TUI exige um terminal interativo |
 | 9 | `MCP` | o servidor MCP falhou ao iniciar ou perdeu o transporte |
-| 10 | `SLIDES` | o diagnóstico dos slides achou ao menos um slide que não pode ser desenhado |
-| 11 | `BROWSER_UNAVAILABLE` | Chrome ou Chromium não iniciou para a exportação. Instale com `npx playwright install chromium`. |
+| 10 | `SLIDES` | o diagnóstico encontrou um slide inválido ou uma página que excede a área do layout |
+| 11 | `BROWSER_UNAVAILABLE` | O export e o `doctor --fit` precisam de Chrome ou Chromium. Instale com `npx playwright install chromium`. |
 | 130 | `INTERRUPTED` | entrada cancelada ou processo interrompido com Ctrl+C |
 
 A fonte única é `src/app/exit-codes.ts`. A mesma tabela aparece em `--help`,

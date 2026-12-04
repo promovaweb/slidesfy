@@ -3,12 +3,12 @@
  * version, date, channel and breaking changes, then the changes by type, the breaking changes,
  * the points of attention, the version timeline and the update command.
  */
-import type { CampoDef, TemaDef } from "../tipos.ts";
+import { tamanhos, type CampoDef, type TemaDef } from "../tipos.ts";
 
 const titulo = (obrigatorio = false, descricao = "Título do slide."): CampoDef => ({ nome: "titulo", tipo: "texto", obrigatorio, descricao });
 
 export const changelog: TemaDef = {
-  id: "changelog", nome: "Changelog", proporcao: "16:9", largura: 1920, altura: 1080,
+  id: "changelog", nome: "Changelog", proporcoes: ["16:9", "6:5"], tamanhos,
   descricao: "Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões.",
   aparencia: "Fundo grafite quase preto com um brilho turquesa que se move devagar. A capa traz o logo do sistema num bloco claro, a versão em letras enormes, a data e os selos de canal e de breaking changes, com a linha do tempo das versões embaixo. Os slides internos mantêm uma faixa no topo com o logo, o sistema, a versão e o canal da release.",
   quandoUsar: [
@@ -24,8 +24,10 @@ export const changelog: TemaDef = {
     "Cada item de mudança diz o que muda no uso do sistema, em uma frase curta.",
   ],
   roteiro: [
-    "Comece por release, com sistema, versao, data, canal, breaking e a linha do tempo das versões anteriores.",
-    "Siga com resumo e depois um slide mudancas por tipo (novidades, melhorias, correcoes, seguranca, desempenho, remocoes), com até cinco itens cada.",
+    "Abra sempre com espera, a tela de espera com o logo no centro.",
+    "Siga com release, com sistema, versao, data, canal, breaking e a linha do tempo das versões anteriores.",
+    "Siga com resumo e depois um slide mudancas por tipo (novidades, melhorias, correcoes, seguranca, desempenho, remocoes). Lista maior que o limite da página vira página de continuação sozinha: não divida à mão.",
+    "Abra cada parte do vídeo com um slide secao; o título dele vira o nome da parte na trilha.",
     "Quando breaking for maior que zero, use breaking logo depois do resumo, com o antes e o depois de cada mudança.",
     "Use atencao para os testes sugeridos e atualizar para o comando de atualização.",
     "Num resumo com vários sistemas, repita a sequência a partir de um novo slide release; a faixa do topo acompanha a release mais recente.",
@@ -34,6 +36,16 @@ export const changelog: TemaDef = {
     "O canal sai da release: tag com -beta, -alpha ou -rc, ou release marcada como pre-release no GitHub, define o canal; sem marca, estavel.",
   ],
   layouts: [
+    {
+      nome: "espera",
+      descricao: "Tela de espera: fundo preto com um gradiente de luz em movimento lento e o logo no centro.",
+      quandoUsar: "Primeiro slide de todo vídeo ou apresentação, no ar enquanto a gravação ou a transmissão começa.",
+      campos: [
+        { nome: "logo", tipo: "imagem", descricao: "Logo no centro. Sem ele, vale o logo da marca do projeto (marca.logo_escuro ou marca.logo) e, sem marca, o da Promovaweb." },
+        { nome: "texto", tipo: "texto", descricao: "Frase curta embaixo do logo, como Já vamos começar. Opcional." },
+      ],
+      exemplo: {},
+    },
     {
       nome: "release",
       descricao: "Capa da release: logo do sistema, nome, versão enorme, data, selos de canal e de breaking changes e a linha do tempo das versões.",
@@ -55,6 +67,17 @@ export const changelog: TemaDef = {
       },
     },
     {
+      nome: "secao",
+      descricao: "Abertura de uma parte da apresentação: o número da parte em letras enormes, o título da seção, uma frase de apoio e a trilha com todas as partes, a atual em destaque.",
+      quandoUsar: "No começo de cada parte do vídeo, para o público saber onde está. Sem o campo parte, o título do slide abre a parte.",
+      campos: [
+        titulo(true, "Título da seção. Sem o campo parte, também vira o nome da parte na trilha."),
+        { nome: "numero", tipo: "texto", descricao: "Número mostrado em destaque. Sem ele, vale a posição da parte (01, 02...)." },
+        { nome: "apoio", tipo: "texto", descricao: "O que a seção cobre, em uma frase." },
+      ],
+      exemplo: { titulo: "O que mudou", apoio: "As novidades, as melhorias e as correções da 2.4.0." },
+    },
+    {
       nome: "resumo",
       rotulo: "Resumo",
       descricao: "Texto do resumo da versão e números de mudanças por tipo em cartões.",
@@ -62,7 +85,7 @@ export const changelog: TemaDef = {
       campos: [
         titulo(),
         { nome: "texto", tipo: "texto", obrigatorio: true, descricao: "Resumo da versão em até três frases." },
-        { nome: "numeros", tipo: "objetos", chaves: ["valor", "rotulo"], descricao: "Números da versão, cada um com valor e rotulo (ex.: 4 novidades)." },
+        { nome: "numeros", tipo: "objetos", chaves: ["valor", "rotulo"], descricao: "Até quatro números da versão, cada um com valor e rotulo (ex.: 4 novidades)." },
       ],
       exemplo: {
         titulo: "O que mudou na 2.4.0",
@@ -77,7 +100,7 @@ export const changelog: TemaDef = {
       campos: [
         { nome: "tipo", tipo: "texto", obrigatorio: true, descricao: "Tipo das mudanças: novidades, melhorias, correcoes, seguranca, desempenho ou remocoes." },
         titulo(false, "Título do slide. Sem ele, vale o nome do tipo."),
-        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "texto"], descricao: "Até cinco mudanças, cada uma com titulo curto e texto de uma frase." },
+        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "texto"], porPagina: { "16:9": 4, "6:5": 4 }, descricao: "Mudanças, cada uma com titulo curto e texto de uma frase." },
       ],
       exemplo: {
         tipo: "novidades",
@@ -95,7 +118,7 @@ export const changelog: TemaDef = {
       quandoUsar: "Quando a versão quebra compatibilidade. Logo depois do resumo.",
       campos: [
         titulo(false, "Título do slide. Sem ele, vale Breaking changes."),
-        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "antes", "depois"], descricao: "Até três breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento)." },
+        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "antes", "depois"], porPagina: { "16:9": 2, "6:5": 3 }, descricao: "Breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento)." },
       ],
       exemplo: {
         titulo: "Duas mudanças pedem ajuste",
@@ -112,7 +135,7 @@ export const changelog: TemaDef = {
       quandoUsar: "Antes do comando de atualização, quando há algo para testar.",
       campos: [
         titulo(),
-        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "texto", "teste"], descricao: "Até três pontos, cada um com titulo, texto e teste sugerido." },
+        { nome: "itens", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["titulo", "texto", "teste"], porPagina: { "16:9": 2, "6:5": 3 }, descricao: "Pontos, cada um com titulo, texto e teste sugerido." },
       ],
       exemplo: {
         titulo: "Confira depois de atualizar",
@@ -129,7 +152,7 @@ export const changelog: TemaDef = {
       quandoUsar: "Para mostrar o caminho até a versão, ou fechar um resumo de várias releases.",
       campos: [
         titulo(),
-        { nome: "versoes", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["versao", "data", "canal", "destaque", "atual"], descricao: "Até seis versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo." },
+        { nome: "versoes", tipo: "objetos", obrigatorio: true, passos: true, chaves: ["versao", "data", "canal", "destaque", "atual"], porPagina: 5, descricao: "Versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo." },
       ],
       exemplo: {
         titulo: "Do 2.2 ao 2.4",
@@ -166,14 +189,4 @@ export const changelog: TemaDef = {
       exemplo: { titulo: "O changelog completo está no site", apoio: "Todas as versões, com notas e links das releases.", link: "promovaweb.com/changelog/" },
     },
   ],
-};
-
-/** The same layouts and fields as the changelog theme, drawn in 4:3 (1440 × 1080) for 4:3 projectors and square-ish video frames. */
-export const changelog4x3: TemaDef = {
-  ...changelog,
-  id: "changelog-4x3", nome: "Changelog 4:3", proporcao: "4:3", largura: 1440, altura: 1080,
-  descricao: "O tema changelog em 4:3: os mesmos layouts e campos, com a versão, o canal, as breaking changes e a linha do tempo desenhados em 1440 × 1080.",
-  aparencia: "A mesma cara do tema changelog, em 4:3: fundo grafite com brilho lento, capa com o logo do sistema e a versão em destaque, faixa da release nos slides internos. Tipos e grades menores para caber na largura de 1440, e a linha do tempo da capa mostra até três versões anteriores.",
-  quandoUsar: ["Vídeo de changelog para projetor 4:3 ou para quadro 4:3 na edição.", "Mesmo uso do tema changelog quando a apresentação inteira é 4:3."],
-  roteiro: [...changelog.roteiro, "Para trocar de proporção, basta trocar o tema entre changelog e changelog-4x3: os campos são os mesmos."],
 };

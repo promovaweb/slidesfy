@@ -37,11 +37,23 @@
     }
   },
   "rotulos": {
-    "release": "Etiqueta do layout"
+    "espera": "Etiqueta do layout"
   },
   "slides": [
     {
+      "layout": "espera",
+      "logo": {
+        "src": "assets/images/exemplo.png",
+        "alt": "Descrição da imagem",
+        "legenda": "Legenda",
+        "credito": "Crédito"
+      },
+      "texto": "Texto do campo texto",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
       "layout": "release",
+      "parte": "Primeira parte",
       "sistema": "Orbit CLI",
       "versao": "2.4.0",
       "data": "2026-12-01",
@@ -69,8 +81,14 @@
       "fala": "O que o apresentador faz neste slide."
     },
     {
+      "layout": "secao",
+      "titulo": "O que mudou",
+      "apoio": "As novidades, as melhorias e as correções da 2.4.0.",
+      "numero": "Texto do campo numero",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
       "layout": "resumo",
-      "parte": "Primeira parte",
       "titulo": "O que mudou na 2.4.0",
       "texto": "A versão traz plugins assinados e um modo offline para trabalhar sem rede. Perfis passam a ficar num arquivo próprio.",
       "numeros": [
@@ -222,31 +240,7 @@
       "fala": "O que o apresentador faz neste slide."
     },
     {
-      "layout": "release",
-      "sistema": "Orbit CLI",
-      "versao": "2.4.0",
-      "data": "2026-12-01",
-      "canal": "estavel",
-      "breaking": 2,
-      "logo": "assets/images/logo.svg",
-      "resumo": "Plugins assinados, modo offline e uma nova forma de configurar perfis.",
-      "linha": [
-        {
-          "versao": "2.2.0",
-          "data": "2026-10-02",
-          "canal": "estavel"
-        },
-        {
-          "versao": "2.3.0",
-          "data": "2026-11-04",
-          "canal": "estavel"
-        },
-        {
-          "versao": "2.4.0-beta.1",
-          "data": "2026-11-20",
-          "canal": "beta"
-        }
-      ],
+      "layout": "espera",
       "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
       "tema": "changelog",
       "som": false,

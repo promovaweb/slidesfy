@@ -5,7 +5,8 @@ import { ExitCode } from "../../app/exit-codes.ts";
 import { paths } from "../../config/paths.ts";
 import { getMasterKey, masterKeySource } from "../../config/crypto.ts";
 import { readVault } from "../../config/credentials.ts";
-import { diagnoseSlides, formatSlidesReport } from "../../slides/doctor.ts";
+import { diagnoseSlides, diagnoseSlidesFit, formatSlidesReport } from "../../slides/doctor.ts";
+import { normalizeRatio, proporcoes } from "../../slides/themes/tipos.ts";
 import type { Command } from "../registry.ts";
 
 export interface DoctorCheck {
@@ -53,15 +54,21 @@ export const doctorCommand: Command = {
   name: "doctor",
   description: "Diagnose every slide of a slides directory (theme, layout, required fields, images, speaker notes) and the local environment, without changing files.",
   arguments: [{ name: "dir", description: "Slides directory. Defaults to the current directory." }],
-  options: [{ name: "--env", description: "Check only the environment: runtime, terminal, settings, key source and vault." }],
-  examples: ["slidesfy doctor", "slidesfy doctor formacoes/founders/slides --json", "slidesfy doctor --env"],
-  exitCodes: [ExitCode.CONFIG, ExitCode.SLIDES],
-  run: (ctx) => {
+  options: [
+    { name: "--env", description: "Check only the environment: runtime, terminal, settings, key source and vault." },
+    { name: "--fit", description: "Render each page in headless Chromium and report layout overflow." },
+    { name: "--ratio", description: "Override the project aspect ratio for this run.", argument: { name: "ratio", values: proporcoes } },
+  ],
+  examples: ["slidesfy doctor", "slidesfy doctor formacoes/founders/slides --fit --json", "slidesfy doctor --env"],
+  exitCodes: [ExitCode.USAGE, ExitCode.CONFIG, ExitCode.SLIDES, ExitCode.BROWSER_UNAVAILABLE],
+  run: async (ctx) => {
     const environment = collectDoctorChecks();
     const marks = { ok: "✓", warn: "!", fail: "✗" };
     const envText = environment.checks.map((c) => `${marks[c.status]} ${c.name}: ${c.detail}`).join("\n");
     if (ctx.options.env) return { data: environment, text: envText, code: environment.ok ? ExitCode.SUCCESS : ExitCode.CONFIG };
-    const slides = diagnoseSlides(ctx.args[0] ?? process.cwd());
+    const dir = ctx.args[0] ?? process.cwd();
+    const ratio = normalizeRatio(ctx.options.ratio);
+    const slides = ctx.options.fit ? await diagnoseSlidesFit(dir, ratio) : diagnoseSlides(dir, ratio);
     const data = { slides, environment, ok: slides.ok && environment.ok };
     const code = !slides.ok ? ExitCode.SLIDES : !environment.ok ? ExitCode.CONFIG : ExitCode.SUCCESS;
     return { data, text: `${formatSlidesReport(slides)}\n\nEnvironment\n${envText}`, code };

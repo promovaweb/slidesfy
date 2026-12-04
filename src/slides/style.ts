@@ -148,11 +148,11 @@ export function resolveProjectStyle(
   const global = parseThemeStyle(value, "estilo", report, true);
   const themes: PresentationStyle["themes"] = {};
   if (value.temas !== undefined && !object(value.temas)) report("estilo.temas must be an object.");
-  if (object(value.temas)) for (const [key, overrides] of Object.entries(value.temas)) {
-    if (!Object.hasOwn(temas, key)) report(`estilo.temas: unknown theme "${key}".`);
-    else if (!object(overrides)) report(`estilo.temas.${key} must be an object.`);
+  if (object(value.temas)) for (const [theme, overrides] of Object.entries(value.temas)) {
+    if (!Object.hasOwn(temas, theme)) report(`estilo.temas: unknown theme "${theme}".`);
+    else if (!object(overrides)) report(`estilo.temas.${theme} must be an object.`);
     else {
-      themes[key] = parseThemeStyle(overrides, `estilo.temas.${key}`, report);
+      themes[theme] = parseThemeStyle(overrides, `estilo.temas.${theme}`, report);
     }
   }
   const faces = parseFaces(object(value.fontes) ? value.fontes.arquivos : undefined, folder, id, report);

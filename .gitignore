@@ -27,3 +27,6 @@ tmp/
 
 # Ebook build intermediates
 .ebook/build/
+
+# Briefs dos subagentes (locais)
+.briefs/

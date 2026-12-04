@@ -7,8 +7,8 @@ Uma aula costuma começar como texto: um capítulo, um roteiro, a transcrição 
 ## O que o Slidesfy entrega
 
 - **Servidor de apresentação.** `slidesfy serve` abre a coleção no navegador, com a biblioteca de apresentações, a janela do público, o painel do apresentador e a versão para imprimir em PDF.
-- **Nove temas.** Cada tema tem layouts próprios, em 16:9 ou 4:3. Uma apresentação pode misturar temas.
-- **Área da câmera.** Os temas 16:9 deixam o canto inferior direito sem texto, para a imagem da câmera entrar na edição da aula gravada. Os temas 4:3 usam a tela inteira.
+- **Dez temas.** Cada tema tem layouts próprios, em 16:9 ou 6:5. Uma apresentação pode misturar temas.
+- **Área da câmera.** Em 16:9, o slide reserva espaço no canto inferior direito para a imagem da câmera. Em 6:5, o conteúdo usa a tela inteira.
 - **Diagnóstico.** `slidesfy doctor` confere cada slide contra a estrutura do tema dele.
 - **Agentes.** Skills e um servidor MCP ensinam um agente a escrever o projeto em cada tema.
 

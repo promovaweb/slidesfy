@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-changelog
-description: Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporção 16:9. Layouts release, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts espera, release, secao, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema Changelog
@@ -16,8 +16,8 @@ Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `sr
 | Item | Valor |
 | --- | --- |
 | Identificador | `changelog` |
-| Proporção | 16:9, desenhado em 1920 × 1080 |
-| Layouts | 8, mais os universais `lousa`, `video`, `tweet` e `audio` |
+| Proporções | 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9. |
+| Layouts | 10, mais os universais `lousa`, `video`, `tweet` e `audio` |
 
 Fundo grafite quase preto com um brilho turquesa que se move devagar. A capa traz o logo do sistema num bloco claro, a versão em letras enormes, a data e os selos de canal e de breaking changes, com a linha do tempo das versões embaixo. Os slides internos mantêm uma faixa no topo com o logo, o sistema, a versão e o canal da release.
 
@@ -42,31 +42,7 @@ O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `image
   "camera": "direita",
   "slides": [
     {
-      "layout": "release",
-      "sistema": "Orbit CLI",
-      "versao": "2.4.0",
-      "data": "2026-12-01",
-      "canal": "estavel",
-      "breaking": 2,
-      "logo": "assets/images/logo.svg",
-      "resumo": "Plugins assinados, modo offline e uma nova forma de configurar perfis.",
-      "linha": [
-        {
-          "versao": "2.2.0",
-          "data": "2026-10-02",
-          "canal": "estavel"
-        },
-        {
-          "versao": "2.3.0",
-          "data": "2026-11-04",
-          "canal": "estavel"
-        },
-        {
-          "versao": "2.4.0-beta.1",
-          "data": "2026-11-20",
-          "canal": "beta"
-        }
-      ],
+      "layout": "espera",
       "fala": "O que o apresentador faz neste slide."
     }
   ]
@@ -74,6 +50,8 @@ O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `image
 ```
 
 O tema de um slide vem do campo `tema` do próprio slide e, sem ele, do `tema` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com `slidesfy schema` (JSON Schema) e `slidesfy doctor`.
+
+A chave `proporcao` no projeto escolhe o formato padrão dos slides. A mesma chave em um slide fixa o formato dele. Você também pode trocar a proporção do projeto no painel.
 
 ## Como customizar este tema
 
@@ -187,6 +165,7 @@ Valem em todo slide, de qualquer tema.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `tema` | texto | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
+| `proporcao` | texto | não | Fixa a proporção do slide em 16:9 ou 6:5. Sem ela, vale a escolha do projeto ou o padrão do tema. |
 | `layout` | texto | sim | Layout do tema que desenha o slide. |
 | `fala` | texto | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
 | `parte` | texto | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
@@ -210,7 +189,9 @@ Arquivos `.mp4`, `.webm` e `.mov` num campo de imagem são reproduzidos em repet
 
 | Layout | Use para |
 | --- | --- |
+| `espera` | Primeiro slide de todo vídeo ou apresentação, no ar enquanto a gravação ou a transmissão começa. |
 | `release` | Primeiro slide de cada release. |
+| `secao` | No começo de cada parte do vídeo, para o público saber onde está. Sem o campo parte, o título do slide abre a parte. |
 | `resumo` | Logo depois da capa, para dizer o tamanho da versão. |
 | `mudancas` | Um slide por tipo de mudança: novidades, melhorias, correções, segurança, desempenho ou remoções. |
 | `breaking` | Quando a versão quebra compatibilidade. Logo depois do resumo. |
@@ -218,6 +199,22 @@ Arquivos `.mp4`, `.webm` e `.mov` num campo de imagem são reproduzidos em repet
 | `linha-do-tempo` | Para mostrar o caminho até a versão, ou fechar um resumo de várias releases. |
 | `atualizar` | Para mostrar como instalar ou atualizar a versão. |
 | `encerramento` | Último slide. |
+
+### `espera`
+
+Tela de espera: fundo preto com um gradiente de luz em movimento lento e o logo no centro. Use para: primeiro slide de todo vídeo ou apresentação, no ar enquanto a gravação ou a transmissão começa.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `logo` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não | Logo no centro. Sem ele, vale o logo da marca do projeto (marca.logo_escuro ou marca.logo) e, sem marca, o da Promovaweb. |
+| `texto` | texto | não | Frase curta embaixo do logo, como Já vamos começar. Opcional. |
+
+```json
+{
+  "layout": "espera",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
 
 ### `release`
 
@@ -265,6 +262,25 @@ Capa da release: logo do sistema, nome, versão enorme, data, selos de canal e d
 }
 ```
 
+### `secao`
+
+Abertura de uma parte da apresentação: o número da parte em letras enormes, o título da seção, uma frase de apoio e a trilha com todas as partes, a atual em destaque. Use para: no começo de cada parte do vídeo, para o público saber onde está. Sem o campo parte, o título do slide abre a parte.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `titulo` | texto | sim | Título da seção. Sem o campo parte, também vira o nome da parte na trilha. |
+| `numero` | texto | não | Número mostrado em destaque. Sem ele, vale a posição da parte (01, 02...). |
+| `apoio` | texto | não | O que a seção cobre, em uma frase. |
+
+```json
+{
+  "layout": "secao",
+  "titulo": "O que mudou",
+  "apoio": "As novidades, as melhorias e as correções da 2.4.0.",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
 ### `resumo`
 
 Texto do resumo da versão e números de mudanças por tipo em cartões. Use para: logo depois da capa, para dizer o tamanho da versão. Etiqueta padrão: Resumo.
@@ -273,7 +289,7 @@ Texto do resumo da versão e números de mudanças por tipo em cartões. Use par
 | --- | --- | --- | --- |
 | `titulo` | texto | não | Título do slide. |
 | `texto` | texto | sim | Resumo da versão em até três frases. |
-| `numeros` | lista de objetos com as chaves `valor` e `rotulo` | não | Números da versão, cada um com valor e rotulo (ex.: 4 novidades). |
+| `numeros` | lista de objetos com as chaves `valor` e `rotulo` | não | Até quatro números da versão, cada um com valor e rotulo (ex.: 4 novidades). |
 
 ```json
 {
@@ -310,7 +326,7 @@ Mudanças de um tipo numa linha do tempo vertical, com a cor e o ícone do tipo.
 | --- | --- | --- | --- |
 | `tipo` | texto | sim | Tipo das mudanças: novidades, melhorias, correcoes, seguranca, desempenho ou remocoes. |
 | `titulo` | texto | não | Título do slide. Sem ele, vale o nome do tipo. |
-| `itens` | lista de objetos com as chaves `titulo` e `texto` | sim | Até cinco mudanças, cada uma com titulo curto e texto de uma frase. Os itens entram um por vez a cada avanço. |
+| `itens` | lista de objetos com as chaves `titulo` e `texto` | sim | Mudanças, cada uma com titulo curto e texto de uma frase. Os itens entram um por vez a cada avanço. Cabem 4 em 16:9 e 4 em 6:5 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -341,7 +357,7 @@ Faixa de aviso e, para cada breaking change, o que era e como fica, lado a lado.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | não | Título do slide. Sem ele, vale Breaking changes. |
-| `itens` | lista de objetos com as chaves `titulo` e `antes` e `depois` | sim | Até três breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento). Os itens entram um por vez a cada avanço. |
+| `itens` | lista de objetos com as chaves `titulo` e `antes` e `depois` | sim | Breaking changes, cada uma com titulo, antes e depois (comando, chave ou comportamento). Os itens entram um por vez a cada avanço. Cabem 2 em 16:9 e 3 em 6:5 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -370,7 +386,7 @@ Cartões com o que conferir depois de atualizar e o teste sugerido de cada um. U
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | não | Título do slide. |
-| `itens` | lista de objetos com as chaves `titulo` e `texto` e `teste` | sim | Até três pontos, cada um com titulo, texto e teste sugerido. Os itens entram um por vez a cada avanço. |
+| `itens` | lista de objetos com as chaves `titulo` e `texto` e `teste` | sim | Pontos, cada um com titulo, texto e teste sugerido. Os itens entram um por vez a cada avanço. Cabem 2 em 16:9 e 3 em 6:5 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -399,7 +415,7 @@ Linha do tempo horizontal das versões, com data, canal e destaque de cada uma. 
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | não | Título do slide. |
-| `versoes` | lista de objetos com as chaves `versao` e `data` e `canal` e `destaque` e `atual` | sim | Até seis versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo. Os itens entram um por vez a cada avanço. |
+| `versoes` | lista de objetos com as chaves `versao` e `data` e `canal` e `destaque` e `atual` | sim | Versões, da mais antiga para a mais nova: versao, data (AAAA-MM-DD), canal, destaque em poucas palavras e atual: sim na versão do vídeo. Os itens entram um por vez a cada avanço. Cabem 5 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -558,8 +574,10 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 
 ## Roteiro neste tema
 
-- Comece por release, com sistema, versao, data, canal, breaking e a linha do tempo das versões anteriores.
-- Siga com resumo e depois um slide mudancas por tipo (novidades, melhorias, correcoes, seguranca, desempenho, remocoes), com até cinco itens cada.
+- Abra sempre com espera, a tela de espera com o logo no centro.
+- Siga com release, com sistema, versao, data, canal, breaking e a linha do tempo das versões anteriores.
+- Siga com resumo e depois um slide mudancas por tipo (novidades, melhorias, correcoes, seguranca, desempenho, remocoes). Lista maior que o limite da página vira página de continuação sozinha: não divida à mão.
+- Abra cada parte do vídeo com um slide secao; o título dele vira o nome da parte na trilha.
 - Quando breaking for maior que zero, use breaking logo depois do resumo, com o antes e o depois de cada mudança.
 - Use atencao para os testes sugeridos e atualizar para o comando de atualização.
 - Num resumo com vários sistemas, repita a sequência a partir de um novo slide release; a faixa do topo acompanha a release mais recente.
@@ -591,5 +609,5 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 
 1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
 2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
-3. Abra `/painel` e passe pelos slides lendo a `fala`. Nos temas 16:9, o contorno tracejado mostra a área da câmera; os temas 4:3 usam a tela inteira.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. Em 16:9, o contorno tracejado mostra a área da câmera. Em 6:5, o slide usa a tela inteira.
 4. A vitrine deste tema fica em `themes/changelog/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.

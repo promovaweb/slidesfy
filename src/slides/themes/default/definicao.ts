@@ -1,5 +1,5 @@
 /** Definição dos temas padrão, escuro e lousa. Os três compartilham os mesmos layouts e mudam a aparência. */
-import type { LayoutDef, TemaDef } from "../tipos.ts";
+import { tamanhos, type LayoutDef, type TemaDef } from "../tipos.ts";
 
 const titulo = { nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Frase principal do slide, escrita como afirmação." } as const;
 const apoio = { nome: "apoio", tipo: "texto", descricao: "Frase que completa o título." } as const;
@@ -24,20 +24,20 @@ export const layoutsPadrao: LayoutDef[] = [
   { nome: "comparacao", descricao: "Título e dois cartões lado a lado.", quandoUsar: "Diferença entre duas coisas.",
     campos: [titulo, { nome: "esquerda", tipo: "lista", obrigatorio: true, descricao: "Dois itens: o nome do lado e a frase." }, { nome: "direita", tipo: "lista", obrigatorio: true, descricao: "Dois itens: o nome do lado e a frase." }],
     exemplo: { titulo: "Escrever código deixou de ser a barreira", esquerda: ["Antes", "Cada recurso custava duas semanas."], direita: ["Hoje", "O agente faz em duas horas."] } },
-  { nome: "pratica", rotulo: "Prática", descricao: "Etiqueta em destaque, título e itens numerados.", quandoUsar: "Passos, regras ou tarefas em ordem.", campos: [titulo, itens],
+  { nome: "pratica", rotulo: "Prática", descricao: "Etiqueta em destaque, título e itens numerados.", quandoUsar: "Passos, regras ou tarefas em ordem.", campos: [titulo, { ...itens, porPagina: 5 }],
     exemplo: { titulo: "Três tarefas para a semana", itens: ["Escreva o problema", "Reserve duas horas por dia", "Mostre a ideia a dois clientes"] } },
-  { nome: "lista", descricao: "Título e itens com marcador turquesa.", quandoUsar: "Lista sem ordem.", campos: [titulo, itens],
+  { nome: "lista", descricao: "Título e itens com marcador turquesa.", quandoUsar: "Lista sem ordem.", campos: [titulo, { ...itens, porPagina: 5 }],
     exemplo: { rotulo: "Resumo", titulo: "O que levar desta aula", itens: ["Comece pequeno", "Corte a lista", "Mostre cedo"] } },
-  { nome: "aplicativo", rotulo: "No aplicativo próprio", descricao: "Lista com faixa turquesa na borda esquerda.", quandoUsar: "Primeira de um par de listas.", campos: [titulo, itens],
+  { nome: "aplicativo", rotulo: "No aplicativo próprio", descricao: "Lista com faixa turquesa na borda esquerda.", quandoUsar: "Primeira de um par de listas.", campos: [titulo, { ...itens, porPagina: 4 }],
     exemplo: { titulo: "No aplicativo próprio, comece pelo problema", itens: ["Escreva o problema", "Escolha o cliente"] } },
-  { nome: "software-house", rotulo: "Na software house", descricao: "Lista com faixa petróleo na borda esquerda.", quandoUsar: "Segunda de um par de listas.", campos: [titulo, itens],
+  { nome: "software-house", rotulo: "Na software house", descricao: "Lista com faixa petróleo na borda esquerda.", quandoUsar: "Segunda de um par de listas.", campos: [titulo, { ...itens, porPagina: 4 }],
     exemplo: { titulo: "Na software house, o corte entra na proposta", itens: ["Prazo fixo", "Escopo ajustável"] } },
-  { nome: "plano", rotulo: "Plano", descricao: "Lista com marcador na cor de destaque.", quandoUsar: "O que uma oferta inclui.", campos: [titulo, itens],
+  { nome: "plano", rotulo: "Plano", descricao: "Lista com marcador na cor de destaque.", quandoUsar: "O que uma oferta inclui.", campos: [titulo, { ...itens, porPagina: 5 }],
     exemplo: { titulo: "O que acompanha o plano", itens: ["Um encontro por dia útil", "Uma consultoria individual"] } },
-  { nome: "perguntas", rotulo: "Perguntas", descricao: "Fundo branco e perguntas com números grandes.", quandoUsar: "Perguntas para a turma.", campos: [titulo, itens],
+  { nome: "perguntas", rotulo: "Perguntas", descricao: "Fundo branco e perguntas com números grandes.", quandoUsar: "Perguntas para a turma.", campos: [titulo, { ...itens, porPagina: 4 }],
     exemplo: { titulo: "Escreva agora, no chat", itens: ["Qual sistema você quer montar?", "Qual problema ele resolve?"] } },
   { nome: "caminho", rotulo: "O percurso", descricao: "Grade de duas colunas com itens numerados, todos juntos.", quandoUsar: "Visão do percurso.",
-    campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, descricao: "Etapas do percurso." }, { nome: "inicio", tipo: "numero", descricao: "Primeiro número da lista." }],
+    campos: [titulo, { nome: "itens", tipo: "lista", obrigatorio: true, porPagina: 8, descricao: "Etapas do percurso." }, { nome: "inicio", tipo: "numero", descricao: "Primeiro número da lista." }],
     exemplo: { titulo: "As quatro primeiras aulas", inicio: 1, itens: ["Comece com o que tem", "O problema que você conhece", "Pouco tempo a seu favor", "O cliente certo"] } },
   { nome: "texto", descricao: "Título e texto livre em Markdown.", quandoUsar: "Conteúdo que não cabe nos outros layouts.", corpo: true, campos: [titulo],
     exemplo: { titulo: "Como os encontros funcionam" }, exemploDeCorpo: "Leia o capítulo antes do encontro.\n\n- Responda às perguntas por escrito\n- Leve **uma** dúvida" },
@@ -59,7 +59,7 @@ const roteiro = [
 ];
 
 export const defaultTheme: TemaDef = {
-  id: "default", nome: "Default", proporcao: "16:9", largura: 1920, altura: 1080,
+  id: "default", nome: "Default", proporcoes: ["16:9", "6:5"], tamanhos,
   descricao: "Tema de aula da Promovaweb, claro, com capa e aberturas escuras.",
   aparencia: "Fundo quase branco, títulos em petróleo e destaques em turquesa. Capa, fecho, citação, número e abertura de parte ficam em fundo escuro. Manrope nos títulos e Inter no texto. Trilha de partes no alto de cada slide.",
   quandoUsar: ["Aula ao vivo com compartilhamento de tela.", "Sala clara ou projetor fraco.", "Material que também vira PDF.", "Apresentação institucional da marca."],

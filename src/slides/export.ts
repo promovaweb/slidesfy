@@ -5,11 +5,12 @@
 import { existsSync, statSync } from "node:fs";
 import { mkdir, mkdtemp, realpath, rename, rm } from "node:fs/promises";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
-import type { Browser, BrowserType } from "playwright";
+import type { Browser, BrowserType, Locator, Page } from "playwright";
 import { AppError, classifyFsError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import { listarPastas } from "./content.ts";
 import { temProjetoJson } from "./projeto.ts";
+import type { Proporcao } from "./themes/tipos.ts";
 
 /** Formats accepted by the CLI, MCP and presentation server. */
 export const exportFormats = ["png", "pdf", "all"] as const;
@@ -23,6 +24,7 @@ interface ExportOptions {
   format?: ExportFormat;
   out?: string;
   notes?: boolean;
+  ratio?: Proporcao;
   signal?: AbortSignal;
   progress?: (message: string) => void;
   /** When serving a library, select one project on the existing local server. */
@@ -33,6 +35,15 @@ interface ExportedPresentation {
   id: string;
   title: string;
   files: string[];
+  overflows: SlideOverflow[];
+}
+
+/** Location of a page that exceeds the body of its layout. */
+export interface SlideOverflow {
+  /** One-based slide position in slidesfy.json. */
+  slide: number;
+  page: number;
+  layout: string;
 }
 
 /** Absolute output paths, grouped by presentation. */
@@ -101,19 +112,20 @@ async function outputFolder(parent: string, name: string): Promise<string> {
   return path;
 }
 
-async function renderPresentation(
-  browser: Browser, url: string, id: string, out: string, format: ExportFormat, options: ExportOptions,
-): Promise<ExportedPresentation> {
-  options.signal?.throwIfAborted();
+/** Opens the shared print route and waits for the assets that affect layout. */
+async function withPrintPage<T>(browser: Browser, url: string, id: string, run: (page: Page, print: Locator) => Promise<T>): Promise<T> {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   page.setDefaultTimeout(25_000);
   try {
+    // Capture errors from cached or fast requests before Playwright finds the print view.
+    await page.addInitScript(() => {
+      document.addEventListener("error", ({ target }) => {
+        if (target instanceof HTMLImageElement && target.closest("main.exportacao")) target.hidden = true;
+      }, true);
+    });
     await page.goto(`${url}api/apresentacoes/${encodeURIComponent(id)}/imprimir`, { waitUntil: "domcontentloaded" });
     const print = page.locator("main.exportacao");
     await print.waitFor({ state: "attached" });
-    const title = (await print.getAttribute("data-title")) ?? id;
-    const slides = await print.locator(".pagina-slide").all();
-    if (slides.length === 0) throw new AppError(ExitCode.SLIDES, `No slides to export in ${id}.`);
 
     // Wait for loaded fonts and images, with a deadline for offline remote thumbnails.
     await page.evaluate(async () => {
@@ -124,10 +136,65 @@ async function renderPresentation(
         new Promise((done) => setTimeout(done, 5000)),
       ]);
       for (const image of images) {
-        if (!image.complete || !image.naturalWidth) image.hidden = true;
+        if (image.hidden || !image.complete || image.naturalWidth) continue;
+        // An SVG can render with CSS dimensions even when intrinsic width is unavailable.
+        const source = image.currentSrc || image.src;
+        const [path = ""] = source.split(/[?#]/, 1);
+        const isSvg = /\.svgz?$/i.test(path) || /^data:image\/svg\+xml[;,]/i.test(source);
+        if (!isSvg) image.hidden = true;
       }
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     });
+    return await run(page, print);
+  } finally {
+    await page.close().catch(() => {});
+  }
+}
+
+/** Reads the overflow markers from the native-sized slide frames. */
+function findOverflows(print: Locator): Promise<SlideOverflow[]> {
+  return print.locator('.pagina-slide:has(> [data-estouro="sim"])').evaluateAll((elements) => elements.map((element) => ({
+    slide: Number(element.getAttribute("data-source-slide")),
+    page: Number(element.getAttribute("data-page")),
+    layout: element.getAttribute("data-layout") ?? "",
+  })));
+}
+
+/** Checks page fit with the same Chromium and print route used by export. */
+export async function inspectSlideFit(sources: { dir: string; ids: string[] }[], ratio?: Proporcao): Promise<Map<string, SlideOverflow[]>> {
+  const browser = await openBrowser();
+  try {
+    const { startServer } = await import("../web/server.ts");
+    const overflows = new Map<string, SlideOverflow[]>();
+    for (const { dir, ids } of sources) {
+      const server = startServer({ dir, port: 0, renderOnly: true, ratio });
+      try {
+        for (const id of ids) {
+          overflows.set(id, await withPrintPage(browser, server.url, id, (_page, print) => findOverflows(print)));
+        }
+      } finally {
+        server.stop();
+      }
+    }
+    return overflows;
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+/** Exports a presentation from its print route, retaining the overflow warnings. */
+async function renderPresentation(
+  browser: Browser, url: string, id: string, out: string, format: ExportFormat, options: ExportOptions,
+): Promise<ExportedPresentation> {
+  options.signal?.throwIfAborted();
+  return withPrintPage(browser, url, id, async (page, print) => {
+    const title = (await print.getAttribute("data-title")) ?? id;
+    const slides = await print.locator(".pagina-slide").all();
+    if (slides.length === 0) throw new AppError(ExitCode.SLIDES, `No slides to export in ${id}.`);
+    const overflows = await findOverflows(print);
+    for (const { slide, page, layout } of overflows) {
+      options.progress?.(`[${id}] Warning: slide ${slide}, page ${page} (${layout}) does not fit.`);
+    }
 
     const temp = await mkdtemp(join(out, ".slidesfy-"));
     try {
@@ -163,13 +230,11 @@ async function renderPresentation(
       }
       options.signal?.throwIfAborted();
       for (const name of files) await rename(join(temp, name), join(out, name));
-      return { id, title, files: files.map((name) => join(out, name)) };
+      return { id, title, files: files.map((name) => join(out, name)), overflows };
     } finally {
       await rm(temp, { recursive: true, force: true });
     }
-  } finally {
-    await page.close().catch(() => {});
-  }
+  });
 }
 
 /** Exports a project or each project in a library. Always releases Chromium and the temporary server. */
@@ -188,9 +253,11 @@ export async function exportSlides(options: ExportOptions): Promise<ExportResult
     options.signal?.addEventListener("abort", cancel, { once: true });
     try {
       options.signal?.throwIfAborted();
-      const server = options.source ? undefined : (await import("../web/server.ts")).startServer({ dir, port: 0, renderOnly: true });
+      const server = !options.source || options.ratio
+        ? (await import("../web/server.ts")).startServer({ dir: options.source ? projects[0]!.caminho : dir, port: 0, renderOnly: true, ratio: options.ratio })
+        : undefined;
       try {
-        const url = options.source?.url ?? server!.url;
+        const url = server?.url ?? options.source!.url;
         const out = options.out === undefined
           ? await outputFolder(options.source ? projects[0]!.caminho : dir, "export")
           : resolve(options.out);

@@ -1,9 +1,8 @@
 /**
- * Desenha um slide com o tema e o layout que o slide informa no slidesfy.json.
- * Reduz o conteúdo do slide quando o texto não cabe, para nenhum texto ficar cortado.
+ * Renders a slide at its theme's native size and marks any overflow in its content area.
  */
-import { useLayoutEffect, useRef } from "react";
-import type { Apresentacao, Slide } from "../../slides/types.ts";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { Apresentacao, Continuacao, Slide } from "../../slides/types.ts";
 import type { Ctx } from "./pecas.tsx";
 import { registro } from "./temas.ts";
 import { Lousa } from "./Lousa.tsx";
@@ -12,6 +11,7 @@ import { Marca } from "./Desenho.tsx";
 import { campoDeMidia } from "../../slides/midia.ts";
 import { enderecoDaMidia } from "./pecas.tsx";
 import { slideStyle } from "./project-style.ts";
+import { tamanhos } from "../../slides/themes/tipos.ts";
 
 interface Propriedades {
   apresentacao: Apresentacao;
@@ -23,61 +23,83 @@ interface Propriedades {
   animado?: boolean;
   /** Desenha o contorno da área da câmera, para o apresentador conferir. */
   marcarCamera?: boolean;
+  /** Shows the overflow warning on presenter and print surfaces. */
+  marcarEstouro?: boolean;
   /** Slide no ar: os vídeos tocam. Por padrão, só na janela do público. */
   ativo?: boolean;
 }
 
-/** Tamanho de desenho do tema de um slide. Tema desconhecido usa Full HD. */
+/** Tamanho de desenho na proporção ativa do slide. */
 export function dimensoes(slide: Slide | undefined) {
-  const def = slide ? registro[slide.tema]?.def : undefined;
-  return { largura: def?.largura ?? 1920, altura: def?.altura ?? 1080 };
+  const proporcao = slide?.proporcao ?? "16:9";
+  return (slide && registro[slide.tema]?.def.tamanhos[proporcao]) ?? tamanhos[proporcao];
 }
 
-/** Renders and fits the slide shared by the audience, presenter and print views. */
-export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera, ativo = animado ?? false }: Propriedades) {
+/** Shared page progress for any slide that has more than one rendered page. */
+function ContinuationIndicator({ pagina, total }: Continuacao) {
+  const next = pagina < total;
+  return (
+    <div className="sf-continua" data-pagina={pagina} data-total={total} data-segue={next ? "sim" : "nao"} role="group" aria-label={`Página ${pagina} de ${total}`}>
+      <span className="sf-continua-rotulo">{next ? "Continua" : "Continuação"}</span>
+      <ol className="sf-continua-pontos" aria-hidden="true">
+        {Array.from({ length: total }, (_, index) => <li key={index} className={index + 1 === pagina ? "atual" : undefined} />)}
+      </ol>
+    </div>
+  );
+}
+
+/** Renders the slide shared by the audience, presenter and print views. */
+export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera, marcarEstouro, ativo = animado ?? false }: Propriedades) {
   const caixa = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(false);
   const tema = registro[slide.tema];
   const layout = tema?.layouts[slide.layout];
   const { largura, altura } = dimensoes(slide);
-  // 4:3 themes use the whole screen: the camera corner is reserved only in 16:9.
-  const camera = tema?.def?.proporcao === "4:3" ? "" : apresentacao.camera;
-  const ctx: Ctx = { apresentacao, slide, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo };
+  // The camera corner is reserved only in 16:9.
+  const camera = slide.proporcao === "16:9" ? apresentacao.camera : "";
+  const ctx: Ctx = { apresentacao, slide, proporcao: slide.proporcao, continuacao: slide.continuacao, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo };
 
-  // Ajuste automático: diminui o corpo do slide até o conteúdo caber.
   useLayoutEffect(() => {
-    const ajustar = () => {
-      const corpo = caixa.current?.querySelector<HTMLElement>(".corpo");
-      if (!corpo) return;
-      // O zoom vai nos filhos: a caixa do corpo fica parada e continua respeitando margens e área da câmera.
-      const filhos = [...corpo.children] as HTMLElement[];
-      const aplicar = (z: number) => filhos.forEach((filho) => { filho.style.zoom = z === 1 ? "" : String(z); });
-      // Mede com animações e deslocamentos desligados: um cartão entrando de lado não conta como texto fora da área.
-      const tema = caixa.current!;
-      tema.dataset.medindo = "";
-      let zoom = 1;
-      aplicar(1);
-      // Compara a caixa de cada filho com a do corpo. O scrollHeight não serve: letras com entrelinha menor que 1 sempre passam alguns pixels.
-      const cabe = () => {
-        const c = corpo.getBoundingClientRect();
-        return filhos.every((filho) => {
-          const r = filho.getBoundingClientRect();
-          return r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.left >= c.left - 1 && r.right <= c.right + 1 && filho.scrollWidth <= filho.clientWidth + 2;
-        });
-      };
-      while (zoom > 0.4 && !cabe()) {
-        zoom -= 0.05;
-        aplicar(zoom);
-      }
-      delete tema.dataset.medindo;
-      corpo.dataset.zoom = String(Math.round(zoom * 100) / 100);
+    const root = caixa.current!;
+    const body = root.querySelector<HTMLElement>(".corpo");
+    if (!body) { setOverflow(false); return; }
+    const children = [...body.children];
+    let active = true;
+    const measure = () => {
+      if (!active) return;
+      root.dataset.medindo = "";
+      const bounds = body.getBoundingClientRect();
+      const tolerance = root.getBoundingClientRect().width / largura;
+      const exceeds = children.some((child) => {
+        if (child.hasAttribute("hidden")) return false;
+        const box = child.getBoundingClientRect();
+        // Children without a rendered box can report coordinates at the page origin.
+        if (box.width === 0 && box.height === 0) return false;
+        // Element boxes avoid treating glyphs with short line height as vertical overflow.
+        return box.top < bounds.top - tolerance || box.bottom > bounds.bottom + tolerance
+          || box.left < bounds.left - tolerance || box.right > bounds.right + tolerance
+          || child.scrollWidth > child.clientWidth + 2;
+      });
+      delete root.dataset.medindo;
+      setOverflow(exceeds);
     };
-    ajustar();
-    // Mede de novo só se as fontes ainda estavam carregando, para não reiniciar a animação à toa.
-    if (document.fonts.status !== "loaded") document.fonts.ready.then(ajustar);
-  }, [slide]);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    for (const child of children) observer.observe(child);
+    root.addEventListener("load", measure, true);
+    root.addEventListener("error", measure, true);
+    if (document.fonts.status === "loading") void document.fonts.ready.then(measure);
+    return () => {
+      active = false;
+      observer.disconnect();
+      root.removeEventListener("load", measure, true);
+      root.removeEventListener("error", measure, true);
+    };
+  }, [slide, apresentacao, largura]);
 
   return (
-    <div ref={caixa} data-theme-slide={slide.tema} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${camera ? `com-camera camera-${camera}` : ""} ${camera && marcarCamera ? "marca-camera" : ""}`} style={{ ...slideStyle(apresentacao, slide.tema), width: largura, height: altura }}>
+    <div ref={caixa} data-theme-slide={slide.tema} data-proporcao={slide.proporcao} data-estouro={overflow ? "sim" : undefined} className={`tema tema-${slide.tema} ${animado ? "animado" : ""} ${camera ? `com-camera camera-${camera}` : ""} ${camera && marcarCamera ? "marca-camera" : ""} ${overflow && marcarEstouro ? "sf-estouro" : ""}`} style={{ ...slideStyle(apresentacao, slide.tema), width: largura, height: altura }}>
       {/* Audio of the slide plays only where the slide is live: the audience window and the presenter current slide. */}
       {ativo && campoDeMidia(slide.campos["audio"]) ? <audio key={campoDeMidia(slide.campos["audio"])!.src} src={enderecoDaMidia(ctx, campoDeMidia(slide.campos["audio"])!.src)} autoPlay muted={!animado} /> : null}
       {/* Drawings saved in slidesfy.json, where there is no live annotation layer: thumbnails, print and the magnifier. */}
@@ -104,6 +126,8 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
           </div>
         </section>
       )}
+      {slide.continuacao && slide.continuacao.total > 1 ? <ContinuationIndicator {...slide.continuacao} /> : null}
+      {overflow && marcarEstouro ? <span className="sf-nao-cabe">Não cabe</span> : null}
     </div>
   );
 }

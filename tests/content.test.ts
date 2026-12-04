@@ -66,7 +66,7 @@ test("todo exemplo de layout cumpre a estrutura do próprio tema", () => {
     const pasta = resolve(import.meta.dir, "../themes", id);
     expect(carregarColecao(pasta).apresentacoes).toHaveLength(1);
     const a = carregarApresentacao(pasta, id)!;
-    expect(a.slides).toHaveLength(temas[id]!.layouts.length);
+    expect(a.slides.filter((slide) => slide.continuacao?.pagina === 1)).toHaveLength(temas[id]!.layouts.length);
     expect(a.slides.flatMap((s) => s.avisos)).toEqual([]);
   }
 });
@@ -82,7 +82,8 @@ test.skipIf(!existsSync(founders))("carrega cada encontro do Founders, um projet
   }
   const aula1 = carregarApresentacao(resolve(founders, "encontro-01"), "encontro-01")!;
   // Whiteboards created during a class do not count: they come and go with the encontro.
-  expect(aula1.slides.filter((s) => s.layout !== "lousa")).toHaveLength(22);
+  // Count source slides: a long list becomes continuation pages (spec 0010).
+  expect(aula1.slides.filter((s) => s.layout !== "lousa" && (s.continuacao?.pagina ?? 1) === 1)).toHaveLength(22);
   expect(aula1.partes).toHaveLength(5);
   expect(carregarApresentacao(resolve(founders, "encontro-16"), "encontro-16")!.slides.at(-1)!.rotulo).toBe("Fechamento");
 });

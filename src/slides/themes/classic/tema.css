@@ -25,3 +25,16 @@
 .cl-citacao .cl-aspas{font:800 240px/.6 var(--f-titulo);color:var(--cor-acento-forte);height:110px;transform-origin:left bottom}
 .cl-citacao blockquote{font:700 72px/1.15 var(--f-titulo);letter-spacing:-.02em;text-wrap:balance}
 .cl-encerramento .cl-link{margin-top:48px;font:700 44px/1 var(--f-titulo);color:var(--cor-acento-forte)}
+/* 6:5: the title-and-content stage spends more of its height on the content, with larger body type and open lists */
+[data-proporcao="6:5"] .sf-cl{--margem:88px}
+[data-proporcao="6:5"] .sf-cl .cl-titulo h2{font-size:76px}
+[data-proporcao="6:5"] .sf-cl .corpo{top:290px}
+[data-proporcao="6:5"] .sf-cl .md,[data-proporcao="6:5"] .sf-cl .itens li{font-size:48px}
+[data-proporcao="6:5"] .sf-cl .itens{gap:40px}
+[data-proporcao="6:5"] .sf-cl .itens .marca{flex-basis:24px;height:24px}
+[data-proporcao="6:5"] .sf-cl .cl-colunas h3{font-size:50px}
+[data-proporcao="6:5"] .sf-cl .cl-colunas .itens li{font-size:40px}
+[data-proporcao="6:5"] .cl-capa h2,[data-proporcao="6:5"] .cl-encerramento h2{font-size:108px}
+[data-proporcao="6:5"] .sf-cl .cl-apoio{font-size:48px}
+[data-proporcao="6:5"] .cl-citacao blockquote{font-size:84px}
+[data-proporcao="6:5"] .sf-cl .cl-legenda{font-size:32px}

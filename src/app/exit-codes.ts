@@ -30,9 +30,9 @@ export const ExitCode = {
   NO_TTY: 8,
   /** The MCP server failed to start or lost the stdio transport. */
   MCP: 9,
-  /** The slides diagnosis found at least one slide that cannot be drawn. */
+  /** The slides diagnosis found an invalid slide or a page that does not fit. */
   SLIDES: 10,
-  /** Chrome or Chromium is unavailable for rendering an export. */
+  /** Chrome or Chromium is unavailable for slide rendering. */
   BROWSER_UNAVAILABLE: 11,
   /** User input cancelled or process interrupted (Ctrl+C). */
   INTERRUPTED: 130,
@@ -53,8 +53,8 @@ export const exitCodeDescriptions: ReadonlyArray<{ code: ExitCode; name: string;
     { code: ExitCode.PERMISSION, name: "PERMISSION", description: "Permission denied on the file system." },
     { code: ExitCode.NO_TTY, name: "NO_TTY", description: "The TUI requires an interactive terminal (TTY)." },
     { code: ExitCode.MCP, name: "MCP", description: "The MCP server failed to start or lost the stdio transport." },
-    { code: ExitCode.SLIDES, name: "SLIDES", description: "The slides diagnosis found at least one slide that cannot be drawn." },
-    { code: ExitCode.BROWSER_UNAVAILABLE, name: "BROWSER_UNAVAILABLE", description: "Chrome or Chromium is unavailable for rendering an export." },
+    { code: ExitCode.SLIDES, name: "SLIDES", description: "The slides diagnosis found at least one invalid slide or a page that does not fit." },
+    { code: ExitCode.BROWSER_UNAVAILABLE, name: "BROWSER_UNAVAILABLE", description: "Chrome or Chromium is unavailable for slide rendering." },
     { code: ExitCode.INTERRUPTED, name: "INTERRUPTED", description: "Input cancelled or process interrupted." },
   ]);
 

@@ -2,6 +2,33 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.10.0] - 2026-12-04
+
+### Adicionado
+
+- Paginação automática no lugar do zoom. Cada lista de layout declara quantos itens cabem numa página, e o excesso vira páginas de continuação geradas na hora, com os itens divididos por igual entre elas. As páginas seguem na mesma parte, a fala fica na primeira e a numeração continua.
+- Indicador de continuação em todos os temas: uma pílula "Continua" ou "Continuação" com os pontos das páginas, fora do canto da câmera.
+- `slidesfy doctor --fit` abre cada página num navegador sem tela e sai com o código 10 quando algum conteúdo não cabe. O painel e a impressão marcam esses slides com o selo "Não cabe", e o `export` avisa.
+- Todos os temas desenham 16:9 e 6:5 (1296 × 1080) com os mesmos layouts. Um seletor no topo do painel troca a proporção durante a gravação, grava `proporcao` no `slidesfy.json` e atualiza a janela do público na hora. Em 16:9 o slide reserva o canto da câmera; em 6:5 ele usa a tela inteira, com layouts redesenhados para ocupar o espaço.
+- Chave `proporcao` no projeto e no slide, `--ratio` no `doctor` e no `export` e `ratio` nas tools MCP.
+- Tema changelog: layout `espera`, tela de abertura com o logo centralizado sobre fundo preto e um gradiente em movimento, e layout `secao`, que abre cada parte do vídeo.
+- `slidesfy serve` escuta em todas as interfaces e mostra no terminal os endereços de `localhost`, da rede local e da Tailscale (pelo nome MagicDNS). O `serve --json` traz os endereços ao encerrar.
+
+### Alterado
+
+- A faixa do topo dos slides do changelog não mostra mais a data.
+- O encerramento do changelog mostra o link sem `https://`.
+- As prévias de cada tema saem nas duas proporções: a padrão em `preview/` e a outra em `preview/16x9/` ou `preview/6x5/`.
+
+### Removido
+
+- A proporção 4:3 e o tema `changelog-4x3`. Use o tema `changelog` com `"proporcao": "6:5"`. O doctor e o schema recusam os valores antigos.
+
+### Corrigido
+
+- Os temas default, dark e chalkboard tinham largura fixa de 1920 px e cortavam o conteúdo fora do 16:9.
+- `serve --dev` avisa que o acesso por outros dispositivos exige rodar sem a opção, em vez de deixar o navegador receber "Blocked: Host header does not match the dev server".
+
 ## [0.9.1] - 2026-12-02
 
 ### Alterado

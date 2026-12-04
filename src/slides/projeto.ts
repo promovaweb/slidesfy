@@ -9,6 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProjectStyle } from "./style.ts";
 import type { Traco } from "./types.ts";
+import type { Proporcao } from "./themes/tipos.ts";
 
 /** Name of the project file. */
 export const ARQUIVO_DO_PROJETO = "slidesfy.json";
@@ -20,6 +21,7 @@ export const ENDERECO_DO_SCHEMA = "https://raw.githubusercontent.com/promovaweb/
 export interface SlideJson {
   layout: string;
   tema?: string;
+  proporcao?: Proporcao;
   fala?: string;
   parte?: string;
   rotulo?: string;
@@ -38,6 +40,7 @@ export interface ProjetoJson {
   descricao?: string;
   etiqueta?: string;
   tema?: string;
+  proporcao?: Proporcao;
   acento?: string;
   duracao_minutos?: number;
   camera?: boolean | string;
@@ -49,7 +52,7 @@ export interface ProjetoJson {
 }
 
 /** Keys of a slide that are not theme fields. */
-export const CHAVES_GERAIS_DO_SLIDE = new Set(["layout", "tema", "fala", "parte", "rotulo", "corpo", "anotacoes"]);
+export const CHAVES_GERAIS_DO_SLIDE = new Set(["layout", "tema", "proporcao", "fala", "parte", "rotulo", "corpo", "anotacoes"]);
 
 /** Path of the project file in a folder. */
 export const caminhoDoProjeto = (pasta: string) => join(pasta, ARQUIVO_DO_PROJETO);

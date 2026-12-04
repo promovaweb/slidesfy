@@ -1,6 +1,6 @@
 # Tema Minimal
 
-Tema de uma ideia por slide, com muito espaço vazio. Proporção 16:9, desenhado em 1920 × 1080.
+Tema de uma ideia por slide, com muito espaço vazio. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9.
 
 ![Capa do tema Minimal](preview/01-capa.png)
 
@@ -15,6 +15,8 @@ Fundo claro, um único elemento por slide alinhado ao centro vertical, tipografi
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "minimal"`. Em um slide só, `"tema": "minimal"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-minimal` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 

@@ -1,20 +1,22 @@
 # Tema Classic
 
-Tema claro em 4:3, no formato tradicional de título e conteúdo. Proporção 4:3, desenhado em 1440 × 1080.
+Tema claro em 6:5, no formato tradicional de título e conteúdo. Proporções 6:5 (1296 × 1080) e 16:9 (1920 × 1080). Padrão 6:5.
 
 ![Capa do tema Classic](preview/01-capa.png)
 
-Proporção 4:3, fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo do projeto.
+fundo claro, faixa de título no alto com fio turquesa, texto em Inter e títulos em Manrope. Rodapé com o logo do projeto.
 
 ## Quando usar
 
-- Projetor ou tela em 4:3.
+- Apresentação em tela compacta.
 - Sala de aula e treinamento presencial.
 - Material que vai ser impresso em folha.
 
 ## Como usar
 
 No `slidesfy.json` do projeto, `"tema": "classic"`. Em um slide só, `"tema": "classic"` no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill `slidesfy-theme-classic` traz o modelo completo para um agente escrever os slides.
+
+Use o seletor do painel ou a chave `proporcao` para trocar de formato. As prévias do formato padrão ficam em `preview/`. Depois de rodar `bun run themes:previews`, as do outro formato ficam em um subdiretório `16x9/` ou `6x5/`.
 
 ## Como customizar este tema
 

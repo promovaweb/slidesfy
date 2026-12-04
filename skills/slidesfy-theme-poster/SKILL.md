@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-poster
-description: Escreve slides no tema Poster do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema em 4:3 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.json trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um texto para a estrutura deste tema. Proporção 4:3. Layouts capa, frase, numero, lista, pergunta, imagem, fim, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: Escreve slides no tema Poster do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema em 6:5 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.json trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 6:5 e 16:9. Layouts capa, frase, numero, lista, pergunta, imagem, fim, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema Poster
@@ -16,16 +16,16 @@ Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `sr
 | Item | Valor |
 | --- | --- |
 | Identificador | `poster` |
-| Proporção | 4:3, desenhado em 1440 × 1080 |
+| Proporções | 6:5 (1296 × 1080) e 16:9 (1920 × 1080). Padrão 6:5. |
 | Layouts | 7, mais os universais `lousa`, `video`, `tweet` e `audio` |
 
-Proporção 4:3, fundos inteiros em petróleo, turquesa ou claro, alternados pelo layout. Uma frase ou um número ocupa quase o slide inteiro, em Manrope 800.
+fundos inteiros em petróleo, turquesa ou claro, alternados pelo layout. Uma frase ou um número ocupa quase o slide inteiro, em Manrope 800.
 
 ## Quando usar
 
 - Abertura de evento e palestra curta.
 - Vinheta entre blocos de uma aula.
-- Slides para rede social em 4:3.
+- Slides para rede social em 6:5.
 
 ## Estrutura do arquivo
 
@@ -52,6 +52,8 @@ O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `image
 ```
 
 O tema de um slide vem do campo `tema` do próprio slide e, sem ele, do `tema` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com `slidesfy schema` (JSON Schema) e `slidesfy doctor`.
+
+A chave `proporcao` no projeto escolhe o formato padrão dos slides. A mesma chave em um slide fixa o formato dele. Você também pode trocar a proporção do projeto no painel.
 
 ## Como customizar este tema
 
@@ -165,6 +167,7 @@ Valem em todo slide, de qualquer tema.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `tema` | texto | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
+| `proporcao` | texto | não | Fixa a proporção do slide em 16:9 ou 6:5. Sem ela, vale a escolha do projeto ou o padrão do tema. |
 | `layout` | texto | sim | Layout do tema que desenha o slide. |
 | `fala` | texto | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
 | `parte` | texto | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
@@ -259,7 +262,7 @@ Título e itens grandes, numerados. Use para: três ou quatro pontos.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | sim | Título. |
-| `itens` | lista de textos | sim | Itens. Entram um por vez. Os itens entram um por vez a cada avanço. |
+| `itens` | lista de textos | sim | Itens. Entram um por vez. Os itens entram um por vez a cada avanço. Cabem 4 por página. O excedente vira página de continuação automática. |
 | `fundo` | texto | não | petroleo, turquesa ou claro. |
 
 ```json
@@ -437,5 +440,5 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 
 1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
 2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
-3. Abra `/painel` e passe pelos slides lendo a `fala`. Nos temas 16:9, o contorno tracejado mostra a área da câmera; os temas 4:3 usam a tela inteira.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. Em 16:9, o contorno tracejado mostra a área da câmera. Em 6:5, o slide usa a tela inteira.
 4. A vitrine deste tema fica em `themes/poster/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.

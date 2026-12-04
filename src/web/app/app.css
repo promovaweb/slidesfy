@@ -314,3 +314,15 @@ html:has(.exportacao) { scroll-padding-top: 0; }
   .barra { position: relative; }
   .exportar-opcoes { top: 100%; right: var(--space-lg); }
 }
+
+/* Overflow warning (spec 0010): a slide whose content passes its area. Only the presenter panel and the print view show it. */
+.sf-estouro { position: relative; outline: 6px dashed var(--color-error); outline-offset: -6px; }
+.sf-nao-cabe { position: absolute; z-index: 10; top: var(--space-sm); right: var(--space-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-card); background: var(--color-error); color: var(--color-ink); font-size: var(--text-sm); font-weight: 700; line-height: 1.2; }
+
+/* Aspect ratio switch (spec 0011): a segmented pair in the presenter bar, the pressed ratio filled with the accent. */
+.seletor-proporcao { display: inline-flex; padding: 3px; gap: 2px; border: var(--rule-hair) solid var(--color-rule); border-radius: calc(var(--radius-card) + 3px); background: var(--color-paper); }
+.seletor-proporcao-opcao { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 32px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-muted); font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.seletor-proporcao-opcao:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.seletor-proporcao-opcao[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+.seletor-proporcao-opcao:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+@media (prefers-reduced-motion: reduce) { .seletor-proporcao-opcao { transition: none; } }

@@ -32,7 +32,7 @@ Com o servidor MCP do Slidesfy configurado, as tools `themes_list`, `theme_show`
 4. **Um slide, uma ideia.** Não há limite de texto, mas o texto longo é reduzido até caber e perde leitura. Divida o slide em vez de apertar.
 5. **Toda apresentação tem partes.** Marque o começo de cada parte com o campo `parte`. A trilha e a linha do tempo do painel dependem disso.
 6. **Todo slide tem `fala`.** A nota diz ao apresentador o que fazer naquele slide, em uma a três frases.
-7. **A área da câmera fica livre.** Os temas 16:9 já reservam o canto inferior (direito por padrão). Não tente posicionar texto ali. Os temas 4:3 (`classic`, `poster` e `changelog-4x3`) usam a tela inteira.
+7. **Área da câmera.** Em 16:9, reserve o canto inferior para a câmera (direito por padrão). Em 6:5, o slide usa a tela inteira. Escolha a proporção do projeto no painel ou em `proporcao` no `slidesfy.json`.
 8. **O doctor aprova a estrutura.** A apresentação só está pronta com `slidesfy doctor` sem falhas e a conferência na tela feita.
 9. **Regras do projeto valem junto.** Em um repositório com regras editoriais próprias, como o Hub da Promovaweb, aplique também essas regras ao texto dos slides.
 
@@ -53,10 +53,9 @@ Levante pelo material e pelo pedido: o assunto, o público, a duração, onde se
 | Programação, DevOps, comandos e configuração | `technical` |
 | Venda de plano, curso ou serviço; proposta para cliente | `pitch` |
 | Fala curta, com a voz carregando o conteúdo | `minimal` |
-| Projetor ou tela em 4:3, treinamento presencial | `classic` |
-| Abertura de evento, vinheta, peça para rede social em 4:3 | `poster` |
+| Aulas e treinamentos presenciais | `classic` |
+| Abertura de evento, vinheta, peça para rede social em 6:5 | `poster` |
 | Vídeo de changelog de uma versão: logo, versão, data, canal e breaking changes | `changelog` |
-| O mesmo vídeo de changelog em 4:3 | `changelog-4x3` |
 
 Uma apresentação pode misturar temas quando um trecho pede outra estrutura, como um bloco de código no meio de uma aula. O slide recebe `"tema": "technical"` e segue a estrutura do technical. Registre o tema principal no topo do `slidesfy.json` e diga o motivo na entrega.
 

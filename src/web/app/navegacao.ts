@@ -7,6 +7,28 @@ export function limitar(a: Apresentacao, e: Estado): Estado {
   return { i, p: Math.max(0, Math.min(a.slides[i]?.passos ?? 0, e.p)) };
 }
 
+/** Preserves the source slide and its revealed items when the page breaks change. */
+export function remapPosition(before: Apresentacao, after: Apresentacao, state: Estado): Estado {
+  const { i, p } = limitar(before, state);
+  const page = before.slides[i]?.continuacao;
+  if (!page) return limitar(after, state);
+
+  const start = after.slides.findIndex((slide) => slide.continuacao?.origem === page.origem);
+  if (start < 0) return limitar(after, state);
+  const total = after.slides[start]?.continuacao?.total ?? 1;
+  if (total === page.total) return limitar(after, { i: start + page.pagina - 1, p });
+
+  const priorPages = before.slides.slice(i - page.pagina + 1, i);
+  let revealed = priorPages.reduce((sum, slide) => sum + slide.passos, p);
+  if (revealed === 0) return limitar(after, { i: start + Math.min(page.pagina, total) - 1, p: 0 });
+  for (let index = start; index < start + total - 1; index++) {
+    const steps = after.slides[index]!.passos;
+    if (revealed < steps || (p > 0 && revealed === steps)) return { i: index, p: revealed };
+    revealed -= steps;
+  }
+  return limitar(after, { i: start + total - 1, p: revealed });
+}
+
 /** Avança um item do slide atual ou, sem itens restantes, vai ao slide seguinte. */
 export function avancar(a: Apresentacao, e: Estado): Estado {
   const passos = a.slides[e.i]?.passos ?? 0;

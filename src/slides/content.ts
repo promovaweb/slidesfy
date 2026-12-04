@@ -6,14 +6,14 @@
  */
 import { readdirSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
-import { legacyThemeIds, temas } from "./themes/definicoes.ts";
+import { resolveThemeId, temas } from "./themes/definicoes.ts";
+import { normalizeRatio, type Proporcao } from "./themes/tipos.ts";
 import { universais } from "./universais.ts";
 import { lerProjetoJson, temProjetoJson } from "./projeto.ts";
 import { isHexColor, resolveProjectStyle, type ProjectStyle } from "./style.ts";
 import type { Apresentacao, Colecao, Marca, Slide } from "./types.ts";
 
-/** Resolves a theme id, translating the ids of version 0.1.0. */
-export const resolveThemeId = (id: string) => legacyThemeIds[id] ?? id;
+export { resolveThemeId };
 
 /** Project settings: every key of slidesfy.json but the slides. All optional. */
 export interface Configuracao {
@@ -23,6 +23,7 @@ export interface Configuracao {
   acento?: string;
   /** Theme of the slides that set no other. */
   tema?: string;
+  proporcao?: Proporcao;
   duracao_minutos?: number;
   /** Camera corner: `direita` (default), `esquerda` or `false`. `true` counts as `direita`. */
   camera?: boolean | string;
@@ -71,59 +72,99 @@ export function listarPastas(pasta: string): { id: string; caminho: string }[] {
 
 const texto = (valor: unknown) => (valor === undefined || valor === null ? "" : String(valor));
 
+/** Finds the part opened by a slide, including section openers in the changelog. */
+function partHeading(slide: Record<string, unknown> | null | undefined, projectTheme: string): string {
+  if (slide?.parte) return texto(slide.parte);
+  const theme = resolveThemeId(texto(slide?.tema)) || projectTheme;
+  return slide?.layout === "secao" && theme === "changelog"
+    ? texto(slide.titulo).trim() : "";
+}
+
 /** Builds the presentation of a project: theme, parts, labels, steps, warnings and saved drawings of every slide. */
-export function montarDoProjeto(id: string, pasta: string): Apresentacao {
+export function montarDoProjeto(id: string, pasta: string, ratio?: Proporcao): Apresentacao {
   const projeto = lerProjetoJson(pasta)!;
-  const config = lerConfiguracao(pasta);
+  const config: Configuracao = projeto;
   const temaDoProjeto = resolveThemeId(config.tema || temaPadrao);
+  const proporcaoEscolhida = ratio ?? normalizeRatio(config.proporcao);
+  const proporcaoDoProjeto = proporcaoEscolhida ?? temas[temaDoProjeto]?.proporcoes[0] ?? "16:9";
   const partes: string[] = [];
   let parteAtual = -1;
-  const declaraPartes = projeto.slides.some((s) => s?.parte);
-  const slides: Slide[] = projeto.slides.map((original) => {
-    const { tema: temaDoSlide, layout: layoutDoSlide, fala, parte, rotulo, corpo, anotacoes, ...campos } = original ?? { layout: "" };
+  const declaraPartes = projeto.slides.some((slide) => partHeading(slide, temaDoProjeto));
+  const slides: Slide[] = projeto.slides.flatMap((original, origem) => {
+    const { tema: temaDoSlide, proporcao: proporcaoDoSlide, layout: layoutDoSlide, fala, parte: _parte, rotulo, corpo, anotacoes, ...campos } = original ?? { layout: "" };
     const tema = resolveThemeId(texto(temaDoSlide)) || temaDoProjeto;
     const layout = texto(layoutDoSlide);
-    const definicao = temas[tema];
+    const definicao = Object.hasOwn(temas, tema) ? temas[tema] : undefined;
+    const proporcao = normalizeRatio(proporcaoDoSlide)
+      ?? proporcaoEscolhida ?? definicao?.proporcoes[0] ?? proporcaoDoProjeto;
     // Universal layouts (whiteboard, video, tweet, audio) belong to no theme: they work in all of them.
     const layoutDef = universais[layout] ?? definicao?.layouts.find((l) => l.nome === layout);
     const avisos: string[] = [];
-    if (!universais[layout]) {
-      if (!definicao) avisos.push(`Tema desconhecido: ${tema}`);
-      else if (!layoutDef) avisos.push(`O tema ${tema} não tem o layout ${layout || "(vazio)"}`);
-    }
+    if (!definicao && (temaDoSlide || !layoutDef)) avisos.push(`Tema desconhecido: ${tema}`);
+    else if (!layoutDef) avisos.push(`O tema ${tema} não tem o layout ${layout || "(vazio)"}`);
     for (const campo of layoutDef?.campos ?? []) {
       if (campo.obrigatorio && (campos[campo.nome] === undefined || campos[campo.nome] === "")) avisos.push(`Falta o campo ${campo.nome}`);
     }
 
     let indiceDaParte = -1;
     if (declaraPartes) {
-      if (parte) parteAtual = partes.push(texto(parte)) - 1;
+      const heading = partHeading(original, temaDoProjeto);
+      if (heading) parteAtual = partes.push(heading) - 1;
       indiceDaParte = parteAtual;
     } else {
       const nome = config.partes_por_layout?.[layout];
       if (nome && !partes.includes(nome)) partes.push(nome);
       indiceDaParte = nome ? partes.indexOf(nome) : -1;
     }
-    const campoDePassos = layoutDef?.campos.find((c) => c.passos);
-    const itens = campoDePassos ? campos[campoDePassos.nome] : undefined;
-    const slide: Slide = {
+    const lists = (layoutDef?.campos ?? []).flatMap((field) => {
+      const items = campos[field.nome];
+      const limit = typeof field.porPagina === "number" ? field.porPagina : field.porPagina?.[proporcao];
+      if ((field.tipo !== "lista" && field.tipo !== "objetos") || !Array.isArray(items)
+        || limit === undefined || !Number.isSafeInteger(limit) || limit <= 0) return [];
+      const heading = field.repetirPrimeiro && limit > 1 ? items.slice(0, 1) : [];
+      return [{ name: field.nome, heading, items: items.slice(heading.length), size: limit - heading.length }];
+    });
+    const total = Math.max(1, ...lists.map(({ items, size }) => Math.ceil(items.length / size)));
+    const stepField = layoutDef?.campos.find((field) => field.passos)?.nome;
+    const base: Slide = {
       tema,
+      proporcao,
       layout,
       campos,
       corpo: typeof corpo === "string" ? corpo.trim() : "",
       fala: texto(fala),
       parte: indiceDaParte,
       rotulo: texto(rotulo) || config.rotulos?.[layout] || layoutDef?.rotulo || "",
-      passos: Array.isArray(itens) ? itens.length : 0,
+      passos: 0,
       avisos,
     };
-    if (Array.isArray(anotacoes) && anotacoes.length) slide.anotacoes = anotacoes;
-    return slide;
+    return Array.from({ length: total }, (_, pageIndex) => {
+      const pagina = pageIndex + 1;
+      const fields = { ...campos };
+      const itemOffsets: Record<string, number> = {};
+      for (const { name, heading, items } of lists) {
+        const baseSize = Math.floor(items.length / total);
+        const remainder = items.length % total;
+        // Count one extra item for each preceding page that received one.
+        const offset = pageIndex * baseSize + Math.min(pageIndex, remainder);
+        const pageSize = baseSize + (pageIndex < remainder ? 1 : 0);
+        fields[name] = [...heading, ...items.slice(offset, offset + pageSize)];
+        itemOffsets[name] = offset;
+      }
+      const steps = stepField ? fields[stepField] : undefined;
+      const slide: Slide = {
+        ...base, campos: fields, continuacao: { pagina, total, origem }, itemOffsets,
+        fala: pagina === 1 ? base.fala : "", passos: Array.isArray(steps) ? steps.length : 0,
+      };
+      const strokes = Array.isArray(anotacoes) ? anotacoes.filter((stroke) => (stroke?.pagina ?? 1) === pagina && stroke) : [];
+      if (strokes.length) slide.anotacoes = strokes;
+      return slide;
+    });
   });
   const pedido = config.camera ?? true;
   const camera = pedido === false || pedido === "false" ? "" : pedido === "esquerda" ? "esquerda" : "direita";
   return {
-    id, camera, marca: marcaDoProjeto(config, id), etiqueta: texto(config.etiqueta),
+    id, tema: temaDoProjeto, proporcao: proporcaoDoProjeto, camera, marca: marcaDoProjeto(config, id), etiqueta: texto(config.etiqueta),
     titulo: texto(config.titulo) || id, partes, slides,
     acento: isHexColor(config.acento) ? config.acento : undefined,
     estilo: resolveProjectStyle(config.estilo, pasta, id),
@@ -131,9 +172,9 @@ export function montarDoProjeto(id: string, pasta: string): Apresentacao {
 }
 
 /** Loads a presentation of the folder by id. Returns `null` when it does not exist. */
-export function carregarApresentacao(pasta: string, id: string): Apresentacao | null {
+export function carregarApresentacao(pasta: string, id: string, ratio?: Proporcao): Apresentacao | null {
   const achada = listarPastas(pasta).find((p) => p.id === id);
-  return achada ? montarDoProjeto(id, achada.caminho) : null;
+  return achada ? montarDoProjeto(id, achada.caminho, ratio) : null;
 }
 
 /** Folder of a presentation, to serve its media files and save its drawings. */
@@ -142,7 +183,7 @@ export function pastaDaApresentacao(pasta: string, id: string): string | null {
 }
 
 /** Loads the folder as a collection, with a summary of each presentation. */
-export function carregarColecao(pasta: string): Colecao {
+export function carregarColecao(pasta: string, ratio?: Proporcao): Colecao {
   const config = lerConfiguracao(pasta);
   return {
     titulo: config.titulo ?? basename(pasta),
@@ -152,7 +193,7 @@ export function carregarColecao(pasta: string): Colecao {
     duracaoMinutos: config.duracao_minutos ?? 0,
     marca: marcaDoProjeto(config),
     apresentacoes: listarPastas(pasta).map((p) => {
-      const a = montarDoProjeto(p.id, p.caminho);
+      const a = montarDoProjeto(p.id, p.caminho, ratio);
       return {
         id: a.id,
         etiqueta: a.etiqueta,

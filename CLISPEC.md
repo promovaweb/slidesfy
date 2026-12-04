@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refazendo o visual a cada aula. Com o Slidesfy, um agente escreve o projeto inteiro num arquivo, o `slidesfy.json`, a partir de um roteiro ou de um texto, no tema escolhido. O binário serve a apresentação no navegador, com um painel para o apresentador anotar e desenhar ao vivo, e guarda as anotações e as lousas no mesmo arquivo. Os temas 16:9 deixam um canto livre para a câmera da aula gravada; os temas 4:3 usam a tela inteira. O binário não fala com serviços externos; o YouTube e os posts do X carregam no navegador, na hora da apresentação.
+Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido e grava o projeto em `slidesfy.json`. O Slidesfy serve a apresentação no navegador e grava as anotações e lousas no mesmo arquivo. O painel salva a proporção em 16:9 ou 6:5 e atualiza a janela do público. Em 16:9, o slide reserva um canto para a câmera. O navegador carrega os vídeos do YouTube e os posts do X durante a apresentação.
 
 ## Audiences
 
@@ -17,7 +17,7 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 
 ## Out of scope
 
-- Editor visual de slides: quem escreve o projeto é o agente.
+- Edição visual de slides. O agente escreve o projeto em `slidesfy.json`.
 - Projetos em Markdown com frontmatter, o formato anterior à 0.5.0: não abrem mais.
 - Vários projetos servidos ao mesmo tempo: um projeto por vez, na porta 4321.
 - Exportação para PowerPoint ou Keynote: o Slidesfy exporta PNG e PDF.
@@ -29,10 +29,10 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | Command | Função | Options | `data` no `--json` | Exit codes | Credenciais |
 | --- | --- | --- | --- | --- | --- |
 | `init [dir]` | Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, and the asset folders. | `--theme <theme>`, `--title <title>` | `{ dir, theme, title, files }` | 2, 3 | nenhuma |
-| `serve [dir]` | Serve the presentations of a slides directory: library, audience window, presenter panel and print view. | `--port <port>`, `--dev` | `{ dir, port, url, title, presentations }` | 6 | nenhuma |
-| `doctor [dir]` | Diagnose every slide of a slides directory and the local environment, without changing files. | `--env` | `{ slides, environment, ok }` | 7, 10 | nenhuma |
+| `serve [dir]` | Serve the presentations of a slides directory: library, audience window, presenter panel and print view. | `--port <port>`, `--dev` (só `localhost`) | `{ dir, port, url, title, presentations, urls: [{ label, presenter, audience }] }` | 2, 6, 130 | nenhuma |
+| `doctor [dir]` | Diagnose every slide of a slides directory and the local environment, without changing files. | `--env`, `--fit`, `--ratio <16:9\|6:5>` | `{ slides, environment, ok }` | 2, 3, 10, 11 | nenhuma |
 | `themes [theme]` | List the slide themes, or show the layouts and fields of one theme. | nenhuma | lista de temas ou o tema | 6 | nenhuma |
-| `export [dir]` | Export the slides of a project or library: one PNG per slide and one PDF per presentation. | `--format <png|pdf|all>`, `--out <dir>`, `--notes` | `{ dir, out, format, presentations }` | 11 | nenhuma |
+| `export [dir]` | Export the slides of a project or library: one PNG per slide and one PDF per presentation. | `--format <png\|pdf\|all>`, `--out <dir>`, `--notes`, `--ratio <16:9\|6:5>` | `{ dir, out, format, presentations }` | 2, 6, 7, 10, 11, 130 | nenhuma |
 | `schema` | Print the JSON Schema of slidesfy.json, with every layout and field of every theme. | nenhuma | o JSON Schema | nenhum | nenhuma |
 | `tui`, `about`, `config`, `credentials`, `mcp`, `skill`, `completion` | Commands do Termfy Starter Kit. | as do kit | as do kit | as do kit | as do kit |
 
@@ -48,10 +48,10 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 
 | Tipo | Nome | Função | Efeito |
 | --- | --- | --- | --- |
-| tool | `slides_doctor` | diagnóstico de um projeto, com achados por slide | `read` |
+| tool | `slides_doctor` | diagnóstico de um projeto, com achados por slide, `fit` e `ratio` opcionais | `read` |
 | tool | `slides_schema` | JSON Schema do `slidesfy.json` | `read` |
-| tool | `slides_export` | exporta PNG por slide e PDF único | `write` |
-| tool | `themes_list` | temas com proporção e layouts | `read` |
+| tool | `slides_export` | exporta PNG por slide e PDF único, com `ratio` opcional | `write` |
+| tool | `themes_list` | temas com proporções, tamanhos e layouts | `read` |
 | tool | `theme_show` | layouts e campos de um tema | `read` |
 
 ### Settings
@@ -66,10 +66,10 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | Chave | Função |
 | --- | --- |
 | `titulo`, `descricao`, `etiqueta` | identidade da apresentação |
-| `tema`, `acento`, `duracao_minutos`, `camera`, `rotulos`, `partes_por_layout` | configurações |
+| `tema`, `proporcao`, `acento`, `duracao_minutos`, `camera`, `rotulos`, `partes_por_layout` | configurações. `proporcao` aceita `"16:9"` e `"6:5"`. |
 | `marca` | nome, logos e cores por papel |
 | `estilo` | cores e fontes por nome padrão, gerais ou por tema, e arquivos de fonte |
-| `slides[]` | `layout`, campos do layout, `tema`, `fala`, `parte`, `rotulo`, `corpo`, `som`, `audio`, `anotacoes` |
+| `slides[]` | `layout`, campos do layout, `tema`, `proporcao` fixa, `fala`, `parte`, `rotulo`, `corpo`, `som`, `audio`, `anotacoes` |
 
 ## Specs
 
@@ -84,11 +84,14 @@ Quem dá aulas, cursos e palestras perde tempo montando slides num editor e refa
 | 0007 | Tema changelog | done |
 | 0008 | Exportação em PNG e PDF | done |
 | 0009 | Cores e fontes configuráveis (estilo) | done |
+| 0010 | Paginação sem zoom e abertura de seção no changelog | in progress |
+| 0011 | Proporção escolhida no painel em todos os temas | in progress |
+| 0012 | Endereços de acesso na rede | done |
 
 ## Notes
 
 - 2026-12-01: visão macro registrada depois das entregas 0.1.0 a 0.5.0, a pedido de Luiz; as specs 0001 a 0006 descrevem o que já foi entregue.
 - 2026-12-01: o projeto em JSON segue o pedido de Luiz, que prefere um arquivo escrito por agentes; a regra do Hub de configuração em TOML não se aplica ao `slidesfy.json`.
 - 2026-12-01: tema `changelog` para os vídeos de changelog (spec 0007).
-- 2026-12-01: tema `changelog-4x3`, pasta `examples/` e exportação em PNG e PDF (spec 0008), na 0.7.0.
+- 2026-12-01: pasta `examples/` e exportação em PNG e PDF (spec 0008), na 0.7.0.
 - 2026-12-01: trabalho registrado na lista `slidesfy` do ClickUp (1400510000005894).

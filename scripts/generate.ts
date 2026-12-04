@@ -6,7 +6,7 @@
  * showcase README files and the JSON Schema in `schema/slidesfy.schema.json`.
  * Usage: `bun run themes:generate`, in the Slidesfy folder.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { temas } from "../src/slides/themes/definicoes.ts";
 import { camposGerais, type CampoDef, type LayoutDef, type TemaDef } from "../src/slides/themes/tipos.ts";
@@ -25,7 +25,14 @@ const formas: Record<string, string> = {
   codigo: "texto com quebras de linha (\\n)",
   imagem: "mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito }",
 };
-const linhaDeCampo = (c: CampoDef) => `| \`${c.nome}\` | ${formas[c.tipo]}${c.chaves ? ` com as chaves ${c.chaves.map((k) => `\`${k}\``).join(" e ")}` : ""} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${c.passos ? " Os itens entram um por vez a cada avanço." : ""} |`;
+const linhaDeCampo = (c: CampoDef) => {
+  const keys = c.chaves ? ` com as chaves ${c.chaves.map((key) => `\`${key}\``).join(" e ")}` : "";
+  const steps = c.passos ? " Os itens entram um por vez a cada avanço." : "";
+  const limit = typeof c.porPagina === "number" ? String(c.porPagina) : Object.entries(c.porPagina ?? {})
+    .map(([ratio, count]) => `${count} em ${ratio}`).join(" e ");
+  const pagination = limit ? ` Cabem ${limit} por página. O excedente vira página de continuação automática.` : "";
+  return `| \`${c.nome}\` | ${formas[c.tipo]}${keys} | ${c.obrigatorio ? "sim" : "não"} | ${c.descricao}${steps}${pagination} |`;
+};
 const json = (valor: unknown) => JSON.stringify(valor, null, 2);
 
 const traditionalExample = "Em `capa` e `convite`, troque `fundo-inverso`, `titulo-inverso` e `grafismo-primario`. Em `citacao` e `parte`, use `fundo-profundo`. O `fundo` aparece nas páginas claras, como `ideia`, ou nas páginas corridas de um tema escuro.";
@@ -35,7 +42,6 @@ const layoutExamples: Record<string, string> = {
   dark: traditionalExample + " Em `comparacao`, `superficie-forte` colore o cartão de destaque.",
   chalkboard: traditionalExample + " `aviso`, `info` e `destaque-secundario` são os realces de giz. `grafismo-contorno` e `grafismo-contorno-interno` mudam a moldura.",
   changelog: articleExample,
-  "changelog-4x3": articleExample,
   classic: "Na capa, `fundo-inverso` colore a página e `acento-forte` colore a faixa lateral. Em `imagem`, `superficie` e `borda` definem a área da figura.",
   editorial: "Em `abertura`, `acento-forte` colore o contorno do numeral. Em `texto`, `linha` define a divisória. Em `dados`, `acento-contraste` realça os números.",
   minimal: "Em `palavra`, `fundo` colore a página e `titulo` colore a palavra. Em `imagem-cheia`, `fundo-profundo` colore a base da legenda.",
@@ -46,7 +52,7 @@ const layoutExamples: Record<string, string> = {
 
 /** Ready-to-copy project override shown in the theme model and its customization guide. */
 function exampleStyle(theme: TemaDef): ProjetoJson["estilo"] {
-  const dark = ["dark", "chalkboard", "technical", "changelog", "changelog-4x3"].includes(theme.id);
+  const dark = ["dark", "chalkboard", "technical", "changelog"].includes(theme.id);
   return {
     temas: {
       [theme.id]: {
@@ -131,6 +137,14 @@ function modelo(tema: TemaDef): ProjetoJson {
   };
 }
 
+/** Lists the native canvas sizes in default-first order. */
+function formatSizes(tema: TemaDef): string {
+  return tema.proporcoes.map((ratio) => {
+    const { largura, altura } = tema.tamanhos[ratio];
+    return `${ratio} (${largura} × ${altura})`;
+  }).join(" e ");
+}
+
 function skill(tema: TemaDef): string {
   const nomes = tema.layouts.map((l) => l.nome).join(", ");
   const layouts = tema.layouts.map((l) => `### \`${l.nome}\`
@@ -158,7 +172,7 @@ ${json(slideDe(l, false))}
 
   return `---
 name: slidesfy-theme-${tema.id}
-description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporção ${tema.proporcao}. Layouts ${nomes}, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporções ${tema.proporcoes.join(" e ")}. Layouts ${nomes}, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema ${tema.nome}
@@ -174,7 +188,7 @@ Esta skill e o modelo são gerados por \`bun run themes:generate\` a partir de \
 | Item | Valor |
 | --- | --- |
 | Identificador | \`${tema.id}\` |
-| Proporção | ${tema.proporcao}, desenhado em ${tema.largura} × ${tema.altura} |
+| Proporções | ${formatSizes(tema)}. Padrão ${tema.proporcoes[0]}. |
 | Layouts | ${tema.layouts.length}, mais os universais \`lousa\`, \`video\`, \`tweet\` e \`audio\` |
 
 ${tema.aparencia}
@@ -192,6 +206,8 @@ ${json({ $schema: ENDERECO_DO_SCHEMA, versao: 1, titulo: "Título da apresentaç
 \`\`\`
 
 O tema de um slide vem do campo \`tema\` do próprio slide e, sem ele, do \`tema\` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com \`slidesfy schema\` (JSON Schema) e \`slidesfy doctor\`.
+
+A chave \`proporcao\` no projeto escolhe o formato padrão dos slides. A mesma chave em um slide fixa o formato dele. Você também pode trocar a proporção do projeto no painel.
 
 ${customization(tema)}
 
@@ -253,7 +269,7 @@ ${tema.cuidados.map((c) => `- ${c}`).join("\n")}
 
 1. Rode \`slidesfy doctor <pasta>\`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP \`slides_doctor\` dá o mesmo diagnóstico.
 2. Suba \`slidesfy serve <pasta>\` e abra \`/imprimir\` para ver todos os slides sem animação.
-3. Abra \`/painel\` e passe pelos slides lendo a \`fala\`. Nos temas 16:9, o contorno tracejado mostra a área da câmera; os temas 4:3 usam a tela inteira.
+3. Abra \`/painel\` e passe pelos slides lendo a \`fala\`. Em 16:9, o contorno tracejado mostra a área da câmera. Em 6:5, o slide usa a tela inteira.
 4. A vitrine deste tema fica em \`themes/${tema.id}/\`, com o projeto de exemplo e os prints reais de cada layout em \`preview/\`.
 `;
 }
@@ -280,18 +296,27 @@ const imagemDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16
 /** Generic product mark used as the system logo in the changelog showcase. Not a real brand. */
 const logoDeExemplo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="62" fill="none" stroke="#003E51" stroke-width="16"/><ellipse cx="100" cy="100" rx="92" ry="34" fill="none" stroke="#01E3C4" stroke-width="12" transform="rotate(-24 100 100)"/><circle cx="100" cy="100" r="22" fill="#003E51"/></svg>`;
 
-/** Name of the print of a layout, the same that scripts/previews.ts writes. */
-const print = (i: number, layout: string) => `preview/${String(i + 1).padStart(2, "0")}-${layout}.png`;
+/** Links to an existing preview, including one from before the layout order changed. */
+function themePreviews(theme: TemaDef) {
+  const folder = join(raiz, "themes", theme.id, "preview");
+  const files = existsSync(folder) ? readdirSync(folder).filter((file) => /^\d+-[\w-]+\.png$/.test(file)).sort() : [];
+  return theme.layouts.map(({ nome }, index) => {
+    const expected = `${String(index + 1).padStart(2, "0")}-${nome}.png`;
+    const file = files.includes(expected) ? expected : files.findLast((name) => name.replace(/^\d+-/, "") === `${nome}.png`);
+    return file ? `preview/${file}` : undefined;
+  });
+}
 const tick = "`";
 const codigo = (texto: string) => tick + texto + tick;
 
 /** README of a theme folder in the showcase: appearance, use and every layout with its print and fields. */
 function leiaMe(tema: TemaDef): string {
+  const previews = themePreviews(tema);
+  const capa = previews.find((path) => path);
   const layouts = tema.layouts.map((l, i) => [
     `### ${codigo(l.nome)}`,
     "",
-    `![Layout ${l.nome} do tema ${tema.nome}](${print(i, l.nome)})`,
-    "",
+    ...(previews[i] ? [`![Layout ${l.nome} do tema ${tema.nome}](${previews[i]})`, ""] : []),
     `${l.descricao} Use para: ${l.quandoUsar.charAt(0).toLowerCase()}${l.quandoUsar.slice(1)}`,
     "",
     "| Campo | Forma | Obrigatório |",
@@ -301,10 +326,9 @@ function leiaMe(tema: TemaDef): string {
   return [
     `# Tema ${tema.nome}`,
     "",
-    `${tema.descricao} Proporção ${tema.proporcao}, desenhado em ${tema.largura} × ${tema.altura}.`,
+    `${tema.descricao} Proporções ${formatSizes(tema)}. Padrão ${tema.proporcoes[0]}.`,
     "",
-    `![Capa do tema ${tema.nome}](${print(0, tema.layouts[0]!.nome)})`,
-    "",
+    ...(capa ? [`![Capa do tema ${tema.nome}](${capa})`, ""] : []),
     tema.aparencia,
     "",
     "## Quando usar",
@@ -314,6 +338,8 @@ function leiaMe(tema: TemaDef): string {
     "## Como usar",
     "",
     `No ${codigo("slidesfy.json")} do projeto, ${codigo(`"tema": "${tema.id}"`)}. Em um slide só, ${codigo(`"tema": "${tema.id}"`)} no objeto do slide. O projeto de exemplo deste tema está em [slidesfy.json](slidesfy.json), com um slide de cada layout, e a skill ${codigo(`slidesfy-theme-${tema.id}`)} traz o modelo completo para um agente escrever os slides.`,
+    "",
+    `Use o seletor do painel ou a chave ${codigo("proporcao")} para trocar de formato. As prévias do formato padrão ficam em ${codigo("preview/")}. Depois de rodar ${codigo("bun run themes:previews")}, as do outro formato ficam em um subdiretório ${codigo("16x9/")} ou ${codigo("6x5/")}.`,
     "",
     customization(tema),
     "",
@@ -330,13 +356,17 @@ function leiaMe(tema: TemaDef): string {
 
 /** Showcase README: one block per theme, with the cover, the ratio and the link to the folder. */
 function vitrine(): string {
-  const blocos = Object.values(temas).map((tema) => [
-    `## [${tema.nome}](${tema.id}/)`,
-    "",
-    `[![Capa do tema ${tema.nome}](${tema.id}/${print(0, tema.layouts[0]!.nome)})](${tema.id}/)`,
-    "",
-    `${tema.descricao} Proporção ${tema.proporcao}, ${tema.layouts.length} layouts: ${tema.layouts.map((l) => codigo(l.nome)).join(", ")}.`,
-  ].join("\n")).join("\n\n");
+  const blocos = Object.values(temas).map((tema) => {
+    const capa = themePreviews(tema).find((path) => path);
+    return [
+      `## [${tema.nome}](${tema.id}/)`,
+      "",
+      ...(capa ? [`[![Capa do tema ${tema.nome}](${tema.id}/${capa})](${tema.id}/)`, ""] : []),
+      `${tema.descricao} Proporções ${formatSizes(tema)}.`,
+      "",
+      tema.layouts.map((l) => codigo(l.nome)).join(", ") + ".",
+    ].join("\n");
+  }).join("\n\n");
   return [
     "# Temas do Slidesfy",
     "",

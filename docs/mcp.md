@@ -20,10 +20,10 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 
 | Tool | Entrada | Saída |
 | --- | --- | --- |
-| `slides_doctor` | `dir` | diagnóstico do projeto, com achados por slide; `isError: true` se algum slide falha |
-| `slides_export` | `dir?`, `format?`, `out?`, `notes?` | grava os arquivos e devolve `{ dir, out, format, presentations }` |
+| `slides_doctor` | `dir`, `fit?`, `ratio?` | diagnóstico do projeto, com páginas por slide de origem e `isError: true` se algum slide falhar |
+| `slides_export` | `dir?`, `format?`, `out?`, `notes?`, `ratio?` | grava os arquivos e devolve `{ dir, out, format, presentations }` |
 | `slides_schema` | nenhum | JSON Schema do `slidesfy.json`, com todos os layouts e campos de todos os temas |
-| `themes_list` | nenhuma | temas com proporção, tamanho e nomes dos layouts |
+| `themes_list` | nenhuma | temas com proporção padrão, tamanhos disponíveis e nomes dos layouts |
 | `theme_show` | `theme` | aparência, uso, cuidados, roteiro e campos de cada layout; `isError` quando o tema não existe |
 | `doctor` | nenhuma | `{ checks, ok }` do ambiente; `isError: true` se houver `fail` |
 | `about` | nenhuma | identity, runtime, platform, data directory e credits |
@@ -33,7 +33,19 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 | `config_get` | `key` | valor da key; `isError` quando não existe |
 | `credentials_status` | nenhuma | file, master key source, count e names |
 
+A tool `slides_doctor` aceita `fit: true` para renderizar as páginas em Chrome
+ou Chromium em modo headless. Um estouro de layout gera um achado com `slide`,
+`page` e `layout`. `slide` identifica a origem no JSON e `page` identifica a
+página dentro desse slide, ambos a partir de 1.
+
+As duas tools aceitam `ratio: "16:9"` ou `ratio: "6:5"` para escolher a
+proporção do projeto durante a chamada. A proporção fixa de um slide tem
+prioridade. O diagnóstico retorna a proporção do projeto em
+`presentations[].ratio`.
+Nesse caso, `slides_doctor` retorna um aviso em `collectionIssues`.
+
 A tool `slides_export` grava arquivos e pode substituir saídas de mesmo nome.
+Cada apresentação inclui `overflows`, com os mesmos campos de localização.
 Aceita os mesmos valores e padrões de `slidesfy export`. Em caso de falha,
 retorna `isError: true` com a mensagem. O servidor protege os valores das
 credenciais em todas as tools.

@@ -98,7 +98,7 @@ export const initCommand: Command = {
     const data = { dir, theme: theme.id, title, files: [projectPath, join(dir, "assets", "README.md")] };
     const text = [
       `✓ Slidesfy project created in ${dir}`,
-      `  theme ${theme.nome} (${theme.id}), ${theme.proporcao}`,
+      `  theme ${theme.nome} (${theme.id}), ${theme.proporcoes[0]}`,
       `  ${projectPath}`,
       `  ${join(dir, "assets")}/  brand, images and videos`,
       "",

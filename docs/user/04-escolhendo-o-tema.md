@@ -2,9 +2,9 @@
 
 O tema decide a aparência e a estrutura dos slides. Cada tema tem layouts próprios, com campos próprios. Por isso a escolha vem antes da escrita: os slides seguem os layouts do tema escolhido.
 
-## Os onze temas
+## Os dez temas
 
-| Tema | Proporção | Quando usar |
+| Tema | Proporção padrão | Quando usar |
 | --- | --- | --- |
 | `default` | 16:9 | Aula da Promovaweb, sala clara, material que vira PDF. |
 | `dark` | 16:9 | Palco, sala escura, vídeo com o apresentador sobreposto. |
@@ -13,12 +13,11 @@ O tema decide a aparência e a estrutura dos slides. Cada tema tem layouts próp
 | `technical` | 16:9 | Programação, comandos e configuração. |
 | `pitch` | 16:9 | Venda de um plano, curso ou serviço. |
 | `minimal` | 16:9 | Fala curta, com a voz carregando o conteúdo. |
-| `classic` | 4:3 | Projetor 4:3 e treinamento presencial. |
-| `poster` | 4:3 | Abertura de evento, vinheta, peça em 4:3. |
+| `classic` | 6:5 | Aulas e treinamentos presenciais. |
+| `poster` | 6:5 | Abertura de evento, vinheta, peça em 6:5. |
 | `changelog` | 16:9 | Vídeo de changelog de uma versão de sistema. |
-| `changelog-4x3` | 4:3 | O vídeo de changelog em 4:3. |
 
-O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a aparência. Os outros oito têm layouts pensados para o próprio uso. O changelog e o changelog-4x3 também dividem os mesmos layouts, em 16:9 e em 4:3.
+O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a aparência. Os outros sete têm layouts próprios. Em qualquer tema, use o seletor do painel para escolher 16:9 ou 6:5.
 
 ![Slide de código do tema Technical](imagens/tecnico-03-codigo.png)
 
@@ -28,9 +27,9 @@ O default, o dark e o chalkboard compartilham os mesmos 18 layouts e mudam só a
 
 ![Lista de prática do tema Chalkboard](imagens/lousa-08-pratica.png)
 
-![Duas colunas do tema Classic, em 4:3](imagens/classico-04-duas-colunas.png)
+![Duas colunas do tema Classic](imagens/classico-04-duas-colunas.png)
 
-![Número do tema Poster, em 4:3](imagens/cartaz-03-numero.png)
+![Número do tema Poster](imagens/cartaz-03-numero.png)
 
 ![Palavra do tema Minimal](imagens/minimo-03-palavra.png)
 
@@ -47,7 +46,7 @@ A saída lista cada layout com o uso e os campos, com um asterisco nos obrigató
 
 ## Misturar temas
 
-Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha de partes e a área da câmera continuam em todos os slides.
+Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha continua acompanhando as partes da aula. A área da câmera aparece nos slides em 16:9.
 
 ## O que todos os temas têm em comum
 

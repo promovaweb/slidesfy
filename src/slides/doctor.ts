@@ -8,14 +8,15 @@
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
-import { carregarApresentacao, carregarColecao, lerConfiguracao, listarPastas, pastaDaApresentacao } from "./content.ts";
-import { legacyThemeIds, temas } from "./themes/definicoes.ts";
+import { lerConfiguracao, listarPastas, montarDoProjeto } from "./content.ts";
+import { resolveThemeId, temas } from "./themes/definicoes.ts";
 import { universais } from "./universais.ts";
 import { ARQUIVO_DO_PROJETO, lerProjetoJson, temProjetoJson } from "./projeto.ts";
 import { campoDeMidia } from "./midia.ts";
 import { BRAND_COLOR_ROLES, isRemote, projectFile, resolveMedia } from "./media.ts";
-import { camposGerais } from "./themes/tipos.ts";
+import { camposGerais, isRatio, type Proporcao } from "./themes/tipos.ts";
 import { resolveProjectStyle } from "./style.ts";
+import { inspectSlideFit } from "./export.ts";
 
 /** Severity of a finding. `fail` breaks the slide; `warn` is worth a look. */
 export type Level = "fail" | "warn";
@@ -23,8 +24,10 @@ export type Level = "fail" | "warn";
 /** One finding about a slide or about the collection. */
 export interface SlideIssue {
   level: Level;
-  /** Slide position, starting at 1. Absent for findings about the presentation itself. */
+  /** Source slide position, starting at 1. Absent for presentation-level findings. */
   slide?: number;
+  /** Rendered page within the source slide, for browser fit findings. */
+  page?: number;
   theme?: string;
   layout?: string;
   message: string;
@@ -35,8 +38,11 @@ export interface PresentationReport {
   id: string;
   title: string;
   slides: number;
+  /** Number of rendered pages for each source slide. */
+  slidePages: { slide: number; pages: number; layout: string }[];
   parts: number;
   themes: string[];
+  ratio: Proporcao;
   issues: SlideIssue[];
   /** `fail` when any issue fails, `warn` when only warnings, `ok` otherwise. */
   status: "ok" | Level;
@@ -60,8 +66,15 @@ export interface SlidesReport {
 
 const generalFields = new Set(camposGerais.map((c) => c.nome));
 
+/** Reports an invalid ratio stored in a project file. */
+function ratioIssue(value: unknown, field: string): SlideIssue | undefined {
+  if (value !== undefined && !isRatio(value)) {
+    return { level: "fail", message: `${field} must be "16:9" or "6:5". Got ${JSON.stringify(value)}.` };
+  }
+}
+
 /** Diagnoses every presentation of a slides directory. */
-export function diagnoseSlides(dirInput: string): SlidesReport {
+export function diagnoseSlides(dirInput: string, ratio?: Proporcao): SlidesReport {
   const dir = resolve(dirInput);
   const collectionIssues: SlideIssue[] = [];
   if (!existsSync(dir)) collectionIssues.push({ level: "fail", message: `Directory not found: ${dir}` });
@@ -81,13 +94,18 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
   if (existsSync(dir) && candidates.length === 0) collectionIssues.push({ level: "fail", message: `No ${ARQUIVO_DO_PROJETO} in the directory or its subdirectories: run slidesfy init to start a project.` });
 
   const presentations: PresentationReport[] = folders.map(({ id, caminho: folder }) => {
-    const presentation = carregarApresentacao(dir, id)!;
-    const settings = lerConfiguracao(folder);
+    const presentation = montarDoProjeto(id, folder, ratio);
+    const settings = lerProjetoJson(folder)!;
     const issues: SlideIssue[] = [];
     if (presentation.slides.length === 0) issues.push({ level: "fail", message: "slidesfy.json has no slide." });
     if (!settings.titulo) issues.push({ level: "warn", message: "No titulo in slidesfy.json: the folder name is used as title." });
-    if (settings.tema && legacyThemeIds[settings.tema]) issues.push({ level: "warn", message: `Theme ${settings.tema} was renamed to ${legacyThemeIds[settings.tema]}: update tema in slidesfy.json.` });
-    else if (settings.tema && !temas[settings.tema]) issues.push({ level: "fail", message: `Unknown project theme: ${settings.tema}` });
+    if (settings.tema) {
+      const theme = resolveThemeId(settings.tema);
+      if (theme !== settings.tema) issues.push({ level: "warn", message: `Theme ${settings.tema} was renamed to ${theme}: update tema in slidesfy.json.` });
+      else if (!Object.hasOwn(temas, theme)) issues.push({ level: "fail", message: `Unknown project theme: ${theme}` });
+    }
+    const projectRatioIssue = ratioIssue(settings.proporcao, "Project proporcao");
+    if (projectRatioIssue) issues.push(projectRatioIssue);
     const camera = settings.camera;
     if (camera !== undefined && camera !== true && camera !== false && camera !== "direita" && camera !== "esquerda" && camera !== "false") {
       issues.push({ level: "warn", message: `camera should be "direita", "esquerda" or false; got ${JSON.stringify(camera)}` });
@@ -103,8 +121,12 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
       else if (!/^#[0-9a-f]{3,8}$/i.test(String(value))) issues.push({ level: "fail", message: `Brand color ${role} should be hexadecimal, like #15626A; got ${JSON.stringify(value)}` });
     }
     resolveProjectStyle(settings.estilo, folder, id, (message) => issues.push({ level: "warn", message }));
-    presentation.slides.forEach((slide, index) => {
-      const at = { slide: index + 1, theme: slide.tema, layout: slide.layout };
+    const firstPages = presentation.slides.filter((slide) => (slide.continuacao?.pagina ?? 1) === 1);
+    firstPages.forEach((slide, index) => {
+      const at = { slide: (slide.continuacao?.origem ?? index) + 1, theme: slide.tema, layout: slide.layout };
+      const source = settings.slides[at.slide - 1];
+      const slideRatioIssue = ratioIssue(source?.proporcao, "Slide proporcao");
+      if (slideRatioIssue) issues.push({ ...slideRatioIssue, ...at });
       for (const aviso of slide.avisos) issues.push({ level: "fail", ...at, message: aviso });
       const layout = universais[slide.layout] ?? temas[slide.tema]?.layouts.find((l) => l.nome === slide.layout);
       if (layout) {
@@ -132,22 +154,26 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
       id,
       title: presentation.titulo,
       slides: presentation.slides.length,
+      slidePages: firstPages.map((slide, index) => ({
+        slide: (slide.continuacao?.origem ?? index) + 1, pages: slide.continuacao?.total ?? 1, layout: slide.layout,
+      })),
       parts: presentation.partes.length,
       themes: [...new Set(presentation.slides.map((s) => s.tema))],
+      ratio: presentation.proporcao,
       issues,
       status: fail ? "fail" : issues.length ? "warn" : "ok",
     };
   });
 
   const all = [...collectionIssues, ...presentations.flatMap((p) => p.issues)];
-  const collection = existsSync(dir) && folders.length ? carregarColecao(dir) : undefined;
   // Settings shown in the summary: the project itself, or the first project of a library.
   const settings = folders[0] ? lerConfiguracao(folders[0].caminho) : {};
+  const title = folders[0]?.caminho === dir ? settings.titulo : undefined;
   return {
     dir,
     config: candidates.length > 0,
-    title: collection?.titulo ?? (settings.titulo || dir.split("/").pop() || dir),
-    theme: legacyThemeIds[settings.tema ?? ""] ?? settings.tema ?? "default",
+    title: title ?? (basename(dir) || dir),
+    theme: resolveThemeId(settings.tema ?? "default"),
     camera: settings.camera === false || settings.camera === "false" ? "off" : settings.camera === "esquerda" ? "esquerda" : "direita",
     collectionIssues,
     presentations,
@@ -159,6 +185,27 @@ export function diagnoseSlides(dirInput: string): SlidesReport {
     },
     ok: !all.some((i) => i.level === "fail"),
   };
+}
+
+/** Adds browser fit findings to the static report. */
+export async function diagnoseSlidesFit(dir: string, ratio?: Proporcao): Promise<SlidesReport> {
+  const report = diagnoseSlides(dir, ratio);
+  const ids = report.presentations.filter(({ slides }) => slides > 0).map(({ id }) => id);
+  if (ids.length === 0) return report;
+  // A broken project file prevents the server from loading a library. Valid siblings still render individually.
+  const sources = report.collectionIssues.some(({ level }) => level === "fail")
+    ? ids.map((id) => ({ dir: join(report.dir, id), ids: [id] }))
+    : [{ dir: report.dir, ids }];
+  const overflows = await inspectSlideFit(sources, ratio);
+  for (const presentation of report.presentations) {
+    const pages = overflows.get(presentation.id) ?? [];
+    if (!pages.length) continue;
+    presentation.issues.push(...pages.map((page) => ({ ...page, level: "fail" as const, message: "Page does not fit the layout." })));
+    presentation.status = "fail";
+    report.summary.fail += pages.length;
+    report.ok = false;
+  }
+  return report;
 }
 
 /** Renders a report as plain text for the terminal. */
@@ -173,8 +220,15 @@ export function formatSlidesReport(report: SlidesReport): string {
   for (const issue of report.collectionIssues) lines.push(`${mark[issue.level]} ${issue.message}`);
   if (report.collectionIssues.length) lines.push("");
   for (const p of report.presentations) {
-    lines.push(`${mark[p.status]} ${p.id}  ${p.title}  (${p.slides} slides, ${p.parts} parts, theme ${p.themes.join(", ") || report.theme})`);
-    for (const issue of p.issues) lines.push(`    ${mark[issue.level]} ${issue.slide ? `slide ${String(issue.slide).padStart(2, "0")} ${issue.layout ?? ""}: ` : ""}${issue.message}`);
+    lines.push(`${mark[p.status]} ${p.id}  ${p.title}  (${p.slides} slides, ${p.parts} parts, theme ${p.themes.join(", ") || report.theme}, ${p.ratio})`);
+    for (const { slide, pages, layout } of p.slidePages) {
+      lines.push(`    slide ${String(slide).padStart(2, "0")} ${layout}: ${pages} ${pages === 1 ? "page" : "pages"}`);
+    }
+    for (const issue of p.issues) {
+      const page = issue.page === undefined ? "" : `, page ${issue.page}`;
+      const location = issue.slide ? `slide ${String(issue.slide).padStart(2, "0")}${page} ${issue.layout ?? ""}: ` : "";
+      lines.push(`    ${mark[issue.level]} ${location}${issue.message}`);
+    }
   }
   return lines.join("\n");
 }

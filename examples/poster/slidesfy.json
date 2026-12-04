@@ -2,7 +2,7 @@
   "$schema": "../../schema/slidesfy.schema.json",
   "versao": 1,
   "titulo": "A praça cabe numa manhã",
-  "descricao": "Abertura de um encontro fictício de desenho ao ar livre, com o percurso da turma em cartazes 4:3.",
+  "descricao": "Abertura de um encontro fictício de desenho ao ar livre, com o percurso da turma em cartazes 6:5.",
   "etiqueta": "Encontro de desenho",
   "tema": "poster",
   "duracao_minutos": 6,

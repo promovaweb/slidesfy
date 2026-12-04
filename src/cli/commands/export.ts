@@ -1,6 +1,7 @@
 /** Exports the slides of a project or library without opening a visible window. */
 import { ExitCode } from "../../app/exit-codes.ts";
 import { exportFormats, exportSlides, type ExportFormat } from "../../slides/export.ts";
+import { normalizeRatio, proporcoes } from "../../slides/themes/tipos.ts";
 import type { Command } from "../registry.ts";
 
 export const exportCommand: Command = {
@@ -11,6 +12,7 @@ export const exportCommand: Command = {
     { name: "--format", description: "Output format: png, pdf or all. Defaults to all.", default: "all", argument: { name: "format", values: exportFormats } },
     { name: "--out", description: "Output directory. Defaults to export/ inside the input directory.", argument: { name: "folder" } },
     { name: "--notes", description: "Include the speaker notes on each PDF page." },
+    { name: "--ratio", description: "Override the project aspect ratio for this export.", argument: { name: "ratio", values: proporcoes } },
   ],
   examples: ["slidesfy export", "slidesfy export my-project --format pdf --notes --json"],
   exitCodes: [ExitCode.USAGE, ExitCode.NOT_FOUND, ExitCode.PERMISSION, ExitCode.SLIDES, ExitCode.BROWSER_UNAVAILABLE, ExitCode.INTERRUPTED],
@@ -25,6 +27,7 @@ export const exportCommand: Command = {
         format: ctx.options.format as ExportFormat | undefined,
         out: ctx.options.out === undefined ? undefined : String(ctx.options.out),
         notes: Boolean(ctx.options.notes),
+        ratio: normalizeRatio(ctx.options.ratio),
         signal: controller.signal,
         progress: ctx.stderr,
       });

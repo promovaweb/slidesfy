@@ -18,7 +18,8 @@ import { ExitCode } from "./app/exit-codes.ts";
 const argv = process.argv.slice(2);
 
 process.on("SIGINT", () => {
-  process.exit(ExitCode.INTERRUPTED);
+  // Commands with a signal handler finish their own cleanup and result output.
+  if (process.listenerCount("SIGINT") === 1) process.exit(ExitCode.INTERRUPTED);
 });
 
 const noArguments = argv.length === 0;

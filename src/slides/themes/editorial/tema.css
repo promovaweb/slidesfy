@@ -9,7 +9,7 @@
 .sf-ed h2{font-size:104px}
 .sf-ed .ed-fina{margin-top:36px;max-width:1100px;font:400 42px/1.36 var(--f-texto);color:var(--cor-texto-suave)}
 .sf-ed.escuro .ed-fina{color:var(--cor-acento-suave)}
-.ed-capa h2{font-size:170px;line-height:.96;letter-spacing:-.035em;max-width:1500px}
+.ed-capa h2{font-size:140px;line-height:.96;letter-spacing:-.035em;max-width:1500px}
 .ed-capa .ed-barra{width:220px;height:14px;margin-top:48px;background:var(--cor-acento-forte)}
 .ed-manchete h2{font-size:140px;line-height:.98;letter-spacing:-.03em}
 .ed-abertura .corpo{flex-direction:row;align-items:center;justify-content:flex-start;gap:80px}
@@ -35,3 +35,28 @@
 .ed-imagem .ed-foto{position:absolute;right:0;top:0;bottom:0;width:900px}
 .ed-encerramento h2{font-size:150px;line-height:.98}
 .ed-encerramento .ed-link{margin-top:56px;font:700 48px/1 var(--f-titulo);color:var(--cor-acento-forte);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:12px}
+/* 6:5 (spec 0011): the opener stacks the numeral above the title, since the narrower stage cannot hold both side by side at full size */
+[data-proporcao="6:5"] .ed-abertura .corpo{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--e4,40px)}
+[data-proporcao="6:5"] .ed-abertura .ed-numeral{font-size:300px}
+[data-proporcao="6:5"] .ed-abertura h2{font-size:104px}
+/* 6:5: the photo takes the upper half across the full width and the text sits below it, instead of a narrow column beside it */
+[data-proporcao="6:5"] .ed-imagem .ed-foto{left:0;right:0;width:auto;bottom:auto;height:52%}
+[data-proporcao="6:5"] .ed-imagem .corpo{right:var(--margem);top:58%;justify-content:flex-start}
+[data-proporcao="6:5"] .ed-imagem h2{font-size:72px}
+/* 6:5: the figures sit in a 2 × 2 grid so each number keeps its size */
+[data-proporcao="6:5"] .ed-dados .ed-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px}
+[data-proporcao="6:5"] .ed-dados .ed-dados>div,[data-proporcao="6:5"] .ed-dados .ed-dados>div+div{padding:28px 32px 28px 0;border-left:0;border-bottom:2px solid var(--cor-borda)}
+[data-proporcao="6:5"] .ed-dados .ed-dados>div:nth-child(even){padding-left:32px;border-left:2px solid var(--cor-borda)}
+[data-proporcao="6:5"] .ed-dados strong{font-size:150px}
+[data-proporcao="6:5"] .ed-dados h2{font-size:64px}
+[data-proporcao="6:5"] .ed-dados .ed-dados{margin-top:32px}
+[data-proporcao="6:5"] .ed-dados .ed-dados>div,[data-proporcao="6:5"] .ed-dados .ed-dados>div+div{padding-top:20px;padding-bottom:20px}
+[data-proporcao="6:5"] .ed-dados strong{font-size:120px}
+[data-proporcao="6:5"] .ed-dados span{font-size:30px}
+/* 6:5: text and list layouts drop the side column; the headline sits on top and the body takes the full width */
+[data-proporcao="6:5"] .ed-texto .corpo,[data-proporcao="6:5"] .ed-lista .corpo{grid-template-columns:minmax(0,1fr);gap:44px}
+[data-proporcao="6:5"] .ed-texto h2,[data-proporcao="6:5"] .ed-lista h2{font-size:84px}
+[data-proporcao="6:5"] .ed-texto .ed-colunas{font-size:36px}
+[data-proporcao="6:5"] .ed-lista .itens li{font-size:46px;padding:32px 0}
+[data-proporcao="6:5"] .ed-lista .itens .marca{font-size:46px}
+[data-proporcao="6:5"] .ed-destaque blockquote{font-size:96px;max-width:none}

@@ -11,11 +11,13 @@ import { browserInstallCommand, exportSlides, findExportDownload } from "../slid
 import { projectFile, resolveMedia } from "../slides/media.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
-import { carregarApresentacao, carregarColecao, listarPastas, pastaDaApresentacao } from "../slides/content.ts";
+import { carregarApresentacao, carregarColecao, listarPastas, montarDoProjeto, pastaDaApresentacao, temaPadrao } from "../slides/content.ts";
 import { FALA_DA_LOUSA, FUNDO_PADRAO_DA_LOUSA, LAYOUT_LOUSA } from "../slides/lousa.ts";
 import { ARQUIVO_DO_PROJETO, gravarProjetoJson, lerProjetoJson, type ProjetoJson } from "../slides/projeto.ts";
-import { temas } from "../slides/themes/definicoes.ts";
-import type { Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
+import { resolveThemeId, temas } from "../slides/themes/definicoes.ts";
+import { isRatio, type Proporcao } from "../slides/themes/tipos.ts";
+import type { Continuacao, Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
+import { remapPosition } from "./app/navegacao.ts";
 
 /** Tools accepted in a stroke message. */
 const ferramentas = new Set<FerramentaDeTraco>(["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis", "texto"]);
@@ -42,6 +44,8 @@ export interface ServerOptions {
   dev?: boolean;
   /** Loopback server for static rendering, without write routes or file watchers. */
   renderOnly?: boolean;
+  /** Temporary ratio for a static render. Never written to the project. */
+  ratio?: Proporcao;
 }
 
 /** A running presentation server. */
@@ -69,12 +73,14 @@ export function startServer(options: ServerOptions): RunningServer {
   if (!existsSync(pasta)) {
     throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   }
-  const colecao = carregarColecao(pasta);
+  const ratio = options.renderOnly ? options.ratio : undefined;
+  const colecao = carregarColecao(pasta, ratio);
   if (!colecao.apresentacoes.length) throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   /** Posição de cada apresentação, guardada para a janela que abre depois já entrar no slide certo. */
   const estados = new Map<string, Estado>();
-  /** Desenhos de cada apresentação, por slide, guardados enquanto o servidor roda. */
+  /** Drawings of each presentation, indexed by source slide for persistence. */
   const desenhos = new Map<string, Desenhos>();
+  const pageKeys = new Map<string, Continuacao[]>();
   type Conexao = ServerWebSocket<{ id: string }>;
 
   /** Projects whose saved drawings are already in memory, and the time of the last write of each one. */
@@ -91,12 +97,24 @@ export function startServer(options: ServerOptions): RunningServer {
       lerProjetoJson(base)?.slides.forEach((slide, i) => {
         if (Array.isArray(slide?.anotacoes) && slide.anotacoes.length) daApresentacao[i] = slide.anotacoes;
       });
+      pageKeys.set(id, montarDoProjeto(id, base).slides.map((slide) => slide.continuacao!));
     } catch {
       // An invalid file keeps the drawings in memory; the doctor reports the error.
       return;
     }
     desenhos.set(id, daApresentacao);
     carregados.add(id);
+  }
+
+  /** Projects stored strokes to the rendered page indexes used by every open window. */
+  function drawingsByPage(id: string): Desenhos {
+    const stored = desenhos.get(id);
+    const drawings: Desenhos = {};
+    pageKeys.get(id)?.forEach(({ origem, pagina }, index) => {
+      const strokes = stored?.[origem]?.filter((stroke) => stroke && (stroke.pagina ?? 1) === pagina);
+      if (strokes?.length) drawings[index] = strokes;
+    });
+    return drawings;
   }
 
   /** Copies the drawings in memory into the slides of a project read from disk. */
@@ -155,10 +173,43 @@ export function startServer(options: ServerOptions): RunningServer {
       "/:id/painel": pagina,
       "/:id/imprimir": pagina,
       "/api/apresentacoes/:id/imprimir": pagina,
-      "/api/colecao": () => Response.json(carregarColecao(pasta)),
+      "/api/colecao": () => Response.json(carregarColecao(pasta, ratio)),
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
-        const apresentacao = carregarApresentacao(pasta, pedido.params.id);
+        const apresentacao = carregarApresentacao(pasta, pedido.params.id, ratio);
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+      },
+      "/api/apresentacoes/:id/proporcao": {
+        POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/proporcao">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
+          if (pedido.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+            return Response.json({ erro: "Envie a proporção em JSON." }, { status: 415 });
+          }
+          const corpo = await pedido.json().catch(() => null) as { proporcao?: unknown } | null;
+          const proporcao = corpo?.proporcao;
+          const id = pedido.params.id;
+          const base = pastaDaApresentacao(pasta, id);
+          const projeto = base ? lerProjetoJson(base) : null;
+          if (!base || !projeto) return Response.json({ erro: "Apresentação não encontrada." }, { status: 404 });
+          const tema = resolveThemeId(projeto.tema || temaPadrao);
+          if (!isRatio(proporcao) || !Object.hasOwn(temas, tema) || !temas[tema]!.proporcoes.includes(proporcao)) {
+            return Response.json({ erro: "Escolha uma proporção disponível no tema." }, { status: 400 });
+          }
+
+          const anterior = montarDoProjeto(id, base);
+          projeto.proporcao = proporcao;
+          // A pending pen stroke belongs to the source slide, independently of the new page breaks.
+          gravar(id, base, gravacoes.has(id) ? comDesenhos(id, projeto) : projeto);
+          clearTimeout(gravacoes.get(id));
+          gravacoes.delete(id);
+          carregarDoProjeto(id, base);
+
+          const apresentacao = montarDoProjeto(id, base);
+          const estado = remapPosition(anterior, apresentacao, estados.get(id) ?? { i: 0, p: 0 });
+          estados.set(id, estado);
+          const update = { tipo: "proporcao", apresentacao, estado, desenhos: drawingsByPage(id) };
+          servidor.publish(id, JSON.stringify(update));
+          return Response.json(update);
+        },
       },
       "/api/apresentacoes/:id/exportar": {
         POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/exportar">) => {
@@ -222,13 +273,16 @@ export function startServer(options: ServerOptions): RunningServer {
           const projeto = base ? lerProjetoJson(base) : null;
           if (!base || !projeto) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
           const corpo = (await pedido.json().catch(() => ({}))) as { depois?: unknown };
-          const ultimo = projeto.slides.length - 1;
-          const depois = Number.isInteger(corpo.depois) ? Math.max(-1, Math.min(Number(corpo.depois), ultimo)) : ultimo;
-          const indice = depois + 1;
-          comDesenhos(id, projeto).slides.splice(indice, 0, { layout: LAYOUT_LOUSA, fundo: FUNDO_PADRAO_DA_LOUSA, fala: FALA_DA_LOUSA });
+          if (!carregados.has(id)) carregarDoProjeto(id, base);
+          const pages = pageKeys.get(id) ?? [];
+          const last = pages.length - 1;
+          const depois = Number.isInteger(corpo.depois) ? Math.max(-1, Math.min(Number(corpo.depois), last)) : last;
+          const sourceIndex = (pages[depois]?.origem ?? -1) + 1;
+          comDesenhos(id, projeto).slides.splice(sourceIndex, 0, { layout: LAYOUT_LOUSA, fundo: FUNDO_PADRAO_DA_LOUSA, fala: FALA_DA_LOUSA });
           gravar(id, base, projeto);
           carregarDoProjeto(id, base);
-          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+          const indice = pageKeys.get(id)?.findIndex(({ origem }) => origem === sourceIndex) ?? 0;
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: drawingsByPage(id) }));
           return Response.json({ indice });
         },
       },
@@ -241,11 +295,13 @@ export function startServer(options: ServerOptions): RunningServer {
           const base = pastaDaApresentacao(pasta, id);
           const projeto = base ? lerProjetoJson(base) : null;
           if (!base || !projeto || !Number.isInteger(indice)) return Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
-          if (projeto.slides[indice]?.layout !== LAYOUT_LOUSA) return Response.json({ erro: "Esse slide não é uma lousa." }, { status: 400 });
-          comDesenhos(id, projeto).slides.splice(indice, 1);
+          if (!carregados.has(id)) carregarDoProjeto(id, base);
+          const sourceIndex = pageKeys.get(id)?.[indice]?.origem ?? -1;
+          if (projeto.slides[sourceIndex]?.layout !== LAYOUT_LOUSA) return Response.json({ erro: "Esse slide não é uma lousa." }, { status: 400 });
+          comDesenhos(id, projeto).slides.splice(sourceIndex, 1);
           gravar(id, base, projeto);
           carregarDoProjeto(id, base);
-          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: drawingsByPage(id) }));
           return Response.json({ removido: indice });
         },
       },
@@ -284,7 +340,7 @@ export function startServer(options: ServerOptions): RunningServer {
           const base = pastaDaApresentacao(pasta, ws.data.id);
           if (base) carregarDoProjeto(ws.data.id, base);
         }
-        ws.send(JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(ws.data.id) ?? {} }));
+        ws.send(JSON.stringify({ tipo: "desenhos", desenhos: drawingsByPage(ws.data.id) }));
       },
       message(ws: Conexao, mensagem) {
         try {
@@ -302,25 +358,30 @@ export function startServer(options: ServerOptions): RunningServer {
             return;
           }
           if (!Number.isInteger(dados.s) || dados.s < 0) return;
+          const key = pageKeys.get(ws.data.id)?.[dados.s];
+          if (!key) return;
+          const { origem, pagina } = key;
+          const onPage = (stroke: Traco) => stroke && (stroke.pagina ?? 1) === pagina;
           const daApresentacao = desenhos.get(ws.data.id) ?? {};
           desenhos.set(ws.data.id, daApresentacao);
           if (dados.tipo === "traco" && tracoValido(dados.traco)) {
             // Atualiza o traço que já existe (o mouse ainda está se movendo) ou acrescenta um novo.
-            const tracos = (daApresentacao[dados.s] ??= []);
-            const k = tracos.findIndex((t) => t.id === dados.traco.id);
+            const tracos = (daApresentacao[origem] ??= []);
+            const k = tracos.findIndex((t) => onPage(t) && t.id === dados.traco.id);
             const { id, pontos, ferramenta, cor, espessura, texto } = dados.traco as Traco;
             const traco: Traco = { id, pontos, ferramenta, cor, espessura, texto };
+            if (pagina > 1) traco.pagina = pagina;
             if (k >= 0) tracos[k] = traco;
             else tracos.push(traco);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "traco", s: dados.s, traco }));
             salvarDesenhos(ws.data.id);
           } else if (dados.tipo === "apaga" && typeof dados.id === "string") {
             // Eraser: removes one stroke of the slide.
-            daApresentacao[dados.s] = (daApresentacao[dados.s] ?? []).filter((t) => t.id !== dados.id);
+            daApresentacao[origem] = (daApresentacao[origem] ?? []).filter((t) => !onPage(t) || t.id !== dados.id);
             ws.publish(ws.data.id, JSON.stringify({ tipo: "apaga", s: dados.s, id: dados.id }));
             salvarDesenhos(ws.data.id);
           } else if (dados.tipo === "limpa") {
-            delete daApresentacao[dados.s];
+            daApresentacao[origem] = (daApresentacao[origem] ?? []).filter((t) => !onPage(t));
             ws.publish(ws.data.id, JSON.stringify({ tipo: "limpa", s: dados.s }));
             salvarDesenhos(ws.data.id);
           }
@@ -347,7 +408,7 @@ export function startServer(options: ServerOptions): RunningServer {
         const base = pastaDaApresentacao(pasta, id);
         if (base && nome.endsWith(ARQUIVO_DO_PROJETO) && Date.now() - (ultimaGravacao.get(id) ?? 0) > 1000 && !gravacoes.has(id)) {
           carregarDoProjeto(id, base);
-          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: desenhos.get(id) ?? {} }));
+          servidor.publish(id, JSON.stringify({ tipo: "desenhos", desenhos: drawingsByPage(id) }));
         }
         servidor.publish(id, JSON.stringify({ tipo: "conteudo" }));
       }

@@ -2,7 +2,7 @@
   "$schema": "../../schema/slidesfy.schema.json",
   "versao": 1,
   "titulo": "Orbit CLI 2.4.0",
-  "descricao": "Vídeo de exemplo em 16:9 sobre a versão 2.4.0 de uma ferramenta fictícia de sincronização.",
+  "descricao": "Vídeo de exemplo sobre a versão 2.4.0 de uma ferramenta fictícia de sincronização.",
   "etiqueta": "Changelog fictício",
   "tema": "changelog",
   "duracao_minutos": 8,

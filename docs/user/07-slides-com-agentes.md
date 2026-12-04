@@ -46,8 +46,8 @@ Com o servidor MCP configurado, o agente consulta os temas e diagnostica os slid
 
 | Tool | Função |
 | --- | --- |
-| `themes_list` | Os temas, com a proporção e os layouts. |
+| `themes_list` | Os temas, com as proporções e os layouts. |
 | `theme_show` | Os layouts e os campos de um tema. |
-| `slides_doctor` | O diagnóstico de uma pasta de slides. |
+| `slides_doctor` | O diagnóstico de uma pasta de slides. Use `ratio` para testar `"16:9"` ou `"6:5"`. |
 
 Nenhuma tool grava arquivos. A escrita dos slides continua com o agente, nos arquivos da pasta.

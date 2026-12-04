@@ -41,7 +41,7 @@
 
 ## O que é
 
-Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações, a marca e os slides. Um agente escreve o arquivo a partir do seu pedido, no tema que você escolher. Você roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. Os temas 16:9 deixam um canto da tela sem texto para a câmera, então a aula gravada já sai pronta para a edição. Os temas 4:3 usam a tela inteira.
+Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações, a marca e os slides. Um agente escreve o arquivo a partir do seu pedido, no tema que você escolher. Você roda `slidesfy serve` na pasta. O navegador mostra a apresentação com o logo e as cores do seu projeto. Um painel separado mostra a fala de cada slide, o tempo e os dois próximos slides. No painel, você pode alternar entre 16:9 e 6:5. Em 16:9, o slide reserva um canto para a câmera. Em 6:5, o conteúdo usa a tela inteira.
 
 | Modo | Como entrar | Para quê |
 | --- | --- | --- |
@@ -148,15 +148,15 @@ slidesfy themes             # lista os temas
 slidesfy themes technical   # layouts e campos de um tema
 ```
 
-A capa de cada tema, com o link para a vitrine dos layouts:
+Os dez temas oferecem 16:9 e 6:5. A tabela indica a proporção padrão de cada tema.
 
 | [![Capa do tema default](themes/default/preview/01-capa.png)](themes/default/)<br>[`default`](themes/default/), 16:9 | [![Capa do tema dark](themes/dark/preview/01-capa.png)](themes/dark/)<br>[`dark`](themes/dark/), 16:9 | [![Capa do tema chalkboard](themes/chalkboard/preview/01-capa.png)](themes/chalkboard/)<br>[`chalkboard`](themes/chalkboard/), 16:9 |
 | --- | --- | --- |
 | [![Capa do tema editorial](themes/editorial/preview/01-capa.png)](themes/editorial/)<br>[`editorial`](themes/editorial/), 16:9 | [![Capa do tema technical](themes/technical/preview/01-capa.png)](themes/technical/)<br>[`technical`](themes/technical/), 16:9 | [![Capa do tema pitch](themes/pitch/preview/01-capa.png)](themes/pitch/)<br>[`pitch`](themes/pitch/), 16:9 |
-| [![Capa do tema minimal](themes/minimal/preview/01-capa.png)](themes/minimal/)<br>[`minimal`](themes/minimal/), 16:9 | [![Capa do tema classic](themes/classic/preview/01-capa.png)](themes/classic/)<br>[`classic`](themes/classic/), 4:3 | [![Capa do tema poster](themes/poster/preview/01-capa.png)](themes/poster/)<br>[`poster`](themes/poster/), 4:3 |
-| [![Capa do tema changelog](themes/changelog/preview/01-release.png)](themes/changelog/)<br>[`changelog`](themes/changelog/), 16:9 | [![Capa do tema changelog-4x3](themes/changelog-4x3/preview/01-release.png)](themes/changelog-4x3/)<br>[`changelog-4x3`](themes/changelog-4x3/), 4:3 | |
+| [![Capa do tema minimal](themes/minimal/preview/01-capa.png)](themes/minimal/)<br>[`minimal`](themes/minimal/), 16:9 | [![Capa do tema classic](themes/classic/preview/01-capa.png)](themes/classic/)<br>[`classic`](themes/classic/), 6:5 | [![Capa do tema poster](themes/poster/preview/01-capa.png)](themes/poster/)<br>[`poster`](themes/poster/), 6:5 |
+| [![Capa do tema changelog](themes/changelog/preview/01-release.png)](themes/changelog/)<br>[`changelog`](themes/changelog/), 16:9 | | |
 
-| Tema | Proporção | Para que serve |
+| Tema | Proporção padrão | Para que serve |
 | --- | --- | --- |
 | [`default`](themes/default/) | 16:9 | Aula em fundo claro, com capa e aberturas escuras. |
 | [`dark`](themes/dark/) | 16:9 | Palco, sala escura e vídeo. |
@@ -165,10 +165,9 @@ A capa de cada tema, com o link para a vitrine dos layouts:
 | [`technical`](themes/technical/) | 16:9 | Código e terminal. |
 | [`pitch`](themes/pitch/) | 16:9 | Apresentação comercial. |
 | [`minimal`](themes/minimal/) | 16:9 | Uma ideia por slide. |
-| [`classic`](themes/classic/) | 4:3 | Título e conteúdo, para projetor 4:3. |
-| [`poster`](themes/poster/) | 4:3 | Uma frase por slide, em blocos de cor. |
+| [`classic`](themes/classic/) | 6:5 | Título e conteúdo para aulas e treinamentos. |
+| [`poster`](themes/poster/) | 6:5 | Uma frase por slide, em blocos de cor. |
 | [`changelog`](themes/changelog/) | 16:9 | Vídeo de changelog: versão, data, canal, breaking changes e linha do tempo. |
-| [`changelog-4x3`](themes/changelog-4x3/) | 4:3 | O tema changelog em 4:3, com os mesmos campos. |
 
 A pasta [`themes/`](themes/) mostra cada tema com uma apresentação de exemplo e os prints de cada layout. Uma apresentação pode misturar temas, slide a slide, com o campo `tema`.
 
@@ -195,10 +194,14 @@ No painel, abra **Exportar** e escolha **Slides em PNG** ou **PDF único**. Os l
 
 ```bash
 slidesfy export minha-apresentacao --format all --out ./export
-slidesfy export minha-apresentacao --format pdf --notes
+slidesfy export minha-apresentacao --format pdf --notes --ratio 6:5
 ```
 
-Cada slide vira um PNG no tamanho do tema, com as anotações salvas. O PDF reúne todos os slides num documento só, e `--notes` põe a fala embaixo de cada slide. A exportação precisa do Chrome ou do Chromium na máquina. Para instalar o Chromium, rode `npx playwright install chromium`.
+Cada slide vira um PNG nas dimensões da sua proporção, com as anotações
+salvas. O PDF reúne os slides e pode incluir a fala com `--notes`.
+A opção `--ratio 6:5` escolhe o formato do projeto só para essa exportação.
+O comando usa Chrome ou Chromium. Para instalar o Chromium, rode
+`npx playwright install chromium`.
 
 ### Exemplos
 
@@ -239,7 +242,7 @@ Para o agente consultar os temas e diagnosticar os slides, configure o servidor 
 
 | Tool | Função |
 | --- | --- |
-| `themes_list` | Temas com proporção e layouts. |
+| `themes_list` | Temas com as proporções disponíveis e os layouts. |
 | `theme_show` | Layouts e campos de um tema. |
 | `slides_doctor` | Diagnóstico de uma pasta de slides. |
 

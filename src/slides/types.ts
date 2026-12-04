@@ -1,10 +1,20 @@
 /** Tipos compartilhados entre o servidor e a interface do Slidesfy. */
 import type { PresentationStyle } from "./style.ts";
+import type { Proporcao } from "./themes/tipos.ts";
+
+/** Coordinates of one rendered page in its source slide. */
+export interface Continuacao {
+  pagina: number;
+  total: number;
+  /** Zero-based index in slidesfy.json. */
+  origem: number;
+}
 
 /** Um slide lido do Markdown e já resolvido pelo servidor. */
 export interface Slide {
   /** Tema do slide: o do próprio slide ou o do projeto. */
   tema: string;
+  proporcao: Proporcao;
   /** Layout do tema que desenha o slide. */
   layout: string;
   /** Campos do slide no slidesfy.json, sem as chaves gerais. */
@@ -19,6 +29,9 @@ export interface Slide {
   rotulo: string;
   /** Quantidade de itens que entram um por vez a cada avanço. */
   passos: number;
+  continuacao?: Continuacao;
+  /** Number of items in preceding pages, by source field. */
+  itemOffsets?: Record<string, number>;
   /** Problemas encontrados ao conferir o slide com a estrutura do tema. */
   avisos: string[];
   /** Drawings saved in slidesfy.json: annotations, or the board of a whiteboard slide. */
@@ -39,6 +52,8 @@ export interface Marca {
 
 export interface Apresentacao {
   id: string;
+  tema: string;
+  proporcao: Proporcao;
   marca: Marca;
   acento?: string;
   estilo?: PresentationStyle;
@@ -83,6 +98,8 @@ export type FerramentaDeTraco = "caneta" | "marcador" | "seta" | "circulo" | "re
 
 /** Um traço feito com o mouse sobre um slide, em coordenadas do próprio slide (1920 × 1080 no 16:9). */
 export interface Traco {
+  /** Page of a split slide. Missing means the first page. */
+  pagina?: number;
   /** Identificador do traço, para a janela que desenha atualizá-lo enquanto o mouse se move. */
   id: string;
   /** Pontos do traço em sequência: x0, y0, x1, y1… Formas guardam o ponto inicial e o final. */

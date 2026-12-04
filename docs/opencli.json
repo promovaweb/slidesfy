@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.9.1",
+    "version": "0.10.0",
     "summary": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
     "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -162,8 +162,7 @@
                   "minimal",
                   "classic",
                   "poster",
-                  "changelog",
-                  "changelog-4x3"
+                  "changelog"
                 ]
               }
             ],
@@ -242,7 +241,7 @@
           },
           {
             "name": "--dev",
-            "description": "Enable Bun hot reload while changing Slidesfy itself. Only accepts localhost."
+            "description": "Enable Bun hot reload while changing Slidesfy itself. --dev accepts only localhost. Run without --dev to connect from other devices."
           }
         ],
         "examples": [
@@ -265,6 +264,10 @@
           {
             "code": 6,
             "description": "NOT_FOUND: Requested resource does not exist."
+          },
+          {
+            "code": 130,
+            "description": "INTERRUPTED: Input cancelled or process interrupted."
           }
         ]
       },
@@ -321,6 +324,24 @@
           {
             "name": "--notes",
             "description": "Include the speaker notes on each PDF page."
+          },
+          {
+            "name": "--ratio",
+            "description": "Override the project aspect ratio for this export.",
+            "arguments": [
+              {
+                "name": "ratio",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "16:9",
+                  "6:5"
+                ]
+              }
+            ]
           }
         ],
         "examples": [
@@ -350,11 +371,11 @@
           },
           {
             "code": 10,
-            "description": "SLIDES: The slides diagnosis found at least one slide that cannot be drawn."
+            "description": "SLIDES: The slides diagnosis found at least one invalid slide or a page that does not fit."
           },
           {
             "code": 11,
-            "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for rendering an export."
+            "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for slide rendering."
           },
           {
             "code": 130,
@@ -376,11 +397,33 @@
           {
             "name": "--env",
             "description": "Check only the environment: runtime, terminal, settings, key source and vault."
+          },
+          {
+            "name": "--fit",
+            "description": "Render each page in headless Chromium and report layout overflow."
+          },
+          {
+            "name": "--ratio",
+            "description": "Override the project aspect ratio for this run.",
+            "arguments": [
+              {
+                "name": "ratio",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "16:9",
+                  "6:5"
+                ]
+              }
+            ]
           }
         ],
         "examples": [
           "slidesfy doctor",
-          "slidesfy doctor formacoes/founders/slides --json",
+          "slidesfy doctor formacoes/founders/slides --fit --json",
           "slidesfy doctor --env"
         ],
         "exitCodes": [
@@ -402,7 +445,11 @@
           },
           {
             "code": 10,
-            "description": "SLIDES: The slides diagnosis found at least one slide that cannot be drawn."
+            "description": "SLIDES: The slides diagnosis found at least one invalid slide or a page that does not fit."
+          },
+          {
+            "code": 11,
+            "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for slide rendering."
           }
         ]
       },
@@ -424,8 +471,7 @@
               "minimal",
               "classic",
               "poster",
-              "changelog",
-              "changelog-4x3"
+              "changelog"
             ]
           }
         ],
@@ -1205,11 +1251,11 @@
       },
       {
         "code": 10,
-        "description": "SLIDES: The slides diagnosis found at least one slide that cannot be drawn."
+        "description": "SLIDES: The slides diagnosis found at least one invalid slide or a page that does not fit."
       },
       {
         "code": 11,
-        "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for rendering an export."
+        "description": "BROWSER_UNAVAILABLE: Chrome or Chromium is unavailable for slide rendering."
       },
       {
         "code": 130,

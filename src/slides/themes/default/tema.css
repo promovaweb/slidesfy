@@ -86,7 +86,7 @@
   --f-texto:var(--estilo-f-texto, Inter,sans-serif);
 }
 
-.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--cor-fundo);color:var(--cor-texto);font-family:var(--f-texto-base);text-align:left}
+.slide{position:relative;width:100%;height:100%;overflow:hidden;background:var(--cor-fundo);color:var(--cor-texto);font-family:var(--f-texto-base);text-align:left}
 .slide *{box-sizing:border-box}
 .slide p,.slide h2,.slide ol,.slide ul,.slide blockquote{margin:0;padding:0}
 .slide li{list-style:none}
@@ -159,7 +159,7 @@
 .slide .cartao.lado-escuro .frase{color:var(--cor-texto-inverso)}
 
 /* listas */
-.slide .itens{margin-top:52px;display:flex;flex-direction:column;gap:30px;max-width:1500px}
+.slide .itens{margin-top:52px;display:flex;flex-direction:column;gap:26px;max-width:1500px}
 .slide .itens li{display:flex;gap:28px;align-items:baseline;font:500 38px/1.34 var(--f-texto);color:var(--cor-texto)}
 .slide .numerados .marca{flex:0 0 64px;font:800 38px/1 var(--f-titulo);color:var(--cor-acento-contraste)}
 .slide .marcados .marca{flex:0 0 18px;height:18px;background:var(--cor-acento-forte);border-radius:4px;transform:translateY(-4px)}
@@ -172,8 +172,8 @@
 .slide .lista-perguntas .marca{flex:0 0 96px;font:800 64px/1 var(--f-titulo);color:var(--cor-acento);letter-spacing:-.02em}
 .slide .lista-perguntas li{align-items:flex-start}
 .slide .lista-perguntas li>span:last-child{padding-top:10px}
-.slide .caminho{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:34px 72px}
-.slide .caminho li{display:flex;gap:24px;align-items:flex-start;font:500 34px/1.3 var(--f-texto);color:var(--cor-titulo);padding-bottom:30px;border-bottom:2px solid var(--cor-borda)}
+.slide .caminho{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:18px 72px}
+.slide .caminho li{display:flex;gap:24px;align-items:flex-start;font:500 32px/1.28 var(--f-texto);color:var(--cor-titulo);padding-bottom:16px;border-bottom:2px solid var(--cor-borda)}
 .slide .caminho .marca{flex:0 0 68px;font:800 40px/1.05 var(--f-titulo);color:var(--cor-acento)}
 
 /* movimento: só na janela do público, que marca o slide como animado */
@@ -239,7 +239,7 @@
 .tema-chalkboard .slide .titulo,.tema-chalkboard .slide .numero,.tema-chalkboard .slide .citacao,.tema-chalkboard .slide .frase{letter-spacing:0;text-shadow:0 0 2px var(--cor-sombra-texto)}
 .tema-chalkboard .slide .titulo{line-height:1.02}
 .tema-chalkboard .slide .apoio,.tema-chalkboard .slide .cena,.tema-chalkboard .slide .licao,.tema-chalkboard .slide .legenda,.tema-chalkboard .slide .itens li,.tema-chalkboard .slide .caminho li{font-size:44px;line-height:1.28;letter-spacing:.01em}
-.tema-chalkboard .slide .caminho li{font-size:38px}
+.tema-chalkboard .slide .caminho li{font-size:35px}
 .tema-chalkboard .slide .rotulo,.tema-chalkboard .slide .topo{letter-spacing:.1em}
 .tema-chalkboard .slide .trilha{font-size:26px}
 .tema-chalkboard .slide .trilha .atual{color:var(--cor-aviso);border-color:var(--cor-aviso)}
@@ -277,3 +277,46 @@
 .slide-erro{position:relative;width:100%;height:100%;background:var(--cor-fundo-profundo);color:var(--cor-texto-inverso);font:400 36px/1.4 var(--f-texto)}
 .slide-erro .corpo{position:absolute;inset:120px;display:flex;flex-direction:column;gap:24px;justify-content:center}
 .slide-erro h2{margin:0;font:800 72px/1.1 var(--f-titulo);color:var(--cor-destaque-secundario)}
+
+/* 6:5 (spec 0011): the near-square stage has the same height as 16:9 and no camera corner, so the type steps up
+   and lists open their spacing to fill the height. Shared by default, dark and chalkboard. */
+[data-proporcao="6:5"] .slide{--escala-titulo:1.16}
+[data-proporcao="6:5"] .slide .topo,[data-proporcao="6:5"] .slide .corpo{left:88px;right:88px}
+[data-proporcao="6:5"] .slide .rodape{left:88px}
+[data-proporcao="6:5"] .slide .corpo{top:150px;bottom:130px}
+[data-proporcao="6:5"] .slide .titulo{max-width:none}
+[data-proporcao="6:5"] .slide .apoio{font-size:46px;max-width:none}
+[data-proporcao="6:5"] .slide .itens{gap:40px;margin-top:64px;max-width:none}
+[data-proporcao="6:5"] .slide .itens li{font-size:46px}
+[data-proporcao="6:5"] .slide .numerados .marca{flex-basis:76px;font-size:46px}
+[data-proporcao="6:5"] .slide .marcados .marca{flex-basis:22px;height:22px}
+[data-proporcao="6:5"] .slide .lista-perguntas{gap:48px}
+[data-proporcao="6:5"] .slide .lista-perguntas .marca{flex-basis:110px;font-size:76px}
+[data-proporcao="6:5"] .slide .caminho{gap:26px 56px;margin-top:56px}
+[data-proporcao="6:5"] .slide .caminho li{font-size:34px;padding-bottom:22px}
+[data-proporcao="6:5"] .slide .caminho .marca{flex-basis:60px;font-size:42px}
+[data-proporcao="6:5"] .slide .md{font-size:44px;max-width:none}
+[data-proporcao="6:5"] .slide .citacao{max-width:none}
+/* story: the scene card moves under the title instead of a narrow column beside it */
+[data-proporcao="6:5"] .slide.s-historia .duas{flex-direction:column;align-items:stretch;gap:56px}
+[data-proporcao="6:5"] .slide.s-historia .duas>div:first-child{flex:none}
+[data-proporcao="6:5"] .slide .cena,[data-proporcao="6:5"] .slide .licao{font-size:40px}
+/* comparison: the two sides stack, each a full-width card */
+[data-proporcao="6:5"] .slide .lados{flex-direction:column;gap:32px;margin-top:56px}
+[data-proporcao="6:5"] .slide .lados .cartao{min-height:0;padding:44px 52px}
+[data-proporcao="6:5"] .slide .frase{font-size:50px}
+/* number: the caption goes under the number */
+[data-proporcao="6:5"] .slide.s-numero .duas{flex-direction:column;align-items:flex-start;gap:40px}
+[data-proporcao="6:5"] .slide .numero{max-width:none}
+[data-proporcao="6:5"] .slide .legenda{font-size:48px}
+/* image: the picture takes the full width under the text */
+[data-proporcao="6:5"] .slide.s-imagem .duas{flex-direction:column;align-items:stretch;gap:48px}
+[data-proporcao="6:5"] .slide .imagem{max-height:560px}
+[data-proporcao="6:5"] .slide .link{font-size:48px}
+[data-proporcao="6:5"] .slide .imagem{max-height:500px}[data-proporcao="6:5"] .slide.s-imagem .duas{gap:36px}
+[data-proporcao="6:5"] .slide .corpo.base{transform:none;justify-content:center;align-items:flex-start}
+[data-proporcao="6:5"] .slide .corpo.base>*,[data-proporcao="6:5"] .slide.s-historia .duas>*,[data-proporcao="6:5"] .slide.s-imagem .duas>*{flex:none}
+[data-proporcao="6:5"] .slide .lados .cartao{flex:none}
+[data-proporcao="6:5"] .slide.s-capa,[data-proporcao="6:5"] .slide.s-comparacao{--escala-titulo:1}
+[data-proporcao="6:5"] .slide .lados .cartao{padding:36px 44px}
+[data-proporcao="6:5"] .slide .frase{font-size:44px}

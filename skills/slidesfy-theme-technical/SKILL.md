@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-technical
-description: Escreve slides no tema Technical do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema escuro para aula técnica, com blocos de código e de terminal. Use quando o slidesfy.json trouxer tema technical, quando a pessoa pedir slides no tema Technical, ou quando pedir para converter um texto para a estrutura deste tema. Proporção 16:9. Layouts capa, topico, codigo, terminal, passos, antes-depois, diagrama, resumo, fim, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: Escreve slides no tema Technical do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema escuro para aula técnica, com blocos de código e de terminal. Use quando o slidesfy.json trouxer tema technical, quando a pessoa pedir slides no tema Technical, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, topico, codigo, terminal, passos, antes-depois, diagrama, resumo, fim, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema Technical
@@ -16,7 +16,7 @@ Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `sr
 | Item | Valor |
 | --- | --- |
 | Identificador | `technical` |
-| Proporção | 16:9, desenhado em 1920 × 1080 |
+| Proporções | 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9. |
 | Layouts | 9, mais os universais `lousa`, `video`, `tweet` e `audio` |
 
 Fundo profundo com grade de pontos, títulos em Manrope, etiquetas e código em fonte monoespaçada e destaques em turquesa. Blocos de código largos, com a linguagem no canto.
@@ -53,6 +53,8 @@ O projeto é a pasta com o `slidesfy.json` e a pasta `assets/` (`brand/`, `image
 ```
 
 O tema de um slide vem do campo `tema` do próprio slide e, sem ele, do `tema` do projeto. Um projeto pode misturar temas: escreva cada slide na estrutura do tema dele e carregue a skill daquele tema. Valide o arquivo com `slidesfy schema` (JSON Schema) e `slidesfy doctor`.
+
+A chave `proporcao` no projeto escolhe o formato padrão dos slides. A mesma chave em um slide fixa o formato dele. Você também pode trocar a proporção do projeto no painel.
 
 ## Como customizar este tema
 
@@ -166,6 +168,7 @@ Valem em todo slide, de qualquer tema.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `tema` | texto | não | Tema do slide. Sem ele, vale o tema da apresentação ou o da coleção. |
+| `proporcao` | texto | não | Fixa a proporção do slide em 16:9 ou 6:5. Sem ela, vale a escolha do projeto ou o padrão do tema. |
 | `layout` | texto | sim | Layout do tema que desenha o slide. |
 | `fala` | texto | não | Nota do apresentador. Aparece só no painel e na impressão com notas. |
 | `parte` | texto | não | Abre uma parte da apresentação com este nome. Os slides seguintes pertencem a ela. |
@@ -247,7 +250,7 @@ Bloco de código à esquerda e notas à direita. Use para: explicar um trecho de
 | `titulo` | texto | sim | Título do slide. |
 | `linguagem` | texto | não | Nome da linguagem, mostrado no canto do bloco. |
 | `codigo` | texto com quebras de linha (\n) | sim | O trecho, em bloco literal do YAML. |
-| `notas` | lista de textos | não | Observações sobre o trecho. Entram uma por vez. Os itens entram um por vez a cada avanço. |
+| `notas` | lista de textos | não | Observações sobre o trecho. Entram uma por vez. Os itens entram um por vez a cada avanço. Cabem 6 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -292,7 +295,7 @@ Passos numerados em fonte monoespaçada. Use para: roteiro para a turma executar
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | sim | Título do slide. |
-| `itens` | lista de textos | sim | Os passos, em ordem. Os itens entram um por vez a cada avanço. |
+| `itens` | lista de textos | sim | Os passos, em ordem. Os itens entram um por vez a cada avanço. Cabem 6 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -354,7 +357,7 @@ Lista de conferência com marcas turquesa. Use para: fechar um assunto.
 | Campo | Forma | Obrigatório | Função |
 | --- | --- | --- | --- |
 | `titulo` | texto | sim | Título do slide. |
-| `itens` | lista de textos | sim | O que a turma leva. Os itens entram um por vez a cada avanço. |
+| `itens` | lista de textos | sim | O que a turma leva. Os itens entram um por vez a cada avanço. Cabem 5 por página. O excedente vira página de continuação automática. |
 
 ```json
 {
@@ -496,5 +499,5 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 
 1. Rode `slidesfy doctor <pasta>`. Ele confere cada slide contra os layouts e campos deste tema e sai com o exit code 10 quando algum slide falha. A tool MCP `slides_doctor` dá o mesmo diagnóstico.
 2. Suba `slidesfy serve <pasta>` e abra `/imprimir` para ver todos os slides sem animação.
-3. Abra `/painel` e passe pelos slides lendo a `fala`. Nos temas 16:9, o contorno tracejado mostra a área da câmera; os temas 4:3 usam a tela inteira.
+3. Abra `/painel` e passe pelos slides lendo a `fala`. Em 16:9, o contorno tracejado mostra a área da câmera. Em 6:5, o slide usa a tela inteira.
 4. A vitrine deste tema fica em `themes/technical/`, com o projeto de exemplo e os prints reais de cada layout em `preview/`.

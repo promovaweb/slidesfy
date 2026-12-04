@@ -106,27 +106,45 @@ function Faixa({ ctx }: { ctx: Ctx }) {
       <strong>{t(r.sistema)}</strong>
       <span className="cg-faixa-versao">v{t(r.versao).replace(/^v/i, "")}</span>
       <Canal valor={t(r.canal)} compacto />
-      <span className="cg-faixa-data">{dataCurta(t(r.data))}</span>
+      {ctx.slide.continuacao && ctx.slide.continuacao.total > 1 && <span className="cg-faixa-pagina" aria-label={`Página ${ctx.slide.continuacao.pagina} de ${ctx.slide.continuacao.total}`}>{ctx.slide.continuacao.pagina}/{ctx.slide.continuacao.total}</span>}
     </header>
   );
 }
 
 const palco = (ctx: Ctx, conteudo: ReactNode, extra = "") => (
-  <section className={`sf sf-cg escuro cg-${ctx.slide.layout} ${ctx.slide.tema === "changelog-4x3" ? "cg-43" : ""} ${ctx.ativo ? "cg-vivo" : ""} ${extra}`}>
+  <section className={`sf sf-cg escuro cg-${ctx.slide.layout} ${ctx.proporcao === "6:5" ? "cg-65" : ""} ${ctx.ativo ? "cg-vivo" : ""} ${extra}`}>
     <div className="cg-brilho" aria-hidden="true" />
     <div className="cg-grade" aria-hidden="true" />
     <div className="cg-varredura" aria-hidden="true" />
-    {ctx.slide.layout !== "release" && ctx.slide.layout !== "encerramento" && <Faixa ctx={ctx} />}
+    {!["release", "encerramento", "espera"].includes(ctx.slide.layout) && <Faixa ctx={ctx} />}
     {conteudo}
-    <RodapeChangelog ctx={ctx} />
+    {ctx.slide.layout !== "espera" && <RodapeChangelog ctx={ctx} />}
   </section>
 );
+/** Where a paged list sits: "segue" when it goes on to the next page, "continua" when it picks up from the previous one. */
+const emPaginas = (ctx: Ctx) => {
+  const p = ctx.slide.continuacao;
+  return p ? `${p.pagina < p.total ? "segue" : ""} ${p.pagina > 1 ? "continua" : ""}` : "";
+};
+/** Items already shown in earlier pages of the same slide, so numbering carries on. */
+const deslocamento = (ctx: Ctx, campo = "itens") => ctx.slide.itemOffsets?.[campo] ?? 0;
 const Rotulo = ({ ctx }: { ctx: Ctx }) => (ctx.slide.rotulo ? <p className="cg-rotulo">{ctx.slide.rotulo}</p> : null);
 
 /** Size class of the version on the cover, so long versions (2.4.0-beta.1) still fit. */
 const tamanhoDaVersao = (v: string) => (v.length <= 6 ? "v-g" : v.length <= 9 ? "v-m" : "v-p");
 
 export const layouts: Record<string, Layout> = {
+  espera: ({ c, ctx }) => {
+    const { logo, logoEscuro, nome } = ctx.apresentacao.marca;
+    return palco(ctx, <div className="cg-espera-palco">
+      <div className="cg-espera-luz" aria-hidden="true"><i /><i /><i /></div>
+      <div className="cg-espera-logo">
+        {c.logo ? <Imagem arquivo={c.logo} ctx={ctx} alt={nome || "Logo"} /> : <img src={logoEscuro || logo || logoPromovawebEscuro} alt={logo || logoEscuro ? nome : "Promovaweb"} />}
+      </div>
+      {t(c.texto) && <p className="cg-espera-texto">{t(c.texto)}</p>}
+    </div>);
+  },
+
   release: ({ c, ctx }) => {
     const versao = t(c.versao).replace(/^v/i, "");
     const anteriores = o(c.linha).filter((v) => v.versao && v.versao.replace(/^v/i, "") !== versao).slice(-4);
@@ -174,8 +192,8 @@ export const layouts: Record<string, Layout> = {
     const tipo = idDoTipo(t(c.tipo));
     return palco(ctx, <div className="corpo">
       <div className="cg-tipo"><span className="cg-tipo-icone"><Icone nome={tipo} /></span><h2>{t(c.titulo) || TIPOS[tipo]}</h2></div>
-      <ol className="cg-itens">
-        {o(c.itens).slice(0, 5).map((item, i) => (
+      <ol className={`cg-itens ${emPaginas(ctx)}`}>
+        {o(c.itens).map((item, i) => (
           <li key={i} className={`passo ${ctx.visivel(i) ? "" : "oculto"}`}>
             <i aria-hidden="true" />
             <div><strong>{item.titulo}</strong>{item.texto && <span>{item.texto}</span>}</div>
@@ -190,9 +208,9 @@ export const layouts: Record<string, Layout> = {
     <div className="corpo">
       <div className="cg-tipo"><span className="cg-tipo-icone"><Icone nome="alerta" /></span><h2>{t(c.titulo) || ctx.slide.rotulo || "Breaking changes"}</h2></div>
       <div className="cg-quebras">
-        {o(c.itens).slice(0, 3).map((item, i) => (
+        {o(c.itens).map((item, i) => (
           <div key={i} className={`cg-quebra passo ${ctx.visivel(i) ? "" : "oculto"}`}>
-            <strong>{item.titulo}</strong>
+            <strong><span className="cg-quebra-n">{dd(deslocamento(ctx) + i + 1)}</span>{item.titulo}</strong>
             <div className="cg-antes-depois">
               <div className="antes"><small>Antes</small><code>{item.antes}</code></div>
               <span className="cg-seta" aria-hidden="true">→</span>
@@ -208,9 +226,9 @@ export const layouts: Record<string, Layout> = {
     <Rotulo ctx={ctx} />
     {t(c.titulo) && <h2>{t(c.titulo)}</h2>}
     <div className="cg-cartoes">
-      {o(c.itens).slice(0, 3).map((item, i) => (
+      {o(c.itens).map((item, i) => (
         <div key={i} className={`cg-cartao passo ${ctx.visivel(i) ? "" : "oculto"}`}>
-          <span className="cg-cartao-n">{dd(i + 1)}</span>
+          <span className="cg-cartao-n">{dd(deslocamento(ctx) + i + 1)}</span>
           <strong>{item.titulo}</strong>
           {item.texto && <p>{item.texto}</p>}
           {item.teste && <p className="cg-teste"><small>Teste</small>{item.teste}</p>}
@@ -220,7 +238,7 @@ export const layouts: Record<string, Layout> = {
   </div>),
 
   "linha-do-tempo": ({ c, ctx }) => {
-    const versoes = o(c.versoes).slice(0, 6);
+    const versoes = o(c.versoes);
     const atual = versoes.findIndex((v) => /^(sim|true|1|yes)$/i.test(v.atual ?? ""));
     const marcada = atual >= 0 ? atual : versoes.length - 1;
     return palco(ctx, <div className="corpo">
@@ -249,11 +267,40 @@ export const layouts: Record<string, Layout> = {
     {t(c.observacao) && <p className="cg-obs">{t(c.observacao)}</p>}
   </div>),
 
+  secao: ({ c, ctx }) => {
+    const partes = ctx.apresentacao.partes;
+    const atual = ctx.slide.parte;
+    const numero = t(c.numero) || (atual >= 0 ? dd(atual + 1) : "");
+    return palco(ctx, <>
+      <div className="corpo">
+        <div className="cg-abertura">
+          {numero && <p className="cg-secao-n cresce" aria-hidden="true">{/^\d$/.test(numero) ? dd(Number(numero)) : numero}</p>}
+          <div className="cg-secao-texto">
+            <Rotulo ctx={ctx} />
+            <h2>{t(c.titulo)}</h2>
+            {t(c.apoio) && <p className="cg-texto">{t(c.apoio)}</p>}
+          </div>
+        </div>
+      </div>
+      {partes.length > 1 && (
+        <ol className="cg-partes" aria-label="Partes da apresentação" style={{ gridTemplateColumns: `repeat(${partes.length}, minmax(0, 1fr))`, ["--progresso" as string]: String(atual >= 0 ? (atual + 0.5) / partes.length : 0) }}>
+          {partes.map((nome, i) => (
+            <li key={i} className={i === atual ? "atual" : i < atual ? "feita" : ""} aria-current={i === atual ? "step" : undefined}>
+              <i aria-hidden="true" />
+              <span>{dd(i + 1)}</span>
+              <strong>{nome}</strong>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>);
+  },
+
   encerramento: ({ c, ctx }) => palco(ctx, <div className="corpo">
     <div className="cg-fecho">
       <h2>{t(c.titulo)}</h2>
       {t(c.apoio) && <p className="cg-texto">{t(c.apoio)}</p>}
-      <p className="cg-link">{t(c.link)}</p>
+      <p className="cg-link">{t(c.link).replace(/^https?:\/\//i, "")}</p>
     </div>
     {(t(c.qr) || t(c.link)) && <QrCode endereco={t(c.qr) || t(c.link)} />}
   </div>),

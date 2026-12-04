@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useApresentacao } from "./dados.ts";
 import { dimensoes, Quadro } from "./Quadro.tsx";
+import { speakerNote } from "./pecas.tsx";
 
 /** Displays every slide using the same inactive frame as the presenter thumbnails. */
 export function Imprimir({ id, exportacao = false }: { id: string; exportacao?: boolean }) {
@@ -9,50 +10,34 @@ export function Imprimir({ id, exportacao = false }: { id: string; exportacao?: 
   const comNotas = new URLSearchParams(location.search).has("notas");
   useEffect(() => {
     document.body.classList.add("modo-impressao");
-    const estilo = exportacao ? null : document.createElement("style");
-    if (estilo) {
-      estilo.textContent = `@page{size:1920px ${comNotas ? 1380 : 1080}px;margin:0}`;
-      document.head.appendChild(estilo);
-    }
-    return () => { document.body.classList.remove("modo-impressao"); estilo?.remove(); };
-  }, [comNotas, exportacao]);
+    return () => { document.body.classList.remove("modo-impressao"); };
+  }, []);
   useEffect(() => {
     if (exportacao && apresentacao) document.title = apresentacao.titulo;
   }, [apresentacao, exportacao]);
   if (erro) return <p className="aviso">{erro}</p>;
   if (!apresentacao) return <p className="aviso">Carregando a apresentação.</p>;
-  if (exportacao) {
-    const sizes = new Set(apresentacao.slides.map((slide) => {
-      const { largura, altura } = dimensoes(slide);
-      return `@page slide-${largura}-${altura} { size: ${largura}px ${altura}px; margin: 0; }`;
-    }));
-    return (
-      <main className="impressao exportacao" data-title={apresentacao.titulo}>
-        <style>{[...sizes].join("\n")}</style>
-        {apresentacao.slides.map((slide, i) => {
-          const { largura, altura } = dimensoes(slide);
-          return (
-            <div className="pagina" key={i} style={{ width: largura, height: altura, page: `slide-${largura}-${altura}` }}>
-              <div className="pagina-slide" data-layout={slide.layout} style={{ width: largura, height: altura }}>
-                <Quadro apresentacao={apresentacao} slide={slide} posicao={i + 1} />
-              </div>
-              <aside className="fala-impressa fala-exportada">{slide.fala}</aside>
-            </div>
-          );
-        })}
-      </main>
-    );
-  }
+  const alturaNotas = !exportacao && comNotas ? 300 : 0;
+  const sizes = new Set(apresentacao.slides.map((slide) => {
+    const { largura, altura } = dimensoes(slide);
+    const alturaDaPagina = altura + alturaNotas;
+    return `@page slide-${largura}-${alturaDaPagina} { size: ${largura}px ${alturaDaPagina}px; margin: 0; }`;
+  }));
   return (
-    <main className="impressao">
-      {apresentacao.slides.map((slide, i) => (
-        <div className="pagina" key={i} style={{ height: comNotas ? 1380 : 1080 }}>
-          <div className="pagina-slide" style={{ width: dimensoes(slide).largura }}>
-            <Quadro apresentacao={apresentacao} slide={slide} posicao={i + 1} />
+    <main className={exportacao ? "impressao exportacao" : "impressao"} data-title={apresentacao.titulo}>
+      <style>{[...sizes].join("\n")}</style>
+      {apresentacao.slides.map((slide, i) => {
+        const { largura, altura } = dimensoes(slide);
+        const alturaDaPagina = altura + alturaNotas;
+        return (
+          <div className="pagina" key={i} style={{ width: largura, height: alturaDaPagina, page: `slide-${largura}-${alturaDaPagina}` }}>
+            <div className="pagina-slide" data-layout={slide.layout} data-source-slide={(slide.continuacao?.origem ?? i) + 1} data-page={slide.continuacao?.pagina ?? 1} style={{ width: largura, height: altura }}>
+              <Quadro apresentacao={apresentacao} slide={slide} posicao={i + 1} marcarEstouro />
+            </div>
+            {(exportacao || comNotas) && <aside className={exportacao ? "fala-impressa fala-exportada" : "fala-impressa"} style={{ width: largura }}>{speakerNote(slide)}</aside>}
           </div>
-          {comNotas && <aside className="fala-impressa">{slide.fala}</aside>}
-        </div>
-      ))}
+        );
+      })}
     </main>
   );
 }

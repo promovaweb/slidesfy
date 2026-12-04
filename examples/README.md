@@ -16,7 +16,6 @@ que aparece no terminal.
 | [Classic](classic/) | Responda a solicitações por e-mail | `slidesfy serve examples/classic` |
 | [Poster](poster/) | A praça cabe numa manhã | `slidesfy serve examples/poster` |
 | [Changelog](changelog/) | Orbit CLI 2.4.0 | `slidesfy serve examples/changelog` |
-| [Changelog 4:3](changelog-4x3/) | Orbit CLI 2.4.0 | `slidesfy serve examples/changelog-4x3` |
 
-As duas apresentações do Orbit CLI usam o mesmo roteiro para comparar
-os formatos 16:9 e 4:3.
+Abra o painel do exemplo do Orbit CLI e use o seletor da barra superior para
+ver a mesma apresentação em 16:9 e 6:5.

@@ -36,3 +36,15 @@
 .sf-tc .tc-figura .imagem{object-fit:contain}
 .sf-tc .imagem.vazia{border-color:var(--cor-codigo-borda);color:var(--cor-codigo-comentario);height:100%}
 .sf-tc .tc-link{margin-top:52px;font:700 46px/1 var(--f-mono);color:var(--cor-acento-forte)}
+/* 6:5: code and its notes stack, the code block takes the full width and grows; lists and code step up in size */
+[data-proporcao="6:5"] .sf-tc{--margem:88px}
+[data-proporcao="6:5"] .sf-tc .tc-duas:not(.iguais){grid-template-columns:minmax(0,1fr);gap:36px}
+[data-proporcao="6:5"] .sf-tc .tc-codigo{font-size:36px;padding:44px 48px}
+[data-proporcao="6:5"] .sf-tc .tc-notas li{font-size:36px}
+[data-proporcao="6:5"] .sf-tc .tc-sessao{font-size:34px}
+[data-proporcao="6:5"] .sf-tc .tc-duas.iguais .tc-codigo{font-size:28px;padding:32px 30px}
+[data-proporcao="6:5"] .sf-tc .tc-passos li,[data-proporcao="6:5"] .sf-tc .tc-resumo li{font-size:50px}
+[data-proporcao="6:5"] .sf-tc .tc-passos,[data-proporcao="6:5"] .sf-tc .tc-resumo{gap:44px}
+[data-proporcao="6:5"] .sf-tc .tc-apoio{font-size:44px;max-width:none}
+[data-proporcao="6:5"] .tc-capa h2{font-size:132px;max-width:none}
+[data-proporcao="6:5"] .sf-tc .tc-figura{height:640px}

@@ -5,7 +5,7 @@
  * theme of each slide, which the schema cannot know.
  */
 import { ENDERECO_DO_SCHEMA } from "./projeto.ts";
-import { camposGerais, type CampoDef } from "./themes/tipos.ts";
+import { camposGerais, proporcoes, type CampoDef } from "./themes/tipos.ts";
 import { temas } from "./themes/definicoes.ts";
 import { layoutsUniversais } from "./universais.ts";
 import { BRAND_COLOR_ROLES } from "./media.ts";
@@ -85,6 +85,7 @@ const traco: Esquema = {
   required: ["id", "pontos"],
   properties: {
     id: { type: "string" },
+    pagina: { type: "integer", minimum: 2, description: "Page of a split slide. Omitted on the first page." },
     pontos: { type: "array", items: { type: "number" }, description: "x0, y0, x1, y1… in slide pixels." },
     ferramenta: { enum: ["caneta", "marcador", "seta", "circulo", "retangulo", "check", "xis", "texto"] },
     cor: { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" },
@@ -120,6 +121,7 @@ export function construirSchema(): Esquema {
 
   const gerais: Esquema = Object.fromEntries(camposGerais.filter((c) => c.nome !== "layout").map((c) => [c.nome, campo(c)]));
   gerais.tema = { enum: Object.keys(temas), description: "Theme of this slide. Without it, the project theme." };
+  gerais.proporcao = { enum: proporcoes, description: "Fixed aspect ratio of this slide." };
   gerais.som = { type: "boolean", description: "true plays the video of the slide with sound." };
   gerais.corpo = { type: "string", description: "Markdown text, for layouts that read a free text body." };
   gerais.anotacoes = { type: "array", items: traco, description: "Written by Slidesfy when the presenter draws. Keep it as it is." };
@@ -158,9 +160,10 @@ export function construirSchema(): Esquema {
       descricao: { type: "string" },
       etiqueta: { type: "string", description: "Short label shown above the title, as \"Encontro 01\"." },
       tema: { enum: Object.keys(temas), default: "default" },
+      proporcao: { enum: proporcoes, description: "Project aspect ratio. Defaults to the first ratio of its theme." },
       acento: { type: "string", pattern: "^#[0-9a-fA-F]{3,8}$" },
       duracao_minutos: { type: "number", description: "Planned duration. Enables the pace ruler of the panel." },
-      camera: { description: "Corner kept free for the camera.", oneOf: [{ enum: ["direita", "esquerda"] }, { const: false }] },
+      camera: { description: "Corner kept free for the camera in 16:9.", oneOf: [{ enum: ["direita", "esquerda"] }, { const: false }] },
       marca: {
         type: "object",
         properties: {

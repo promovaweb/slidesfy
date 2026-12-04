@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme
-description: Cria ou altera um tema do Slidesfy, o framework de slides da Promovaweb. Use quando a pessoa pedir um tema novo de slides, uma variação de um tema existente, um visual diferente para um curso, um tema em outra proporção (16:9 ou 4:3) ou uma mudança na aparência de um tema. Um tema traz layouts, campos, aparência, prints e a própria skill. Não use para escrever o conteúdo de uma apresentação (skill slidesfy) nem para acrescentar um layout a um tema (skill slidesfy-layout).
+description: Cria ou altera um tema do Slidesfy, o framework de slides da Promovaweb. Use quando a pessoa pedir um tema novo de slides, uma variação de um tema existente, um visual diferente para um curso, um tema em outra proporção (16:9 ou 6:5) ou uma mudança na aparência de um tema. Um tema traz layouts, campos, aparência, prints e a própria skill. Não use para escrever o conteúdo de uma apresentação (skill slidesfy) nem para acrescentar um layout a um tema (skill slidesfy-layout).
 ---
 
 # Slidesfy: criar ou alterar um tema
@@ -30,15 +30,15 @@ Um tema do Slidesfy é um pacote: proporção, layouts com os campos, componente
 
 1. **Definir o uso.** Levante onde o tema será usado (sala, palco, vídeo, impressão, rede social), a proporção e o tom. Escreva em uma frase.
 2. **Desenhar os layouts.** Liste os layouts com a função de cada um e os campos. Mostre a lista à pessoa antes de programar quando o tema for novo.
-3. **Escrever a definição.** `src/slides/themes/<tema>/definicao.ts` com proporção, largura e altura (1920 × 1080 ou 1440 × 1080), aparência, quando usar, cuidados, roteiro e layouts.
+3. **Escrever a definição.** Em `src/slides/themes/<tema>/definicao.ts`, declare `proporcoes` com a proporção padrão primeiro e `tamanhos` com 1920 × 1080 em 16:9 e 1296 × 1080 em 6:5. Inclua a aparência, o uso, os cuidados, o roteiro e os layouts.
 4. **Escrever os componentes.** `Tema.tsx` com um componente por layout, usando as peças de `pecas.tsx`.
 5. **Escrever os estilos.** `tema.css`, importando `../base.css` em `Tema.tsx`.
 6. **Registrar.** Acrescente o tema a `src/slides/themes/definicoes.ts` e a `src/web/app/temas.ts`.
 7. **Gerar.** `bun run themes:generate` cria a skill, a apresentação de exemplo e o README da vitrine. `bun run themes:previews` tira os prints.
-8. **Conferir.** `bun run src/main.ts doctor themes` sem falhas. Olhe cada print em `themes/<tema>/preview/`: nenhum texto cortado, nenhum texto na área da câmera, contraste legível.
+8. **Conferir.** Rode `bun run src/main.ts doctor themes/<tema> --fit --ratio 16:9` e repita com `--ratio 6:5`. Confira o encaixe, a área da câmera e o contraste nos prints das duas proporções.
 9. **Testar e validar.** `bun run validate`.
 10. **Documentar.** Acrescente o tema ao catálogo de `docs/themes.md`, à tabela de escolha da skill `slidesfy` e ao `CHANGELOG.md`.
 
 ## Saída
 
-Informe o nome e o id do tema, a proporção, os layouts, as escolhas de cor e fonte, o resultado do doctor, os prints conferidos e os arquivos alterados.
+Informe o nome e o id do tema, a proporção padrão, os layouts, as escolhas de cor e fonte, o resultado do doctor nas duas proporções, os prints conferidos e os arquivos alterados.
