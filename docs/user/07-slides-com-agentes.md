@@ -7,7 +7,7 @@ Um agente de código, como o Claude Code, o Codex ou o OpenCode, consegue escrev
 Instale as skills do Slidesfy no agente:
 
 ```bash
-npx skills add promovaweb/slidesfy
+npx skills add promovaweb/slidesfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 | Skill | O que ensina |

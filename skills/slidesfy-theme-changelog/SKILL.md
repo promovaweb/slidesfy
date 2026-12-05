@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-changelog
-description: Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts espera, release, secao, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts espera, release, secao, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Changelog

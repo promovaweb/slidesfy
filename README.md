@@ -224,7 +224,7 @@ O doctor confere cada slide: tema e layout conhecidos, campos obrigatórios, JSO
 A pasta `skills/` ensina um agente a montar slides no Slidesfy. Instale as skills com o [skills](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add promovaweb/slidesfy
+npx skills add promovaweb/slidesfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 | Skill | Para quê |

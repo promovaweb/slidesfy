@@ -2,6 +2,10 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [Unreleased]
+
+- Compatibilidade das skills com Claude Code, Codex e Antigravity CLI, com links locais e instalação explícita nos quatro agentes.
+
 ## [0.10.0] - 2026-12-04
 
 ### Adicionado
