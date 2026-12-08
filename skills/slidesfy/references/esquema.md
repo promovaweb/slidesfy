@@ -7,13 +7,18 @@ O formato completo está em `slidesfy --skill slides`. O JSON Schema sai de `sli
 ```text
 meu-curso/
 ├── slidesfy.json    o projeto inteiro
-└── assets/
-    ├── brand/       logos do projeto
-    ├── images/      imagens
-    └── videos/      vídeos
+├── assets/
+│   ├── brand/       logos do projeto
+│   ├── images/      imagens
+│   ├── videos/      vídeos
+│   ├── audio/       áudios
+│   └── pages/       páginas HTML do layout pagina
+├── roteiro/         roteiro e notas
+├── gravacao/        gravações
+└── export/          PNG e PDF exportados
 ```
 
-`slidesfy init <pasta> --theme <tema>` cria essa estrutura. Um projeto é uma apresentação. Uma pasta cujas subpastas são projetos abre como biblioteca, com uma apresentação por subpasta, como os encontros de um curso.
+`slidesfy init <pasta> --theme <tema>` ou `slidesfy init <pasta> --template <nome>` cria essa estrutura. Um projeto é uma apresentação. Uma raiz é uma pasta cujas subpastas são projetos: abre como biblioteca, com uma apresentação por subpasta, como os encontros de um curso. `_templates/` da raiz guarda os templates, e pastas que começam com `_` ficam fora da biblioteca.
 
 ```json
 {
@@ -55,7 +60,7 @@ Use `estilo.cores` para sobrescrever papéis do vocabulário compartilhado. Em `
 
 | Chave | Obrigatória | Função |
 | --- | --- | --- |
-| `layout` | sim | Layout do tema do slide, ou universal: `lousa`, `video`, `tweet`, `audio`. |
+| `layout` | sim | Layout do tema do slide, ou universal: `lousa`, `video`, `tweet`, `audio`, `pagina`, `captura`. |
 | `tema` | não | Tema do slide, quando foge do tema do projeto. |
 | `fala` | não, mas use sempre | Nota do apresentador, vista só no painel. |
 | `parte` | não | Abre uma parte com este nome. |
@@ -67,20 +72,24 @@ Use `estilo.cores` para sobrescrever papéis do vocabulário compartilhado. Em `
 
 ## Mídia
 
-Campos de imagem, vídeo e áudio aceitam o nome de um arquivo (procurado na raiz, em `assets/images` e em `assets/videos`), uma URL, ou um objeto com metadados:
+Campos de imagem, vídeo e áudio aceitam o nome de um arquivo (procurado na raiz, em `assets/images`, em `assets/videos` e em `assets/audio`), uma URL, ou um objeto com metadados:
 
 ```json
 { "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
 ```
 
-Vídeo em tela cheia, post do X e áudio entram pelos layouts universais:
+Vídeo em tela cheia, post do X, áudio, página da web e captura de tela inteira entram pelos layouts universais:
 
 ```json
 { "layout": "video", "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "legenda": "Demonstração", "fala": "Deixe rodar." }
 { "layout": "tweet", "tweet": "https://x.com/usuario/status/123", "fala": "Leia o post em voz alta." }
 { "layout": "audio", "audio": "depoimento.mp3", "titulo": "O primeiro cliente", "apoio": "Depoimento gravado", "fala": "Ouça com a turma." }
 { "layout": "lousa", "fundo": "preto", "titulo": "Esboço", "fala": "Desenhe ao vivo." }
+{ "layout": "pagina", "pagina": "https://site.com/noticia", "captura": "noticia.png", "fonte": "https://site.com/noticia", "fala": "Comente a manchete." }
+{ "layout": "captura", "captura": "noticia.png", "fonte": "https://site.com/noticia", "fala": "Desça até o gráfico." }
 ```
+
+`pagina` aceita URL, HTML do projeto (na pasta ou em `assets/pages/`) ou objeto com `src`, `zoom` e `legenda`; o `captura` dele é a reserva quando o site proíbe ser embutido. `captura` aceita arquivo, URL ou objeto com `src`, `alt`, `legenda` e `credito`, e rola na vertical. `fonte` aparece só no painel.
 
 ## Cuidados com o JSON
 

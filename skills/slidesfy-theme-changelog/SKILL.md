@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-changelog
-description: "Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts espera, release, secao, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json."
+description: Escreve slides no tema Changelog do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema para vídeos de changelog: uma release por vez, com versão, data, canal, breaking changes e linha do tempo das versões. Use quando o slidesfy.json trouxer tema changelog, quando a pessoa pedir slides no tema Changelog, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts espera, release, secao, resumo, mudancas, breaking, atencao, linha-do-tempo, atualizar, encerramento, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema Changelog
@@ -17,7 +17,7 @@ Esta skill e o modelo são gerados por `bun run themes:generate` a partir de `sr
 | --- | --- |
 | Identificador | `changelog` |
 | Proporções | 16:9 (1920 × 1080) e 6:5 (1296 × 1080). Padrão 16:9. |
-| Layouts | 10, mais os universais `lousa`, `video`, `tweet` e `audio` |
+| Layouts | 10, mais os universais `lousa`, `video`, `tweet`, `audio`, `pagina` e `captura` |
 
 Fundo grafite quase preto com um brilho turquesa que se move devagar. A capa traz o logo do sistema num bloco claro, a versão em letras enormes, a data e os selos de canal e de breaking changes, com a linha do tempo das versões embaixo. Os slides internos mantêm uma faixa no topo com o logo, o sistema, a versão e o canal da release.
 
@@ -572,6 +572,44 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 }
 ```
 
+### `pagina`
+
+Página da web ou HTML do projeto ocupando 100% do slide, de borda a borda, sem nenhum elemento do tema. Interativa na janela do público; no painel e nas miniaturas aparece um cartão com o endereço. Use para: comentar uma notícia, mostrar um site ou uma demonstração em HTML ao vivo.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `pagina` | texto | sim | URL (https://…), arquivo HTML do projeto (procurado na pasta do projeto e em assets/pages, como demo/index.html) ou objeto com src, zoom (padrão 1) e legenda. |
+| `captura` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | não | Captura de tela inteira mostrada com rolagem quando o site proíbe ser embutido ou não responde. Arquivo, URL ou objeto com src, alt, legenda e credito. |
+| `fonte` | texto | não | Endereço da notícia, mostrado no painel do apresentador. |
+
+```json
+{
+  "layout": "pagina",
+  "pagina": "https://example.com/",
+  "captura": "noticia.png",
+  "fonte": "https://example.com/",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
+### `captura`
+
+Captura de tela inteira de uma página: imagem alta na largura total do slide, que rola na vertical com a roda, o arrasto e as teclas ↑ ↓ PageUp PageDown Home End. A rolagem do painel aparece na janela do público. Use para: comentar uma notícia ou página longa a partir de uma imagem, sem depender da rede.
+
+| Campo | Forma | Obrigatório | Função |
+| --- | --- | --- | --- |
+| `captura` | mídia: arquivo do projeto, URL ou objeto { src, alt, legenda, credito } | sim | Imagem da página inteira: arquivo do projeto, URL ou objeto com src, alt, legenda e credito. |
+| `fonte` | texto | não | Endereço da notícia, mostrado no painel do apresentador. |
+
+```json
+{
+  "layout": "captura",
+  "captura": "noticia.png",
+  "fonte": "https://example.com/noticia",
+  "fala": "O que o apresentador faz neste slide."
+}
+```
+
 ## Roteiro neste tema
 
 - Abra sempre com espera, a tela de espera com o logo no centro.
@@ -593,7 +631,7 @@ Post do X (Twitter) no centro da tela, sobre fundo preto com movimento discreto.
 4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
 5. Use o campo `fala` para escrever o que o apresentador acrescenta em voz alta.
 6. Marque o começo de cada parte com o campo geral `parte`.
-7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais `video`, `tweet` e `audio`.
+7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais `video`, `tweet` e `audio`. Uma notícia ou página da web entra pelo `pagina` (com `captura` de reserva) ou pelo `captura`, que ocupam o slide inteiro.
 
 ## Cuidados
 

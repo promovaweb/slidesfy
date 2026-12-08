@@ -21,14 +21,14 @@ A pessoa entrega um texto e quer ver esse texto nos slides de um tema. O trabalh
 2. **O tema manda na forma.** Use apenas os layouts e campos da skill do tema. Quando uma ideia não cabe em nenhum layout, use o layout mais próximo e diga isso na entrega; layout novo é outro pedido.
 3. **Preserve a configuração.** Acrescente os slides em `slides`. Preserve `marca`, `acento`, `estilo`, os outros slides e os assets. Cores e fontes pertencem à configuração no topo do projeto. Use os campos de cada layout para conteúdo.
 4. **O que não vai para a tela vai para a fala.** Explicações longas, ressalvas e transições do texto viram a `fala` do slide, com as palavras da pessoa.
-5. **Mídia citada no texto.** Se o texto cita uma imagem ou vídeo, use o nome do arquivo num campo de imagem e confira se ele existe na pasta da apresentação ou em `assets/images` e `assets/videos`. Arquivo ausente vai para a lista de pendências da entrega; não invente nome.
+5. **Mídia citada no texto.** Se o texto cita uma imagem ou vídeo, use o nome do arquivo num campo de imagem e confira se ele existe na pasta da apresentação ou em `assets/images`, `assets/videos` e `assets/audio`. Arquivo ausente vai para a lista de pendências da entrega; não invente nome.
 
 ## Passos
 
 ### 1. Descobrir o tema e o destino
 
 - **Tema:** o do pedido; sem pedido, o `tema` do `slidesfy.json`; sem projeto, `default`. Ids antigos (`padrao`, `escuro`, `lousa`, `tecnico`, `minimo`, `classico`, `cartaz`) valem como `default`, `dark`, `chalkboard`, `technical`, `minimal`, `classic` e `poster`.
-- **Destino:** a apresentação que a pessoa indicou. Sem indicação, use o `slidesfy.json` da pasta atual. Sem projeto, rode `slidesfy init <pasta> --theme <tema>` e troque os slides de exemplo do `slidesfy.json` criado pelo texto.
+- **Destino:** a apresentação que a pessoa indicou. Sem indicação, use o `slidesfy.json` da pasta atual. Sem projeto, rode `slidesfy init <pasta> --theme <tema>` (ou `--template <nome>`, quando a raiz tiver um template para esse material; veja `slidesfy templates`) e troque os slides de exemplo do `slidesfy.json` criado pelo texto.
 - **Acréscimo ou troca:** acrescentar slides a uma apresentação existente é o padrão. Substituir slides só quando a pessoa pedir.
 
 ### 2. Carregar a estrutura do tema
@@ -55,7 +55,7 @@ Mantenha a ordem do texto. Um parágrafo que carrega duas ideias vira dois slide
 
 ### 4. Escrever os slides
 
-Escreva um objeto por slide no formato do esquema, com os campos obrigatórios do layout, `parte` no começo de cada trecho e `fala` em todos. Acrescente os objetos na lista `slides` do `slidesfy.json`, no ponto que a pessoa pediu ou no fim, e mantenha o JSON válido. Vídeo, post do X e áudio citados no texto entram pelos layouts universais `video`, `tweet` e `audio`.
+Escreva um objeto por slide no formato do esquema, com os campos obrigatórios do layout, `parte` no começo de cada trecho e `fala` em todos. Acrescente os objetos na lista `slides` do `slidesfy.json`, no ponto que a pessoa pediu ou no fim, e mantenha o JSON válido. Vídeo, post do X e áudio citados no texto entram pelos layouts universais `video`, `tweet` e `audio`. Notícia ou página da web citada entra pelo `pagina` (com `captura` de reserva quando houver a imagem) ou pelo `captura`, com `fonte` apontando o endereço.
 
 ### 5. Conferir
 

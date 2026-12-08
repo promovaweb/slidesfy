@@ -10,7 +10,7 @@ export const exportCommand: Command = {
   arguments: [{ name: "dir", description: "Project directory or library of projects. Defaults to the current directory." }],
   options: [
     { name: "--format", description: "Output format: png, pdf or all. Defaults to all.", default: "all", argument: { name: "format", values: exportFormats } },
-    { name: "--out", description: "Output directory. Defaults to export/ inside the input directory.", argument: { name: "folder" } },
+    { name: "--out", description: "Output directory. Defaults to export/ inside each project: at a root, every project writes to its own <project>/export/. With --out, a root writes one subfolder per project.", argument: { name: "folder" } },
     { name: "--notes", description: "Include the speaker notes on each PDF page." },
     { name: "--ratio", description: "Override the project aspect ratio for this export.", argument: { name: "ratio", values: proporcoes } },
   ],

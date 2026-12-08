@@ -62,7 +62,7 @@ const projectStyle = {
 };
 
 const midia: Esquema = {
-  description: "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+  description: "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
   oneOf: [
     { type: "string" },
     {
@@ -78,6 +78,27 @@ const midia: Esquema = {
     },
   ],
 };
+
+/** The pagina field of the universal layout pagina: an address, a project HTML file or an object with zoom. */
+const pagina: Esquema = {
+  description: "Web page shown in the whole slide: an https:// address, a project HTML file (looked up in the project and in assets/pages), or an object with src, zoom and legenda.",
+  oneOf: [
+    { type: "string", minLength: 1 },
+    {
+      type: "object",
+      required: ["src"],
+      properties: {
+        src: { type: "string", minLength: 1, description: "Address or project HTML file." },
+        zoom: { type: "number", exclusiveMinimum: 0, default: 1, description: "Scale of the page inside the slide, from 0.25 to 4." },
+        legenda: { type: "string", description: "Caption shown on the presenter card." },
+      },
+      additionalProperties: false,
+    },
+  ],
+};
+
+/** Schemas that replace the generic one of a field of a universal layout, by layout and field. */
+const camposEspeciais: Record<string, Record<string, Esquema>> = { pagina: { pagina } };
 
 const traco: Esquema = {
   type: "object",
@@ -132,7 +153,7 @@ export function construirSchema(): Esquema {
     if: { properties: { layout: { const: nome } }, required: ["layout"] },
     then: {
       description: `Layout ${nome} (${deTemas.includes("*") ? "every theme" : deTemas.join(", ")}).`,
-      properties: Object.fromEntries([...campos.values()].map((c) => [c.nome, campo(c)])),
+      properties: Object.fromEntries([...campos.values()].map((c) => [c.nome, camposEspeciais[nome]?.[c.nome] ? { ...camposEspeciais[nome]![c.nome], description: c.descricao } : campo(c)])),
       required: (obrigatorios[0] ?? []).filter((nomeDoCampo) => obrigatorios.every((lista) => lista.includes(nomeDoCampo))),
     },
   }));
@@ -181,7 +202,7 @@ export function construirSchema(): Esquema {
         items: {
           type: "object",
           required: ["layout"],
-          properties: { layout: { enum: [...layouts.keys()], description: "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio." }, ...gerais },
+          properties: { layout: { enum: [...layouts.keys()], description: "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio, pagina, captura." }, ...gerais },
           allOf: porLayout,
         },
       },

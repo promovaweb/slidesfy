@@ -11,13 +11,41 @@ slidesfy init meu-curso --title "Meu curso"
 ```text
 meu-curso/
 ├── slidesfy.json
-└── assets/
-    ├── brand/
-    ├── images/
-    └── videos/
+├── assets/
+│   ├── brand/
+│   ├── images/
+│   ├── videos/
+│   ├── audio/
+│   └── pages/
+├── roteiro/
+├── gravacao/
+└── export/
 ```
 
 O tema padrão é o `default`. Para outro, use `--theme`, como em `slidesfy init meu-curso --theme editorial`. O `slidesfy.json` já vem com slides de exemplo do tema, prontos para trocar pelo seu conteúdo.
+
+## Raiz e templates
+
+Rode o Slidesfy numa pasta raiz: cada subpasta com `slidesfy.json` é um projeto, e `_templates/` guarda os seus templates, um por subpasta. Os templates nativos, um por tema, vêm com o binário.
+
+```text
+aulas/
+├── _templates/
+│   └── aula/           slidesfy.json, assets/ e roteiro/ do modelo
+├── encontro-01/
+└── encontro-02/
+```
+
+```bash
+cd aulas
+slidesfy templates                                  # templates da raiz e nativos
+slidesfy init encontro-03 --template aula           # copia o template e troca o título
+slidesfy init palestra --template editorial         # template nativo do tema editorial
+```
+
+Fora da raiz, informe-a com `--root`: `slidesfy init encontro-03 --root ~/aulas --template aula` cria `~/aulas/encontro-03/` com o template de `~/aulas/_templates/aula/`.
+
+Com o mesmo nome na raiz e entre os nativos, o template da raiz ganha. O `slidesfy doctor` na raiz confere os projetos e, num grupo separado, os templates.
 
 ## Os slides
 

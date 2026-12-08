@@ -141,6 +141,19 @@
       "fala": "O que o apresentador faz neste slide."
     },
     {
+      "layout": "pagina",
+      "pagina": "https://example.com/",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "captura",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/noticia",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
       "layout": "capa",
       "titulo": "O Plano Founders",
       "apoio": "Doze meses ao lado do seu projeto.",

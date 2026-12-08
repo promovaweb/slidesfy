@@ -10,6 +10,8 @@
 | `slidesfy doctor [pasta] [--fit] [--ratio <ratio>]` | Diagnostica cada slide da pasta e o ambiente. `--fit` verifica o encaixe em Chromium. |
 | `slidesfy doctor --env` | Diagnostica só o ambiente. |
 | `slidesfy themes [tema]` | Lista os temas ou mostra os layouts e campos de um tema. |
+| `slidesfy templates [nome]` | Lista os templates da raiz (`_templates/`) e os nativos, ou mostra um deles. |
+| `slidesfy init <projeto> --template <nome> [--root <raiz>]` | Cria um projeto a partir de um template da raiz ou nativo. |
 | `slidesfy mcp` | Sobe o servidor MCP por stdio. |
 | `slidesfy --skill [tópico]` | Imprime a documentação embutida. Os tópicos `slides` e `themes` cobrem o formato e os temas. |
 

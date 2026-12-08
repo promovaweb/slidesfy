@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.10.1",
+    "version": "0.11.0",
     "summary": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
     "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -129,18 +129,18 @@
       },
       {
         "name": "init",
-        "description": "Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, and the asset folders.",
+        "description": "Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, or a copy of a template, and the standard folders.",
         "arguments": [
           {
             "name": "dir",
-            "description": "Project directory. Created when missing. Defaults to the current directory.",
+            "description": "Project directory, relative to the root. Created when missing. Defaults to the root itself.",
             "required": false
           }
         ],
         "options": [
           {
             "name": "--theme",
-            "description": "Theme of the project.",
+            "description": "Theme of the project. Cannot be combined with --template.",
             "aliases": [
               "-t"
             ],
@@ -174,6 +174,20 @@
             ]
           },
           {
+            "name": "--template",
+            "description": "Copy a template: _templates/<name> of the root first, then the native template of that name (one per theme). Run slidesfy templates to list them.",
+            "arguments": [
+              {
+                "name": "name",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
             "name": "--title",
             "description": "Title of the project. Defaults to the directory name.",
             "arguments": [
@@ -186,11 +200,27 @@
                 }
               }
             ]
+          },
+          {
+            "name": "--root",
+            "description": "Root folder: the project directory is relative to it and its _templates/ is read. Defaults to the current directory.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
           }
         ],
         "examples": [
           "slidesfy init meu-curso",
-          "slidesfy init palestra --theme editorial --title \"O código ficou barato\""
+          "slidesfy init palestra --theme editorial --title \"O código ficou barato\"",
+          "slidesfy init n8n-v3 --template changelog",
+          "slidesfy init 2026-12-08-noticia --template noticia-captura --root content/slides"
         ],
         "exitCodes": [
           {
@@ -204,6 +234,10 @@
           {
             "code": 2,
             "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 6,
+            "description": "NOT_FOUND: Requested resource does not exist."
           },
           {
             "code": 7,
@@ -309,7 +343,7 @@
           },
           {
             "name": "--out",
-            "description": "Output directory. Defaults to export/ inside the input directory.",
+            "description": "Output directory. Defaults to export/ inside each project: at a root, every project writes to its own <project>/export/. With --out, a root writes one subfolder per project.",
             "arguments": [
               {
                 "name": "folder",
@@ -385,7 +419,7 @@
       },
       {
         "name": "doctor",
-        "description": "Diagnose every slide of a slides directory (theme, layout, required fields, images, speaker notes) and the local environment, without changing files.",
+        "description": "Diagnose every slide of a slides directory (theme, layout, required fields, images, web pages, speaker notes) and the local environment, without changing files. Remote pages are requested with a deadline to check whether they can be embedded.",
         "arguments": [
           {
             "name": "dir",
@@ -479,6 +513,56 @@
           "slidesfy themes",
           "slidesfy themes technical",
           "slidesfy themes --json"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 6,
+            "description": "NOT_FOUND: Requested resource does not exist."
+          }
+        ]
+      },
+      {
+        "name": "templates",
+        "description": "List the templates of the root (_templates/) and the native ones, or show one template.",
+        "arguments": [
+          {
+            "name": "name",
+            "description": "Template name. Without it, lists every template.",
+            "required": false
+          }
+        ],
+        "options": [
+          {
+            "name": "--root",
+            "description": "Root folder whose _templates/ is read. Defaults to the current directory.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "slidesfy templates",
+          "slidesfy templates changelog",
+          "slidesfy templates --json"
         ],
         "exitCodes": [
           {
@@ -1202,6 +1286,8 @@
       "slidesfy export meu-curso --format pdf",
       "slidesfy doctor",
       "slidesfy themes technical",
+      "slidesfy templates",
+      "slidesfy init n8n-v3 --template changelog",
       "slidesfy about --json",
       "slidesfy config set output.format json",
       "slidesfy credentials set openai.api_key",

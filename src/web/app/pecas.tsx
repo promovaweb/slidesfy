@@ -17,6 +17,14 @@ export interface Ctx {
   visivel: (i: number) => boolean;
   /** True in the audience window and on the presenter's current slide: videos play only there. */
   ativo: boolean;
+  /** True only in the audience window. A web page (layout pagina) loads only there. */
+  publico?: boolean;
+  /** True in the static export view: a web page loads so PNG and PDF show its first screen. */
+  exportacao?: boolean;
+  /** Scroll offset of the full page screenshot, in slide pixels. */
+  rolagem?: number;
+  /** Scrolls the screenshot of this slide in every window. Present only where the slide is controlled. */
+  aoRolar?: (y: number) => void;
 }
 
 /** Um layout recebe os campos do slide e o contexto, e devolve a seção do slide. */

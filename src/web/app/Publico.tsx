@@ -11,7 +11,7 @@ import { Desenho, Lupa } from "./Desenho.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 
 export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: string; base?: string }) {
-  const { apresentacao, erro, estado, ir, desenhos, riscar, limpar, ponteiro } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, desenhos, riscar, limpar, ponteiro, rolagens, rolar } = useApresentacao(id);
   const anterior = useRef(estado.i);
   const proporcaoAnterior = useRef(apresentacao?.proporcao);
   const [saida, setSaida] = useState<{ i: number; sentido: "frente" | "tras" } | null>(null);
@@ -64,6 +64,8 @@ export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: strin
   const slide = apresentacao.slides[estado.i];
   if (!slide) return <p className="aviso">Esta apresentação ainda não tem slides.</p>;
   const saindo = saida ? apresentacao.slides[saida.i] : undefined;
+  // A web page takes clicks and keys, and a screenshot scrolls by drag: the drawing layer lets the mouse through.
+  const livre = slide.layout === "pagina" || slide.layout === "captura";
 
   return (
     <main
@@ -82,18 +84,18 @@ export function Publico({ id, base = `/${encodeURIComponent(id)}` }: { id: strin
       {saindo && saida && (
         <div key={`sai-${saida.i}`} className={`camada sai-${saida.sentido}`} aria-hidden="true">
           <Palco {...dimensoes(saindo)}>
-            <Quadro apresentacao={apresentacao} slide={saindo} posicao={saida.i + 1} />
+            <Quadro apresentacao={apresentacao} slide={saindo} posicao={saida.i + 1} rolagem={rolagens[saida.i]} />
             <Desenho {...dimensoes(saindo)} tracos={desenhos[saida.i]} />
           </Palco>
         </div>
       )}
       <div key={`entra-${estado.i}`} className={`camada entra-${sentido}`}>
         <Palco {...dimensoes(slide)}>
-          <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} animado />
+          <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} animado rolagem={rolagens[estado.i]} aoRolar={(y) => rolar(estado.i, y)} />
           <Lupa ponteiro={ponteiro}>
-            <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} />
+            <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} rolagem={rolagens[estado.i]} />
           </Lupa>
-          <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} ponteiro={ponteiro} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
+          <Desenho {...dimensoes(slide)} tracos={desenhos[estado.i]} ponteiro={ponteiro} ferramenta={livre ? "mao" : "caneta"} aoRiscar={(t) => riscar(estado.i, t)} aoLimpar={() => limpar(estado.i)} />
         </Palco>
       </div>
     </main>

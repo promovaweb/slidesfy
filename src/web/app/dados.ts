@@ -1,9 +1,10 @@
 /** Busca de dados e sincronia entre janelas pelo WebSocket do servidor. */
 import { useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
-import type { Apresentacao, Colecao, Desenhos, Estado, Ponteiro, Traco } from "../../slides/types.ts";
+import type { Apresentacao, Colecao, Desenhos, Estado, Ponteiro, Rolagens, Traco } from "../../slides/types.ts";
 import type { Proporcao } from "../../slides/themes/tipos.ts";
 import { limitar } from "./navegacao.ts";
 import { projectFontRules } from "./project-style.ts";
+import type { TemplateEntry } from "../../slides/templates.ts";
 
 interface RatioUpdate {
   apresentacao: Apresentacao;
@@ -31,6 +32,7 @@ export function useColecao(): Colecao | null {
  * o servidor avisa e a apresentação é lida de novo. Os desenhos feitos com o mouse ficam
  * guardados por slide e chegam a todas as janelas: `riscar` envia um traço, `apagar` tira um
  * traço, `limpar` apaga o desenho de um slide. `apontar` mostra o laser ou a lupa nas outras janelas.
+ * `rolar` moves the full page screenshot of a slide (layouts captura and pagina) in every window.
  */
 export function useApresentacao(id: string, sincronizar = true) {
   const [apresentacao, setApresentacao] = useState<Apresentacao | null>(null);
@@ -39,6 +41,9 @@ export function useApresentacao(id: string, sincronizar = true) {
   const [conectado, setConectado] = useState(false);
   const [desenhos, setDesenhos] = useState<Desenhos>({});
   const [ponteiro, setPonteiro] = useState<Ponteiro | null>(null);
+  const [rolagens, setRolagens] = useState<Rolagens>({});
+  /** Pending scroll message, sent at most once per screen frame. */
+  const rolagemPendente = useRef<{ s: number; y: number; quadro: number } | null>(null);
   const soquete = useRef<WebSocket | null>(null);
   const requisicao = useRef(0);
 
@@ -99,6 +104,8 @@ export function useApresentacao(id: string, sincronizar = true) {
         else if (dados.tipo === "limpa") setDesenhos((d) => semSlide(d, dados.s));
         else if (dados.tipo === "apaga") setDesenhos((d) => semTraco(d, dados.s, dados.id));
         else if (dados.tipo === "ponteiro") setPonteiro(dados.ponteiro ?? null);
+        else if (dados.tipo === "rolagem") setRolagens((r) => ({ ...r, [dados.s]: dados.y }));
+        else if (dados.tipo === "rolagens") setRolagens(dados.rolagens ?? {});
       };
       ws.onclose = () => {
         setConectado(false);
@@ -149,6 +156,19 @@ export function useApresentacao(id: string, sincronizar = true) {
     enviar({ tipo: "ponteiro", ponteiro: novo });
   }, [enviar]);
 
+  /** Scrolls the screenshot of slide `s` to `y` slide pixels here and, once per frame, in the other windows. */
+  const rolar = useCallback((s: number, y: number) => {
+    setRolagens((r) => (r[s] === y ? r : { ...r, [s]: y }));
+    const pendente = rolagemPendente.current;
+    if (pendente) { pendente.s = s; pendente.y = y; return; }
+    const novo = { s, y, quadro: 0 };
+    rolagemPendente.current = novo;
+    novo.quadro = requestAnimationFrame(() => {
+      rolagemPendente.current = null;
+      enviar({ tipo: "rolagem", s: novo.s, y: novo.y });
+    });
+  }, [enviar]);
+
   /** Saves the project's ratio. Live windows apply the same server snapshot. */
   const trocarProporcao = useCallback(async (proporcao: Proporcao) => {
     const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/proporcao`, {
@@ -181,7 +201,7 @@ export function useApresentacao(id: string, sincronizar = true) {
     if (posicao.i >= indice) ir({ i: Math.max(0, posicao.i - (posicao.i > indice || posicao.i > 0 ? 1 : 0)), p: 0 });
   }, [id, carregar, ir, posicao.i]);
 
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao };
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, rolagens, rolar };
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */
@@ -200,4 +220,36 @@ function semTraco(desenhos: Desenhos, s: number, id: string): Desenhos {
 function semSlide(desenhos: Desenhos, s: number): Desenhos {
   const { [s]: _apagado, ...resto } = desenhos;
   return resto;
+}
+
+/** Templates answered by the server: present only when it serves a root (spec 0013). */
+export interface CatalogoDeTemplates {
+  raiz: boolean;
+  /** False on the static render server, which never writes. */
+  podeCriar: boolean;
+  templates: TemplateEntry[];
+}
+
+/** Loads the template catalog of the root. Null while loading. */
+export function useTemplates(): CatalogoDeTemplates | null {
+  const [catalogo, setCatalogo] = useState<CatalogoDeTemplates | null>(null);
+  useEffect(() => {
+    fetch("/api/templates")
+      .then((r) => (r.ok ? r.json() : { raiz: false, podeCriar: false, templates: [] }))
+      .catch(() => ({ raiz: false, podeCriar: false, templates: [] }))
+      .then(setCatalogo);
+  }, []);
+  return catalogo;
+}
+
+/** Creates a project from a template at the root. Returns the panel address of the new project. */
+export async function criarProjeto(template: string, pasta: string, titulo: string): Promise<{ id: string; painel: string }> {
+  const resposta = await fetch("/api/templates/projetos", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ template, pasta, titulo }),
+  });
+  const dados = await resposta.json().catch(() => ({})) as { id?: string; painel?: string; erro?: string };
+  if (!resposta.ok || !dados.id || !dados.painel) throw new Error(dados.erro ?? "Não foi possível criar o projeto.");
+  return { id: dados.id, painel: dados.painel };
 }

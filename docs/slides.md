@@ -6,14 +6,19 @@ Um projeto do `{{bin}}` é uma pasta com um arquivo, o `slidesfy.json`, e os arq
 
 ```text
 meu-curso/
-├── slidesfy.json       o projeto inteiro
-└── assets/
-    ├── brand/          logos citados em marca
-    ├── images/         imagens dos slides
-    └── videos/         vídeos dos slides
+├── slidesfy.json       configurações, marca, slides, falas, lousas e anotações
+├── assets/
+│   ├── brand/          logos do projeto
+│   ├── images/         imagens dos slides
+│   ├── videos/         vídeos
+│   ├── audio/          áudios
+│   └── pages/          páginas HTML mostradas num slide
+├── roteiro/            roteiro e notas da aula
+├── gravacao/           gravações
+└── export/             PNG e PDF do slidesfy export
 ```
 
-O `{{bin}} init` cria a estrutura básica, com um `README.md` dentro de `assets/`. Um projeto é uma apresentação; os endereços do servidor são `/` (janela do público), `/painel` e `/imprimir`. O servidor lê o arquivo a cada pedido e as janelas abertas atualizam quando ele muda.
+O `{{bin}} init` cria essa estrutura, com um `.gitkeep` em cada pasta e um `README.md` dentro de `assets/`. Com `--template`, a estrutura vem do template e as pastas que faltarem são criadas. Numa raiz, as subpastas com `slidesfy.json` são os projetos e `_templates/` guarda os templates (veja o tópico cli). Um projeto é uma apresentação; os endereços do servidor são `/` (janela do público), `/painel` e `/imprimir`. O servidor lê o arquivo a cada pedido e as janelas abertas atualizam quando ele muda.
 
 ## Arquivo `slidesfy.json`
 
@@ -96,11 +101,11 @@ Todo campo de imagem, vídeo ou áudio aceita três formas:
 { "imagem": { "src": "assets/images/tela.png", "alt": "Painel do sistema", "legenda": "A primeira versão", "credito": "Promovaweb" } }
 ```
 
-Um nome de arquivo é procurado na raiz do projeto, em `assets/images` e em `assets/videos`, nessa ordem, e nenhum caminho sai da pasta do projeto. Os arquivos `.mp4`, `.webm`, `.mov`, `.m4v` e `.ogv` num campo de imagem entram como vídeo: rodam em repetição na janela do público, sem som, e `"som": true` liga o som. Nas miniaturas e na impressão, o vídeo aparece parado. O `credito` aparece numa linha discreta sobre a mídia.
+Um nome de arquivo é procurado na raiz do projeto, em `assets/images`, em `assets/videos` e em `assets/audio`, nessa ordem, e nenhum caminho sai da pasta do projeto. Os arquivos `.mp4`, `.webm`, `.mov`, `.m4v` e `.ogv` num campo de imagem entram como vídeo: rodam em repetição na janela do público, sem som, e `"som": true` liga o som. Nas miniaturas e na impressão, o vídeo aparece parado. O `credito` aparece numa linha discreta sobre a mídia.
 
 ## Layouts universais
 
-Valem em qualquer tema e desenham o próprio palco escuro.
+Valem em qualquer tema e desenham o próprio palco. `pagina` e `captura` ocupam o slide inteiro, sem nenhum elemento do tema.
 
 | Layout | Campos | Uso |
 | --- | --- | --- |
@@ -108,8 +113,38 @@ Valem em qualquer tema e desenham o próprio palco escuro.
 | `tweet` | `tweet` (obrigatório), `legenda` | Post do X no centro da tela, sobre fundo preto com um brilho que se move devagar. |
 | `audio` | `audio` e `titulo` (obrigatórios), `apoio` | Áudio reproduzido na janela do público, com título sobre fundo escuro. |
 | `lousa` | `fundo`, `titulo` | Quadro para desenhar ao vivo. `fundo` é `preto` (padrão), `branco`, `quadro` ou `escuro`. |
+| `pagina` | `pagina` (obrigatório), `captura`, `fonte` | Página da web ou HTML do projeto em 100% do slide, interativa na janela do público. |
+| `captura` | `captura` (obrigatório), `fonte` | Captura de tela inteira de uma página, na largura do slide, com rolagem vertical espelhada no público. |
 
 O YouTube e o post do X carregam só na janela do público e no slide atual do painel. As miniaturas mostram a capa do vídeo ou um cartão com o autor do post. Os dois precisam de internet na hora da apresentação.
+
+### Página da web dentro do slide
+
+O layout universal `pagina` mostra uma página da web ou um arquivo HTML do projeto ocupando o slide inteiro, de borda a borda, em qualquer tema e nas duas proporções. O tema não desenha título, rodapé, marca nem moldura. Em 16:9 a página passa por baixo do canto da câmera, e a edição do vídeo cobre esse canto. O uso principal é comentar notícias.
+
+```json
+{ "layout": "pagina", "pagina": "https://exemplo.com/noticia", "captura": "noticia.png", "fonte": "https://exemplo.com/noticia", "fala": "Comente a manchete." }
+```
+
+O campo `pagina` aceita três formas: um endereço (`https://…`), um arquivo HTML do projeto (`demo/index.html`, procurado na pasta do projeto e em `assets/pages/`) ou um objeto com `src`, `zoom` e `legenda`. O `zoom` reduz ou amplia a página dentro do slide; o padrão é `1`. Num arquivo do projeto, os caminhos relativos do HTML (CSS, imagens, scripts) funcionam.
+
+A página carrega só na janela do público. No painel e nas miniaturas aparece um cartão com o endereço, e a linha "Fonte" do painel traz o link da notícia. Na janela do público a página é interativa: clique, rolagem e teclado funcionam dentro dela. Para voltar a trocar de slide pelas setas, tecle `Esc`. Num site externo o navegador não repassa o `Esc`; use as setas do painel, que trocam o slide em qualquer situação.
+
+Alguns sites proíbem ser mostrados dentro de outra página, pelos cabeçalhos `X-Frame-Options` ou `frame-ancestors`. O `doctor` consulta esses cabeçalhos antes da apresentação e avisa com `page-blocks-embedding` ou `page-unreachable`. No slide, o lugar da página mostra o endereço e um link para abrir em nova aba. Com o campo opcional `captura`, o slide mostra a captura de tela da página, com rolagem, no lugar do aviso.
+
+No `export`, o PNG e o PDF trazem a primeira tela da página.
+
+### Captura de tela inteira
+
+O layout universal `captura` mostra a imagem da página inteira, alta, com 100% da largura do slide, sem nenhum elemento do tema. Ela rola na vertical com a roda do mouse, o arrasto e as teclas `↑`, `↓`, `PageUp`, `PageDown`, `Home` e `End`; as setas `←` e `→` continuam trocando de slide. A rolagem feita no painel do apresentador aparece na janela do público.
+
+```json
+{ "layout": "captura", "captura": { "src": "noticia.png", "alt": "Página da notícia" }, "fonte": "https://exemplo.com/noticia", "fala": "Desça até o gráfico." }
+```
+
+O campo `captura` aceita um arquivo do projeto, uma URL ou um objeto com `src`, `alt`, `legenda` e `credito`. O campo opcional `fonte` guarda o endereço da notícia e aparece só no painel. No `export`, a captura sai pelo topo da imagem, no tamanho do slide.
+
+A pasta `assets/pages/` guarda as páginas HTML do projeto, criada pelo `{{bin}} init`. A rolagem da `captura` viaja do painel para as outras janelas pelo WebSocket da apresentação e vale também para uma janela aberta depois.
 
 ## Anotações e lousas
 

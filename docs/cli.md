@@ -52,12 +52,13 @@ os dois: o envelope para a mensagem, o code para a classe da falha.
 | Command | Função |
 | --- | --- |
 | `tui [--tab <tab>]` | Abre a TUI. Exige TTY. |
-| `init [dir] [--theme <theme>] [--title <title>]` | Cria um projeto: `slidesfy.json` com os primeiros slides no tema escolhido e as pastas de `assets/`. |
+| `init [dir] [--theme <theme> \| --template <name>] [--title <title>] [--root <dir>]` | Cria um projeto: `slidesfy.json` com os primeiros slides no tema escolhido, ou a cópia de um template, e as pastas padrão. |
 | `schema` | Imprime o JSON Schema do `slidesfy.json`, com todos os layouts e campos. |
 | `serve [dir] [--port <port>] [--dev]` | Serve as apresentações da pasta: biblioteca, janela do público, painel do apresentador e impressão. |
 | `export [dir]` | Gera um PNG por slide, um PDF por apresentação ou os dois. |
 | `doctor [dir] [--env] [--fit] [--ratio <ratio>]` | Diagnostica cada slide da pasta e o ambiente local. |
 | `themes [theme]` | Lista os temas ou mostra os layouts e campos de um tema. |
+| `templates [name] [--root <dir>]` | Lista os templates da raiz (`_templates/`) e os nativos, ou mostra um deles. |
 | `about` | Version, executable, runtime, platform e credits. |
 | `config list\|get\|set\|unset\|path\|schema` | Preferências em settings.json. |
 | `credentials set\|get\|list\|remove\|status\|clear\|rotate-key` | Cofre cifrado em credentials.json. |
@@ -83,7 +84,11 @@ por `readSecret()`; grave com `setCredential()`; recupere com
 
 ## Novo projeto
 
-`{{bin}} init [dir]` cria o projeto na pasta indicada, a atual por padrão. A pasta é criada quando não existe. O command grava o `slidesfy.json`, com as configurações e os primeiros slides (o layout de abertura do tema, três layouts de conteúdo e o de fecho). Cria também as pastas `assets/brand`, `assets/images` e `assets/videos`. `--theme` escolhe o tema, `default` por padrão. `--title` dá o título. O command nunca sobrescreve: uma pasta que já tem `slidesfy.json` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, files }`.
+`{{bin}} init [dir]` cria o projeto na pasta indicada, relativa à raiz, a própria raiz por padrão. A raiz é a pasta atual ou a de `--root <dir>`, e é nela que o command procura `_templates/`. A pasta é criada quando não existe. Sem `--template`, o command grava o `slidesfy.json`, com as configurações e os primeiros slides (o layout de abertura do tema, três layouts de conteúdo e o de fecho). `--theme` escolhe o tema, `default` por padrão. `--title` dá o título, o nome da pasta por padrão.
+
+`--template <name>` copia um template inteiro para a pasta e regrava só o `titulo` do `slidesfy.json`. O nome é procurado primeiro em `_templates/` da raiz e depois entre os templates nativos, um por tema. De um template da raiz vem a árvore inteira de arquivos; arquivos que já existem na pasta de destino ficam como estão. Um template nativo traz só o `slidesfy.json` e cita arquivos de mídia de exemplo, que o `doctor` aponta até você colocar os seus ou tirar os campos. `--template` com `--theme` é erro de uso (exit code 2), e um template que não existe produz exit code 6.
+
+Todo projeto novo nasce com as mesmas pastas, cada uma com um `.gitkeep`: `assets/brand`, `assets/images`, `assets/videos`, `assets/audio`, `assets/pages`, `roteiro/`, `gravacao/` e `export/`, mais o `assets/README.md`. O command nunca sobrescreve: uma pasta que já tem `slidesfy.json` produz exit code 2. Com `--json`, `data` traz `{ dir, theme, title, template, folders, files }`; `template` é `null` sem `--template` e `{ id, origin, path }` com ele.
 
 `{{bin}} schema` imprime o JSON Schema do `slidesfy.json`: as configurações, a marca, todos os layouts de todos os temas com os campos de cada um, os layouts universais e as formas de mídia. Com `--json`, o schema vem em `data`. O agente valida com ele o arquivo que escreve.
 
@@ -122,13 +127,13 @@ o comando usa o diretório atual.
 | Option | Efeito |
 | --- | --- |
 | `--format <format>` | Aceita `png`, `pdf` ou `all`. O padrão é `all`. |
-| `--out <folder>` | Define a pasta de destino. O padrão é `export/` dentro da pasta informada em `dir`. |
+| `--out <folder>` | Define a pasta de destino. Sem ela, cada projeto grava em `<projeto>/export/`, também quando `dir` é uma raiz. |
 | `--notes` | Inclui a fala em uma faixa na própria página do slide no PDF. |
 | `--ratio <ratio>` | Usa `16:9` ou `6:5` como proporção do projeto durante a exportação. |
 | `--json` | Retorna `{ dir, out, format, presentations }` em `data`. Cada apresentação traz `id`, `title`, `files` com os caminhos absolutos e `overflows` com os achados de encaixe. |
 
 Os PNGs vão para `png/NN-<layout>.png`. O PDF usa o título da apresentação no
-nome do arquivo. Para uma biblioteca, cada projeto ganha sua própria subpasta.
+nome do arquivo. Sem `--out`, cada projeto grava na própria pasta `export/`: num projeto, `<projeto>/export/`; numa raiz, `<raiz>/<projeto>/export/` para cada projeto, e os templates de `_templates/` ficam de fora. Com `--out` numa raiz, cada projeto ganha uma subpasta com o seu nome dentro do destino. Um slide `pagina` sai com a primeira tela da página, e um slide `captura` sai pelo topo da imagem.
 Arquivos de mesmo nome são substituídos. O progresso sai em stderr e a lista de
 arquivos em stdout.
 Com `--ratio`, a escolha vale só para a execução. Um slide com proporção
@@ -140,6 +145,14 @@ JSON a partir de 1, `page`, a página dentro desse slide, e `layout`.
 O comando usa Chrome ou Chromium. Se nenhum navegador puder iniciar, o exit
 code é 11. Instale o Chromium com `npx playwright install chromium`.
 
+## Raiz e templates
+
+A raiz é a pasta onde o command roda, ou a pasta passada em `dir`. O `{{bin}}` procura tudo a partir dela e não sobe para as pastas de cima. Cada subpasta direta com `slidesfy.json` é um projeto. Uma máquina pode ter quantas raízes você quiser.
+
+`_templates/` guarda os templates próprios da raiz, um por subpasta, cada um com `slidesfy.json` e os arquivos que ele usa. Toda pasta cujo nome começa com `_` fica fora da biblioteca: não aparece no catálogo, no `doctor` nem no `export`. Os templates nativos são os modelos completos de cada tema (`skills/slidesfy-theme-<tema>/modelo.json`), embutidos no binário e válidos em qualquer raiz.
+
+`{{bin}} templates` lista os templates da raiz e depois os nativos, com origem, tema, proporção e quantidade de slides. Quando um template da raiz tem o nome de um nativo, o da raiz ganha e a listagem marca o nativo como encoberto (`shadowed`). `{{bin}} templates <name>` mostra um deles: origem, tema, proporção, o layout de cada slide e os arquivos. `--root <dir>` lê outra raiz. Um nome que não existe produz exit code 6. Com `--json`, a listagem traz `{ root, templates }`, cada template com `id`, `origin` (`root` ou `native`), `path`, `title`, `theme`, `ratio`, `slides`, `shadowed` e, num template inválido, `error`. Um template mostrado traz também `description`, `shadows`, `files` e `layouts`.
+
 ## Temas
 
 `{{bin}} themes` lista os temas com suas proporções e número de layouts. `{{bin}} themes <theme>` mostra o formato padrão, as dimensões em cada formato e os campos dos layouts. Com `--json`, `ratio`, `width` e `height` descrevem o padrão e `ratios` lista todos os formatos do tema.
@@ -147,6 +160,10 @@ code é 11. Instale o Chromium com `npx playwright install chromium`.
 ## Diagnóstico e completion
 
 `{{bin}} doctor [dir]` lê cada apresentação da pasta, a atual por padrão. Ele confere cada slide: tema e layout conhecidos, campos obrigatórios, `slidesfy.json` válido e mídia presente falham; campo fora do layout, slide sem `fala`, layout de texto sem texto e apresentação longa sem partes geram aviso. Também confere as configurações do projeto: pasta sem `slidesfy.json` ou JSON inválido falham, tema do projeto desconhecido falha, logo ausente e cor fora do hexadecimal falham. Um slide que falha produz exit code 10. Em JSON, `data` contém `{ slides, environment, ok }`; `slides` traz o resumo, os achados da coleção e cada apresentação com `status` e `issues`.
+
+Numa raiz, o `doctor` confere também cada template de `_templates/`, num grupo separado dos projetos: no texto, a seção `Templates (_templates/)` vem depois das apresentações; em JSON, `slides.templates` lista `{ id, origin, path, title, slides, status, issues }` e `slides.summary.templates` conta os templates. Os achados dos templates entram nos totais e no exit code. Uma raiz só com templates gera aviso, não falha. Quando a pasta é um projeto, `templates` não aparece.
+
+Num slide `pagina` com URL, o `doctor` consulta os cabeçalhos da página com limite de tempo e gera dois avisos possíveis: `page-blocks-embedding`, quando `X-Frame-Options` ou `frame-ancestors` proíbem mostrar a página dentro de outra, e `page-unreachable`, quando o site não responde a tempo ou a máquina está sem rede. Os dois são avisos e não mudam o exit code. Um arquivo HTML do projeto que não existe na pasta do projeto nem em `assets/pages/` falha.
 
 | Option | Efeito |
 | --- | --- |

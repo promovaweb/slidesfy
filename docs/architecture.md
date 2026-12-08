@@ -40,6 +40,18 @@ src/
                           credentials, docs e about
   skill/
     index.ts              docs/ embutida + referência gerada do registry
+  slides/
+    projeto.ts            leitura e gravação do slidesfy.json
+    content.ts            projetos de uma pasta ou raiz (pastas `_` ficam fora)
+    templates.ts          templates de `_templates/` da raiz e nativos embutidos
+    pagina.ts             campo `pagina`, arquivos de `assets/pages/` e conferência de embutir
+    universais.ts         layouts universais: lousa, video, tweet, audio, pagina, captura
+    doctor.ts             diagnóstico dos projetos e dos templates
+    export.ts             PNG e PDF em Chromium headless
+    themes/               definição de cada tema
+  web/
+    server.ts             servidor da apresentação: biblioteca, painel, público, impressão
+    app/                  interface em React
 docs/                     documentação do binário; entra no --skill
 template/                 stubs de command, screen, tool e banco SQLite opcional
 .agents/skills/           skills do framework Termfy, instaladas via npx skills
@@ -84,3 +96,18 @@ português do Brasil com os termos técnicos em inglês.
 com `bun build --compile`. `bun run build:all` gera linux-x64, linux-arm64,
 darwin-x64, darwin-arm64 e windows-x64. O OpenTUI embute a biblioteca nativa
 no executável; o `docs/` entra como texto; o `package.json` entra como JSON.
+
+## Servidor de apresentação
+
+`web/server.ts` serve a biblioteca, o painel, a janela do público e a
+impressão, mais a API em `/api/`. A rota `/paginas/<id>/*` entrega os HTML
+do projeto usados pelo layout `pagina`, com os arquivos relativos (CSS,
+imagens, scripts) da pasta da apresentação, da raiz e de `assets/pages/`,
+sem sair do projeto e sempre com `Content-Security-Policy: sandbox`.
+`/api/apresentacoes/<id>/paginas/<indice>` confere se a URL de um slide
+`pagina` aceita ser embutida.
+
+As janelas de uma apresentação conversam por WebSocket. Além do slide no
+ar, das anotações e da proporção, a mensagem `rolagem` leva a posição da
+captura rolada numa janela, e `rolagens` entrega a uma janela recém-aberta
+as posições guardadas em memória no servidor.

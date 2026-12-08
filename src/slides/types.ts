@@ -123,3 +123,10 @@ export interface Ponteiro {
 
 /** Desenhos de uma apresentação, por índice do slide. */
 export type Desenhos = Record<number, Traco[]>;
+
+/**
+ * Scroll offset of the full page screenshot of each slide (layouts `captura` and `pagina`
+ * with a `captura` fallback), in slide pixels from the top of the image, by rendered slide index.
+ * The presenter panel scrolls and every window mirrors it.
+ */
+export type Rolagens = Record<number, number>;

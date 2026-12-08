@@ -240,6 +240,19 @@
       "fala": "O que o apresentador faz neste slide."
     },
     {
+      "layout": "pagina",
+      "pagina": "https://example.com/",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "captura",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/noticia",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
       "layout": "espera",
       "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
       "tema": "changelog",

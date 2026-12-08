@@ -51,23 +51,31 @@ test.skipIf(!hasBrowser)("a library produces one result per project and preserve
     const result = await cli("export", dir, "--notes");
     expect(result.code).toBe(0);
     expect(result.stderr).toContain("[one] PNG 2/2");
-    const out = join(dir, "export");
+    // A root without --out: each project writes into its own export/ folder.
+    const own = (id: string) => join(dir, id, "export");
     expect(result.data.data).toEqual({
-      dir, out, format: "all",
+      dir, out: dir, format: "all",
       presentations: [
-        { id: "one", title: "Demonstração", files: ["png/01-lousa.png", "png/02-lousa.png", "demonstracao.pdf"].map((file) => join(out, "one", file)), overflows: [] },
-        { id: "two", title: "Demonstração", files: ["png/01-lousa.png", "demonstracao.pdf"].map((file) => join(out, "two", file)), overflows: [] },
+        { id: "one", title: "Demonstração", files: ["png/01-lousa.png", "png/02-lousa.png", "demonstracao.pdf"].map((file) => join(own("one"), file)), overflows: [] },
+        { id: "two", title: "Demonstração", files: ["png/01-lousa.png", "demonstracao.pdf"].map((file) => join(own("two"), file)), overflows: [] },
       ],
     });
+    expect(await Bun.file(join(dir, "export", "one", "demonstracao.pdf")).exists()).toBe(false);
     for (const [number, width] of [[1, 1920], [2, 1296]]) {
-      const png = Bun.file(join(out, "one", "png", `0${number}-lousa.png`));
+      const png = Bun.file(join(own("one"), "png", `0${number}-lousa.png`));
       const file = Buffer.from(await png.arrayBuffer());
       expect(file.toString("ascii", 12, 16)).toBe("IHDR");
       expect(file.readUInt32BE(16)).toBe(width!);
       expect(file.readUInt32BE(20)).toBe(1080);
     }
-    const pdf = Buffer.from(await Bun.file(join(out, "one", "demonstracao.pdf")).arrayBuffer()).toString("latin1");
+    const pdf = Buffer.from(await Bun.file(join(own("one"), "demonstracao.pdf")).arrayBuffer()).toString("latin1");
     expect(pdf.match(/\/MediaBox\s*\[0 0 [^\]]+\]/g)).toEqual(["/MediaBox [0 0 1440 810]", "/MediaBox [0 0 972 810]"]);
+    // With --out, a root keeps one subfolder per project.
+    const out = join(dir, "saida");
+    const custom = await cli("export", dir, "--format", "pdf", "--out", out);
+    expect(custom.code).toBe(0);
+    expect(custom.data.data.out).toBe(out);
+    expect(custom.data.data.presentations.map((p: { files: string[] }) => p.files)).toEqual([[join(out, "one", "demonstracao.pdf")], [join(out, "two", "demonstracao.pdf")]]);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

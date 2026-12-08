@@ -6,8 +6,13 @@
 import { existsSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 
-/** Standard folders of a project, created by `slidesfy init`. */
-export const ASSET_DIRS = { brand: "assets/brand", images: "assets/images", videos: "assets/videos" } as const;
+/** Standard asset folders of a project, created by `slidesfy init`. `pages` holds HTML pages shown in a slide. */
+export const ASSET_DIRS = {
+  brand: "assets/brand", images: "assets/images", videos: "assets/videos", audio: "assets/audio", pages: "assets/pages",
+} as const;
+
+/** Media folders searched for a file named by a slide, in this order. */
+export const MEDIA_DIRS = [ASSET_DIRS.images, ASSET_DIRS.videos, ASSET_DIRS.audio] as const;
 
 /** File extensions drawn as video instead of image. */
 export const VIDEO_EXTENSION = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i;
@@ -37,8 +42,8 @@ export function projectFile(projectDir: string, relative: string): string | null
 export function resolveMedia(projectDir: string, presentationDir: string, file: string): string | null {
   const root = resolve(projectDir);
   const presentation = resolve(presentationDir);
-  const folders = [presentation, root, join(root, ASSET_DIRS.images), join(root, ASSET_DIRS.videos)];
-  if (presentation !== root) folders.push(join(presentation, ASSET_DIRS.images), join(presentation, ASSET_DIRS.videos));
+  const folders = [presentation, root, ...MEDIA_DIRS.map((folder) => join(root, folder))];
+  if (presentation !== root) folders.push(...MEDIA_DIRS.map((folder) => join(presentation, folder)));
   for (const base of folders) {
     const path = resolve(base, file);
     if (inside(root, path) && existsSync(path) && statSync(path).isFile()) return path;

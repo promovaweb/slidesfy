@@ -4,7 +4,7 @@
 import { z } from "zod";
 import { describeTheme, listThemes } from "../../cli/commands/themes.ts";
 import { AppError } from "../../app/errors.ts";
-import { diagnoseSlides, diagnoseSlidesFit } from "../../slides/doctor.ts";
+import { diagnoseSlidesFit, diagnoseSlidesOnline } from "../../slides/doctor.ts";
 import { exportFormats, exportSlides } from "../../slides/export.ts";
 import { construirSchema } from "../../slides/schema.ts";
 import { proporcoes } from "../../slides/themes/tipos.ts";
@@ -21,7 +21,7 @@ export function registerSlidesTools({ server, catalog }: Registrar): void {
     inputSchema: {
       dir: z.string().min(1).optional().describe("Project directory or library. Defaults to the current directory."),
       format: z.enum(exportFormats).optional().describe("Output format. Defaults to all."),
-      out: z.string().min(1).optional().describe("Output directory. Defaults to export/ inside the input directory."),
+      out: z.string().min(1).optional().describe("Output directory. Defaults to export/ inside each project: at a root, every project writes to its own <project>/export/. With out, a root writes one subfolder per project."),
       notes: z.boolean().optional().describe("Include the speaker notes on each PDF page. Defaults to false."),
       ratio: ratioInput.describe("Override the project aspect ratio for this export."),
     },
@@ -45,7 +45,7 @@ export function registerSlidesTools({ server, catalog }: Registrar): void {
     }
   });
 
-  const doctorDescription = "Diagnose every slide of a slides directory. Reports invalid project files, layout and media issues, page counts and, with fit enabled, layout overflow in Chromium.";
+  const doctorDescription = "Diagnose every slide of a slides directory. Reports invalid project files, layout and media issues, web pages that forbid embedding or do not answer, page counts and, with fit enabled, layout overflow in Chromium.";
   catalog.tools.push({ name: "slides_doctor", description: doctorDescription });
   server.registerTool("slides_doctor", {
     title: "Slides diagnostics", description: doctorDescription,
@@ -56,11 +56,11 @@ export function registerSlidesTools({ server, catalog }: Registrar): void {
     },
     annotations: { readOnlyHint: true },
   }, async ({ dir, fit, ratio }) => {
-    const data = fit ? await diagnoseSlidesFit(dir, ratio) : diagnoseSlides(dir, ratio);
+    const data = fit ? await diagnoseSlidesFit(dir, ratio) : await diagnoseSlidesOnline(dir, ratio);
     return { content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data as unknown as Record<string, unknown>, isError: !data.ok };
   });
 
-  const schemaDescription = "JSON Schema of slidesfy.json: project settings, brand, every layout of every theme with its fields, universal layouts (lousa, video, tweet, audio) and media values.";
+  const schemaDescription = "JSON Schema of slidesfy.json: project settings, brand, every layout of every theme with its fields, universal layouts (lousa, video, tweet, audio, pagina, captura) and media values.";
   catalog.tools.push({ name: "slides_schema", description: schemaDescription });
   server.registerTool("slides_schema", { title: "Project schema", description: schemaDescription, inputSchema: {}, annotations: { readOnlyHint: true } }, async () => {
     const data = construirSchema();

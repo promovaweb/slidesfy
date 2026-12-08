@@ -19,12 +19,13 @@ import { serveCommand } from "./commands/serve.ts";
 import { initCommand } from "./commands/init.ts";
 import { schemaCommand } from "./commands/schema.ts";
 import { themesCommand } from "./commands/themes.ts";
+import { templatesCommand } from "./commands/templates.ts";
 import type { Command } from "./registry.ts";
 
 export const root: Command = {
   name: manifest.bin,
   description: manifest.description,
-  subcommands: [tuiCommand, initCommand, serveCommand, exportCommand, doctorCommand, themesCommand, schemaCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), createCompletionCommand(() => root)],
+  subcommands: [tuiCommand, initCommand, serveCommand, exportCommand, doctorCommand, themesCommand, templatesCommand, schemaCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), createCompletionCommand(() => root)],
   examples: [
     `${manifest.bin}`,
     `${manifest.bin} init meu-curso`,
@@ -32,6 +33,8 @@ export const root: Command = {
     `${manifest.bin} export meu-curso --format pdf`,
     `${manifest.bin} doctor`,
     `${manifest.bin} themes technical`,
+    `${manifest.bin} templates`,
+    `${manifest.bin} init n8n-v3 --template changelog`,
     `${manifest.bin} about --json`,
     `${manifest.bin} config set output.format json`,
     `${manifest.bin} credentials set openai.api_key`,

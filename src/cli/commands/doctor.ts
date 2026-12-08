@@ -5,7 +5,7 @@ import { ExitCode } from "../../app/exit-codes.ts";
 import { paths } from "../../config/paths.ts";
 import { getMasterKey, masterKeySource } from "../../config/crypto.ts";
 import { readVault } from "../../config/credentials.ts";
-import { diagnoseSlides, diagnoseSlidesFit, formatSlidesReport } from "../../slides/doctor.ts";
+import { diagnoseSlidesFit, diagnoseSlidesOnline, formatSlidesReport } from "../../slides/doctor.ts";
 import { normalizeRatio, proporcoes } from "../../slides/themes/tipos.ts";
 import type { Command } from "../registry.ts";
 
@@ -52,7 +52,7 @@ export function collectDoctorChecks(runtime = { version: Bun.version, stdin: Boo
 
 export const doctorCommand: Command = {
   name: "doctor",
-  description: "Diagnose every slide of a slides directory (theme, layout, required fields, images, speaker notes) and the local environment, without changing files.",
+  description: "Diagnose every slide of a slides directory (theme, layout, required fields, images, web pages, speaker notes) and the local environment, without changing files. Remote pages are requested with a deadline to check whether they can be embedded.",
   arguments: [{ name: "dir", description: "Slides directory. Defaults to the current directory." }],
   options: [
     { name: "--env", description: "Check only the environment: runtime, terminal, settings, key source and vault." },
@@ -68,7 +68,7 @@ export const doctorCommand: Command = {
     if (ctx.options.env) return { data: environment, text: envText, code: environment.ok ? ExitCode.SUCCESS : ExitCode.CONFIG };
     const dir = ctx.args[0] ?? process.cwd();
     const ratio = normalizeRatio(ctx.options.ratio);
-    const slides = ctx.options.fit ? await diagnoseSlidesFit(dir, ratio) : diagnoseSlides(dir, ratio);
+    const slides = ctx.options.fit ? await diagnoseSlidesFit(dir, ratio) : await diagnoseSlidesOnline(dir, ratio);
     const data = { slides, environment, ok: slides.ok && environment.ok };
     const code = !slides.ok ? ExitCode.SLIDES : !environment.ok ? ExitCode.CONFIG : ExitCode.SUCCESS;
     return { data, text: `${formatSlidesReport(slides)}\n\nEnvironment\n${envText}`, code };

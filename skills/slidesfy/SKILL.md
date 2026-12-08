@@ -1,6 +1,6 @@
 ---
 name: slidesfy
-description: Cria, converte, revisa e apresenta slides no Slidesfy, o framework de slides da Promovaweb (binário slidesfy, em Bun e React). Use quando a pessoa pedir slides, apresentação, deck, aula em slides, material para apresentar um curso, um encontro, uma palestra ou uma reunião, quando pedir para transformar um roteiro, um capítulo ou um texto em slides, ou quando citar Slidesfy, slidesfy.json, slidesfy doctor ou slidesfy serve. Cobre a escolha do tema, o roteiro em partes, a escrita do slidesfy.json com um objeto por slide, a nota de fala, o diagnóstico e a conferência na tela.
+description: Cria, converte, revisa e apresenta slides no Slidesfy, o framework de slides da Promovaweb (binário slidesfy, em Bun e React). Use quando a pessoa pedir slides, apresentação, deck, aula em slides, material para apresentar um curso, um encontro, uma palestra ou uma reunião, quando pedir para transformar um roteiro, um capítulo ou um texto em slides, quando pedir slides para comentar uma notícia ou uma página da web, ou quando citar Slidesfy, slidesfy.json, slidesfy doctor, slidesfy serve, slidesfy templates ou _templates. Cobre a raiz de projetos e os templates, a escolha do tema, o roteiro em partes, a escrita do slidesfy.json com um objeto por slide, a nota de fala, os layouts de página e captura, o diagnóstico e a conferência na tela.
 ---
 
 # Slidesfy
@@ -69,9 +69,34 @@ Siga [references/roteiro.md](references/roteiro.md) e o roteiro da skill do tema
 
 ### 5. Escrever os arquivos
 
-Sem projeto, rode `slidesfy init <pasta> --theme <tema>`. Comece pelo `modelo.json` da skill do tema, que traz todos os layouts e opções, e escreva o `slidesfy.json` no formato de [references/esquema.md](references/esquema.md), com os layouts da skill do tema e a escrita de [references/escrita.md](references/escrita.md). Preencha título, etiqueta, tema, duração, câmera e, quando houver, a marca.
+Sem projeto, crie um a partir de um template quando a raiz tiver um que sirva (veja "Raiz e templates" abaixo), ou rode `slidesfy init <pasta> --theme <tema>`. Comece pelo `modelo.json` da skill do tema, que traz todos os layouts e opções, e escreva o `slidesfy.json` no formato de [references/esquema.md](references/esquema.md), com os layouts da skill do tema e a escrita de [references/escrita.md](references/escrita.md). Preencha título, etiqueta, tema, duração, câmera e, quando houver, a marca.
 
 Para transformar um texto pronto em slides, siga a seção "Converter um texto para este tema" da skill do tema, ou use a skill `slidesfy-apply-theme` quando a pessoa só entregou um trecho.
+
+#### Raiz e templates
+
+A raiz é a pasta onde o comando roda. Cada subpasta com `slidesfy.json` é um projeto, e `_templates/` guarda os templates da raiz, um por subpasta, cada um com `slidesfy.json` e os arquivos que usa. Toda pasta que começa com `_` fica fora da biblioteca. Os templates nativos, um por tema, vêm com o binário.
+
+1. Rode `slidesfy templates` (ou a tool MCP `templates_list`) para ver os templates da raiz e os nativos, com origem, tema, proporção e slides. Com o mesmo nome, o da raiz ganha, e a listagem marca o nativo como encoberto.
+2. Confira um deles com `slidesfy templates <nome>` (ou `template_show`).
+3. Crie o projeto com `slidesfy init <pasta> --template <nome>`. O comando copia o template inteiro e troca só o `titulo`. Fora da raiz, acrescente `--root <raiz>`. `--template` e `--theme` não andam juntos.
+4. Troque o conteúdo dos slides pelo material e mantenha a estrutura do template. Um template nativo cita arquivos de mídia de exemplo: coloque os arquivos da pessoa ou tire os campos, até o `doctor` passar.
+
+Todo projeto novo nasce com `assets/brand`, `assets/images`, `assets/videos`, `assets/audio`, `assets/pages`, `roteiro/`, `gravacao/` e `export/`. Para guardar uma apresentação como modelo da raiz, copie a pasta dela para `_templates/<nome>/`.
+
+#### Notícia e página da web no slide
+
+Para comentar uma notícia, use os layouts universais `pagina` e `captura`, que valem em qualquer tema e ocupam o slide inteiro, sem título, rodapé nem marca do tema.
+
+- `pagina` mostra a página ao vivo: `"pagina": "https://site.com/noticia"`, um HTML do projeto em `assets/pages/` ou um objeto com `src`, `zoom` e `legenda`. Ela carrega só na janela do público; no painel aparece um cartão com o endereço.
+- `captura` mostra a captura de tela inteira da página, uma imagem alta na largura do slide, que rola na vertical. A rolagem feita no painel aparece no público.
+- Preencha `fonte` com o endereço da notícia: ele aparece no painel.
+- Muitos sites de notícia proíbem ser embutidos. Sempre que tiver a captura, coloque-a também no campo `captura` do slide `pagina`: o slide mostra a imagem quando o site recusa ou não responde. O `doctor` avisa esses casos com `page-blocks-embedding` e `page-unreachable`.
+
+```json
+{ "layout": "pagina", "pagina": "https://site.com/noticia", "captura": "noticia.png", "fonte": "https://site.com/noticia", "fala": "Comente a manchete." }
+{ "layout": "captura", "captura": { "src": "noticia.png", "alt": "Página da notícia" }, "fonte": "https://site.com/noticia", "fala": "Desça até o gráfico." }
+```
 
 #### Customizar cores e fontes no projeto
 

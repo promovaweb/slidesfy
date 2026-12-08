@@ -46,7 +46,7 @@ Um projeto do Slidesfy é um arquivo, o `slidesfy.json`, com as configurações,
 | Modo | Como entrar | Para quê |
 | --- | --- | --- |
 | Servidor | `slidesfy serve [pasta]` | Apresentar no navegador: biblioteca, janela do público, painel e impressão. |
-| CLI | `slidesfy init`, `doctor`, `themes`, `schema` | Criar um projeto, diagnosticar os slides, consultar os temas e o JSON Schema, em texto ou `--json`. |
+| CLI | `slidesfy init`, `doctor`, `themes`, `templates`, `schema` | Criar um projeto, diagnosticar os slides, consultar os temas e o JSON Schema, em texto ou `--json`. |
 | TUI | `slidesfy`, sem argumentos | Ver no terminal o diagnóstico de cada slide da pasta e o catálogo de temas. |
 | MCP | `slidesfy mcp` | Dar a um agente o catálogo de temas e o diagnóstico dos slides. |
 | Skills | `skills/` | Ensinar um agente a escrever slides em cada tema. |
@@ -83,11 +83,18 @@ O `init` cria o projeto no tema `default`. Use `--theme` para escolher outro:
 ```text
 meu-curso/
 ├── slidesfy.json       configurações, marca, slides, falas, lousas e anotações
-└── assets/
-    ├── brand/          logos do projeto
-    ├── images/         imagens dos slides
-    └── videos/         vídeos
+├── assets/
+│   ├── brand/          logos do projeto
+│   ├── images/         imagens dos slides
+│   ├── videos/         vídeos
+│   ├── audio/          áudios
+│   └── pages/          páginas HTML mostradas num slide
+├── roteiro/            roteiro e notas da aula
+├── gravacao/           gravações
+└── export/             PNG e PDF do slidesfy export
 ```
+
+Numa pasta raiz, cada subpasta com `slidesfy.json` é um projeto e `_templates/` guarda os seus templates. `slidesfy templates` lista os templates da raiz e os nativos (um por tema), e `slidesfy init encontro-03 --template aula` cria um projeto a partir de um deles, com o título trocado. Fora da raiz, use `--root <raiz>`. No painel, a biblioteca mostra os templates numa faixa própria, com a criação de projeto a partir de um deles.
 
 Os endereços não levam nome nenhum: o painel fica em `/painel` e a janela do público em `/`. Cada slide é um objeto com o layout, os campos dele e a `fala`, que só você vê:
 

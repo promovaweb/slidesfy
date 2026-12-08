@@ -30,14 +30,18 @@ Uma falha impede o slide de ser desenhado direito:
 | Tema desconhecido | Use um tema de `slidesfy themes`. |
 | O tema não tem o layout | Use um layout do tema do slide. |
 | Falta um campo obrigatório | Preencha o campo. |
-| Mídia não encontrada | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
+| Mídia não encontrada | Coloque o arquivo na pasta da apresentação, em `assets/images`, `assets/videos` ou `assets/audio`, ou corrija o nome. |
 | Logo da marca não encontrado | Confira o caminho de `logo` e `logo_escuro` em `marca`. |
 | Cor da marca inválida | Escreva a cor em hexadecimal, como `#15626A`. |
 | slidesfy.json inválido | Corrija o JSON no ponto indicado: aspas duplas, vírgula entre os itens e nenhuma vírgula depois do último. |
 
 ## O que gera aviso
 
-Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um projeto sem `titulo` também gera aviso. O doctor também indica tokens desconhecidos, cores de `estilo` inválidas, fontes sem nome, pesos inválidos e arquivos locais de fonte ausentes.
+Um aviso não quebra o slide, mas merece atenção: um campo que o layout não usa e que fica de fora, um slide sem fala, um layout de texto livre sem texto e uma apresentação longa sem partes. Um projeto sem `titulo` também gera aviso. Num slide `pagina`, o doctor consulta a URL: `page-blocks-embedding` avisa que o site proíbe ser mostrado dentro de outra página (`X-Frame-Options` ou `frame-ancestors`) e `page-unreachable` avisa que o site não respondeu a tempo. Nos dois casos, acrescente uma `captura` ao slide. Sem rede, a consulta vira aviso e o diagnóstico segue. O doctor também indica tokens desconhecidos, cores de `estilo` inválidas, fontes sem nome, pesos inválidos e arquivos locais de fonte ausentes.
+
+## Raiz com templates
+
+Numa raiz, o doctor confere também cada template de `_templates/`, numa seção `Templates (_templates/)` depois das apresentações. Os achados dos templates contam no resultado. Uma raiz só com templates gera aviso, não falha.
 
 ## Na TUI
 

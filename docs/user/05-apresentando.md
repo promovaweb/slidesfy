@@ -10,6 +10,8 @@
 
 Quando a pasta servida reúne vários projetos, um por subpasta, `/` mostra a biblioteca e cada apresentação ganha o nome da pasta no endereço: `/<pasta>/painel`, `/<pasta>` e `/<pasta>/imprimir`.
 
+Na biblioteca, a faixa **Templates** lista os templates de `_templates/` da raiz e os nativos, separados das apresentações. Escolha um para abrir a tela de criação, informe a pasta e o título, e o projeto novo entra no catálogo. É o mesmo resultado de `slidesfy init <pasta> --template <nome>`.
+
 Ao iniciar, o terminal lista `Presenter` para o painel e `Audience` para a
 janela do público. Use `localhost` no computador que executa o comando.
 Em outro computador ou no celular, copie o link da interface que o
@@ -92,11 +94,12 @@ Em 16:9, o slide reserva um retângulo de 448 × 252 pixels no canto inferior di
 Na barra do painel, clique em **Exportar**. Escolha **Slides em PNG** para
 baixar cada slide ou **PDF único** para baixar a apresentação inteira. Os
 links aparecem no menu assim que os arquivos ficam prontos. O servidor
-também guarda os arquivos na pasta `export/` do projeto.
+também guarda os arquivos na pasta `export/` do projeto. Pela CLI, sem `--out`, cada projeto também grava em `<projeto>/export/`, inclusive quando você exporta a raiz inteira.
 
 A exportação preserva as anotações salvas e a proporção de cada slide. Vídeos
 do YouTube aparecem como miniaturas ou cartões. Posts do X e áudios aparecem
-como cartões.
+como cartões. Um slide `pagina` sai com a primeira tela da página e um slide
+`captura` sai pelo topo da imagem.
 
 Para gerar o PDF com a fala, use a CLI:
 

@@ -22,7 +22,7 @@ Um layout é a composição de um tipo de slide dentro de um tema, com um conjun
 4. **Avanço por itens.** Um campo de lista que entra item por item recebe `passos: true` e é desenhado com a peça `Itens`.
 5. **Área da câmera e rodapé.** O texto fica dentro de `.corpo`; a seção leva `<Rodape ctx={ctx} />`.
 6. **Compatibilidade.** Um layout existente não muda de nome nem perde campo. Para substituir, mantenha o antigo funcionando.
-7. **Mídia.** Imagem e vídeo entram pelo nome do arquivo, com a peça `Imagem`, que desenha `<video>` para arquivos de vídeo. O arquivo vem da pasta da apresentação ou de `assets/images` e `assets/videos`.
+7. **Mídia.** Imagem e vídeo entram pelo nome do arquivo, com a peça `Imagem`, que desenha `<video>` para arquivos de vídeo. O arquivo vem da pasta da apresentação ou de `assets/images`, `assets/videos` e `assets/audio`. Antes de criar um layout de vídeo, post, áudio, página da web ou captura de tela, confira os universais `video`, `tweet`, `audio`, `pagina` e `captura`, que já valem em todos os temas.
 
 ## Passos
 

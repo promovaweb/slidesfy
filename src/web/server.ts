@@ -9,14 +9,16 @@ import { AppError } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import { browserInstallCommand, exportSlides, findExportDownload } from "../slides/export.ts";
 import { projectFile, resolveMedia } from "../slides/media.ts";
+import { campoDePagina, checkPageEmbedding, isRemotePage, resolvePageFile, type PageEmbedding } from "../slides/pagina.ts";
 import type { ServerWebSocket } from "bun";
 import pagina from "./app/index.html";
 import { carregarApresentacao, carregarColecao, listarPastas, montarDoProjeto, pastaDaApresentacao, temaPadrao } from "../slides/content.ts";
 import { FALA_DA_LOUSA, FUNDO_PADRAO_DA_LOUSA, LAYOUT_LOUSA } from "../slides/lousa.ts";
-import { ARQUIVO_DO_PROJETO, gravarProjetoJson, lerProjetoJson, type ProjetoJson } from "../slides/projeto.ts";
+import { ARQUIVO_DO_PROJETO, gravarProjetoJson, lerProjetoJson, temProjetoJson, type ProjetoJson } from "../slides/projeto.ts";
+import { createProjectFromTemplate, listTemplates, rootTemplates } from "../slides/templates.ts";
 import { resolveThemeId, temas } from "../slides/themes/definicoes.ts";
 import { isRatio, type Proporcao } from "../slides/themes/tipos.ts";
-import type { Continuacao, Desenhos, Estado, FerramentaDeTraco, Traco } from "../slides/types.ts";
+import type { Continuacao, Desenhos, Estado, FerramentaDeTraco, Rolagens, Traco } from "../slides/types.ts";
 import { remapPosition } from "./app/navegacao.ts";
 
 /** Tools accepted in a stroke message. */
@@ -30,6 +32,32 @@ const marca: Record<string, string> = {
   "manrope.woff2": manropeFont,
   "inter.woff2": interFont,
 };
+
+/** Milliseconds a page embedding check stays cached. */
+const PAGE_CHECK_TTL_MS = 60_000;
+
+/**
+ * Small script added to project HTML pages: Esc inside the page tells the presentation, which
+ * takes the focus back so the arrows change slides again (spec 0014).
+ */
+const ESCAPE_BRIDGE = `<script>addEventListener("keydown",function(e){if(e.key==="Escape")parent.postMessage({slidesfy:"escape"},"*")},true)</script>`;
+
+/** Serves a project page file. HTML gets the Esc bridge and a sandbox policy, even when opened alone. */
+async function servePageFile(file: string): Promise<Response> {
+  const blob = Bun.file(file);
+  if (!/\.html?$/i.test(file)) return new Response(blob, { headers: { "cache-control": "no-cache" } });
+  const html = await blob.text();
+  const at = html.search(/<\/body>/i);
+  const body = at >= 0 ? html.slice(0, at) + ESCAPE_BRIDGE + html.slice(at) : html + ESCAPE_BRIDGE;
+  return new Response(body, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-cache",
+      // Same sandbox as the iframe: the page never runs with the origin of the presentation.
+      "content-security-policy": "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox",
+    },
+  });
+}
 
 /** Port of the presentation server. Slidesfy serves one project at a time, always on the same address. */
 export const DEFAULT_PORT = 4321;
@@ -75,7 +103,10 @@ export function startServer(options: ServerOptions): RunningServer {
   }
   const ratio = options.renderOnly ? options.ratio : undefined;
   const colecao = carregarColecao(pasta, ratio);
-  if (!colecao.apresentacoes.length) throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
+  /** A root (no slidesfy.json of its own) lists templates and creates projects from them (spec 0013). */
+  const raiz = !temProjetoJson(pasta);
+  // A root with its own templates opens even before its first project, to create it from the catalog.
+  if (!colecao.apresentacoes.length && !(raiz && rootTemplates(pasta).length)) throw new NoPresentationsError(`No presentation in ${pasta}. Slidesfy looks for slidesfy.json in the directory or in its subdirectories; run slidesfy init to start a project.`);
   /** Posição de cada apresentação, guardada para a janela que abre depois já entrar no slide certo. */
   const estados = new Map<string, Estado>();
   /** Drawings of each presentation, indexed by source slide for persistence. */
@@ -89,6 +120,10 @@ export function startServer(options: ServerOptions): RunningServer {
   /** Pending writes of slidesfy.json, one per project: a moving pen writes the file once. */
   const gravacoes = new Map<string, ReturnType<typeof setTimeout>>();
   const exportacoes = new Set<string>();
+  /** Scroll offset of the full page screenshots of each presentation, by rendered slide. */
+  const rolagens = new Map<string, Rolagens>();
+  /** Embedding checks of remote pages, by address. */
+  const paginasConferidas = new Map<string, { at: number; check: Promise<PageEmbedding> }>();
 
   /** Loads the drawings saved in slidesfy.json: annotations and whiteboard strokes, by slide. */
   function carregarDoProjeto(id: string, base: string) {
@@ -174,6 +209,43 @@ export function startServer(options: ServerOptions): RunningServer {
       "/:id/imprimir": pagina,
       "/api/apresentacoes/:id/imprimir": pagina,
       "/api/colecao": () => Response.json(carregarColecao(pasta, ratio)),
+      "/api/templates": () => Response.json({
+        raiz,
+        podeCriar: raiz && !options.renderOnly,
+        templates: raiz ? listTemplates(pasta) : [],
+      }),
+      "/api/templates/projetos": {
+        // Creates <root>/<pasta>/ from a template, like slidesfy init --template, and answers with its addresses.
+        POST: async (pedido: Request) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
+          if (pedido.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+            return Response.json({ erro: "Envie o pedido em JSON." }, { status: 415 });
+          }
+          const corpo = (await pedido.json().catch(() => null)) as { template?: unknown; pasta?: unknown; titulo?: unknown } | null;
+          if (!corpo || typeof corpo.template !== "string" || typeof corpo.pasta !== "string" || (corpo.titulo !== undefined && typeof corpo.titulo !== "string")) {
+            return Response.json({ erro: "Informe o template, o nome da pasta e o título." }, { status: 400 });
+          }
+          let resultado: ReturnType<typeof createProjectFromTemplate>;
+          try {
+            resultado = createProjectFromTemplate(pasta, corpo.template, corpo.pasta, corpo.titulo ?? "");
+          } catch {
+            return Response.json({ erro: "Não foi possível gravar o projeto na pasta." }, { status: 500 });
+          }
+          if (!resultado.ok) {
+            const status = { "not-root": 409, exists: 409, "invalid-name": 400, "unknown-template": 404, "invalid-template": 400 }[resultado.reason];
+            const erro = {
+              "not-root": "Este servidor abre um projeto só: crie projetos rodando o Slidesfy na raiz.",
+              exists: "Já existe um projeto com esse nome nesta raiz.",
+              "invalid-name": "Use um nome de pasta sem /, \\ ou .., que não comece com _ nem com ponto.",
+              "unknown-template": "Template não encontrado.",
+              "invalid-template": "O slidesfy.json deste template é inválido. Rode slidesfy doctor na raiz.",
+            }[resultado.reason];
+            return Response.json({ erro, motivo: resultado.reason }, { status });
+          }
+          const base = `/${encodeURIComponent(resultado.id)}`;
+          return Response.json({ id: resultado.id, pasta: resultado.dir, template: resultado.template.id, painel: `${base}/painel`, publico: base }, { status: 201 });
+        },
+      },
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
         const apresentacao = carregarApresentacao(pasta, pedido.params.id, ratio);
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
@@ -305,6 +377,32 @@ export function startServer(options: ServerOptions): RunningServer {
           return Response.json({ removido: indice });
         },
       },
+      "/api/apresentacoes/:id/paginas/:indice": async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/paginas/:indice">) => {
+        // Embedding check of the page of one slide. Only addresses written in the project are requested.
+        const apresentacao = carregarApresentacao(pasta, pedido.params.id, ratio);
+        const slide = apresentacao?.slides[Number(pedido.params.indice)];
+        const page = slide?.layout === "pagina" ? campoDePagina(slide.campos["pagina"]) : null;
+        if (!apresentacao || !page) return Response.json({ erro: "Página não encontrada" }, { status: 404 });
+        if (!isRemotePage(page.src)) {
+          const base = pastaDaApresentacao(pasta, apresentacao.id);
+          return Response.json({ estado: base && resolvePageFile(pasta, base, page.src) ? "local" : "missing" });
+        }
+        let cached = paginasConferidas.get(page.src);
+        if (!cached || Date.now() - cached.at > PAGE_CHECK_TTL_MS) {
+          cached = { at: Date.now(), check: checkPageEmbedding(page.src, { embedderOrigin: new URL(pedido.url).origin }) };
+          paginasConferidas.set(page.src, cached);
+        }
+        const { status, reason } = await cached.check;
+        return Response.json({ estado: status, motivo: reason });
+      },
+      "/paginas/:id/*": async (pedido: Bun.BunRequest<"/paginas/:id/*">) => {
+        // Project HTML pages and their relative files: presentation folder, project root and assets/pages.
+        const base = pastaDaApresentacao(pasta, pedido.params.id);
+        let relativo = "";
+        try { relativo = decodeURIComponent(new URL(pedido.url).pathname.split("/").slice(3).join("/")); } catch { /* malformed */ }
+        const arquivo = base && relativo ? resolvePageFile(pasta, base, relativo) : null;
+        return arquivo ? servePageFile(arquivo) : new Response("Não encontrado", { status: 404 });
+      },
       "/arquivos/:id/*": (pedido: Bun.BunRequest<"/arquivos/:id/*">) => {
         // Media named by a slide: presentation folder, project root, assets/images, assets/videos.
         const base = pastaDaApresentacao(pasta, pedido.params.id);
@@ -341,6 +439,7 @@ export function startServer(options: ServerOptions): RunningServer {
           if (base) carregarDoProjeto(ws.data.id, base);
         }
         ws.send(JSON.stringify({ tipo: "desenhos", desenhos: drawingsByPage(ws.data.id) }));
+        ws.send(JSON.stringify({ tipo: "rolagens", rolagens: rolagens.get(ws.data.id) ?? {} }));
       },
       message(ws: Conexao, mensagem) {
         try {
@@ -355,6 +454,16 @@ export function startServer(options: ServerOptions): RunningServer {
           if (dados.tipo === "vai" && Number.isInteger(dados.i) && Number.isInteger(dados.p)) {
             estados.set(ws.data.id, { i: dados.i, p: dados.p });
             ws.publish(ws.data.id, JSON.stringify({ tipo: "vai", i: dados.i, p: dados.p }));
+            return;
+          }
+          if (dados.tipo === "rolagem") {
+            // Scroll of a full page screenshot: kept in memory, so a window opened later starts at the same line.
+            if (!Number.isInteger(dados.s) || dados.s < 0 || dados.s > 10_000 || typeof dados.y !== "number" || !Number.isFinite(dados.y)) return;
+            const y = Math.max(0, Math.min(1_000_000, Math.round(dados.y)));
+            const daApresentacao = rolagens.get(ws.data.id) ?? {};
+            daApresentacao[dados.s] = y;
+            rolagens.set(ws.data.id, daApresentacao);
+            ws.publish(ws.data.id, JSON.stringify({ tipo: "rolagem", s: dados.s, y }));
             return;
           }
           if (!Number.isInteger(dados.s) || dados.s < 0) return;

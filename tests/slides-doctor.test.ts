@@ -36,7 +36,7 @@ test("reports failures and warnings slide by slide", () => {
   expect(report.summary).toMatchObject({ presentations: 1, slides: 5 });
   const issues = report.presentations[0]!.issues.map((i) => `${i.level} ${i.slide} ${i.message}`);
   expect(issues).toContain("fail 2 Falta o campo cena");
-  expect(issues).toContain("fail 3 Media not found: falta.png (looked in the project root, assets/images and assets/videos)");
+  expect(issues).toContain("fail 3 Media not found: falta.png (looked in the project root, assets/images, assets/videos and assets/audio)");
   expect(issues).toContain("warn 4 Field cor is not part of layout ideia and is ignored.");
   expect(issues).toContain("warn 4 No speaker note (fala).");
   expect(issues).toContain("fail 5 Tema desconhecido: inexistente");

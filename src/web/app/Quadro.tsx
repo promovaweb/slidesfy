@@ -7,6 +7,7 @@ import type { Ctx } from "./pecas.tsx";
 import { registro } from "./temas.ts";
 import { Lousa } from "./Lousa.tsx";
 import { Audio, Tweet, Video } from "./Universais.tsx";
+import { CapturaDoSlide, Pagina } from "./Pagina.tsx";
 import { Marca } from "./Desenho.tsx";
 import { campoDeMidia } from "../../slides/midia.ts";
 import { enderecoDaMidia } from "./pecas.tsx";
@@ -27,6 +28,12 @@ interface Propriedades {
   marcarEstouro?: boolean;
   /** Slide no ar: os vídeos tocam. Por padrão, só na janela do público. */
   ativo?: boolean;
+  /** Static export view: a web page loads so PNG and PDF show its first screen. */
+  exportacao?: boolean;
+  /** Scroll offset of the full page screenshot of this slide, in slide pixels. */
+  rolagem?: number;
+  /** Scrolls the screenshot of this slide in every window. */
+  aoRolar?: (y: number) => void;
 }
 
 /** Tamanho de desenho na proporção ativa do slide. */
@@ -49,7 +56,7 @@ function ContinuationIndicator({ pagina, total }: Continuacao) {
 }
 
 /** Renders the slide shared by the audience, presenter and print views. */
-export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera, marcarEstouro, ativo = animado ?? false }: Propriedades) {
+export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCamera, marcarEstouro, ativo = animado ?? false, exportacao, rolagem, aoRolar }: Propriedades) {
   const caixa = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
   const tema = registro[slide.tema];
@@ -57,7 +64,7 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
   const { largura, altura } = dimensoes(slide);
   // The camera corner is reserved only in 16:9.
   const camera = slide.proporcao === "16:9" ? apresentacao.camera : "";
-  const ctx: Ctx = { apresentacao, slide, proporcao: slide.proporcao, continuacao: slide.continuacao, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo };
+  const ctx: Ctx = { apresentacao, slide, proporcao: slide.proporcao, continuacao: slide.continuacao, posicao, total: apresentacao.slides.length, visivel: (i) => passo === undefined || i < passo, ativo, publico: animado === true, exportacao, rolagem, aoRolar };
 
   useLayoutEffect(() => {
     const root = caixa.current!;
@@ -116,6 +123,10 @@ export function Quadro({ apresentacao, slide, posicao, passo, animado, marcarCam
         <Tweet c={slide.campos} ctx={ctx} />
       ) : slide.layout === "audio" ? (
         <Audio c={slide.campos} ctx={ctx} />
+      ) : slide.layout === "pagina" ? (
+        <Pagina c={slide.campos} ctx={ctx} />
+      ) : slide.layout === "captura" ? (
+        <CapturaDoSlide c={slide.campos} ctx={ctx} />
       ) : layout ? (
         layout({ c: slide.campos, ctx })
       ) : (

@@ -15,13 +15,14 @@ encerra com exit code 8.
 | About | `about` | Binary, project, license, credits, standards seguidos e links. |
 | Slides | `list` | Doctor da pasta onde a TUI abriu: resumo da coleção, tabela das apresentações com status, slides, partes, temas e achados, e o painel de achados da apresentação selecionada, slide por slide. `r` diagnostica de novo e `s` sobe ou para o servidor de apresentação. Editar um Markdown atualiza a aba. |
 | Themes | `docs` | Catálogo de temas com proporção e número de layouts, e o painel com a aparência e os campos de cada layout. |
+| Templates | `copy` | Templates da raiz onde a TUI abriu (`_templates/`) e os nativos, com origem, tema, proporção e slides. Um nativo encoberto por um template da raiz aparece como `native (shadowed)`. O painel mostra os slides, os arquivos e o command `init --template` do template selecionado. `r` recarrega. |
 
 Acima do Menu, uma linha reúne o nome, a versão do aplicativo e a distribuição Linux ou o nome do sistema operacional.
 
 Cada aba mostra a tecla numérica em tamanho normal junto ao ícone. Exemplos: ` 1 ⌂ Overview ` e
 ` 2 ⚙ Settings `. No layout compacto, cada aba mantém o número e o nome. O clique abre a aba. A roda do mouse sobre a barra de abas troca de
 aba. A aba inicial vem de `tui.initialTab` em settings.json ou de `--tab`,
-com os valores `slides`, `themes`, `overview`, `settings`, `credentials`, `docs` e `about`. O padrão é `slides`.
+com os valores `slides`, `themes`, `templates`, `overview`, `settings`, `credentials`, `docs` e `about`. O padrão é `slides`.
 
 ## Teclas
 

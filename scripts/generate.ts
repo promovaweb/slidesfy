@@ -172,7 +172,7 @@ ${json(slideDe(l, false))}
 
   return `---
 name: slidesfy-theme-${tema.id}
-description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporções ${tema.proporcoes.join(" e ")}. Layouts ${nomes}, além dos universais lousa, video, tweet e audio. Traz o modelo completo em modelo.json.
+description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporções ${tema.proporcoes.join(" e ")}. Layouts ${nomes}, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
 ---
 
 # Slidesfy: tema ${tema.nome}
@@ -189,7 +189,7 @@ Esta skill e o modelo são gerados por \`bun run themes:generate\` a partir de \
 | --- | --- |
 | Identificador | \`${tema.id}\` |
 | Proporções | ${formatSizes(tema)}. Padrão ${tema.proporcoes[0]}. |
-| Layouts | ${tema.layouts.length}, mais os universais \`lousa\`, \`video\`, \`tweet\` e \`audio\` |
+| Layouts | ${tema.layouts.length}, mais os universais \`lousa\`, \`video\`, \`tweet\`, \`audio\`, \`pagina\` e \`captura\` |
 
 ${tema.aparencia}
 
@@ -257,7 +257,7 @@ ${tema.roteiro.map((r) => `- ${r}`).join("\n")}
 4. Copie o texto da origem sem inventar caso, número, depoimento ou citação. O que a origem não traz fica de fora.
 5. Use o campo \`fala\` para escrever o que o apresentador acrescenta em voz alta.
 6. Marque o começo de cada parte com o campo geral \`parte\`.
-7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais \`video\`, \`tweet\` e \`audio\`.
+7. Vídeo, post do X ou áudio citados na origem entram pelos layouts universais \`video\`, \`tweet\` e \`audio\`. Uma notícia ou página da web entra pelo \`pagina\` (com \`captura\` de reserva) ou pelo \`captura\`, que ocupam o slide inteiro.
 
 ## Cuidados
 

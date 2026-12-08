@@ -14,7 +14,9 @@ slidesfy doctor caminho/da/pasta --json   # para ler por script
 | Tema desconhecido | falha | Use um id de `slidesfy themes`. |
 | O tema não tem o layout | falha | Use um layout da skill do tema do slide. |
 | Falta o campo | falha | Preencha o campo obrigatório do layout. |
-| Media not found | falha | Coloque o arquivo na pasta da apresentação, em `assets/images` ou em `assets/videos`, ou corrija o nome. |
+| Media not found | falha | Coloque o arquivo na pasta da apresentação, em `assets/images`, `assets/videos` ou `assets/audio`, ou corrija o nome. |
+| page-blocks-embedding | aviso | O site do slide `pagina` proíbe ser embutido. Acrescente `captura` ao slide ou use o layout `captura`. |
+| page-unreachable | aviso | O site do slide `pagina` não respondeu. Confira a URL e acrescente `captura` como reserva. |
 | Brand logo not found | falha | Corrija o caminho em `[marca]` ou copie o logo para `assets/brand/`. |
 | Brand color ... hexadecimal | falha | Escreva a cor como `#RRGGBB`. |
 | slidesfy.json is not valid JSON | falha | Corrija o JSON na posição indicada: aspas duplas, vírgulas, colchetes. |

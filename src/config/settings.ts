@@ -43,7 +43,7 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
     key: "tui.initialTab",
     type: "enum",
     default: "slides",
-    values: ["slides", "themes", "overview", "settings", "credentials", "docs", "about"],
+    values: ["slides", "themes", "templates", "overview", "settings", "credentials", "docs", "about"],
     description: "Tab opened when the TUI starts. Slides shows the doctor of the current directory.",
   },
   {

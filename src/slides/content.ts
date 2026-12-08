@@ -60,12 +60,15 @@ export function lerConfiguracao(pasta: string): Configuracao {
   return config as Configuracao;
 }
 
-/** Presentations of a folder: the folder itself when it is a project, or each subfolder that is one. */
+/**
+ * Presentations of a folder: the folder itself when it is a project, or each subfolder that is
+ * one. Subfolders starting with `.` or `_` (like `_templates/`) stay out of the library.
+ */
 export function listarPastas(pasta: string): { id: string; caminho: string }[] {
   if (temProjetoJson(pasta)) return [{ id: basename(pasta), caminho: pasta }];
   return readdirSync(pasta)
     .sort()
-    .filter((nome) => !nome.startsWith(".") && nome !== "node_modules")
+    .filter((nome) => !nome.startsWith(".") && !nome.startsWith("_") && nome !== "node_modules")
     .map((nome) => ({ id: nome, caminho: join(pasta, nome) }))
     .filter(({ caminho }) => statSync(caminho).isDirectory() && temProjetoJson(caminho));
 }

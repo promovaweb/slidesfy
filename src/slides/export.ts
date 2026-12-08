@@ -16,6 +16,9 @@ import type { Proporcao } from "./themes/tipos.ts";
 export const exportFormats = ["png", "pdf", "all"] as const;
 export type ExportFormat = (typeof exportFormats)[number];
 
+/** Deadline for the web pages of a project (layout pagina) to load during export. */
+const PAGE_LOAD_TIMEOUT_MS = 15_000;
+
 /** Installation command shown when Chromium cannot start. */
 export const browserInstallCommand = "npx playwright install chromium";
 
@@ -49,6 +52,10 @@ export interface SlideOverflow {
 /** Absolute output paths, grouped by presentation. */
 export interface ExportResult {
   dir: string;
+  /**
+   * Output folder: `--out`, or `<project>/export` of a single project. For a root without
+   * `--out`, each project writes to its own `export/` and this is the root itself.
+   */
   out: string;
   format: ExportFormat;
   presentations: ExportedPresentation[];
@@ -126,6 +133,15 @@ async function withPrintPage<T>(browser: Browser, url: string, id: string, run: 
     await page.goto(`${url}api/apresentacoes/${encodeURIComponent(id)}/imprimir`, { waitUntil: "domcontentloaded" });
     const print = page.locator("main.exportacao");
     await print.waitFor({ state: "attached" });
+
+    // Web pages (layout pagina) export their first screen: wait for the embedding check and the
+    // iframe load, with a deadline, so an offline site never holds the export.
+    const pending = 'main.exportacao [data-pagina-estado="verificando"], main.exportacao [data-pagina-estado="carregando"]';
+    if (await page.locator("main.exportacao [data-pagina-estado]").count()) {
+      await page.waitForFunction((selector) => !document.querySelector(selector), pending, { timeout: PAGE_LOAD_TIMEOUT_MS }).catch(() => {});
+      // Lets the page paint its fonts and images after the load event.
+      await page.waitForTimeout(400);
+    }
 
     // Wait for loaded fonts and images, with a deadline for offline remote thumbnails.
     await page.evaluate(async () => {
@@ -258,14 +274,17 @@ export async function exportSlides(options: ExportOptions): Promise<ExportResult
         : undefined;
       try {
         const url = server?.url ?? options.source!.url;
-        const out = options.out === undefined
-          ? await outputFolder(options.source ? projects[0]!.caminho : dir, "export")
-          : resolve(options.out);
+        // A root without --out writes each project into its own export/ folder (spec 0013).
+        const perProject = library && options.out === undefined;
+        const out = options.out !== undefined ? resolve(options.out)
+          : perProject ? dir
+          : await outputFolder(options.source ? projects[0]!.caminho : dir, "export");
         if (options.out !== undefined) await mkdir(out, { recursive: true });
 
         const presentations = [];
-        for (const { id } of projects) {
-          const destination = library ? await outputFolder(out, basename(id)) : out;
+        for (const { id, caminho } of projects) {
+          const destination = perProject ? await outputFolder(caminho, "export")
+            : library ? await outputFolder(out, basename(id)) : out;
           presentations.push(await renderPresentation(browser, url, id, destination, format, options));
         }
         return { dir, out, format, presentations };

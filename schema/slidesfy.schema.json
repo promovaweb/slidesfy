@@ -628,9 +628,11 @@
               "lousa",
               "video",
               "tweet",
-              "audio"
+              "audio",
+              "pagina",
+              "captura"
             ],
-            "description": "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio."
+            "description": "Layout of the slide theme, or a universal layout: lousa, video, tweet, audio, pagina, captura."
           },
           "tema": {
             "enum": [
@@ -671,7 +673,7 @@
             "description": "true plays the video of the slide with sound."
           },
           "audio": {
-            "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+            "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
             "oneOf": [
               {
                 "type": "string"
@@ -1272,7 +1274,7 @@
                   "type": "string"
                 },
                 "imagem": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -1723,7 +1725,7 @@
                   "type": "string"
                 },
                 "imagem": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -1901,7 +1903,7 @@
                   "type": "string"
                 },
                 "imagem": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2117,7 +2119,7 @@
               "description": "Layout imagem-cheia (minimal).",
               "properties": {
                 "imagem": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2246,7 +2248,7 @@
               "description": "Layout espera (changelog).",
               "properties": {
                 "logo": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2324,7 +2326,7 @@
                   ]
                 },
                 "logo": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2672,7 +2674,7 @@
               "description": "Layout video (every theme).",
               "properties": {
                 "video": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2764,7 +2766,7 @@
               "description": "Layout audio (every theme).",
               "properties": {
                 "audio": {
-                  "description": "File of the project (looked up in the root, assets/images and assets/videos), an http(s) URL, or an object with the address and its meta information.",
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
                   "oneOf": [
                     {
                       "type": "string"
@@ -2808,6 +2810,153 @@
               "required": [
                 "audio",
                 "titulo"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "pagina"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout pagina (every theme).",
+              "properties": {
+                "pagina": {
+                  "description": "URL (https://…), arquivo HTML do projeto (procurado na pasta do projeto e em assets/pages, como demo/index.html) ou objeto com src, zoom (padrão 1) e legenda.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "Address or project HTML file."
+                        },
+                        "zoom": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "default": 1,
+                          "description": "Scale of the page inside the slide, from 0.25 to 4."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption shown on the presenter card."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "captura": {
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "fonte": {
+                  "description": "Endereço da notícia, mostrado no painel do apresentador.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pagina"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "captura"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "description": "Layout captura (every theme).",
+              "properties": {
+                "captura": {
+                  "description": "File of the project (looked up in the root, assets/images, assets/videos and assets/audio), an http(s) URL, or an object with the address and its meta information.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "src"
+                      ],
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "description": "File or URL."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Alternative text."
+                        },
+                        "legenda": {
+                          "type": "string",
+                          "description": "Caption."
+                        },
+                        "credito": {
+                          "type": "string",
+                          "description": "Credit, shown over the media."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "fonte": {
+                  "description": "Endereço da notícia, mostrado no painel do apresentador.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "captura"
               ]
             }
           }

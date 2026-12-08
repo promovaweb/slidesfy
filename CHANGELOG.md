@@ -4,6 +4,26 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-08
+
+### Adicionado
+
+- Raiz de projetos: a pasta onde o `slidesfy` roda é a raiz, cada subpasta com `slidesfy.json` é um projeto e `_templates/` guarda os templates próprios. Pastas iniciadas por `_` ficam fora da biblioteca, do `doctor` de projetos e do `export`.
+- Templates nativos: os dez modelos por tema vão embutidos no binário e valem em qualquer raiz.
+- Command `slidesfy templates [name]`, que lista os templates da raiz e os nativos com a origem, e `slidesfy init <projeto> --template <nome>`, que copia o template inteiro e troca o título. `--root <dir>` escolhe a raiz nos dois commands.
+- Pastas padrão em todo projeto novo: `assets/audio`, `assets/pages`, `roteiro/`, `gravacao/` e `export/`.
+- Tools MCP `templates_list` e `template_show`, aba Templates na TUI e faixa de templates no catálogo do painel, com a tela de criar projeto a partir de um template.
+- Layout universal `pagina`: uma página da web ou um HTML do projeto ocupa o slide inteiro, de borda a borda, em qualquer tema e nas duas proporções. `Esc` devolve o foco às setas.
+- Layout universal `captura`: a captura de tela inteira de uma página, uma imagem alta que rola dentro do slide. A rolagem do painel é espelhada na janela do público.
+- Campo `captura` no layout `pagina`, mostrado quando o site não aceita ser embutido ou não responde.
+- `slidesfy doctor` na raiz mostra os templates num grupo separado e avisa com `page-not-found`, `page-blocks-embedding` e `page-unreachable`. O `--json` traz o campo `code` em cada achado que tem código.
+
+### Alterado
+
+- `slidesfy export` de uma raiz sem `--out` grava em `<projeto>/export/` de cada projeto.
+- O catálogo abre sempre em `/` quando o servidor serve uma raiz, mesmo com um projeto só.
+- A procura de mídia inclui `assets/audio`.
+
 ## [0.10.1] - 2026-12-05
 
 ### Adicionado

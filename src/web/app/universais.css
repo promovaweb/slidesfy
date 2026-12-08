@@ -53,3 +53,18 @@
 @media (prefers-reduced-motion: reduce) {
   .animado .universal-brilho, .audio-barras.tocando span { animation: none; }
 }
+
+/* Page and screenshot (spec 0014): 100% of the slide, edge to edge, in both ratios. No margin,
+   padding, frame, title, footer, logo or cut for the camera corner: in 16:9 the video edit covers it. */
+.universal-pagina, .universal-captura { padding: 0; margin: 0; border: 0; border-radius: 0; }
+.universal-pagina .pagina-tela { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; display: block; transform-origin: 0 0; background: var(--cor-midia-fundo); }
+.pagina-cartao { position: absolute; left: 50%; top: 50%; width: 1100px; max-width: calc(100% - 120px); padding: 56px 64px; transform: translate(-50%, -50%); border: 2px solid var(--cor-midia-borda); border-radius: 28px; background: var(--cor-midia-superficie); text-align: center; }
+.pagina-cartao .pagina-icone { display: block; font: 800 88px/1 var(--f-texto); color: var(--cor-midia-realce); }
+.pagina-cartao p { margin: 24px 0 0; font: 700 44px/1.25 var(--f-titulo); color: var(--cor-midia-titulo); }
+.pagina-cartao small { display: block; margin-top: 16px; font-size: 24px; color: var(--cor-midia-texto-suave); word-break: break-all; }
+.pagina-cartao a { display: inline-block; margin-top: 28px; padding: 14px 28px; border-radius: 999px; background: var(--cor-midia-realce); color: var(--cor-midia-fundo); font: 700 26px/1 var(--f-texto); text-decoration: none; }
+.pagina-cartao a:focus-visible { outline: 4px solid var(--cor-midia-texto); outline-offset: 4px; }
+.captura-janela { position: absolute; inset: 0; margin: 0; padding: 0; overflow: hidden; touch-action: none; }
+.captura-janela.controlada { cursor: grab; }
+.captura-janela.controlada:active { cursor: grabbing; }
+.captura-imagem { position: absolute; top: 0; left: 0; display: block; width: 100%; max-width: none; height: auto; margin: 0; padding: 0; border: 0; user-select: none; -webkit-user-drag: none; will-change: transform; }

@@ -28,10 +28,11 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 
 | Command | Função | Options | `data` no `--json` | Exit codes | Credenciais |
 | --- | --- | --- | --- | --- | --- |
-| `init [dir]` | Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, and the asset folders. | `--theme <theme>`, `--title <title>` | `{ dir, theme, title, files }` | 2, 3 | nenhuma |
+| `init [dir]` | Start a Slidesfy project: a slidesfy.json with the first slides in the chosen theme, or a copy of a template, and the standard folders. | `--theme <theme>` ou `--template <name>`, `--title <title>`, `--root <dir>` | `{ dir, theme, title, template, folders, files }` | 2, 3, 6 | nenhuma |
 | `serve [dir]` | Serve the presentations of a slides directory: library, audience window, presenter panel and print view. | `--port <port>`, `--dev` (só `localhost`) | `{ dir, port, url, title, presentations, urls: [{ label, presenter, audience }] }` | 2, 6, 130 | nenhuma |
-| `doctor [dir]` | Diagnose every slide of a slides directory and the local environment, without changing files. | `--env`, `--fit`, `--ratio <16:9\|6:5>` | `{ slides, environment, ok }` | 2, 3, 10, 11 | nenhuma |
+| `doctor [dir]` | Diagnose every slide of a slides directory and the local environment, without changing files. Numa raiz, confere também os templates; avisa `page-blocks-embedding` e `page-unreachable`. | `--env`, `--fit`, `--ratio <16:9\|6:5>` | `{ slides, environment, ok }`, com `slides.templates` numa raiz | 2, 3, 10, 11 | nenhuma |
 | `themes [theme]` | List the slide themes, or show the layouts and fields of one theme. | nenhuma | lista de temas ou o tema | 6 | nenhuma |
+| `templates [name]` | List the templates of the root (`_templates/`) and the native ones, or show one template. | `--root <dir>` | `{ root, templates }` ou o template | 6 | nenhuma |
 | `export [dir]` | Export the slides of a project or library: one PNG per slide and one PDF per presentation. | `--format <png\|pdf\|all>`, `--out <dir>`, `--notes`, `--ratio <16:9\|6:5>` | `{ dir, out, format, presentations }` | 2, 6, 7, 10, 11, 130 | nenhuma |
 | `schema` | Print the JSON Schema of slidesfy.json, with every layout and field of every theme. | nenhuma | o JSON Schema | nenhum | nenhuma |
 | `tui`, `about`, `config`, `credentials`, `mcp`, `skill`, `completion` | Commands do Termfy Starter Kit. | as do kit | as do kit | as do kit | as do kit |
@@ -42,6 +43,7 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 | --- | --- | --- |
 | `slides` | diagnóstico do projeto: resumo, apresentações e achados por slide; liga e desliga o servidor | `r` diagnostica de novo, `s` servidor |
 | `themes` | catálogo de temas, com layouts e campos | `↑` `↓`, `Enter` |
+| `templates` | templates da raiz e nativos, com origem, tema, proporção, slides e o command `init --template` | `↑` `↓`, `r` recarrega |
 | `overview`, `settings`, `credentials`, `docs`, `about` | telas do Termfy Starter Kit | as do kit |
 
 ### MCP
@@ -53,6 +55,8 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 | tool | `slides_export` | exporta PNG por slide e PDF único, com `ratio` opcional | `write` |
 | tool | `themes_list` | temas com proporções, tamanhos e layouts | `read` |
 | tool | `theme_show` | layouts e campos de um tema | `read` |
+| tool | `templates_list` | templates da raiz (`_templates/`) e nativos, com origem e `shadowed` | `read` |
+| tool | `template_show` | um template: origem, tema, proporção, layouts e arquivos | `read` |
 
 ### Settings
 
@@ -69,7 +73,7 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 | `tema`, `proporcao`, `acento`, `duracao_minutos`, `camera`, `rotulos`, `partes_por_layout` | configurações. `proporcao` aceita `"16:9"` e `"6:5"`. |
 | `marca` | nome, logos e cores por papel |
 | `estilo` | cores e fontes por nome padrão, gerais ou por tema, e arquivos de fonte |
-| `slides[]` | `layout`, campos do layout, `tema`, `proporcao` fixa, `fala`, `parte`, `rotulo`, `corpo`, `som`, `audio`, `anotacoes` |
+| `slides[]` | `layout`, campos do layout, `tema`, `proporcao` fixa, `fala`, `parte`, `rotulo`, `corpo`, `som`, `audio`, `anotacoes`. Layouts universais: `lousa`, `video`, `tweet`, `audio`, `pagina` (campos `pagina`, `captura`, `fonte`) e `captura` (campos `captura`, `fonte`). |
 
 ## Specs
 
@@ -87,6 +91,8 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 | 0010 | Paginação sem zoom e abertura de seção no changelog | in progress |
 | 0011 | Proporção escolhida no painel em todos os temas | in progress |
 | 0012 | Endereços de acesso na rede | done |
+| 0013 | Raiz de projetos e templates | done |
+| 0014 | Página e captura de tela dentro do slide | done |
 
 ## Notes
 
@@ -95,3 +101,4 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 - 2026-12-01: tema `changelog` para os vídeos de changelog (spec 0007).
 - 2026-12-01: pasta `examples/` e exportação em PNG e PDF (spec 0008), na 0.7.0.
 - 2026-12-01: trabalho registrado na lista `slidesfy` do ClickUp (1400510000005894).
+- 2026-12-08: raiz de projetos com `_templates/`, templates nativos embutidos, command `templates`, `init --template` e `--root`, pastas padrão do projeto (spec 0013); layouts universais `pagina` e `captura` para comentar notícias (spec 0014).

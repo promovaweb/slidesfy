@@ -32,7 +32,7 @@ export function Imprimir({ id, exportacao = false }: { id: string; exportacao?: 
         return (
           <div className="pagina" key={i} style={{ width: largura, height: alturaDaPagina, page: `slide-${largura}-${alturaDaPagina}` }}>
             <div className="pagina-slide" data-layout={slide.layout} data-source-slide={(slide.continuacao?.origem ?? i) + 1} data-page={slide.continuacao?.pagina ?? 1} style={{ width: largura, height: altura }}>
-              <Quadro apresentacao={apresentacao} slide={slide} posicao={i + 1} marcarEstouro />
+              <Quadro apresentacao={apresentacao} slide={slide} posicao={i + 1} marcarEstouro exportacao={exportacao} />
             </div>
             {(exportacao || comNotas) && <aside className={exportacao ? "fala-impressa fala-exportada" : "fala-impressa"} style={{ width: largura }}>{speakerNote(slide)}</aside>}
           </div>

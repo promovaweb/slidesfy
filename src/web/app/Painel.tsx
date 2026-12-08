@@ -15,6 +15,7 @@ import { Marcadores } from "./Marcadores.tsx";
 import { dimensoes, Quadro } from "./Quadro.tsx";
 import { registro } from "./temas.ts";
 import { speakerNote } from "./pecas.tsx";
+import { campoDePagina } from "../../slides/pagina.ts";
 import { SeletorProporcao, type Proporcao } from "./SeletorProporcao.tsx";
 
 /** Tempo decorrido guardado no navegador, para sobreviver a uma recarga da página. */
@@ -71,7 +72,7 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { id: string; colecao: Colecao; base?: string }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, rolagens, rolar } = useApresentacao(id);
   const trocandoProporcao = useRef(false);
   const selecionarProporcao = async (proporcao: Proporcao) => {
     if (trocandoProporcao.current) return;
@@ -142,6 +143,10 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
   const temaDoSlide = registro[slide.tema]?.def;
   const proximo = apresentacao.slides[estado.i + 1];
   const fala = speakerNote(slide);
+  // News address of a page or screenshot slide, shown only here (spec 0014).
+  const fonte = slide.layout === "pagina" || slide.layout === "captura"
+    ? String(slide.campos["fonte"] ?? "").trim() || (slide.layout === "pagina" ? campoDePagina(slide.campos["pagina"])?.src ?? "" : "")
+    : "";
   const grupoAtual = grupos.findIndex((g) => g.indices.includes(estado.i));
 
   // Ritmo: o plano distribui a duração prevista igualmente entre os slides.
@@ -189,9 +194,9 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           </div>
           <div className="quadro" onDoubleClick={telaCheia} title="Anote com as ferramentas da paleta: as marcas aparecem também na janela do público. O botão direito apaga as anotações do slide. Dois cliques alternam a tela cheia.">
             <Palco {...dimensoes(slide)}>
-              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera marcarEstouro ativo />
+              <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} marcarCamera marcarEstouro ativo rolagem={rolagens[estado.i]} aoRolar={(y) => rolar(estado.i, y)} />
               <Lupa ponteiro={ponteiro}>
-                <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} />
+                <Quadro apresentacao={apresentacao} slide={slide} posicao={estado.i + 1} passo={estado.p} rolagem={rolagens[estado.i]} />
               </Lupa>
               <Desenho
                 {...dimensoes(slide)}
@@ -211,6 +216,12 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
             <Icone nome="slides" tamanho={14} />
             Tema {temaDoSlide?.nome ?? slide.tema}, layout {slide.layout || "sem nome"}, em {slide.proporcao}
           </p>
+          {fonte && (
+            <p className="fonte-do-slide">
+              Fonte: {/^https?:\/\//i.test(fonte) ? <a href={fonte} target="_blank" rel="noopener noreferrer">{fonte}</a> : fonte}
+              {slide.layout === "captura" && <span> · role com ↑ ↓, PageUp, PageDown, Home, End ou a roda do mouse</span>}
+            </p>
+          )}
           <Paleta
             ferramenta={ferramenta}
             cor={cor}

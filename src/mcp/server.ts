@@ -17,6 +17,7 @@ import { registerResources } from "./resources/base.ts";
 import { registerPrompts } from "./prompts.ts";
 import { registerDoctorTools } from "./tools/doctor.ts";
 import { registerSlidesTools } from "./tools/slides.ts";
+import { registerTemplatesTools } from "./tools/templates.ts";
 
 /** Metadata collected during registration, for `mcp --list`. */
 export interface Catalog {
@@ -54,6 +55,7 @@ function registerAll(r: Registrar): void {
   registerConfigTools(r);
   registerDoctorTools(r);
   registerSlidesTools(r);
+  registerTemplatesTools(r);
   registerResources(r);
   registerPrompts(r);
 }

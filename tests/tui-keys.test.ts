@@ -22,8 +22,8 @@ test("Tab keeps the active tab and brackets switch through the new tab order", a
     expect(setup.captureCharFrame()).toContain("ENVIRONMENT");
     setup.mockInput.pressKey("[");
     await setup.renderOnce();
-    // The last tab is Themes, which wraps before Overview.
-    expect(setup.captureCharFrame()).toContain("LAYOUTS");
+    // The last tab is Templates, which wraps before Overview.
+    expect(setup.captureCharFrame()).toContain("in _templates/");
     setup.mockInput.pressKey("]");
     await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("ENVIRONMENT");
