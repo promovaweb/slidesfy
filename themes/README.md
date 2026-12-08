@@ -28,6 +28,38 @@ Os mesmos layouts do tema default, desenhados como um quadro de giz. Proporçõe
 
 `capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
 
+## [Gradient](gradient/)
+
+[![Capa do tema Gradient](gradient/preview/01-capa.png)](gradient/)
+
+Os mesmos layouts do tema default, com luz de fim de tarde em malha de cor e cartões de vidro. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080).
+
+`capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+
+## [Blocks](blocks/)
+
+[![Capa do tema Blocks](blocks/preview/01-capa.png)](blocks/)
+
+Os mesmos layouts do tema default, desenhados como um cartaz de serigrafia com blocos de cor chapados. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080).
+
+`capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+
+## [Paper](paper/)
+
+[![Capa do tema Paper](paper/preview/01-capa.png)](paper/)
+
+Os mesmos layouts do tema default, como uma página de jornal lida com marca-texto na mão. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080).
+
+`capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+
+## [Neon](neon/)
+
+[![Capa do tema Neon](neon/preview/01-capa.png)](neon/)
+
+Os mesmos layouts do tema default, como um letreiro aceso num laboratório à noite. Proporções 16:9 (1920 × 1080) e 6:5 (1296 × 1080).
+
+`capa`, `parte`, `ideia`, `citacao`, `numero`, `historia`, `comparacao`, `pratica`, `lista`, `aplicativo`, `software-house`, `plano`, `perguntas`, `caminho`, `texto`, `imagem`, `proximo`, `convite`.
+
 ## [Editorial](editorial/)
 
 [![Capa do tema Editorial](editorial/preview/01-capa.png)](editorial/)

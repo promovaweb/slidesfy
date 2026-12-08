@@ -3,7 +3,7 @@
  * the root templates (`_templates/`) and the native ones with origin, theme, ratio and slide
  * count, marking a native template shadowed by a root template of the same name; the detail
  * panel shows the selected template with its slides, its files and the command that starts a
- * project from it. Colors come from the terminal theme; keys follow the shell (Tab, arrows).
+ * project from it, and the themes the template accepts (spec 0015). Colors come from the terminal theme; keys follow the shell (Tab, arrows).
  */
 import { BoxRenderable, TextRenderable } from "@opentui/core";
 import { describeTemplate, listTemplates, TEMPLATES_DIR, type TemplateEntry } from "../../slides/templates.ts";
@@ -27,6 +27,7 @@ export function templateDetail(root: string, t: TemplateEntry | undefined): stri
     `${shown.title} (${shown.id})`,
     t.origin === "root" ? `origin ${t.path}` : "origin native, in this binary",
     `theme ${shown.theme}, ${shown.ratio}, ${shown.slides} slides`,
+    `themes ${t.themes.join(", ")}`,
     ...(t.shadowed ? [`! Shadowed by ${TEMPLATES_DIR}/${t.id}: the root template wins.`] : []),
     ...(shown.shadows ? [`! Hides the native template ${t.id}.`] : []),
     ...(t.error ? [`✗ ${t.error}`] : []),

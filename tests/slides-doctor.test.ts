@@ -56,7 +56,7 @@ test("a directory without a project fails and an unknown project theme is report
 });
 
 test("every theme showcase project passes the doctor", () => {
-  for (const id of ["default", "dark", "chalkboard", "editorial", "technical", "pitch", "minimal", "classic", "poster", "changelog"]) {
+  for (const id of ["default", "dark", "chalkboard", "editorial", "technical", "pitch", "minimal", "classic", "poster", "changelog", "gradient", "blocks", "paper", "neon"]) {
     const report = diagnoseSlides(resolve(import.meta.dir, "../themes", id));
     expect(report.summary.fail).toBe(0);
     expect(report.summary.warn).toBe(0);
@@ -66,7 +66,7 @@ test("every theme showcase project passes the doctor", () => {
 
 test("every theme supports both native sizes and declares its default", () => {
   const catalog = listThemes();
-  expect(catalog).toHaveLength(10);
+  expect(catalog).toHaveLength(14);
   for (const { id, ratio, ratios } of catalog) {
     expect(ratio).toBe(id === "classic" || id === "poster" ? "6:5" : "16:9");
     expect(ratios).toContainEqual({ ratio: "16:9", width: 1920, height: 1080 });

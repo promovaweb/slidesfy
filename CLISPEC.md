@@ -93,6 +93,8 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 | 0012 | Endereços de acesso na rede | done |
 | 0013 | Raiz de projetos e templates | done |
 | 0014 | Página e captura de tela dentro do slide | done |
+| 0015 | Família de temas padrão e tema na criação do projeto | done |
+| 0016 | Protocolo de slides | draft |
 
 ## Notes
 
@@ -102,3 +104,4 @@ Um agente transforma um roteiro ou texto em uma apresentação no tema escolhido
 - 2026-12-01: pasta `examples/` e exportação em PNG e PDF (spec 0008), na 0.7.0.
 - 2026-12-01: trabalho registrado na lista `slidesfy` do ClickUp (1400510000005894).
 - 2026-12-08: raiz de projetos com `_templates/`, templates nativos embutidos, command `templates`, `init --template` e `--root`, pastas padrão do projeto (spec 0013); layouts universais `pagina` e `captura` para comentar notícias (spec 0014).
+- 2026-12-08: temas `gradient`, `blocks`, `paper` e `neon`, família padrão com os mesmos layouts, `init --theme` com template e seletor de tema no painel e no catálogo (spec 0015), na 0.12.0. A spec 0016 define o protocolo de slides, com os mesmos tipos em todos os temas, para a 1.0.

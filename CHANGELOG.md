@@ -4,6 +4,18 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-08
+
+### Adicionado
+
+- Quatro temas novos: `gradient` (malha de cor em degradê e cartões translúcidos), `blocks` (blocos geométricos chapados e tipografia pesada), `paper` (página de jornal com fios finos e marca-texto) e `neon` (fundo escuro com grade e linhas acesas). Cada um tem skill, `modelo.json`, template nativo, vitrine e prints em 16:9 e 6:5.
+- Família padrão de temas: `default`, `dark`, `chalkboard`, `gradient`, `blocks`, `paper` e `neon` têm os mesmos layouts. Um projeto ou template de um abre em qualquer outro com a troca do campo `tema`.
+- `slidesfy init <projeto> --template <nome> --theme <tema>` cria o projeto do template no tema pedido, dentro da família. Fora dela, o command recusa e cita os temas aceitos.
+- Seletor de tema no painel do apresentador, com uma miniatura por tema desenhada com o slide que está no ar. A escolha grava `tema` no `slidesfy.json` e atualiza a janela do público na hora.
+- Seletor de tema na tela de criar projeto do catálogo, com a amostra de cores de cada tema.
+- `slidesfy templates` mostra os temas que cada template aceita (campo `themes` no `--json` e nas tools MCP) e `slidesfy themes` marca a família (campo `family`).
+- Fontes Bricolage Grotesque, Archivo Black, Young Serif, Literata e Chakra Petch, com a licença OFL de cada uma.
+
 ## [0.11.1] - 2026-12-08
 
 ### Corrigido

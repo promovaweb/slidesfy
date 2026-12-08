@@ -41,6 +41,10 @@ const layoutExamples: Record<string, string> = {
   default: traditionalExample,
   dark: traditionalExample + " Em `comparacao`, `superficie-forte` colore o cartão de destaque.",
   chalkboard: traditionalExample + " `aviso`, `info` e `destaque-secundario` são os realces de giz. `grafismo-contorno` e `grafismo-contorno-interno` mudam a moldura.",
+  gradient: traditionalExample + " `acento-forte`, `aviso` e `info` são as três luzes da malha de cor. `superficie` e `borda` mudam o vidro dos cartões. Em `numero`, o número leva o degradê de `acento-forte` para `aviso`.",
+  blocks: traditionalExample + " `grafismo-primario`, `grafismo-secundario` e `info` colorem o quarto de círculo, o triângulo e o quadrado. `borda` é a tinta dos cartões. `fundo-alternativo` colore o slide de perguntas.",
+  paper: traditionalExample + " `aviso` é o marca-texto da linha, da trilha e do link. `linha` muda os fios da página. `acento` colore etiquetas e marcadores.",
+  neon: traditionalExample + " As três luzes são `acento-forte` (rosa), `acento` (lima) e `acento-contraste` (ciano). `borda` colore o contorno dos cartões e `linha` muda a grade do fundo. `brilho` é a luz rosa dos slides de abertura.",
   changelog: articleExample,
   classic: "Na capa, `fundo-inverso` colore a página e `acento-forte` colore a faixa lateral. Em `imagem`, `superficie` e `borda` definem a área da figura.",
   editorial: "Em `abertura`, `acento-forte` colore o contorno do numeral. Em `texto`, `linha` define a divisória. Em `dados`, `acento-contraste` realça os números.",
@@ -52,7 +56,7 @@ const layoutExamples: Record<string, string> = {
 
 /** Ready-to-copy project override shown in the theme model and its customization guide. */
 function exampleStyle(theme: TemaDef): ProjetoJson["estilo"] {
-  const dark = ["dark", "chalkboard", "technical", "changelog"].includes(theme.id);
+  const dark = ["dark", "chalkboard", "neon", "technical", "changelog"].includes(theme.id);
   return {
     temas: {
       [theme.id]: {

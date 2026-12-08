@@ -69,6 +69,8 @@ export interface TemaDef {
   /** Como montar a sequência de slides neste tema. */
   roteiro: string[];
   layouts: LayoutDef[];
+  /** Theme family: themes of the same family share layouts and fields, so a project moves between them by changing `tema`. */
+  familia?: string;
 }
 
 /** Campos aceitos em todo slide, de qualquer tema. */

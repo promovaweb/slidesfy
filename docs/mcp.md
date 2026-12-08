@@ -23,9 +23,9 @@ Para desenvolvimento, sem compilar: `"command": "bun", "args": ["run", "src/main
 | `slides_doctor` | `dir`, `fit?`, `ratio?` | diagnóstico do projeto, com páginas por slide de origem e `isError: true` se algum slide falhar |
 | `slides_export` | `dir?`, `format?`, `out?`, `notes?`, `ratio?` | grava os arquivos e devolve `{ dir, out, format, presentations }` |
 | `slides_schema` | nenhum | JSON Schema do `slidesfy.json`, com todos os layouts e campos de todos os temas |
-| `themes_list` | nenhuma | temas com proporção padrão, tamanhos disponíveis e nomes dos layouts |
-| `templates_list` | `root?` | templates da raiz (`_templates/`) e nativos, com `id`, `origin`, `theme`, `ratio`, `slides` e `shadowed` |
-| `template_show` | `name`, `root?` | um template: origem, tema, proporção, layouts, arquivos; `isError` quando não existe |
+| `themes_list` | nenhuma | temas com `family` (`default` nos sete temas da família, vazio nos demais), proporção padrão, tamanhos disponíveis e nomes dos layouts |
+| `templates_list` | `root?` | templates da raiz (`_templates/`) e nativos, com `id`, `origin`, `theme`, `themes` (temas aceitos no `init --theme`), `ratio`, `slides` e `shadowed` |
+| `template_show` | `name`, `root?` | um template: origem, tema, temas aceitos (`themes`), proporção, layouts, arquivos; `isError` quando não existe |
 | `theme_show` | `theme` | aparência, uso, cuidados, roteiro e campos de cada layout; `isError` quando o tema não existe |
 | `doctor` | nenhuma | `{ checks, ok }` do ambiente; `isError: true` se houver `fail` |
 | `about` | nenhuma | identity, runtime, platform, data directory e credits |

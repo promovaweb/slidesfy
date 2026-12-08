@@ -15,8 +15,9 @@ import pagina from "./app/index.html";
 import { carregarApresentacao, carregarColecao, listarPastas, montarDoProjeto, pastaDaApresentacao, temaPadrao } from "../slides/content.ts";
 import { FALA_DA_LOUSA, FUNDO_PADRAO_DA_LOUSA, LAYOUT_LOUSA } from "../slides/lousa.ts";
 import { ARQUIVO_DO_PROJETO, gravarProjetoJson, lerProjetoJson, temProjetoJson, type ProjetoJson } from "../slides/projeto.ts";
-import { createProjectFromTemplate, listTemplates, rootTemplates } from "../slides/templates.ts";
-import { resolveThemeId, temas } from "../slides/themes/definicoes.ts";
+import { createProjectFromTemplate, listTemplates, rootTemplates, type TemplateEntry } from "../slides/templates.ts";
+import { resolveThemeId, temas, themeFamily } from "../slides/themes/definicoes.ts";
+import { themePalette } from "../slides/themes/palette.ts";
 import { isRatio, type Proporcao } from "../slides/themes/tipos.ts";
 import type { Continuacao, Desenhos, Estado, FerramentaDeTraco, Rolagens, Traco } from "../slides/types.ts";
 import { remapPosition } from "./app/navegacao.ts";
@@ -90,6 +91,29 @@ export interface RunningServer {
 
 /** Thrown when the directory has no presentation to serve. */
 export class NoPresentationsError extends Error {}
+
+/** Three colors that represent a theme in the catalog: background, title and main highlight. */
+export interface CoresDoTema { fundo: string; titulo: string; destaque: string }
+
+/** One theme a template accepts, as the catalog shows it. `cores` is absent when the theme has no palette block. */
+export interface TemaDoTemplate { id: string; nome: string; cores?: CoresDoTema }
+
+/**
+ * Themes a template accepts (spec 0015), each with its name and the swatch colors read from the
+ * CSS defaults of the theme. A theme whose palette cannot be read is listed without colors.
+ */
+export function temasDoTemplate(template: Pick<TemplateEntry, "themes">): TemaDoTemplate[] {
+  return template.themes.map((id) => {
+    const nome = temas[id]?.nome ?? id;
+    try {
+      const cor = (papel: string) => themePalette(id).colors.find((c) => c.name === papel)?.value ?? "";
+      const cores = { fundo: cor("fundo"), titulo: cor("titulo"), destaque: cor("acento-forte") };
+      return cores.fundo && cores.titulo && cores.destaque ? { id, nome, cores } : { id, nome };
+    } catch {
+      return { id, nome };
+    }
+  });
+}
 
 /**
  * Starts the presentation server for a slides directory: library, audience window,
@@ -212,7 +236,7 @@ export function startServer(options: ServerOptions): RunningServer {
       "/api/templates": () => Response.json({
         raiz,
         podeCriar: raiz && !options.renderOnly,
-        templates: raiz ? listTemplates(pasta) : [],
+        templates: raiz ? listTemplates(pasta).map((t) => ({ ...t, themeOptions: temasDoTemplate(t) })) : [],
       }),
       "/api/templates/projetos": {
         // Creates <root>/<pasta>/ from a template, like slidesfy init --template, and answers with its addresses.
@@ -221,34 +245,73 @@ export function startServer(options: ServerOptions): RunningServer {
           if (pedido.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
             return Response.json({ erro: "Envie o pedido em JSON." }, { status: 415 });
           }
-          const corpo = (await pedido.json().catch(() => null)) as { template?: unknown; pasta?: unknown; titulo?: unknown } | null;
-          if (!corpo || typeof corpo.template !== "string" || typeof corpo.pasta !== "string" || (corpo.titulo !== undefined && typeof corpo.titulo !== "string")) {
+          const corpo = (await pedido.json().catch(() => null)) as { template?: unknown; pasta?: unknown; titulo?: unknown; theme?: unknown } | null;
+          if (!corpo || typeof corpo.template !== "string" || typeof corpo.pasta !== "string" || (corpo.titulo !== undefined && typeof corpo.titulo !== "string")
+            || (corpo.theme !== undefined && typeof corpo.theme !== "string")) {
             return Response.json({ erro: "Informe o template, o nome da pasta e o título." }, { status: 400 });
           }
           let resultado: ReturnType<typeof createProjectFromTemplate>;
           try {
-            resultado = createProjectFromTemplate(pasta, corpo.template, corpo.pasta, corpo.titulo ?? "");
+            resultado = createProjectFromTemplate(pasta, corpo.template, corpo.pasta, corpo.titulo ?? "", corpo.theme ?? "");
           } catch {
             return Response.json({ erro: "Não foi possível gravar o projeto na pasta." }, { status: 500 });
           }
           if (!resultado.ok) {
-            const status = { "not-root": 409, exists: 409, "invalid-name": 400, "unknown-template": 404, "invalid-template": 400 }[resultado.reason];
+            const status = { "not-root": 409, exists: 409, "invalid-name": 400, "unknown-template": 404, "invalid-template": 400, "invalid-theme": 400 }[resultado.reason];
             const erro = {
               "not-root": "Este servidor abre um projeto só: crie projetos rodando o Slidesfy na raiz.",
               exists: "Já existe um projeto com esse nome nesta raiz.",
               "invalid-name": "Use um nome de pasta sem /, \\ ou .., que não comece com _ nem com ponto.",
               "unknown-template": "Template não encontrado.",
               "invalid-template": "O slidesfy.json deste template é inválido. Rode slidesfy doctor na raiz.",
+              "invalid-theme": "Este template não aceita esse tema. Escolha um dos temas da família dele.",
             }[resultado.reason];
             return Response.json({ erro, motivo: resultado.reason }, { status });
           }
           const base = `/${encodeURIComponent(resultado.id)}`;
-          return Response.json({ id: resultado.id, pasta: resultado.dir, template: resultado.template.id, painel: `${base}/painel`, publico: base }, { status: 201 });
+          return Response.json({ id: resultado.id, pasta: resultado.dir, template: resultado.template.id, theme: resultado.theme, painel: `${base}/painel`, publico: base }, { status: 201 });
         },
       },
       "/api/apresentacoes/:id": (pedido: Bun.BunRequest<"/api/apresentacoes/:id">) => {
         const apresentacao = carregarApresentacao(pasta, pedido.params.id, ratio);
         return apresentacao ? Response.json(apresentacao) : Response.json({ erro: "Apresentação não encontrada" }, { status: 404 });
+      },
+      // Whether this server writes: the static render server never does, and the panel hides its editing controls.
+      "/api/servidor": () => Response.json({ editavel: !options.renderOnly }),
+      "/api/apresentacoes/:id/tema": {
+        // Switches the project theme within its theme family (spec 0015), like the ratio switch below.
+        POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/tema">) => {
+          if (options.renderOnly) return new Response(null, { status: 404 });
+          if (pedido.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+            return Response.json({ erro: "Envie o tema em JSON." }, { status: 415 });
+          }
+          const corpo = await pedido.json().catch(() => null) as { tema?: unknown } | null;
+          const id = pedido.params.id;
+          const base = pastaDaApresentacao(pasta, id);
+          const projeto = base ? lerProjetoJson(base) : null;
+          if (!base || !projeto) return Response.json({ erro: "Apresentação não encontrada." }, { status: 404 });
+          const atual = resolveThemeId(projeto.tema || temaPadrao);
+          const pedidoDeTema = typeof corpo?.tema === "string" ? resolveThemeId(corpo.tema.trim()) : "";
+          if (!Object.hasOwn(temas, pedidoDeTema)) return Response.json({ erro: "Tema desconhecido.", motivo: "unknown-theme" }, { status: 400 });
+          if (!themeFamily(atual).includes(pedidoDeTema)) {
+            return Response.json({ erro: "Escolha um tema da mesma família do tema do projeto.", motivo: "outside-family", temas: themeFamily(atual) }, { status: 400 });
+          }
+
+          const anterior = montarDoProjeto(id, base);
+          // Only the top-level theme changes: slides with a theme of their own keep it.
+          projeto.tema = pedidoDeTema;
+          gravar(id, base, gravacoes.has(id) ? comDesenhos(id, projeto) : projeto);
+          clearTimeout(gravacoes.get(id));
+          gravacoes.delete(id);
+          carregarDoProjeto(id, base);
+
+          const apresentacao = montarDoProjeto(id, base);
+          const estado = remapPosition(anterior, apresentacao, estados.get(id) ?? { i: 0, p: 0 });
+          estados.set(id, estado);
+          const update = { tipo: "tema", apresentacao, estado, desenhos: drawingsByPage(id) };
+          servidor.publish(id, JSON.stringify(update));
+          return Response.json(update);
+        },
       },
       "/api/apresentacoes/:id/proporcao": {
         POST: async (pedido: Bun.BunRequest<"/api/apresentacoes/:id/proporcao">) => {

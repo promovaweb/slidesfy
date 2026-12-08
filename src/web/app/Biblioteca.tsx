@@ -15,7 +15,7 @@ export const enderecoDeNovoProjeto = (template: string) => `/_novo?template=${en
 /** Origin label of a template, as people read it in the catalog. */
 export const origemDoTemplate = (t: TemplateEntry) => (t.origin === "root" ? "Desta raiz" : "Nativo");
 
-/** One template card: origin, theme, ratio, slides and the create action. */
+/** One template card: origin, theme, ratio, slides, how many themes it accepts and the create action. */
 function CartaoDeTemplate({ t, ordem, podeCriar }: { t: TemplateEntry; ordem: number; podeCriar: boolean }) {
   return (
     <li style={{ animationDelay: `${Math.min(ordem, 16) * 40}ms` }} className={t.shadowed ? "sombreado" : undefined} data-template={t.id} data-origem={t.origin}>
@@ -23,6 +23,7 @@ function CartaoDeTemplate({ t, ordem, podeCriar }: { t: TemplateEntry; ordem: nu
       <strong>{t.title}</strong>
       <small>
         tema {t.theme}, {t.ratio}, {t.slides === 1 ? "1 slide" : `${t.slides} slides`}
+        {(t.themes?.length ?? 0) > 1 && <>, serve em {t.themes.length} temas</>}
         {t.shadowed && <em className="bib-nota">Substituído pelo template de mesmo nome desta raiz</em>}
         {t.error && <em><Icone nome="aviso" tamanho={14} />slidesfy.json inválido</em>}
       </small>

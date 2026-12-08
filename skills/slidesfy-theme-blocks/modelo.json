@@ -1,0 +1,240 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promovaweb/slidesfy/main/schema/slidesfy.schema.json",
+  "versao": 1,
+  "titulo": "Apresentação no tema Blocks",
+  "descricao": "Uma frase sobre a apresentação.",
+  "etiqueta": "Encontro 01",
+  "tema": "blocks",
+  "acento": "#FF4A1C",
+  "duracao_minutos": 40,
+  "camera": "direita",
+  "marca": {
+    "nome": "Minha marca",
+    "logo": "assets/brand/logo.png",
+    "logo_escuro": "assets/brand/logo-dark.png",
+    "cores": {
+      "primaria": "#003E51",
+      "profunda": "#00161E",
+      "destaque": "#01E3C4",
+      "destaque_escuro": "#15626A",
+      "fundo": "#F2F8F9"
+    }
+  },
+  "estilo": {
+    "temas": {
+      "blocks": {
+        "cores": {
+          "fundo": "#F4EBFC",
+          "titulo": "#32174D",
+          "texto": "#32174D",
+          "fundo-inverso": "#32174D",
+          "titulo-inverso": "#F4EBFC"
+        },
+        "fontes": {
+          "titulo": "serif"
+        }
+      }
+    }
+  },
+  "rotulos": {
+    "capa": "Etiqueta do layout"
+  },
+  "slides": [
+    {
+      "layout": "capa",
+      "titulo": "Comece o seu sistema com o que você tem hoje",
+      "apoio": "Aula 1 do curso.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "parte",
+      "parte": "Comecei com pouco",
+      "titulo": "Comecei com pouco",
+      "apoio": "Duas histórias e uma mudança a seu favor.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "ideia",
+      "titulo": "O livro é de 2006 e ficou mais útil com a IA",
+      "apoio": "O trabalho difícil passou a ser escolher o problema.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "citacao",
+      "citacao": "Menos massa, menos software, menos funcionalidades.",
+      "fonte": "Getting Real, Introdução",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "numero",
+      "numero": "noventa dias",
+      "legenda": "O prazo para ter alguma coisa real nas mãos.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "historia",
+      "titulo": "Montei a empresa sozinho, com uma webcam simples",
+      "cena": "Fiquei um ano inteiro sozinho na empresa.",
+      "licao": "Quis saber primeiro se o negócio daria certo.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "comparacao",
+      "titulo": "Escrever código deixou de ser a barreira",
+      "esquerda": [
+        "Antes",
+        "Cada recurso custava duas semanas."
+      ],
+      "direita": [
+        "Hoje",
+        "O agente faz em duas horas."
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "pratica",
+      "titulo": "Três tarefas para a semana",
+      "itens": [
+        "Escreva o problema",
+        "Reserve duas horas por dia",
+        "Mostre a ideia a dois clientes"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lista",
+      "rotulo": "Resumo",
+      "titulo": "O que levar desta aula",
+      "itens": [
+        "Comece pequeno",
+        "Corte a lista",
+        "Mostre cedo"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "aplicativo",
+      "titulo": "No aplicativo próprio, comece pelo problema",
+      "itens": [
+        "Escreva o problema",
+        "Escolha o cliente"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "software-house",
+      "titulo": "Na software house, o corte entra na proposta",
+      "itens": [
+        "Prazo fixo",
+        "Escopo ajustável"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "plano",
+      "titulo": "O que acompanha o plano",
+      "itens": [
+        "Um encontro por dia útil",
+        "Uma consultoria individual"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "perguntas",
+      "titulo": "Escreva agora, no chat",
+      "itens": [
+        "Qual sistema você quer montar?",
+        "Qual problema ele resolve?"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "caminho",
+      "titulo": "As quatro primeiras aulas",
+      "inicio": 1,
+      "itens": [
+        "Comece com o que tem",
+        "O problema que você conhece",
+        "Pouco tempo a seu favor",
+        "O cliente certo"
+      ],
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Como os encontros funcionam",
+      "corpo": "Leia o capítulo antes do encontro.\n\n- Responda às perguntas por escrito\n- Leve **uma** dúvida",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "imagem",
+      "titulo": "A primeira tela do sistema",
+      "imagem": "exemplo.svg",
+      "legenda": "Versão mostrada ao primeiro cliente.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "proximo",
+      "titulo": "Próximo: comece pelo problema que você conhece",
+      "apoio": "Leia o capítulo 2.",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "convite",
+      "titulo": "O seu sistema começa nesta semana",
+      "apoio": "Veja como entrar na turma.",
+      "link": "promovaweb.com/planos/founders",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "lousa",
+      "parte": "Mídia e lousa",
+      "fundo": "preto",
+      "titulo": "Esboço da arquitetura",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "video",
+      "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "legenda": "Demonstração do painel",
+      "inicio": "90",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "tweet",
+      "tweet": "https://x.com/promovaweb/status/1800000000000000000",
+      "legenda": "O anúncio da semana",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "audio",
+      "audio": "depoimento.mp3",
+      "titulo": "O primeiro cliente",
+      "apoio": "Depoimento gravado em março",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "pagina",
+      "pagina": "https://example.com/",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "captura",
+      "captura": "noticia.png",
+      "fonte": "https://example.com/noticia",
+      "fala": "O que o apresentador faz neste slide."
+    },
+    {
+      "layout": "capa",
+      "titulo": "Comece o seu sistema com o que você tem hoje",
+      "apoio": "Aula 1 do curso.",
+      "fala": "Campos gerais: tema, rotulo, som e audio valem em qualquer slide.",
+      "tema": "blocks",
+      "som": false,
+      "audio": "assets/vinheta.mp3",
+      "rotulo": "Etiqueta só deste slide"
+    }
+  ]
+}

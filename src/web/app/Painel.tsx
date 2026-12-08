@@ -1,10 +1,12 @@
 /**
  * Painel do apresentador: o slide no ar, os controles, o tempo com a barra de ritmo,
  * a fala, o próximo slide e a linha do tempo com todos os slides agrupados por parte.
+ * A barra traz o seletor de tema da família (spec 0015) ao lado do seletor de proporção,
+ * escondido no servidor de leitura, que não grava.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Apresentacao, Colecao } from "../../slides/types.ts";
-import { useApresentacao } from "./dados.ts";
+import { useApresentacao, useServidorEditavel } from "./dados.ts";
 import { avancar, voltar } from "./navegacao.ts";
 import { COR_PADRAO, Desenho, Lupa, type Ferramenta } from "./Desenho.tsx";
 import { ferramentaDaTecla, Paleta } from "./Paleta.tsx";
@@ -17,6 +19,7 @@ import { registro } from "./temas.ts";
 import { speakerNote } from "./pecas.tsx";
 import { campoDePagina } from "../../slides/pagina.ts";
 import { SeletorProporcao, type Proporcao } from "./SeletorProporcao.tsx";
+import { SeletorTema } from "./SeletorTema.tsx";
 
 /** Tempo decorrido guardado no navegador, para sobreviver a uma recarga da página. */
 interface Tempo {
@@ -72,7 +75,8 @@ function agrupar(a: Apresentacao) {
 }
 
 export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { id: string; colecao: Colecao; base?: string }) {
-  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, rolagens, rolar } = useApresentacao(id);
+  const { apresentacao, erro, estado, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, trocarTema, rolagens, rolar } = useApresentacao(id);
+  const editavel = useServidorEditavel();
   const trocandoProporcao = useRef(false);
   const selecionarProporcao = async (proporcao: Proporcao) => {
     if (trocandoProporcao.current) return;
@@ -99,7 +103,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
     document.title = "Slidesfy";
     const tecla = (e: KeyboardEvent) => {
       // Typing in a text box never triggers the presenter keys.
-      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable], .exportar, .seletor-proporcao")) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable], .exportar, .seletor-proporcao, .seletor-tema")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); ir(avancar(apresentacao, estado)); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(voltar(apresentacao, estado)); }
@@ -180,6 +184,7 @@ export function Painel({ id, colecao, base = `/${encodeURIComponent(id)}` }: { i
           <h1>{apresentacao.titulo}</h1>
         </div>
         <p className={`ligacao ${conectado ? "" : "fora"}`} role="status"><Icone nome={conectado ? "sincronizado" : "desconectado"} tamanho={16} />{conectado ? "Janelas sincronizadas" : "Reconectando ao servidor"}</p>
+        {editavel && <SeletorTema apresentacao={apresentacao} indice={estado.i} aoTrocar={trocarTema} />}
         <SeletorProporcao valor={apresentacao.proporcao} opcoes={[...(registro[apresentacao.tema]?.def.proporcoes ?? [])]} aoTrocar={selecionarProporcao} />
         <Exportar key={id} id={id} />
         <button type="button" className="botao" onClick={telaCheia} title="Tecla F, ou dois cliques no slide"><Icone nome="tela-cheia" />Tela cheia</button>

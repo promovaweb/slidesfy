@@ -41,9 +41,12 @@ cd aulas
 slidesfy templates                                  # templates da raiz e nativos
 slidesfy init encontro-03 --template aula           # copia o template e troca o título
 slidesfy init palestra --template editorial         # template nativo do tema editorial
+slidesfy init encontro-04 --template aula --theme neon   # o mesmo template, no tema neon
 ```
 
 Fora da raiz, informe-a com `--root`: `slidesfy init encontro-03 --root ~/aulas --template aula` cria `~/aulas/encontro-03/` com o template de `~/aulas/_templates/aula/`.
+
+Um template escrito para um tema da família `default` serve em qualquer tema dela: `default`, `dark`, `chalkboard`, `gradient`, `blocks`, `paper` e `neon`. Com `--theme`, o `init` copia o template e troca só o campo `tema` do projeto. Os temas fora da família têm layouts próprios, e o `init` recusa a troca, dizendo quais temas o template aceita. O `slidesfy templates` mostra os temas aceitos por template.
 
 Com o mesmo nome na raiz e entre os nativos, o template da raiz ganha. O `slidesfy doctor` na raiz confere os projetos e, num grupo separado, os templates.
 

@@ -1,7 +1,9 @@
 /**
  * Template catalog of the presentation server (spec 0013): the /api/templates listing, the
  * route that creates a project from a template, its refusals, and the browser flow from the
- * library strip to the new project's panel.
+ * library strip to the new project's panel. Spec 0015 adds the theme of the new project: the
+ * themes each template accepts, with swatch colors, the `theme` of the creation route and the
+ * theme picker of the new project screen.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
@@ -10,6 +12,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { gravarProjetoJson, lerProjetoJson } from "../src/slides/projeto.ts";
+import { nativeTemplateIds } from "../src/slides/templates.ts";
+import { themeFamily } from "../src/slides/themes/definicoes.ts";
 import { NoPresentationsError, startServer, type RunningServer } from "../src/web/server.ts";
 
 const hasBrowser = await chromium.launch({ timeout: 5_000 }).then(async (browser) => {
@@ -82,6 +86,32 @@ test("the route creates a project from a template and refuses invalid requests",
   expect(existsSync(join(root, "novo"))).toBe(false);
 });
 
+test("templates carry the themes they accept, with swatch colors (spec 0015)", async () => {
+  type Option = { id: string; nome: string; cores?: { fundo: string; titulo: string; destaque: string } };
+  const data = await (await fetch(`${server.url}api/templates`)).json() as { templates: { id: string; origin: string; themes: string[]; themeOptions: Option[] }[] };
+  const native = (id: string) => data.templates.find((t) => t.id === id && t.origin === "native")!;
+  expect(native("default").themes).toEqual(themeFamily("default"));
+  expect(native("default").themeOptions.map((o) => o.id)).toEqual(themeFamily("default"));
+  const dark = native("default").themeOptions.find((o) => o.id === "dark")!;
+  expect(dark.cores).toBeDefined();
+  for (const value of Object.values(dark.cores!)) expect(value).toMatch(/^#|^rgb|^hsl|^oklch/i);
+  expect(native("changelog").themes).toEqual(["changelog"]);
+  expect(native("changelog").themeOptions).toHaveLength(1);
+});
+
+test("the creation route takes theme inside the family and refuses outside it (spec 0015)", async () => {
+  const created = await post({ template: "default", pasta: "curso-escuro", theme: "dark" });
+  expect(created.status).toBe(201);
+  expect(await created.json()).toMatchObject({ id: "curso-escuro", template: "default", theme: "dark" });
+  expect(lerProjetoJson(join(root, "curso-escuro"))?.tema).toBe("dark");
+
+  const refused = await post({ template: "changelog", pasta: "v4", theme: "dark" });
+  expect(refused.status).toBe(400);
+  expect((await refused.json()).motivo).toBe("invalid-theme");
+  expect(existsSync(join(root, "v4"))).toBe(false);
+  expect((await post({ template: "default", pasta: "v5", theme: 7 })).status).toBe(400);
+});
+
 test("a server of a single project lists no template and never creates", async () => {
   const single = startServer({ dir: join(root, "existente"), port: 0 });
   try {
@@ -121,7 +151,7 @@ test.skipIf(!hasBrowser)("the library shows the template strip and creates a pro
     const card = strip.locator('li[data-template="aula"]');
     await expect(card.locator(".bib-origem").textContent()).resolves.toBe("Desta raiz");
     await expect(card.locator("small").textContent()).resolves.toContain("tema classic, 6:5, 1 slide");
-    await expect(strip.locator('li[data-origem="native"]').count()).resolves.toBe(10);
+    await expect(strip.locator('li[data-origem="native"]').count()).resolves.toBe(nativeTemplateIds().length);
 
     // Keyboard: the create action is reachable with Tab and shows a visible focus ring.
     const action = card.getByRole("link", { name: "Criar projeto a partir do template aula" });
@@ -144,6 +174,41 @@ test.skipIf(!hasBrowser)("the library shows the template strip and creates a pro
     await page.locator(".painel .identidade h1").waitFor();
     await expect(page.locator(".painel .identidade h1").textContent()).resolves.toBe("Encontro Dois");
     expect(existsSync(join(root, "encontro-dois", "roteiro", "notas.md"))).toBe(true);
+  } finally {
+    await browser.close();
+  }
+}, 60_000);
+
+test.skipIf(!hasBrowser)("the theme picker shows for a family template, is reached with Tab and creates in the chosen theme (spec 0015)", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${server.url}_novo?template=changelog`);
+    await page.locator(".novo-form").waitFor();
+    await expect(page.locator(".novo-temas").count()).resolves.toBe(0);
+
+    await page.goto(`${server.url}_novo?template=default`);
+    await page.locator(".novo-temas").waitFor();
+    const options = page.locator('.novo-temas input[type="radio"]');
+    await expect(options.count()).resolves.toBe(themeFamily("default").length);
+    await expect(page.locator('.novo-temas input[value="default"]').isChecked()).resolves.toBe(true);
+    await expect(page.locator('.novo-tema[data-tema="dark"] .novo-tema-amostra i').count()).resolves.toBe(3);
+    await expect(page.locator(".modal, dialog").count()).resolves.toBe(0);
+
+    // Tab from the folder name reaches the checked radio; arrows move the choice; the focus ring shows at once.
+    await page.getByLabel("Título").fill("Curso Neon");
+    await page.getByLabel("Nome da pasta").focus();
+    await page.keyboard.press("Tab");
+    await expect(page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.value)).resolves.toBe("default");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.value)).resolves.toBe("dark");
+    await expect(page.locator('.novo-temas input[value="dark"]').isChecked()).resolves.toBe(true);
+    const ring = await page.locator('.novo-tema[data-tema="dark"]').evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(ring).not.toBe("none");
+
+    await page.getByRole("button", { name: /Criar e abrir o painel/ }).click();
+    await page.waitForURL(/\/curso-neon\/painel$/);
+    expect(lerProjetoJson(join(root, "curso-neon"))?.tema).toBe("dark");
   } finally {
     await browser.close();
   }

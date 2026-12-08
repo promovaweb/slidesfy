@@ -18,7 +18,7 @@ meu-curso/
 └── export/             PNG e PDF do slidesfy export
 ```
 
-O `{{bin}} init` cria essa estrutura, com um `.gitkeep` em cada pasta e um `README.md` dentro de `assets/`. Com `--template`, a estrutura vem do template e as pastas que faltarem são criadas. Numa raiz, as subpastas com `slidesfy.json` são os projetos e `_templates/` guarda os templates (veja o tópico cli). Um projeto é uma apresentação; os endereços do servidor são `/` (janela do público), `/painel` e `/imprimir`. O servidor lê o arquivo a cada pedido e as janelas abertas atualizam quando ele muda.
+O `{{bin}} init` cria essa estrutura, com um `.gitkeep` em cada pasta e um `README.md` dentro de `assets/`. Com `--template`, a estrutura vem do template e as pastas que faltarem são criadas; com `--template` e `--theme`, o projeto sai num outro tema da família do template, com o campo `tema` trocado. Numa raiz, as subpastas com `slidesfy.json` são os projetos e `_templates/` guarda os templates (veja o tópico cli). Um projeto é uma apresentação; os endereços do servidor são `/` (janela do público), `/painel` e `/imprimir`. O servidor lê o arquivo a cada pedido e as janelas abertas atualizam quando ele muda.
 
 ## Arquivo `slidesfy.json`
 
@@ -31,7 +31,7 @@ Todas as chaves são opcionais, menos `slides`.
 | `titulo` | texto | nome da pasta | Título da apresentação. |
 | `descricao` | texto | vazio | Frase sobre a apresentação. |
 | `etiqueta` | texto | vazio | Etiqueta curta acima do título, como `Encontro 01`. |
-| `tema` | id de tema | `default` | Tema dos slides que não informam outro. |
+| `tema` | id de tema | `default` | Tema dos slides que não informam outro. O seletor de tema do painel grava esta chave. |
 | `proporcao` | `"16:9"` ou `"6:5"` | padrão do tema | Formato dos slides sem proporção fixa. O seletor do painel grava esta chave. |
 | `acento` | cor em hexadecimal | `#15626A` | Cor de destaque nos temas que usam a cor. |
 | `duracao_minutos` | número | `0` | Duração prevista. Liga a régua de ritmo e o marcador previsto do painel. |
@@ -88,6 +88,13 @@ A troca pelo seletor do painel é salva no projeto e chega à janela do
 público. Quando a paginação muda, a apresentação continua no slide de
 origem e preserva o avanço na lista. Um slide com `proporcao` própria
 conserva seu formato durante a troca.
+
+O seletor de tema do painel troca o `tema` do projeto por outro tema da
+mesma família, como os sete da família `default` (`default`, `dark`,
+`chalkboard`, `gradient`, `blocks`, `paper` e `neon`), que têm os mesmos
+layouts e campos. A troca é salva no topo do `slidesfy.json`, sem mexer nos
+outros campos, e chega à janela do público sem recarregar. Um slide com
+`tema` próprio conserva o seu. O servidor recusa um tema de fora da família.
 
 O schema e o `doctor` apontam proporções inválidas no projeto e nos slides.
 

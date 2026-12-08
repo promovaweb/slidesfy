@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Slidesfy",
-    "version": "0.11.1",
+    "version": "0.12.0",
     "summary": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server.",
     "description": "Slide projects in one JSON file written by agents: themes, presentation server, presenter panel with annotations and whiteboards, diagnostics and MCP server. Without arguments it opens the TUI; \"slidesfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -140,7 +140,7 @@
         "options": [
           {
             "name": "--theme",
-            "description": "Theme of the project. Cannot be combined with --template.",
+            "description": "Theme of the project. With --template, a theme the template accepts: any theme of its theme family (slidesfy templates lists them).",
             "aliases": [
               "-t"
             ],
@@ -156,6 +156,10 @@
                   "default",
                   "dark",
                   "chalkboard",
+                  "gradient",
+                  "blocks",
+                  "paper",
+                  "neon",
                   "editorial",
                   "technical",
                   "pitch",
@@ -220,6 +224,7 @@
           "slidesfy init meu-curso",
           "slidesfy init palestra --theme editorial --title \"O código ficou barato\"",
           "slidesfy init n8n-v3 --template changelog",
+          "slidesfy init aula-01 --template default --theme neon",
           "slidesfy init 2026-12-08-noticia --template noticia-captura --root content/slides"
         ],
         "exitCodes": [
@@ -499,6 +504,10 @@
               "default",
               "dark",
               "chalkboard",
+              "gradient",
+              "blocks",
+              "paper",
+              "neon",
               "editorial",
               "technical",
               "pitch",

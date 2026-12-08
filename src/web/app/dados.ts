@@ -97,7 +97,7 @@ export function useApresentacao(id: string, sincronizar = true) {
       ws.onmessage = (evento) => {
         const dados = JSON.parse(evento.data);
         if (dados.tipo === "vai") setEstado({ i: dados.i, p: dados.p });
-        else if (dados.tipo === "proporcao") aplicarProporcao(dados);
+        else if (dados.tipo === "proporcao" || dados.tipo === "tema") aplicarProporcao(dados);
         else if (dados.tipo === "conteudo") carregar();
         else if (dados.tipo === "desenhos") setDesenhos(dados.desenhos ?? {});
         else if (dados.tipo === "traco") setDesenhos((d) => comTraco(d, dados.s, dados.traco));
@@ -180,6 +180,17 @@ export function useApresentacao(id: string, sincronizar = true) {
     if (soquete.current?.readyState !== WebSocket.OPEN) aplicarProporcao(await resposta.json() as RatioUpdate);
   }, [id, aplicarProporcao]);
 
+  /** Saves the project's theme (a theme of its family, spec 0015). Live windows apply the same server snapshot. */
+  const trocarTema = useCallback(async (tema: string) => {
+    const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/tema`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tema }),
+    });
+    if (!resposta.ok) throw new Error((await resposta.json().catch(() => ({}))).erro ?? "Não foi possível trocar o tema");
+    if (soquete.current?.readyState !== WebSocket.OPEN) aplicarProporcao(await resposta.json() as RatioUpdate);
+  }, [id, aplicarProporcao]);
+
   /** Inserts a whiteboard after slide `depois`, reloads the presentation and goes to the new slide. */
   const inserirLousa = useCallback(async (depois: number) => {
     const resposta = await fetch(`/api/apresentacoes/${encodeURIComponent(id)}/lousas`, {
@@ -201,7 +212,21 @@ export function useApresentacao(id: string, sincronizar = true) {
     if (posicao.i >= indice) ir({ i: Math.max(0, posicao.i - (posicao.i > indice || posicao.i > 0 ? 1 : 0)), p: 0 });
   }, [id, carregar, ir, posicao.i]);
 
-  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, rolagens, rolar };
+  return { apresentacao, erro, estado: posicao, ir, conectado, desenhos, riscar, apagar, limpar, ponteiro, apontar, inserirLousa, removerLousa, trocarProporcao, trocarTema, rolagens, rolar };
+}
+
+/** Whether the server writes the project: false on the static render server, which hides editing controls. */
+export function useServidorEditavel(): boolean {
+  const [editavel, setEditavel] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    fetch("/api/servidor")
+      .then((r) => (r.ok ? r.json() : { editavel: false }))
+      .catch(() => ({ editavel: false }))
+      .then((dados: { editavel?: boolean }) => { if (vivo) setEditavel(dados.editavel === true); });
+    return () => { vivo = false; };
+  }, []);
+  return editavel;
 }
 
 /** Devolve os desenhos com o traço atualizado, ou acrescentado, no slide `s`. */
@@ -227,7 +252,12 @@ export interface CatalogoDeTemplates {
   raiz: boolean;
   /** False on the static render server, which never writes. */
   podeCriar: boolean;
-  templates: TemplateEntry[];
+  templates: TemplateDoCatalogo[];
+}
+
+/** Template of the catalog: the listing entry plus the themes it accepts, with swatch colors (spec 0015). */
+export interface TemplateDoCatalogo extends TemplateEntry {
+  themeOptions?: { id: string; nome: string; cores?: { fundo: string; titulo: string; destaque: string } }[];
 }
 
 /** Loads the template catalog of the root. Null while loading. */
@@ -242,12 +272,15 @@ export function useTemplates(): CatalogoDeTemplates | null {
   return catalogo;
 }
 
-/** Creates a project from a template at the root. Returns the panel address of the new project. */
-export async function criarProjeto(template: string, pasta: string, titulo: string): Promise<{ id: string; painel: string }> {
+/**
+ * Creates a project from a template at the root, in `tema` when given (a theme the template
+ * accepts). Returns the panel address of the new project.
+ */
+export async function criarProjeto(template: string, pasta: string, titulo: string, tema?: string): Promise<{ id: string; painel: string }> {
   const resposta = await fetch("/api/templates/projetos", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ template, pasta, titulo }),
+    body: JSON.stringify({ template, pasta, titulo, ...(tema ? { theme: tema } : {}) }),
   });
   const dados = await resposta.json().catch(() => ({})) as { id?: string; painel?: string; erro?: string };
   if (!resposta.ok || !dados.id || !dados.painel) throw new Error(dados.erro ?? "Não foi possível criar o projeto.");

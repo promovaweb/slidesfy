@@ -1,4 +1,4 @@
-/** Definição dos temas padrão, escuro e lousa. Os três compartilham os mesmos layouts e mudam a aparência. */
+/** Definitions of the default theme family: default, dark, chalkboard, gradient, blocks, paper and neon. They share the same layouts and fields and change only the look. */
 import { tamanhos, type LayoutDef, type TemaDef } from "../tipos.ts";
 
 const titulo = { nome: "titulo", tipo: "texto", obrigatorio: true, descricao: "Frase principal do slide, escrita como afirmação." } as const;
@@ -64,7 +64,7 @@ export const defaultTheme: TemaDef = {
   aparencia: "Fundo quase branco, títulos em petróleo e destaques em turquesa. Capa, fecho, citação, número e abertura de parte ficam em fundo escuro. Manrope nos títulos e Inter no texto. Trilha de partes no alto de cada slide.",
   quandoUsar: ["Aula ao vivo com compartilhamento de tela.", "Sala clara ou projetor fraco.", "Material que também vira PDF.", "Apresentação institucional da marca."],
   cuidados: ["Intercale slides escuros (parte, citacao, numero) para a tela não ficar clara por muitos slides seguidos.", "Evite cor de destaque muito clara no slidesfy.json, porque ela some no fundo claro."],
-  roteiro, layouts: layoutsPadrao,
+  roteiro, layouts: layoutsPadrao, familia: "default",
 };
 
 export const dark: TemaDef = {
@@ -81,4 +81,36 @@ export const chalkboard: TemaDef = {
   aparencia: "Quadro verde com moldura de madeira, títulos em Caveat Brush e texto em Patrick Hand. Cartões, linhas e formas em traço de giz, com giz amarelo, rosa e azul nos destaques.",
   quandoUsar: ["Aula com clima de sala de aula ou oficina.", "Conteúdo didático para iniciantes.", "Revisão, exercício em grupo e aula especial."],
   cuidados: ["A letra manuscrita pede frases curtas.", "Não use em apresentação institucional ou comercial.", "Endereços e números longos perdem leitura em letra manuscrita.", "As fontes manuscritas não fazem parte da marca."],
+};
+
+export const gradient: TemaDef = {
+  ...defaultTheme, id: "gradient", nome: "Gradient",
+  descricao: "Os mesmos layouts do tema default, com luz de fim de tarde em malha de cor e cartões de vidro.",
+  aparencia: "Fundo branco quente com três manchas de luz desfocadas, em coral, âmbar e verde-água. Capa, parte, citação, número e fecho levam a mesma malha sobre um vinho profundo. Cartões translúcidos com desfoque do fundo e cantos de 44 px, linha de destaque em pílula de coral para âmbar e link em pílula cheia. Bricolage Grotesque nos títulos e Inter no texto.",
+  quandoUsar: ["Lançamento, aula aberta e evento com clima leve.", "Conteúdo de produto, marketing e criatividade.", "Gravação para redes sociais e vídeo curto.", "Apresentação que precisa parecer atual sem perder leitura."],
+  cuidados: ["A malha de cor pede pouco texto por slide: frases curtas no título e no apoio.", "Evite acento roxo ou azul no slidesfy.json, porque briga com a luz quente do tema.", "O desfoque dos cartões depende do navegador. No PDF, o cartão aparece como vidro liso."],
+};
+
+export const blocks: TemaDef = {
+  ...defaultTheme, id: "blocks", nome: "Blocks",
+  descricao: "Os mesmos layouts do tema default, desenhados como um cartaz de serigrafia com blocos de cor chapados.",
+  aparencia: "Papel claro, tinta quase preta e três cores cheias: cobalto, tomate e amarelo. Quarto de círculo, quadrado e triângulo grandes, sangrados na borda, compõem a capa e os slides escuros. Sem degradê, sem sombra e sem canto arredondado. Cartões com borda grossa de tinta e, na comparação, um lado cobalto. Archivo Black nos títulos e Inter no texto.",
+  quandoUsar: ["Workshop, oficina e aula prática.", "Conteúdo com opinião forte e frases de efeito curtas.", "Palestra em sala clara ou projetor.", "Apresentação para público jovem ou de design."],
+  cuidados: ["Archivo Black tem um peso só e ocupa muito espaço: títulos de até duas linhas.", "As três cores já brigam entre si. Use acento próprio só se trocar as três pelo estilo do projeto.", "Os blocos de cor chamam o olho. Deixe o slide claro respirar entre os escuros."],
+};
+
+export const paper: TemaDef = {
+  ...defaultTheme, id: "paper", nome: "Paper",
+  descricao: "Os mesmos layouts do tema default, como uma página de jornal lida com marca-texto na mão.",
+  aparencia: "Papel cinza-esverdeado frio com textura de fibra muito leve, tinta azul-preta e destaque em azul ultramar. Marca-texto amarelo atrás dos realces. Fios finos no topo, no rodapé e entre as colunas, como uma página diagramada. Cartões sem fundo, só com fio em cima e embaixo, e nenhum canto arredondado. Capa, parte, citação e número em tinta com texto em papel. Young Serif nos títulos e Literata no texto.",
+  quandoUsar: ["Aula com leitura de texto, livro ou artigo.", "Análise, ensaio e argumento longo.", "Material que vira PDF para leitura.", "Conteúdo editorial, jornalismo e pesquisa."],
+  cuidados: ["A serifa pede corpo de texto generoso: evite listas longas em 6:5.", "Use o marca-texto em um realce por slide, senão ele perde a função.", "Não troque o papel por creme com acento terracota: o tema é frio de propósito."],
+};
+
+export const neon: TemaDef = {
+  ...defaultTheme, id: "neon", nome: "Neon",
+  descricao: "Os mesmos layouts do tema default, como um letreiro aceso num laboratório à noite.",
+  aparencia: "Fundo quase preto com grade fina. Linhas, contornos, números e o link acesos em três luzes, rosa, lima e ciano, com brilho ao redor. O título não brilha. Cartões só com contorno aceso e cantos de 12 px. Todos os slides são escuros, e capa, parte, citação, número e fecho descem para um preto ainda mais fundo com a luz rosa. Chakra Petch nos títulos, Inter no texto e JetBrains Mono nos rótulos e números.",
+  quandoUsar: ["Conteúdo de tecnologia, programação e dados.", "Gravação de vídeo e transmissão à noite.", "Palco, auditório e evento com sala escura.", "Lançamento de ferramenta, CLI ou recurso técnico."],
+  cuidados: ["Projetor fraco em sala clara lava o fundo escuro e apaga o brilho.", "O brilho é dos detalhes: não aplique brilho a títulos pelo estilo do projeto.", "Para PDF impresso, gere com o tema default ou paper."],
 };

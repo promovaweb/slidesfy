@@ -109,11 +109,11 @@ describe("init --template", () => {
     expect(json.slides.length).toBe(nativeTemplates().find((t) => t.id === "changelog")!.slides);
   });
 
-  test("refuses a folder that is already a project, an unknown template and --theme with --template", () => {
+  test("refuses a folder that is already a project, an unknown template and a theme outside the template family", () => {
     writeProject(join(root, "pronto"), "Pronto");
     expect(run(root, "init", "pronto", "--template", "default").code).toBe(ExitCode.USAGE);
     expect(run(root, "init", "novo", "--template", "nada").code).toBe(ExitCode.NOT_FOUND);
-    expect(run(root, "init", "novo", "--template", "default", "--theme", "dark").code).toBe(ExitCode.USAGE);
+    expect(run(root, "init", "novo", "--template", "changelog", "--theme", "dark").code).toBe(ExitCode.USAGE);
     expect(existsSync(join(root, "novo"))).toBe(false);
   });
 

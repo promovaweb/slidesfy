@@ -363,6 +363,10 @@
         "default",
         "dark",
         "chalkboard",
+        "gradient",
+        "blocks",
+        "paper",
+        "neon",
         "editorial",
         "technical",
         "pitch",
@@ -509,6 +513,10 @@
               "default",
               "dark",
               "chalkboard",
+              "gradient",
+              "blocks",
+              "paper",
+              "neon",
               "editorial",
               "technical",
               "pitch",
@@ -639,6 +647,10 @@
               "default",
               "dark",
               "chalkboard",
+              "gradient",
+              "blocks",
+              "paper",
+              "neon",
               "editorial",
               "technical",
               "pitch",
@@ -774,7 +786,7 @@
               ]
             },
             "then": {
-              "description": "Layout capa (default, dark, chalkboard, editorial, technical, pitch, minimal, classic, poster).",
+              "description": "Layout capa (default, dark, chalkboard, gradient, blocks, paper, neon, editorial, technical, pitch, minimal, classic, poster).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -814,7 +826,7 @@
               ]
             },
             "then": {
-              "description": "Layout parte (default, dark, chalkboard).",
+              "description": "Layout parte (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -842,7 +854,7 @@
               ]
             },
             "then": {
-              "description": "Layout ideia (default, dark, chalkboard).",
+              "description": "Layout ideia (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -870,7 +882,7 @@
               ]
             },
             "then": {
-              "description": "Layout citacao (default, dark, chalkboard, classic).",
+              "description": "Layout citacao (default, dark, chalkboard, gradient, blocks, paper, neon, classic).",
               "properties": {
                 "citacao": {
                   "description": "Texto exato da passagem.",
@@ -898,7 +910,7 @@
               ]
             },
             "then": {
-              "description": "Layout numero (default, dark, chalkboard, poster).",
+              "description": "Layout numero (default, dark, chalkboard, gradient, blocks, paper, neon, poster).",
               "properties": {
                 "numero": {
                   "description": "Algarismos ou palavras.",
@@ -931,7 +943,7 @@
               ]
             },
             "then": {
-              "description": "Layout historia (default, dark, chalkboard).",
+              "description": "Layout historia (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -965,7 +977,7 @@
               ]
             },
             "then": {
-              "description": "Layout comparacao (default, dark, chalkboard).",
+              "description": "Layout comparacao (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1005,7 +1017,7 @@
               ]
             },
             "then": {
-              "description": "Layout pratica (default, dark, chalkboard).",
+              "description": "Layout pratica (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1037,7 +1049,7 @@
               ]
             },
             "then": {
-              "description": "Layout lista (default, dark, chalkboard, editorial, minimal, classic, poster).",
+              "description": "Layout lista (default, dark, chalkboard, gradient, blocks, paper, neon, editorial, minimal, classic, poster).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1072,7 +1084,7 @@
               ]
             },
             "then": {
-              "description": "Layout aplicativo (default, dark, chalkboard).",
+              "description": "Layout aplicativo (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1104,7 +1116,7 @@
               ]
             },
             "then": {
-              "description": "Layout software-house (default, dark, chalkboard).",
+              "description": "Layout software-house (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1136,7 +1148,7 @@
               ]
             },
             "then": {
-              "description": "Layout plano (default, dark, chalkboard, pitch).",
+              "description": "Layout plano (default, dark, chalkboard, gradient, blocks, paper, neon, pitch).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1172,7 +1184,7 @@
               ]
             },
             "then": {
-              "description": "Layout perguntas (default, dark, chalkboard).",
+              "description": "Layout perguntas (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1204,7 +1216,7 @@
               ]
             },
             "then": {
-              "description": "Layout caminho (default, dark, chalkboard).",
+              "description": "Layout caminho (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1243,7 +1255,7 @@
               ]
             },
             "then": {
-              "description": "Layout texto (default, dark, chalkboard, editorial, classic).",
+              "description": "Layout texto (default, dark, chalkboard, gradient, blocks, paper, neon, editorial, classic).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1267,7 +1279,7 @@
               ]
             },
             "then": {
-              "description": "Layout imagem (default, dark, chalkboard, editorial, classic, poster).",
+              "description": "Layout imagem (default, dark, chalkboard, gradient, blocks, paper, neon, editorial, classic, poster).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1332,7 +1344,7 @@
               ]
             },
             "then": {
-              "description": "Layout proximo (default, dark, chalkboard).",
+              "description": "Layout proximo (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",
@@ -1360,7 +1372,7 @@
               ]
             },
             "then": {
-              "description": "Layout convite (default, dark, chalkboard).",
+              "description": "Layout convite (default, dark, chalkboard, gradient, blocks, paper, neon).",
               "properties": {
                 "titulo": {
                   "description": "Frase principal do slide, escrita como afirmação.",

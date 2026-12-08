@@ -10,7 +10,7 @@
 
 Quando a pasta servida reúne vários projetos, um por subpasta, `/` mostra a biblioteca e cada apresentação ganha o nome da pasta no endereço: `/<pasta>/painel`, `/<pasta>` e `/<pasta>/imprimir`.
 
-Na biblioteca, a faixa **Templates** lista os templates de `_templates/` da raiz e os nativos, separados das apresentações. Escolha um para abrir a tela de criação, informe a pasta e o título, e o projeto novo entra no catálogo. É o mesmo resultado de `slidesfy init <pasta> --template <nome>`.
+Na biblioteca, a faixa **Templates** lista os templates de `_templates/` da raiz e os nativos, separados das apresentações. Escolha um para abrir a tela de criação, informe a pasta e o título, e o projeto novo entra no catálogo. É o mesmo resultado de `slidesfy init <pasta> --template <nome>`. Quando o template serve em mais de um tema, a tela mostra um grupo de opções de tema, cada uma com o nome e as cores de fundo, título e destaque. O tema do template vem marcado; `Tab` chega ao grupo e as setas trocam a escolha. O projeto sai no tema escolhido, como em `slidesfy init <pasta> --template <nome> --theme <tema>`.
 
 Ao iniciar, o terminal lista `Presenter` para o painel e `Audience` para a
 janela do público. Use `localhost` no computador que executa o comando.
@@ -86,6 +86,12 @@ A janela do público mostra um slide por vez, com a transição na direção do 
 ## A câmera
 
 Use o seletor ao lado de **Exportar** para trocar a proporção da apresentação. O Slidesfy grava a escolha no `slidesfy.json` e atualiza a janela do público no mesmo slide.
+
+## Trocar o tema
+
+Num projeto de um tema da família `default` (`default`, `dark`, `chalkboard`, `gradient`, `blocks`, `paper` e `neon`), a barra do painel mostra o botão **Tema**, com o nome do tema atual, ao lado do seletor de proporção. Ele abre uma grade com uma miniatura por tema da família, desenhada com o slide que está no ar; um slide de página, captura, vídeo, tweet, áudio ou lousa usa o primeiro slide do projeto como amostra. O tema atual vem marcado. Escolha um tema e o Slidesfy grava o `tema` no `slidesfy.json`, fecha a grade e atualiza o painel e a janela do público sem recarregar. Um slide com `tema` próprio continua no seu tema.
+
+Pelo teclado, `Tab` chega ao botão, `Enter` ou `Espaço` abre a grade, as setas andam entre as miniaturas, `Enter` escolhe e `Esc` fecha. Ao fechar, o foco volta ao botão. Um clique fora da grade também fecha. Um projeto de tema sem família, como o `changelog`, não mostra o botão, e o servidor de exportação também não.
 
 Em 16:9, o slide reserva um retângulo de 448 × 252 pixels no canto inferior direito, a 40 pixels das bordas. O painel marca essa área com um contorno tracejado. Em 6:5, o slide usa a tela inteira. Para reservar o canto esquerdo, use `"camera": "esquerda"` no `slidesfy.json`. Para liberar o canto em 16:9, use `"camera": false`.
 

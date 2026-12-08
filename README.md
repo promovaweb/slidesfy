@@ -155,19 +155,24 @@ slidesfy themes             # lista os temas
 slidesfy themes technical   # layouts e campos de um tema
 ```
 
-Os dez temas oferecem 16:9 e 6:5. A tabela indica a proporção padrão de cada tema.
+Os catorze temas oferecem 16:9 e 6:5. Sete deles formam a família padrão (`default`, `dark`, `chalkboard`, `gradient`, `blocks`, `paper` e `neon`): têm os mesmos layouts, então um projeto ou um template de um abre em qualquer outro só com a troca do campo `tema`. O painel do apresentador traz um seletor de tema com a miniatura de cada um, e `slidesfy init <projeto> --template <nome> --theme <tema>` escolhe o tema na criação. A tabela indica a proporção padrão de cada tema.
 
 | [![Capa do tema default](themes/default/preview/01-capa.png)](themes/default/)<br>[`default`](themes/default/), 16:9 | [![Capa do tema dark](themes/dark/preview/01-capa.png)](themes/dark/)<br>[`dark`](themes/dark/), 16:9 | [![Capa do tema chalkboard](themes/chalkboard/preview/01-capa.png)](themes/chalkboard/)<br>[`chalkboard`](themes/chalkboard/), 16:9 |
 | --- | --- | --- |
 | [![Capa do tema editorial](themes/editorial/preview/01-capa.png)](themes/editorial/)<br>[`editorial`](themes/editorial/), 16:9 | [![Capa do tema technical](themes/technical/preview/01-capa.png)](themes/technical/)<br>[`technical`](themes/technical/), 16:9 | [![Capa do tema pitch](themes/pitch/preview/01-capa.png)](themes/pitch/)<br>[`pitch`](themes/pitch/), 16:9 |
 | [![Capa do tema minimal](themes/minimal/preview/01-capa.png)](themes/minimal/)<br>[`minimal`](themes/minimal/), 16:9 | [![Capa do tema classic](themes/classic/preview/01-capa.png)](themes/classic/)<br>[`classic`](themes/classic/), 6:5 | [![Capa do tema poster](themes/poster/preview/01-capa.png)](themes/poster/)<br>[`poster`](themes/poster/), 6:5 |
-| [![Capa do tema changelog](themes/changelog/preview/01-release.png)](themes/changelog/)<br>[`changelog`](themes/changelog/), 16:9 | | |
+| [![Capa do tema changelog](themes/changelog/preview/01-release.png)](themes/changelog/)<br>[`changelog`](themes/changelog/), 16:9 | [![Capa do tema gradient](themes/gradient/preview/01-capa.png)](themes/gradient/)<br>[`gradient`](themes/gradient/), 16:9 | [![Capa do tema blocks](themes/blocks/preview/01-capa.png)](themes/blocks/)<br>[`blocks`](themes/blocks/), 16:9 |
+| [![Capa do tema paper](themes/paper/preview/01-capa.png)](themes/paper/)<br>[`paper`](themes/paper/), 16:9 | [![Capa do tema neon](themes/neon/preview/01-capa.png)](themes/neon/)<br>[`neon`](themes/neon/), 16:9 | |
 
 | Tema | Proporção padrão | Para que serve |
 | --- | --- | --- |
 | [`default`](themes/default/) | 16:9 | Aula em fundo claro, com capa e aberturas escuras. |
 | [`dark`](themes/dark/) | 16:9 | Palco, sala escura e vídeo. |
 | [`chalkboard`](themes/chalkboard/) | 16:9 | Quadro de giz, para oficinas. |
+| [`gradient`](themes/gradient/) | 16:9 | Malha de cor em degradê e cartões translúcidos, para produto e lançamento. |
+| [`blocks`](themes/blocks/) | 16:9 | Blocos geométricos chapados e tipografia pesada, como um cartaz. |
+| [`paper`](themes/paper/) | 16:9 | Página de jornal com fios finos e marca-texto, para leitura e notícia. |
+| [`neon`](themes/neon/) | 16:9 | Fundo escuro com grade e linhas acesas, para tecnologia. |
 | [`editorial`](themes/editorial/) | 16:9 | Revista, com manchetes e números. |
 | [`technical`](themes/technical/) | 16:9 | Código e terminal. |
 | [`pitch`](themes/pitch/) | 16:9 | Apresentação comercial. |

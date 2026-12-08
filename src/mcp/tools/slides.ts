@@ -67,7 +67,7 @@ export function registerSlidesTools({ server, catalog }: Registrar): void {
     return { content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data };
   });
 
-  const listDescription = "List the slide themes with their default ratio, supported sizes and layout names.";
+  const listDescription = "List the slide themes with their family (\"default\" for the themes that share the default layouts, empty otherwise), default ratio, supported sizes and layout names.";
   catalog.tools.push({ name: "themes_list", description: listDescription });
   server.registerTool("themes_list", { title: "List themes", description: listDescription, inputSchema: {}, annotations: { readOnlyHint: true } }, async () => {
     const data = { themes: listThemes() };

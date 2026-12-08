@@ -1,12 +1,13 @@
 /**
  * Lists the templates visible from the root (the current directory, or `--root`), or shows one
  * of them. Root templates live in `_templates/<name>/`; native templates come with the binary,
- * one per theme. A native template hidden by a root template of the same name is marked.
+ * one per theme. A native template hidden by a root template of the same name is marked. Each
+ * template shows the themes it accepts (its theme family, or only its theme), as `themes` in `--json`.
  */
 import { resolve } from "node:path";
 import { ExitCode } from "../../app/exit-codes.ts";
 import { AppError } from "../../app/errors.ts";
-import { describeTemplate, listTemplates, TEMPLATES_DIR, type TemplateEntry } from "../../slides/templates.ts";
+import { describeTemplate, listTemplates, TEMPLATES_DIR, templateThemesLabel, type TemplateEntry } from "../../slides/templates.ts";
 import type { Command } from "../registry.ts";
 
 /** Root folder of a run: `--root` when given, otherwise the current directory. */
@@ -16,7 +17,7 @@ export const templatesRoot = (value: unknown) => resolve(value === undefined ? p
 export function templateLine(t: TemplateEntry): string {
   const origin = t.origin === "root" ? `${TEMPLATES_DIR}/` : "native";
   const note = t.error ? `  invalid: ${t.error}` : t.shadowed ? `  shadowed by ${TEMPLATES_DIR}/${t.id}` : "";
-  return `${t.id.padEnd(16)} ${origin.padEnd(12)} ${t.theme.padEnd(11)} ${t.ratio.padEnd(5)} ${String(t.slides).padStart(3)} slides  ${t.title}${note}`;
+  return `${t.id.padEnd(16)} ${origin.padEnd(12)} ${t.theme.padEnd(11)} ${templateThemesLabel(t).padEnd(19)} ${t.ratio.padEnd(5)} ${String(t.slides).padStart(3)} slides  ${t.title}${note}`;
 }
 
 export const templatesCommand: Command = {
@@ -46,6 +47,7 @@ export const templatesCommand: Command = {
       `${data.title} (${data.id})`,
       `origin ${data.origin === "root" ? data.path : "native, in this binary"}`,
       `theme ${data.theme}, ${data.ratio}, ${data.slides} slides`,
+      `themes ${data.themes.join(", ")}`,
       ...(data.shadows ? [`! Hides the native template ${data.id}.`] : []),
       ...(data.error ? [`✗ ${data.error}`] : []),
       ...(data.description ? ["", data.description] : []),
@@ -57,6 +59,7 @@ export const templatesCommand: Command = {
       ...data.files.map((file) => `  ${file}`),
       "",
       `Start a project: slidesfy init <project> --template ${data.id}`,
+      ...(data.themes.length > 1 ? [`In another theme of its family: slidesfy init <project> --template ${data.id} --theme <${data.themes.filter((id) => id !== data.theme).slice(0, 3).join("|")}>`] : []),
     ].join("\n");
     return { data, text };
   },

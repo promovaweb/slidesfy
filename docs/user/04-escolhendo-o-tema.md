@@ -44,6 +44,10 @@ slidesfy themes editorial   # layouts e campos do editorial
 
 A saída lista cada layout com o uso e os campos, com um asterisco nos obrigatórios. A aba Themes da TUI mostra o mesmo catálogo. No repositório do Slidesfy, a pasta `themes/` traz uma apresentação de exemplo de cada tema, com um slide por layout. Os prints de cada layout ficam ao lado.
 
+## A família default
+
+Sete temas usam os mesmos layouts, com os mesmos campos: `default`, `dark`, `chalkboard`, `gradient`, `blocks`, `paper` e `neon`. Cada um tem cores, formas, fundo e tipografia próprios. Um projeto escrito para um deles abre em qualquer outro só com a troca do campo `tema`, e um template da família vira projeto em qualquer um dos sete com `slidesfy init <projeto> --template <nome> --theme <tema>`. O `slidesfy themes` marca esses temas com `default family`. Os demais (`editorial`, `technical`, `pitch`, `minimal`, `classic`, `poster` e `changelog`) têm layouts próprios.
+
 ## Misturar temas
 
 Uma aula da Promovaweb no tema default pode precisar de um slide de código. Esse slide recebe `tema: technical` e usa um layout do technical. Os demais seguem no default. A trilha continua acompanhando as partes da aula. A área da câmera aparece nos slides em 16:9.
