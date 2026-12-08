@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-classic
-description: Escreve slides no tema Classic do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema claro em 6:5, no formato tradicional de título e conteúdo. Use quando o slidesfy.json trouxer tema classic, quando a pessoa pedir slides no tema Classic, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 6:5 e 16:9. Layouts capa, texto, lista, duas-colunas, imagem, citacao, encerramento, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Classic do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema claro em 6:5, no formato tradicional de título e conteúdo. Use quando o slidesfy.json trouxer tema classic, quando a pessoa pedir slides no tema Classic, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 6:5 e 16:9. Layouts capa, texto, lista, duas-colunas, imagem, citacao, encerramento, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Classic

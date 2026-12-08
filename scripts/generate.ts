@@ -172,7 +172,7 @@ ${json(slideDe(l, false))}
 
   return `---
 name: slidesfy-theme-${tema.id}
-description: Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporções ${tema.proporcoes.join(" e ")}. Layouts ${nomes}, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: ${JSON.stringify(`Escreve slides no tema ${tema.nome} do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. ${tema.descricao} Use quando o slidesfy.json trouxer tema ${tema.id}, quando a pessoa pedir slides no tema ${tema.nome}, ou quando pedir para converter um texto para a estrutura deste tema. Proporções ${tema.proporcoes.join(" e ")}. Layouts ${nomes}, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.`)}
 ---
 
 # Slidesfy: tema ${tema.nome}

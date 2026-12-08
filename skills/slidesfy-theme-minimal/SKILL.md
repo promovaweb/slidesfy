@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-minimal
-description: Escreve slides no tema Minimal do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de uma ideia por slide, com muito espaço vazio. Use quando o slidesfy.json trouxer tema minimal, quando a pessoa pedir slides no tema Minimal, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, frase, palavra, lista, imagem-cheia, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Minimal do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de uma ideia por slide, com muito espaço vazio. Use quando o slidesfy.json trouxer tema minimal, quando a pessoa pedir slides no tema Minimal, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, frase, palavra, lista, imagem-cheia, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Minimal

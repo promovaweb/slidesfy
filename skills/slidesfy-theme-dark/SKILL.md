@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-dark
-description: Escreve slides no tema Dark do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Os mesmos layouts do tema default, com todos os slides em fundo escuro. Use quando o slidesfy.json trouxer tema dark, quando a pessoa pedir slides no tema Dark, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Dark do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Os mesmos layouts do tema default, com todos os slides em fundo escuro. Use quando o slidesfy.json trouxer tema dark, quando a pessoa pedir slides no tema Dark, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Dark

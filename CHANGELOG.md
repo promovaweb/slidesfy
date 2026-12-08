@@ -4,6 +4,12 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-08
+
+### Corrigido
+
+- A skill `slidesfy-theme-changelog` saiu na 0.11.0 com a descrição sem aspas no frontmatter, o que invalida o YAML por causa dos dois-pontos. O gerador passa a escrever a descrição de todas as skills de tema entre aspas.
+
 ## [0.11.0] - 2026-12-08
 
 ### Adicionado

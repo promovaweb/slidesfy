@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-technical
-description: Escreve slides no tema Technical do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema escuro para aula técnica, com blocos de código e de terminal. Use quando o slidesfy.json trouxer tema technical, quando a pessoa pedir slides no tema Technical, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, topico, codigo, terminal, passos, antes-depois, diagrama, resumo, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Technical do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema escuro para aula técnica, com blocos de código e de terminal. Use quando o slidesfy.json trouxer tema technical, quando a pessoa pedir slides no tema Technical, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, topico, codigo, terminal, passos, antes-depois, diagrama, resumo, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Technical

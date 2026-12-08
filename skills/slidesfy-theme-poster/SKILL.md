@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-poster
-description: Escreve slides no tema Poster do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema em 6:5 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.json trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 6:5 e 16:9. Layouts capa, frase, numero, lista, pergunta, imagem, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Poster do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema em 6:5 com tipografia enorme e blocos de cor, como um cartaz. Use quando o slidesfy.json trouxer tema poster, quando a pessoa pedir slides no tema Poster, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 6:5 e 16:9. Layouts capa, frase, numero, lista, pergunta, imagem, fim, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Poster

@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-default
-description: Escreve slides no tema Default do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de aula da Promovaweb, claro, com capa e aberturas escuras. Use quando o slidesfy.json trouxer tema default, quando a pessoa pedir slides no tema Default, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Default do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de aula da Promovaweb, claro, com capa e aberturas escuras. Use quando o slidesfy.json trouxer tema default, quando a pessoa pedir slides no tema Default, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, parte, ideia, citacao, numero, historia, comparacao, pratica, lista, aplicativo, software-house, plano, perguntas, caminho, texto, imagem, proximo, convite, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Default

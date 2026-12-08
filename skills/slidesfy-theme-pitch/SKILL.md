@@ -1,6 +1,6 @@
 ---
 name: slidesfy-theme-pitch
-description: Escreve slides no tema Pitch do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de apresentação comercial, do problema à chamada para ação. Use quando o slidesfy.json trouxer tema pitch, quando a pessoa pedir slides no tema Pitch, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, problema, solucao, beneficios, prova, plano, chamada, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json.
+description: "Escreve slides no tema Pitch do Slidesfy, o framework de slides da Promovaweb, no slidesfy.json do projeto. Tema de apresentação comercial, do problema à chamada para ação. Use quando o slidesfy.json trouxer tema pitch, quando a pessoa pedir slides no tema Pitch, ou quando pedir para converter um texto para a estrutura deste tema. Proporções 16:9 e 6:5. Layouts capa, problema, solucao, beneficios, prova, plano, chamada, além dos universais lousa, video, tweet, audio, pagina e captura. Traz o modelo completo em modelo.json."
 ---
 
 # Slidesfy: tema Pitch
